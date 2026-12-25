@@ -14,10 +14,10 @@
   },
   // sem endereços extras de prévia
   "preview_urls": false,
-  // o endereço de teste. Depois que o scpverse.com responder (etapa 3), passa a false
-  "workers_dev": true
+  // o endereço de teste workers.dev fica desligado: o site é um só, o scpverse.com, ligado no painel
+  "workers_dev": false
 
-  // ETAPA 5, com o banco criado: ponha uma vírgula depois do "true" aí em cima, troque o bloco "assets" pelo daqui e
+  // ETAPA 5, com o banco criado: ponha uma vírgula depois do "false" aí em cima, troque o bloco "assets" pelo daqui e
   // tire os // das linhas abaixo.
   // "assets": {
   //   "directory": "./dist",
