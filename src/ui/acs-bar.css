@@ -1,0 +1,133 @@
+/* The class of a file, drawn (src/ui/acs-bar.ts). Global sheet: every name here starts with acx-.
+   Colours are fields; letters and lines are the page's ink. */
+.acx { container-type: inline-size; color: inherit; font-size: 17px; line-height: 1.45; text-align: left; }
+/* the small row of icons, and the signs without words, use the same discs outside a bar */
+:is(.acx, .acx-mini, .acx-sign) [data-hue] { --c: #424248; --on: #fff; --in: rgb(255 255 255 / 0.24); }
+:is(.acx, .acx-mini, .acx-sign) [data-hue='green'] { --c: #009f6b; --on: #0d0f0c; --in: #c5f0df; }
+:is(.acx, .acx-mini, .acx-sign) [data-hue='blue'] { --c: #0087bd; --on: #070d12; --in: #cdeaf8; }
+:is(.acx, .acx-mini, .acx-sign) [data-hue='yellow'] { --c: #ffd300; --on: #14110a; --in: #fff6c4; }
+:is(.acx, .acx-mini, .acx-sign) [data-hue='orange'] { --c: #ff6d00; --on: #160c04; --in: #ffe3c9; }
+:is(.acx, .acx-mini, .acx-sign) [data-hue='red'] { --c: #c40233; --on: #fff; --in: #7a0020; }
+
+/* an icon in its field; the ring in the page's ink is what holds the yellow on paper */
+.acx-d { display: block; flex: none; width: 100px; aspect-ratio: 1; padding: 4px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 2px currentColor; }
+.acx-d > .ins { --ins-d: var(--on); --ins-l: var(--in); }
+.acx-d > img { width: 100%; height: 100%; } .acx-d.is-pale { background: #e9e9ec; }
+.acx-d.is-dash { background: color-mix(in srgb, var(--c) 34%, transparent); box-shadow: none; border: 2.5px dashed currentColor; padding: 2px; }
+.acx-d.is-dash > .ins { --ins-d: currentColor; --ins-l: transparent; }
+
+/* under the "SCP-n" line of a file (src/ui/scp-page.ts) */
+.spf-c + .acx { margin-top: 20px; }
+.sheet .acx { margin: 22px 0 6px; }
+
+.acx.acx p { margin: 0; } .acx.acx .acx-m { margin-top: 2px; }
+.acx-l { display: block; font-size: 16px; line-height: 1.25; }
+.acx-n { display: block; font-family: var(--ph, 'Archivo', sans-serif); font-weight: 800; line-height: 1; letter-spacing: -0.015em; }
+.acx-old { display: inline-flex; align-items: center; gap: 8px; font-size: 20px; line-height: 1.2; font-weight: 600; } .acx-old .acx-d { width: 32px; padding: 2px; box-shadow: 0 0 0 1.5px currentColor; }
+.acx-old s { text-decoration-thickness: 2px; }
+.acx-2 { display: inline-flex; align-items: center; gap: 8px; font-size: 18px; font-weight: 700; } .acx-2 .acx-d { width: 32px; padding: 2px; }
+
+/* ---- one class: a field as tall as the words, and nothing missing */
+.acx-1 { display: grid; grid-template-columns: clamp(132px, 34cqi, 216px) minmax(0, 1fr); background: color-mix(in srgb, var(--c) 15%, transparent); border: 2px solid currentColor; }
+.acx-d.is-big { width: auto; height: 100%; min-height: clamp(132px, 34cqi, 216px); aspect-ratio: auto; padding: 8%; border-radius: 0; box-shadow: none; border-right: 2px solid currentColor; display: grid; place-items: center; }
+.acx-d.is-big > * { width: 100%; height: auto; aspect-ratio: 1; }
+.acx-1.is-bare { grid-template-columns: minmax(0, 1fr); }
+.acx-1t { display: grid; align-content: center; justify-items: start; gap: 8px; padding: clamp(16px, 4cqi, 26px) clamp(16px, 4.6cqi, 30px); }
+.acx-1 .acx-n { font-size: clamp(34px, 10cqi, 62px); overflow-wrap: anywhere; } .acx-m { max-width: 46ch; }
+
+/* ---- the whole bar */
+.acx-g { display: grid; grid-template-columns: 208px repeat(var(--n, 3), minmax(0, 1fr)); border: 2px solid currentColor; }
+.acx-g > * + * { border-left: 2px solid currentColor; }
+.acx-a, .acx-s { position: relative; display: grid; color: inherit; font: inherit; text-align: left; -webkit-tap-highlight-color: transparent; }
+.acx-a { grid-template: auto 1fr / 1fr auto; gap: 18px; align-items: start; padding: 20px 20px 18px; background: color-mix(in srgb, var(--c) 15%, transparent); transition: background-color 180ms; }
+.acx-a .acx-t { grid-column: 1 / -1; grid-row: 2; align-self: end; display: grid; justify-items: start; gap: 6px; }
+.acx-a .acx-n { font-size: clamp(30px, 3.7cqi, 44px); overflow-wrap: anywhere; }
+.acx-v { grid-column: 2; grid-row: 1; font: 300 76px/0.8 'Archivo', sans-serif; font-variant-numeric: tabular-nums; padding-top: 4px; }
+.acx[data-on='contain'] [data-ax='contain'], .acx[data-on='disrupt'] [data-ax='disrupt'], .acx[data-on='risk'] [data-ax='risk'] { background: color-mix(in srgb, var(--c) 30%, transparent); }
+.acx-a::after, .acx-s:not(.is-mute)::after { content: ''; position: absolute; left: 20px; right: 20px; bottom: 0; height: 5px; background: currentColor; transform: scaleX(0); transform-origin: 0 0; transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1); }
+.acx[data-on='contain'] [data-ax='contain']::after, .acx[data-on='disrupt'] [data-ax='disrupt']::after, .acx[data-on='risk'] [data-ax='risk']::after, .acx[data-on='clear'] [data-ax='clear']::after { transform: none; }
+.acx button:focus-visible { outline: 3px solid currentColor; outline-offset: -7px; }
+
+.acx-s { justify-items: center; align-content: center; gap: 8px; padding: 14px 16px 16px; }
+.acx-s .acx-t { display: flex; align-items: baseline; gap: 8px; } .acx-k { font-weight: 700; font-size: 17px; white-space: nowrap; }
+.acx-f { position: relative; display: block; width: 172px; aspect-ratio: 1; }
+.acx-w { display: block; width: 100%; height: 100%; overflow: visible; }
+.acx-c { position: absolute; inset: 0; display: grid; place-items: center; font: 800 40px/1 'Archivo', sans-serif; } .acx-c .acx-d { width: 25%; padding: 2px; box-shadow: 0 0 0 1.5px currentColor; }
+.acx-q { transition: opacity 180ms; } .acx-q path { fill: transparent; stroke: currentColor; stroke-opacity: 0.36; stroke-width: 1.2; }
+.acx-q .is-at { fill: var(--c); stroke-opacity: 1; stroke-width: 1.6; }
+.acx-q.is-dash .is-at { fill: color-mix(in srgb, var(--c) 42%, transparent); stroke-dasharray: 5 3; }
+.acx[data-on='contain'] .acx-q:not([data-q='contain']), .acx[data-on='disrupt'] .acx-q:not([data-q='disrupt']), .acx[data-on='risk'] .acx-q:not([data-q='risk']), .acx[data-on='clear'] .acx-q:not([data-q='clear']) { opacity: 0.22; }
+
+/* every sentence lies in the same place, so choosing one never moves the page */
+.acx-say { display: grid; margin-top: 14px; font-size: 19px; line-height: 1.4; } .acx-say p { grid-area: 1 / 1; max-width: 68ch; visibility: hidden; }
+.acx-y { display: block; margin-top: 4px; }
+.acx-say em { display: block; font-style: normal; opacity: 0.86; }
+.acx:not([data-on]) [data-say='all'], .acx[data-on='all'] [data-say='all'], .acx[data-on='clear'] [data-say='clear'], .acx[data-on='contain'] [data-say='contain'], .acx[data-on='disrupt'] [data-say='disrupt'], .acx[data-on='risk'] [data-say='risk'] { visibility: visible; }
+.acx.acx .acx-o { margin-top: 10px; }
+.acx-o { display: flex; align-items: center; gap: 12px; font-size: 16px; } .acx-o i { flex: none; width: 34px; border-top: 2.5px dashed currentColor; }
+
+/* icons only */
+.acx-mini { display: inline-flex; gap: 8px; vertical-align: middle; } .acx-mini .acx-d { width: 42px; padding: 2px; box-shadow: 0 0 0 1.5px currentColor; } .acx-mini .acx-d.is-dash { padding: 0; border-width: 2px; box-shadow: none; }
+.acx-sign { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: clamp(16px, 3vw, 44px); } .acx-sign > .acx-d { width: clamp(84px, 13vw, 170px); padding: 6px; } .acx-sign .acx-f { width: clamp(150px, 22vw, 280px); }
+@media (width < 560px) { .acx-sign > .acx-f { margin-inline: calc(50% - 75px); } .acx-sign > .acx-d { width: 84px; } }
+
+/* the blue of SCP-2521 eats a thin orange */
+.acx-sign .acx-d.is-dash, .acx-sign .acx-q.is-dash .is-at { --f: color-mix(in srgb, var(--c) 62%, transparent); background: var(--f); fill: var(--f); }
+
+/* half a page: the seal beside three rows */
+@container (max-width: 800px) {
+  .acx-g { grid-template-columns: 200px minmax(0, 1fr); grid-template-rows: repeat(var(--n, 3), 1fr); }
+  .acx-s { grid-row: 1 / span var(--n, 3); } .acx-f { width: 164px; }
+  .acx-g > .acx-a + .acx-a { border-top: 2px solid currentColor; }
+  .acx-a { grid-template: 1fr / auto minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 11px 18px; }
+  .acx-a .acx-t { grid-column: 2; grid-row: 1; align-self: center; gap: 3px; } .acx-a .acx-n { font-size: 30px; } .acx-a:not(:has(> .acx-d)) .acx-t { grid-column: 1 / 3; }
+  .acx-a .acx-d { width: 66px; padding: 2px; } .acx-a .acx-d.is-dash { padding: 0; } .acx-a :is(.acx-old, .acx-2) .acx-d { width: 26px; padding: 1px; }
+  .acx-v { grid-column: 3; font-size: 50px; padding: 0; } .acx-a::after { left: 98px; }
+}
+/* a phone: the seal lies on top */
+@container (max-width: 500px) {
+  .acx-g { grid-template: auto / minmax(0, 1fr); } .acx-g > * + * { border-left: 0; border-top: 2px solid currentColor; }
+  .acx-s { grid-row: auto; grid-template-columns: auto 1fr; justify-items: start; align-items: center; gap: 18px; padding: 12px 16px; } .acx-s.is-mute { grid-template-columns: 1fr; justify-items: center; }
+  .acx-s .acx-t { display: grid; gap: 2px; } .acx-k { font-size: 26px; font-weight: 800; line-height: 1.05; }
+  .acx-f { width: 128px; } .acx-c { font-size: 32px; }
+  .acx-a { gap: 14px; padding: 9px 16px; } .acx-a .acx-d { width: 58px; } .acx-a .acx-n { font-size: 28px; } .acx-v { font-size: 44px; } .acx-a::after { left: 88px; right: 16px; }
+  .acx-say { font-size: 18px; }
+}
+@container (max-width: 400px) {
+  .acx-1 { grid-template-columns: minmax(0, 1fr); } .acx-d.is-big { height: auto; min-height: 0; padding: 12px; border-right: 0; border-bottom: 2px solid currentColor; } .acx-d.is-big > * { width: 128px; }
+}
+
+/* the entrance, once, 1.8 s: the seal fills ring by ring while each axis opens and its icon lands */
+.acx.is-wait :is(.acx-g, .acx-1, .acx-say, .acx-o) { opacity: 0; }
+.acx.is-play .acx-q path { animation: acx-ring 260ms calc(var(--k) * 75ms) ease-out backwards; }
+.acx.is-play .acx-a { animation: acx-open 420ms calc(var(--i, 0) * 260ms + 100ms) cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+.acx.is-play [data-ax='disrupt'] { --i: 1; } .acx.is-play [data-ax='risk'] { --i: 2; }
+.acx.is-play .acx-a > .acx-d { animation: acx-land 240ms calc(var(--i, 0) * 260ms + 360ms) cubic-bezier(0.5, 0, 0.9, 0.4) backwards; }
+.acx.is-play .acx-v { animation: acx-fade 300ms calc(var(--i, 0) * 260ms + 560ms) backwards; }
+.acx.is-play :is(.acx-say, .acx-o) { animation: acx-fade 420ms 1300ms backwards; }
+.acx.is-play .acx-1 { animation: acx-open 520ms cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+.acx.is-play .is-big > * { animation: acx-land 280ms 340ms cubic-bezier(0.5, 0, 0.9, 0.4) backwards; }
+.acx.is-play .acx-1t > * { animation: acx-fade 420ms 620ms backwards; } .acx.is-play .acx-1t > .acx-m { animation-delay: 1000ms; }
+@keyframes acx-ring { from { opacity: 0; } }
+@keyframes acx-open { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes acx-land { from { opacity: 0; transform: scale(1.6); } }
+@keyframes acx-fade { from { opacity: 0; } }
+html.calm .acx *, html.calm .acx *::after { animation: none !important; transition: none !important; }
+@media (prefers-reduced-motion: reduce) { .acx *, .acx *::after { animation: none !important; transition: none !important; } }
+
+/* on paper: black ink, the fields kept, and every sentence written out, since nobody can touch it */
+@media print {
+  /* its own white, for whoever prints the page with its dark wall */
+  .acx { color: #111 !important; background: #fff; box-shadow: 0 0 0 6px #fff; print-color-adjust: exact; -webkit-print-color-adjust: exact; break-inside: avoid; } .acx * { print-color-adjust: exact; -webkit-print-color-adjust: exact; opacity: 1 !important; animation: none !important; }
+  .acx .acx-a::after, .acx .acx-s::after { display: none; }
+  /* SCP-173's sheet goes out on one page of A4: the three classes in one thin row, and the note */
+  html.print-173 .sheet .acx { margin: 18px 0 0; }
+  html.print-173 .acx :is(.acx-s, .acx-say) { display: none; }
+  html.print-173 .acx .acx-g { grid-template: auto / repeat(var(--n, 3), minmax(0, 1fr)); }
+  html.print-173 .acx .acx-g > .acx-a { grid-column: auto; gap: 9px; padding: 5px 10px; border-top: 0; min-height: 0; }
+  html.print-173 .acx .acx-g > .acx-a + .acx-a { border-left: 2px solid currentColor; }
+  html.print-173 .acx .acx-a > .acx-d { width: 38px; }
+  html.print-173 .acx .acx-l { font-size: 9pt; } html.print-173 .acx .acx-a .acx-n { font-size: 14pt; } html.print-173 .acx .acx-v { font-size: 24pt; }
+  html.print-173 .acx.acx .acx-o { margin-top: 5px; font-size: 9pt; }
+  .acx-say { gap: 4px; font-size: 12pt; } .acx-say p { grid-area: auto; visibility: visible; } .acx-say em { display: none; }
+}

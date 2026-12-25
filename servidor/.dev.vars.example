@@ -1,0 +1,23 @@
+# Modelo das variáveis do servidor. Aqui ficam só os nomes: valor de verdade nunca entra neste arquivo.
+# No site publicado, tudo isto é colado no painel da Cloudflare (LEIA-ME.md diz onde e quando).
+
+# Contagem de abuso e endereço do aviso do LivePix. 24 letras ou mais.
+SITE_SECRET=
+# Abre a mesa do dono, /api/admin. 24 letras ou mais.
+ADMIN_KEY=
+
+# Turnstile (opcional): só ligue depois que o formulário do site mandar o código dele.
+TURNSTILE_SITE_KEY=
+TURNSTILE_SECRET_KEY=
+
+# Login do Google
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
+# Vazio vale "openid", que só entrega o número da conta.
+GOOGLE_SCOPE=
+
+# LivePix
+LIVEPIX_CLIENT_ID=
+LIVEPIX_CLIENT_SECRET=
+# Dia em que as doações abriram, AAAA-MM-DD.
+SUPPORT_OPENED=

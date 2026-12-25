@@ -1,0 +1,247 @@
+// The class of a file, drawn (Anomaly Classification System). Three forms, chosen by what the file really says:
+//   the whole bar    clearance, containment, disruption and risk are in the file   (SCP-4999, SCP-3355)
+//   our reading      origin 'ours': disruption and risk are SCPVerse's, always dashed, signed and with the reason
+//   one class        the file gives only an object class, and nothing else can be told from it
+// An axis nobody can tell is left out: the bar never says that something is missing.
+// The values are in src/data/acs.ts; src/ui/acs-of.ts hands them to the pages.
+// The icons are Woedenaz's (CC BY-SA 3.0, src/data/insignias.ts). The drawing around them is ours.
+// The rule that lets one drawing sit on any page: an official colour is only ever a field. Letters and lines use the
+// page's own ink (currentColor), so the yellow never has to be read against paper.
+// What each class means was checked in the wiki's guide to the system and in its page on object classes.
+import './acs-bar.css'
+import { DISRUPTION, RISK, svgOf } from '../data/insignias'
+import type { Lang } from '../i18n'
+import { reducedMotion } from './calm'
+
+export type Text = Record<Lang, string>
+export type Contain = 'safe' | 'euclid' | 'keter' | 'neutralized' | 'thaumiel' | 'apollyon' | 'archon' | 'cernunnos' | 'ticonderoga' | 'decommissioned' | 'uncontained' | 'pending' | 'explained'
+/** A containment class that is not in the system, with the file's own word. It has no icon, and none is made up for it. */
+export interface Named { name: Text; say: Text }
+export type Disrupt = (typeof DISRUPTION)[number]
+export type Risk = (typeof RISK)[number]
+export interface AcsSpec {
+  id: string
+  /** Clearance, 1 to 6, only when the file gives it. */
+  clear?: 1 | 2 | 3 | 4 | 5 | 6
+  contain: Contain | Named
+  /** The second class of a file that has two. */
+  second?: Contain
+  /** The class the file crossed out. */
+  struck?: Contain
+  disrupt?: Disrupt
+  risk?: Risk
+  /** 'ours': disruption and risk are SCPVerse's reading. The containment class always comes from the file. */
+  origin: 'file' | 'ours'
+}
+/** A line of src/data/acs.ts: the classes, and why SCPVerse reads them so when the file does not say. */
+export type AcsEntry = AcsSpec & { why?: { disrupt?: Text; risk?: Text } }
+type Axis = 'clear' | 'contain' | 'disrupt' | 'risk'
+
+const x = (en: string, pt: string): Text => ({ en, 'pt-BR': pt })
+const HUE = ['green', 'blue', 'yellow', 'orange', 'red'] as const
+/** How much work it takes to hold it: rings on the seal, out of three. The other classes are outside this measure. */
+const WORK: Partial<Record<Contain, number>> = { safe: 1, euclid: 2, keter: 3 }
+const hueOf = (c: Contain | Named) => (c === 'safe' ? 'green' : c === 'euclid' ? 'yellow' : c === 'keter' ? 'red' : 'grey')
+const name = (id: string) => id[0].toUpperCase() + id.slice(1)
+/** The word for a containment class, as it is written on the page. */
+export const called = (c: Contain | Named, lang: Lang) => (typeof c === 'object' ? c.name[lang] : name(c))
+const work = (c: Contain | Named) => (typeof c === 'object' ? 0 : WORK[c] ?? 0)
+
+const L = {
+  region: x('Classes of SCP-{id}', 'Classes do SCP-{id}'),
+  clear: x('Clearance', 'Acesso'),
+  contain: x('Containment', 'Contenção'),
+  disrupt: x('Disruption', 'Perturbação'),
+  risk: x('Risk', 'Risco'),
+  one: x('Object class', 'Classe do objeto'),
+  level: x('Level', 'Nível'),
+  was: x('Crossed out in the file: ', 'Riscado na ficha: '),
+  struck: x('The file used to say {old}. The Foundation crossed that out and wrote {now} next to it.', 'A ficha dizia {old}. A Fundação riscou e escreveu {now} ao lado.'),
+  hint: x('Touch any part to read what it measures.', 'Toque em uma parte para ler o que ela mede.'),
+  oursTag: x('SCPVerse’s reading', 'leitura do SCPVerse'),
+  ours: x('Dashed line: SCPVerse’s reading, made from the file.', 'Linha tracejada: leitura do SCPVerse, feita a partir da ficha.'),
+  why: x('Why we read it so:', 'Por que lemos assim:'),
+}
+
+const CONTAIN: Record<Contain, Text> = {
+  safe: x('The Foundation knows how to keep it, and it stays kept. A thing can be Safe and still kill whoever handles it wrong.', 'A Fundação sabe guardar, e ele fica guardado. Uma coisa pode ser Safe e ainda matar quem mexe nela do jeito errado.'),
+  euclid: x('The Foundation cannot be sure of what it will do next. It holds, as long as somebody keeps watch.', 'A Fundação não tem certeza do que ele vai fazer. Dá para conter, com gente de vigia.'),
+  keter: x('Holding it is very hard, very costly, or not possible at all. Keter measures that work. A gentle thing can be Keter.', 'Segurar é muito difícil, muito caro ou impossível. Keter mede esse trabalho. Uma coisa mansa pode ser Keter.'),
+  neutralized: x('It used to be anomalous and no longer is. There is nothing left to hold.', 'Já foi anômalo e deixou de ser. Não sobrou o que conter.'),
+  thaumiel: x('The Foundation puts it to work, to contain other anomalies. Very few people are told it exists.', 'A Fundação usa esta anomalia para conter outras. Pouquíssima gente sabe que ela existe.'),
+  apollyon: x('It cannot be held, or is about to break out, and the world may end with it.', 'Não dá para segurar, ou está prestes a escapar, e o mundo pode acabar junto.'),
+  archon: x('It could be held. The Foundation leaves it free, because locking it up would be worse.', 'Daria para conter. A Fundação deixa solto, porque prender seria pior.'),
+  cernunnos: x('It could be held. The Foundation chose not to, for the cost of it or for what is right.', 'Daria para conter. A Fundação escolheu não fazer isso, pelo custo ou pelo que é certo.'),
+  ticonderoga: x('It cannot be held, and does not need to be.', 'Não dá para conter, e nem precisa.'),
+  decommissioned: x('The Foundation destroyed it on purpose, or took away what made it anomalous.', 'A Fundação destruiu de propósito, ou tirou dele o que era anômalo.'),
+  uncontained: x('It is still loose. Containment has yet to be set up.', 'Ainda está solto. Falta montar a contenção.'),
+  pending: x('Still being studied. The class has not been decided.', 'Ainda em estudo. A classe não foi decidida.'),
+  explained: x('Ordinary science now accounts for it, or it turned out to be a hoax.', 'A ciência comum já explica, ou era uma farsa.'),
+}
+/** Nobody can speak of SCP-426 without saying "I", and that goes for this bar too. */
+const FIRST: Record<string, { region: Text; contain: Text }> = {
+  426: { region: x('My classes', 'As minhas classes'), contain: x('The Foundation cannot be sure of what I will do next. They can hold me, as long as somebody keeps watch.', 'A Fundação não tem certeza do que eu vou fazer. Dá para me conter, com gente de vigia.') },
+}
+const DISRUPT: Record<Disrupt, Text> = {
+  dark: x('The names here are kinds of light, from the weakest up. Dark reaches almost nobody: one person at most, as a rule only the one who handles it.', 'Os nomes daqui são luzes, da mais fraca à mais forte. Dark, escuro, quase não alcança ninguém: no máximo uma pessoa, em geral só quem mexe nele.'),
+  vlam: x('Vlam is “flame” in Dutch, the light of a candle. It reaches a few people and does not spread far.', 'Vlam é “chama” em holandês, a luz de uma vela. Alcança poucas pessoas e não vai longe.'),
+  keneq: x('Keneq is “fire” in Yupik, a language of Alaska: the light of a campfire. It reaches about as far as one city.', 'Keneq é “fogo” em yupik, língua do Alasca: a luz de uma fogueira. Alcança mais ou menos uma cidade.'),
+  ekhi: x('Ekhi is “sun” in Basque. It goes from a great city to a whole country, and it may turn up anywhere in the world.', 'Ekhi é “sol” em basco. Vai de uma grande cidade a um país inteiro, e pode chegar a qualquer lugar do mundo.'),
+  amida: x('Amida is the Buddha of Eternal Light. It can reach the whole world.', 'Amida é o Buda da Luz Eterna. Pode alcançar o mundo todo.'),
+}
+const RISKS: Record<Risk, Text> = {
+  notice: x('The lowest risk. Whoever is near feels nothing, or almost nothing.', 'O menor risco. Quem está perto não sente nada, ou quase nada.'),
+  caution: x('Whoever is near may feel something mild.', 'Quem está perto pode sentir algo leve.'),
+  warning: x('Whoever is near usually feels little, and sometimes it turns serious.', 'Quem está perto costuma sentir pouco, e às vezes fica sério.'),
+  danger: x('Whoever it reaches is badly hurt, sometimes in extreme ways.', 'Quem é atingido sofre efeitos graves, às vezes extremos.'),
+  critical: x('The highest risk. Death is expected, almost at once, and there is no recovering.', 'O maior risco. O esperado é morrer, quase na hora, e não há recuperação.'),
+}
+const CLEAR: Text[] = [
+  x('Unrestricted. Anybody who works for the Foundation may read this file.', 'Irrestrito. Qualquer funcionário da Fundação pode ler esta ficha.'),
+  x('Restricted. Most of the staff may read this file, if they ask.', 'Restrito. A maior parte dos funcionários lê esta ficha, se pedir.'),
+  x('Confidential. A small part of the staff reads this file, mostly those who run the Sites.', 'Confidencial. Pouca gente lê esta ficha, quase toda da administração dos Sítios.'),
+  x('Secret. Only those who run the Sites and the Foundation read this file.', 'Secreto. Só a administração dos Sítios e da Fundação lê esta ficha.'),
+  x('Top secret. Only the highest ranks read this file, such as the Ethics Committee and the O5 Council.', 'Ultrassecreto. Só a cúpula lê esta ficha, como o Comitê de Ética e o Conselho O5.'),
+  x('Cosmic top secret. Only the O5 Council reads this file.', 'Ultrassecreto cósmico. Só o Conselho O5 lê esta ficha.'),
+]
+
+/** What the axes say together, when they seem to disagree. This is where Keter stops sounding like "dangerous". */
+function lesson(s: AcsSpec, d: number, r: number): Text {
+  if (s.contain === 'keter' && r && r <= 2) return x(`Keter is how hard it is to hold. The danger is in Risk, and here Risk is ${r}${r === 1 ? ', the lowest' : ''}.`, `Keter é o trabalho que dá para segurar. O perigo fica no Risco, e aqui o Risco é ${r}${r === 1 ? ', o menor' : ''}.`)
+  if (s.contain === 'safe' && d >= 3) return x(`Safe is how easy it is to keep. How far its effect reaches is another matter: Disruption ${d}.`, `Safe é a facilidade de guardar. Até onde o efeito alcança já é outra conta: Perturbação ${d}.`)
+  if (typeof s.contain === 'string' && work(s.contain) && s.contain !== 'keter' && r >= 4) return x(`${name(s.contain)} is how hard it is to hold. The danger is in Risk, and here Risk is ${r}${r === 5 ? ', the highest' : ''}.`, `${name(s.contain)} é o trabalho que dá para segurar. O perigo fica no Risco, e aqui o Risco é ${r}${r === 5 ? ', o maior' : ''}.`)
+  return x(`Containment is the work of holding it.${d ? ' Disruption is how far its effect reaches.' : ''}${r ? ' Risk is what it does to whoever is near.' : ''}`, `Contenção é o trabalho de segurar.${d ? ' Perturbação é até onde o efeito alcança.' : ''}${r ? ' Risco é o que ele faz com quem está perto.' : ''}`)
+}
+
+/** An icon in its field. Icons with no two-ink copy in src/insignias come from the archive, black on a pale field. */
+function disc(id: string, hue: string, cls = ''): string {
+  const svg = svgOf(id)
+  return `<span class="acx-d ${cls}${svg ? '' : ' is-pale'}" data-hue="${hue}" aria-hidden="true">${svg || `<img src="${import.meta.env.BASE_URL}arquivo/${id}.svg" alt="">`}</span>`
+}
+
+const own = (c: Contain | Named, cls = '') => (typeof c === 'object' ? '' : disc(c, hueOf(c), cls))
+
+/** The seal: one wedge for each axis, as many rings filled as its level. Two files with the same class get different shapes. */
+function seal(w: { q: Axis; of: number; at: number; hue: string; dash: boolean }[]): string {
+  const span = 360 / w.length
+  const p = (r: number, deg: number) => `${(r * Math.cos((deg * Math.PI) / 180)).toFixed(2)} ${(r * Math.sin((deg * Math.PI) / 180)).toFixed(2)}`
+  return `<svg class="acx-w" viewBox="-101 -101 202 202" aria-hidden="true" focusable="false">${w.map((a, i) => {
+    const step = 68 / a.of
+    const cells = Array.from({ length: a.of }, (_, k) => {
+      const r0 = 31 + k * step, r1 = r0 + step - 3, mid = -90 + i * span
+      const h0 = span / 2 - (Math.asin(3 / r0) * 180) / Math.PI, h1 = span / 2 - (Math.asin(3 / r1) * 180) / Math.PI
+      return `<path class="${k < a.at ? 'is-at' : ''}" style="--k:${i * 3 + k}" d="M${p(r0, mid - h0)}A${r0} ${r0} 0 0 1 ${p(r0, mid + h0)}L${p(r1, mid + h1)}A${r1} ${r1} 0 0 0 ${p(r1, mid - h1)}Z"/>`
+    })
+    return `<g class="acx-q${a.dash ? ' is-dash' : ''}" data-q="${a.q}" data-hue="${a.hue}">${cells.join('')}</g>`
+  }).join('')}</svg>`
+}
+
+const huesOf = (s: AcsSpec) => ({ contain: hueOf(s.contain), disrupt: HUE[s.disrupt ? DISRUPTION.indexOf(s.disrupt) : 0], risk: HUE[s.risk ? RISK.indexOf(s.risk) : 0] })
+function wedgesOf(s: AcsSpec): Parameters<typeof seal>[0] {
+  const h = huesOf(s), dash = s.origin === 'ours'
+  const w: Parameters<typeof seal>[0] = [{ q: 'contain', of: 3, at: work(s.contain), hue: h.contain, dash: false }]
+  if (s.disrupt) w.push({ q: 'disrupt', of: 5, at: DISRUPTION.indexOf(s.disrupt) + 1, hue: h.disrupt, dash })
+  if (s.risk) w.push({ q: 'risk', of: 5, at: RISK.indexOf(s.risk) + 1, hue: h.risk, dash })
+  if (s.clear) w.push({ q: 'clear', of: 6, at: s.clear, hue: 'grey', dash: false })
+  return w
+}
+const discs = (s: AcsSpec): string => {
+  const h = huesOf(s), dash = s.origin === 'ours' ? 'is-dash' : ''
+  return `${own(s.contain)}${s.second ? disc(s.second, 'grey') : ''}${s.disrupt ? disc(s.disrupt, h.disrupt, dash) : ''}${s.risk ? disc(s.risk, h.risk, dash) : ''}`
+}
+
+/** The small one: icons in a row, for a file without a page of its own look. The names are there for whoever hears it. */
+export function acsMini(s: AcsEntry, lang: Lang): string {
+  const t = (k: Text) => k[lang].replace('{id}', s.id)
+  const ours = s.origin === 'ours' ? ` (${t(L.oursTag)})` : ''
+  const icons = discs(s)
+  if (!icons) return ''
+  if (s.id === '2521') return `<span class="acx-mini" role="img" aria-label="ACS">${icons}</span>`
+  const all = [`${t(L.contain)} ${called(s.contain, lang)}`, s.second && name(s.second), s.disrupt && `${t(L.disrupt)} ${name(s.disrupt)}${ours}`, s.risk && `${t(L.risk)} ${name(s.risk)}${ours}`].filter(Boolean).join(', ')
+  return `<span class="acx-mini" role="img" aria-label="${all}" title="${all}">${icons}</span>`
+}
+
+/** Without a single word, for the one that comes when it is written about (SCP-2521): the seal and the icons. */
+export const acsSigns = (s: AcsSpec): string => `<div class="acx-sign" aria-hidden="true"><span class="acx-f">${seal(wedgesOf(s))}<span class="acx-c">${own(s.contain)}</span></span>${discs(s)}</div>`
+
+let count = 0
+
+export function acsBar(s: AcsEntry, lang: Lang): string {
+  const t = (k: Text) => k[lang].replace('{id}', s.id)
+  const uid = `acx${++count}`
+  const box = (cls: string, inner: string) => `<div class="acx ${cls}" role="group" aria-label="${t(FIRST[s.id]?.region ?? L.region)}" data-acx="${s.id}">${inner}</div>`
+  const old = s.struck ? `<span class="acx-old">${disc(s.struck, hueOf(s.struck))}<span class="sr-only">${t(L.was)}</span><s>${name(s.struck)}</s></span>` : ''
+  const struck = s.struck ? t(L.struck).replace('{old}', name(s.struck)).replace('{now}', called(s.contain, lang)) : ''
+
+  const means = typeof s.contain === 'object' ? s.contain.say : FIRST[s.id]?.contain ?? CONTAIN[s.contain]
+
+  if (!s.disrupt && !s.risk) {
+    const hue = hueOf(s.contain)
+    return `${box('is-one', `<div class="acx-1${typeof s.contain === 'object' ? ' is-bare' : ''}" data-hue="${hue}">${own(s.contain, 'is-big')}
+      <div class="acx-1t"><p class="acx-l">${t(L.one)}</p>${old}<p class="acx-n">${called(s.contain, lang)}${s.second ? `<span class="acx-2">${disc(s.second, 'grey')}${name(s.second)}</span>` : ''}</p>
+      <p class="acx-m">${struck ? `${struck} ` : ''}${t(means)}</p>${s.second ? `<p class="acx-m">${name(s.second)}: ${t(CONTAIN[s.second])}</p>` : ''}</div></div>`)}`
+  }
+
+  const ours = s.origin === 'ours'
+  const d = s.disrupt ? DISRUPTION.indexOf(s.disrupt) + 1 : 0
+  const r = s.risk ? RISK.indexOf(s.risk) + 1 : 0
+  const hue = huesOf(s)
+  const wedges = wedgesOf(s)
+  const say: [Axis | 'all', string][] = [['all', `${t(lesson(s, d, r))} <em>${t(L.hint)}</em>`]]
+  const axis = (q: 'contain' | 'disrupt' | 'risk', id: Contain | Named | Disrupt | Risk, n?: number) => {
+    const dash = ours && q !== 'contain'
+    return `<button type="button" class="acx-a${dash ? ' is-dash' : ''}" data-ax="${q}" data-hue="${hue[q]}" aria-describedby="${uid}-${q}">${typeof id === 'object' ? '' : disc(id, hue[q], dash ? 'is-dash' : '')}
+      <span class="acx-t"><span class="acx-l">${t(L[q])}</span>${q === 'contain' ? old : ''}<span class="acx-n">${typeof id === 'object' ? id.name[lang] : name(id)}</span>${q === 'contain' && s.second ? `<span class="acx-2">${disc(s.second, 'grey')}${name(s.second)}</span>` : ''}${dash ? `<span class="sr-only">, ${t(L.oursTag)}</span>` : ''}</span>${n ? `<span class="acx-v">${n}</span>` : ''}</button>`
+  }
+  const top = s.clear
+    ? `<button type="button" class="acx-s" data-ax="clear" data-hue="grey" aria-describedby="${uid}-clear"><span class="acx-f">${seal(wedges)}<b class="acx-c" aria-hidden="true">${s.clear}</b></span><span class="acx-t"><span class="acx-l">${t(L.clear)}</span><span class="acx-k">${t(L.level)} ${s.clear}</span></span></button>`
+    : `<div class="acx-s is-mute" aria-hidden="true"><span class="acx-f">${seal(wedges)}<span class="acx-c">${own(s.contain)}</span></span></div>`
+  if (s.clear) say.push(['clear', t(CLEAR[s.clear - 1])])
+  say.push(['contain', `${struck ? `${struck} ` : ''}${t(means)}${s.second ? ` ${name(s.second)}: ${t(CONTAIN[s.second])}` : ''}`])
+  const why = (q: 'disrupt' | 'risk') => (ours && s.why?.[q] ? `<span class="acx-y">${t(L.why)} ${t(s.why[q]!)}</span>` : '')
+  if (s.disrupt) say.push(['disrupt', t(DISRUPT[s.disrupt]) + why('disrupt')])
+  if (s.risk) say.push(['risk', t(RISKS[s.risk]) + why('risk')])
+  return box(`is-full${ours ? ' is-ours' : ''}`, `<div class="acx-g" style="--n:${1 + +!!d + +!!r}">${top}${axis('contain', s.contain)}${s.disrupt ? axis('disrupt', s.disrupt, d) : ''}${s.risk ? axis('risk', s.risk, r) : ''}</div>
+    <div class="acx-say">${say.map(([q, h]) => `<p id="${uid}-${q}" data-say="${q}">${h}</p>`).join('')}</div>${ours ? `<p class="acx-o"><i aria-hidden="true"></i>${t(L.ours)}</p>` : ''}`)
+}
+
+/** Bars that already made their entrance in this visit: changing language or coming back does not play it again. */
+const played = new Set<string>()
+
+/** Wires every bar inside root: touch, focus and hover choose the sentence, and the entrance plays once. Returns the undo. */
+export function bindAcs(root: HTMLElement): () => void {
+  const offs: (() => void)[] = []
+  root.querySelectorAll<HTMLElement>('[data-acx]').forEach((bar, i) => {
+    let pin = 'all', peek = ''
+    const show = () => (bar.dataset.on = peek || pin)
+    show()
+    const at = (e: Event) => (e.target as HTMLElement).closest<HTMLElement>('[data-ax]')?.dataset.ax ?? ''
+    const over = (e: PointerEvent) => { if (e.pointerType === 'mouse') { peek = at(e); show() } }
+    const out = () => { peek = ''; show() }
+    const focus = (e: FocusEvent) => { if ((e.target as HTMLElement).matches(':focus-visible')) { peek = at(e); show() } }
+    const click = (e: Event) => { const q = at(e); if (q) { pin = q; peek = ''; show() } }
+    const key = (e: KeyboardEvent) => { if (e.key === 'Escape') { pin = 'all'; peek = ''; show() } }
+    bar.addEventListener('pointerover', over)
+    bar.addEventListener('pointerleave', out)
+    bar.addEventListener('focusin', focus)
+    bar.addEventListener('focusout', out)
+    bar.addEventListener('click', click)
+    bar.addEventListener('keydown', key)
+
+    const once = `${location.hash.split('?')[0]}|${bar.dataset.acx}|${i}`
+    if (reducedMotion() || played.has(once)) return
+    // The finished bar is what the markup says. Only here, with movement allowed, does it start hidden.
+    bar.classList.add('is-wait')
+    let timer = 0
+    const io = new IntersectionObserver((es) => {
+      if (!es.some((e) => e.isIntersecting)) return
+      io.disconnect()
+      played.add(once)
+      bar.classList.replace('is-wait', 'is-play')
+      timer = window.setTimeout(() => bar.classList.remove('is-play'), 2000)
+    }, { threshold: 0.35 })
+    io.observe(bar)
+    offs.push(() => { io.disconnect(); clearTimeout(timer); bar.classList.remove('is-wait', 'is-play') })
+  })
+  return () => offs.forEach((f) => f())
+}

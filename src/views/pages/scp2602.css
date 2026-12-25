@@ -1,0 +1,86 @@
+/* SCP-2602: a green leather desk under a reading lamp, a sheet of foolscap, brick-red pencil and an eraser that gets smaller. */
+.sp-2602 { --pg: #1d4437; --pi: #f4ecd8; --pi2: #d5dfcf; --pa: #f2c879; --pl: rgb(244 236 216 / 0.3); --ph: 'Archivo', system-ui, sans-serif; --pb: 'Archivo', system-ui, sans-serif; --paper: #f7f0de; --ink: #26211c; --brick: #9c3f2c; --wet: #17479e; }
+.xb { position: relative; height: 100dvh; min-height: 600px; overflow: hidden; color: var(--pi); font-family: var(--pb); background: #1d4437; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+.xb::before { content: ''; position: absolute; inset: 0; background: radial-gradient(52% 62% at 50% 44%, #4b8066 0, #2f6350 42%, #1d4437 78%, #14332a 100%); }
+.xb::after { content: ''; position: absolute; inset: 14px; border: 2px solid rgb(214 178 104 / 0.38); border-radius: 6px; pointer-events: none; }
+.xb-lamp { position: absolute; left: 50%; top: -150px; width: 520px; height: 190px; translate: -50% 0; border-radius: 0 0 50% 50%; background: linear-gradient(#0d5a3e, #17805a 70%, #7fd0a0 97%, #fff3c8); box-shadow: 0 0 90px 26px rgb(255 240 190 / 0.26); }
+.xb button { font: 700 17px/1.15 var(--pb); cursor: pointer; touch-action: manipulation; }
+.xb :is(button, input, .xb-m, .xb-g):focus-visible { outline: 3px solid #17479e; outline-offset: 2px; border-radius: 3px; }
+.xb [hidden] { display: none !important; }
+.xb-b { min-height: 48px; padding: 0 20px; border: 0; border-radius: 4px; background: #24483b; color: #fdf6e2; }
+.xb-b:hover { background: #17362b; }
+
+/* the sheet */
+.xb-sheet { position: absolute; z-index: 2; left: 50%; top: 88px; bottom: 34px; width: min(800px, 57vw); translate: -50% 0; padding: 26px 40px 20px; display: flex; flex-direction: column; color: var(--ink); background: linear-gradient(94deg, #efe6cf 0, #f9f3e3 7%, #f7f0de 92%, #ece2ca); box-shadow: 0 1px 0 #fffaf0 inset, 3px 4px 0 -1px #e2d7bb, 6px 8px 0 -2px #d3c7a8, 0 22px 46px rgb(5 22 16 / 0.5); transition: transform 720ms var(--ease-out); }
+.xb-sheet header { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; padding-bottom: 9px; border-bottom: 2px solid var(--ink); }
+.xb-sheet h1 { margin: 0; font: 800 24px/1 var(--ph); color: var(--ink); white-space: nowrap; } .xb-sheet header > span { font-size: 16px; font-weight: 500; text-align: right; line-height: 1.15; }
+.xb-text { flex: 1; min-height: 0; margin-top: 16px; font-size: var(--f, 18px); line-height: 1.42; font-weight: 480; touch-action: none; overflow-wrap: break-word; }
+.xb-probe { position: absolute; left: 40px; right: 40px; top: 0; line-height: 1.42; font-weight: 480; visibility: hidden; pointer-events: none; transition: none !important; }
+.xb-text i { font-style: normal; }
+.xb-m { cursor: pointer; } .xb-m u { text-decoration: underline; text-decoration-color: #c4553f; text-decoration-thickness: 0.11em; text-underline-offset: 0.2em; text-decoration-skip-ink: none; }
+.xb-m.is-gone { font-size: 0; transition: font-size 260ms var(--ease-io); }
+.is-wet i { animation: xb-dry 3.4s linear both; animation-delay: calc(var(--n, 0) * 16ms); } @keyframes xb-dry { 0% { opacity: 0; color: var(--wet); } 1% { opacity: 1; color: var(--wet); } 45% { color: var(--wet); } 100% { color: inherit; } }
+.xb-g { display: inline-block; vertical-align: baseline; cursor: pointer; } .xb-g span { display: block; width: 5.4em; height: 1.02em; border-bottom: 0.1em solid var(--ink); background: rgb(38 33 28 / 0.08); } .xb-g:hover span { background: rgb(156 63 44 / 0.18); }
+.xb-crumbs { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.xb-sheet footer { height: 50px; margin-top: 8px; display: flex; justify-content: flex-end; align-items: end; }
+.xb-stamp { position: absolute; right: 34px; bottom: 20px; margin: 0; padding: 8px 14px 7px; rotate: -8deg; border: 3px solid var(--brick); color: var(--brick); text-align: center; opacity: 0.86; animation: xb-stamp 200ms var(--ease-out); } .xb-stamp b { display: block; font: 850 25px/1 var(--ph); } .xb-stamp span { font-size: 15px; font-weight: 600; } @keyframes xb-stamp { from { scale: 1.5; opacity: 0; } }
+
+/* the telephone, the envelope, the tray */
+.xb-say { position: absolute; z-index: 3; left: clamp(28px, 3vw, 60px); top: 34%; width: calc(21.5vw - clamp(28px, 3vw, 60px) - 24px); margin: 0; font-size: 21px; line-height: 1.34; opacity: 0; } .xb-say.is-on { opacity: 1; transition: opacity 260ms; } .xb-say b { display: block; margin-bottom: 5px; font-size: 16px; font-weight: 600; color: var(--pa); }
+.xb-env { position: absolute; z-index: 3; right: 6.4vw; top: 33%; width: 156px; height: 106px; padding: 0; border: 0; background: none; } .xb-env::before { content: ''; position: absolute; z-index: 1; inset: 0; border-radius: 3px; background: linear-gradient(#caa15c 0 26%, #dcb878 27%); box-shadow: 0 9px 18px rgb(5 22 16 / 0.42); clip-path: none; }
+.xb-env span { position: absolute; z-index: 2; left: 0; right: 0; bottom: 20px; font-size: 21px; font-weight: 750; color: #43260f; } .xb-env::after { content: ''; position: absolute; z-index: 2; left: 50%; top: 20px; width: 13px; height: 13px; translate: -50% 0; border-radius: 50%; background: var(--brick); box-shadow: 0 0 0 3px #caa15c; }
+.xb-env i { position: absolute; top: -13px; left: 16px; width: 124px; height: 60px; border: 5px solid #f4f2ea; background: #5b625f; transition: transform 220ms var(--ease-out); } .xb-env i:nth-child(1) { rotate: -5deg; } .xb-env i:nth-child(2) { rotate: 4deg; } .xb-env i:nth-child(3) { rotate: -1deg; } .xb-env:is(:hover, .is-lit) i { transform: translateY(-10px); }
+.xb-env[data-n="2"] i:nth-child(1), .xb-env[data-n="1"] i:nth-child(-n+2), .xb-env[data-n="0"] i { display: none; } .xb-env:disabled { opacity: 0.72; cursor: default; } .xb-env.is-lit::before { box-shadow: 0 0 0 4px var(--pa), 0 9px 18px rgb(5 22 16 / 0.42); }
+.xb-dish { position: absolute; z-index: 1; right: 6.4vw; top: 57%; width: 156px; height: 62px; border-radius: 9px; background: #173a2f; box-shadow: 0 3px 6px rgb(0 0 0 / 0.4) inset, 0 1px 0 rgb(214 178 104 / 0.5); }
+.xb-er, .xb-hand { position: absolute; z-index: 6; left: 0; top: 0; width: 0; height: 0; pointer-events: none; } .xb-er svg { position: absolute; left: -11px; top: -79px; width: 110px; height: 101px; filter: drop-shadow(2px 5px 3px rgb(20 20 10 / 0.35)); }
+.xb-dish { touch-action: none; } .xb-er:not(.is-out) { transition: transform 340ms var(--ease-out); } .xb-er:not(.is-out) svg { pointer-events: auto; cursor: grab; touch-action: none; }
+.xb-hand { opacity: 0; transition: opacity 200ms; } .xb-hand.is-out { opacity: 1; } .xb-hand svg { position: absolute; left: -21px; top: -225px; width: 345px; height: 270px; overflow: visible; filter: drop-shadow(5px 12px 8px rgb(20 20 10 / 0.35)); }
+.xb[data-st="work"] .xb-text { cursor: none; } .xb:not([data-st="work"]) :is(.xb-m, .xb-g) { cursor: default; } .xb:not([data-st="work"]) :is(.xb-er, .xb-dish, .xb-env) { visibility: hidden; }
+
+/* loose papers: the line nobody can fill in, the note, the note that was waiting */
+.xb-card { position: absolute; z-index: 5; left: 50%; top: 50%; translate: -50% -50%; width: min(660px, 54vw); margin: 0; padding: 26px 30px 24px; display: grid; gap: 14px; justify-items: end; color: var(--ink); background: #fdf8ea; box-shadow: 0 0 0 1px #cdbf9c, 0 24px 60px rgb(5 22 16 / 0.62); animation: xb-in 380ms var(--ease-out); } @keyframes xb-in { from { transform: translateY(26px); opacity: 0; } }
+.xb-card :is(label, b) { justify-self: start; font-size: 19px; font-weight: 750; line-height: 1.2; } .xb-field { position: relative; justify-self: stretch; min-height: 104px; background: repeating-linear-gradient(transparent 0 33px, #b9ab88 33px 34.500px); }
+.xb-ink { margin: 0; font-size: 24px; line-height: 34.500px; color: var(--wet); font-weight: 560; } .xb-ink.is-off { opacity: 0; transition: opacity 380ms; } .xb-ink::after { content: ''; display: inline-block; width: 2px; height: 1em; margin-left: 2px; vertical-align: -0.14em; background: currentColor; } .is-set .xb-ink { color: var(--ink); transition: color 2s; } .is-set .xb-ink::after { display: none; }
+.xb-field input { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: none; color: transparent; caret-color: transparent; font-size: 18px; user-select: text; -webkit-user-select: text; } .xb-field input::selection { background: none; }
+.xb-note { background: #cfe0e6; box-shadow: 0 24px 60px rgb(5 22 16 / 0.62); } .xb-note input { justify-self: stretch; height: 52px; padding: 0 2px; border: 0; border-bottom: 2.500px solid var(--ink); border-radius: 0; background: none; color: var(--wet); font: 560 22px/1 var(--pb); user-select: text; -webkit-user-select: text; } .xb-note input::placeholder { color: #4f6670; opacity: 1; font-weight: 450; }
+.xb-hello { background: #cfe0e6; } .xb-hello p, .xb-pin p { margin: 0; justify-self: stretch; font-size: 23px; line-height: 1.32; font-weight: 520; overflow-wrap: anywhere; } .xb-hello em, .xb-pin em { font-style: normal; } .xb-pin em i, .xb-hello em i { font-style: normal; }
+.xb-pin { position: absolute; z-index: 4; right: 3vw; top: 40%; width: calc(21.5vw - 3vw + 26px); padding: 22px 20px 20px; rotate: 2.500deg; color: var(--ink); background: #cfe0e6; box-shadow: 0 12px 26px rgb(5 22 16 / 0.46); animation: xb-in 380ms var(--ease-out); outline: 0; } .xb-pin b { display: block; margin-bottom: 7px; font-size: 16px; } .xb-pin p { font-size: 20px; } .xb-pin::before { content: ''; position: absolute; left: 50%; top: -8px; width: 17px; height: 17px; border-radius: 50%; background: radial-gradient(circle at 36% 32%, #e88b74, var(--brick) 60%); box-shadow: 1px 4px 3px rgb(0 0 0 / 0.35); }
+.xb-again { position: absolute; z-index: 4; right: 3vw; bottom: 44px; background: #f7f0de; color: var(--ink); min-height: 52px; } .xb-again:hover { background: #fff; }
+.is-pulled .xb-sheet { transform: rotate(-1.300deg) translateY(-7px); }
+
+/* a print, out of the envelope */
+.xb-photo { position: absolute; z-index: 7; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 80px 20px 24px; background: rgb(10 32 25 / 0.8); } .xb-photo figure { margin: 0; width: min(760px, 92vw, calc((100dvh - 330px) * 1.333)); padding: 14px 14px 18px; background: #f4f2ea; box-shadow: 0 24px 60px rgb(0 0 0 / 0.5); animation: xb-in 380ms var(--ease-out); }
+.xb-print { position: relative; } .xb-print svg { display: block; width: 100%; height: auto; } .xb-hot { position: absolute; border: 0; background: none; } .xb-photo figcaption { min-height: 2.6em; margin-top: 12px; color: #26211c; font-size: 20px; line-height: 1.3; }
+.xb-photo > .xb-b { background: #f7f0de; color: var(--ink); min-width: 190px; } .is-found .xb-hot { pointer-events: none; }
+.xb-red { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; } .is-found .xb-red { stroke-dashoffset: 0; opacity: 1; transition: stroke-dashoffset 240ms ease-out calc(var(--i) * 130ms + 200ms), opacity 1ms linear calc(var(--i) * 130ms + 200ms); }
+.xb-cart { animation: xb-bob 3.6s ease-in-out infinite alternate; } @keyframes xb-bob { from { transform: translateY(2px); } to { transform: translateY(-7px); } } .xb-shadow { animation: xb-shade 3.6s ease-in-out infinite alternate; transform-origin: 240px 326px; } @keyframes xb-shade { from { transform: scale(1); } to { transform: scale(0.93); } }
+.xb-deep { animation: xb-deep 4s ease-in-out infinite alternate; } @keyframes xb-deep { from { opacity: 0.35; } }
+.is-found .xb-fl { animation: xb-fl 700ms ease-out calc(var(--i) * 160ms) backwards; } @keyframes xb-fl { from { filter: brightness(1.7); } }
+.is-found :is(.xb-cart, .xb-shadow) { animation-play-state: paused; }
+
+@media (min-width: 1001px) { .xb-line, .xb-note { top: 69%; } }
+/* the phone in the hand: the sheet takes the screen, everything else fits under it */
+@media (max-width: 1000px) {
+  .xb::after { display: none; } .xb-lamp { width: 300px; top: -168px; }
+  .xb-say { left: 16px; right: 16px; top: 68px; width: auto; font-size: 17px; line-height: 1.22; } .xb-say b { display: none; }
+  .xb-sheet { left: 8px; right: 8px; width: auto; translate: none; top: 116px; bottom: 84px; padding: 12px 14px 10px; } .xb-sheet h1 { font-size: 19px; } .xb-sheet header { padding-bottom: 6px; } .xb-sheet header > span { font-size: 15px; } .xb-text { margin-top: 9px; } .xb-text, .xb-probe { line-height: 1.34; } .xb-probe { left: 14px; right: 14px; } .xb-sheet footer { height: 46px; margin-top: 4px; } .xb-b { min-height: 46px; padding: 0 16px; }
+  .xb-env { right: 12px; top: auto; bottom: 10px; width: 78px; height: 56px; } .xb-env i { left: 8px; top: -8px; width: 62px; height: 34px; border-width: 3px; } .xb-env span { bottom: 7px; font-size: 16px; } .xb-env::after { top: 9px; width: 9px; height: 9px; box-shadow: 0 0 0 2px #caa15c; }
+  .xb-dish { right: 100px; top: auto; bottom: 14px; width: 82px; height: 46px; } .xb-er svg { left: -7.300px; top: -52px; width: 73px; height: 67px; } .xb-hand svg { left: -15px; top: -160px; width: 245px; height: 192px; }
+  .xb-card { left: 10px; right: 10px; top: 124px; translate: none; width: auto; padding: 16px 16px 14px; gap: 10px; } .xb-card :is(label, b) { font-size: 17px; } .xb-ink { font-size: 20px; line-height: 30px; } .xb-field { min-height: 90px; background: repeating-linear-gradient(transparent 0 28.500px, #b9ab88 28.500px 30px); } .xb-note input { font-size: 19px; }
+  .xb-pin { left: 14px; right: 14px; top: auto; bottom: 74px; width: auto; padding: 10px 14px; rotate: -0.800deg; } .xb-pin b { font-size: 15px; margin-bottom: 2px; } .xb-pin p, .xb-hello p { font-size: 18px; line-height: 1.24; }
+  .xb-again { right: 12px; bottom: 14px; min-height: 48px; padding: 0 14px; } .xb-stamp { right: 10px; top: 5px; bottom: auto; padding: 5px 8px 4px; rotate: -3deg; border-width: 2.500px; } .xb-stamp :is(b, span) { display: inline; font-size: 16px; } .xb-stamp span { margin-left: 6px; } .xb[data-st="end"] .xb-sheet header > span { visibility: hidden; } .xb[data-st="end"] .xb-text { margin-bottom: 44px; }
+  .xb-photo { padding: 70px 12px 76px; gap: 12px; } .xb-photo figure { width: min(100%, 560px); padding: 9px 9px 12px; } .xb-photo figcaption { font-size: 18px; min-height: 3.9em; }
+}
+@media (min-width: 600px) and (max-width: 1000px) { .xb-sheet { left: 40px; right: 40px; } .xb-sheet { padding: 22px 28px 16px; } .xb-probe { left: 28px; right: 28px; } .xb-card { left: 80px; right: 80px; } }
+.calm .xb :is(.xb-cart, .xb-shadow, .xb-deep), .calm .xb .xb-fl { animation: none; }
+@media (prefers-reduced-motion: reduce) { .xb :is(.xb-cart, .xb-shadow, .xb-deep, .xb-fl) { animation: none; } }
+.calm .xb :is(.xb-sheet, .xb-er, .xb-hand, .xb-m, .xb-m.is-gone, .xb-env i) { transition: none; } .calm .xb :is(.xb-card, .xb-pin, .xb-stamp, .xb-photo figure) { animation: none; }
+
+/* phone on its side (844x390) and the smallest phone (320 wide) */
+@media (orientation: landscape) and (max-height: 480px) {
+  .xb { min-height: 340px; } /* at the end the note would cover the report: there the desk scrolls inside the scene */ .xb { overflow: clip; } .xb[data-st='end'] { overflow: auto; } .xb[data-st='end'] .xb-sheet { bottom: auto; height: 400px; } .xb[data-st='end'] .xb-pin { top: 440px; bottom: auto; } .xb[data-st='end'] .xb-again { top: 556px; bottom: auto; } .xb[data-st='end'] .xb-text { touch-action: auto; } .xb-sheet footer { pointer-events: none; } .xb-signb { pointer-events: auto; }
+  .xb-photo { flex-direction: row; gap: 14px; padding: 62px 16px 10px; } .xb-photo figure { width: calc((100dvh - 160px) * 1.333); padding: 8px 8px 10px; } .xb-photo figcaption { margin-top: 6px; font-size: 17px; line-height: 1.25; }
+}
+@media (max-width: 340px) {
+  .xb { min-height: 540px; } .xb-sheet footer { pointer-events: none; } .xb-signb { pointer-events: auto; }
+}

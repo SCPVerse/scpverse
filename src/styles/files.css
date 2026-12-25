@@ -1,0 +1,93 @@
+/* S34/S35: the general file, the card index and the visitor's drawer. Paperback covers on a warm shelf. */
+.fl { min-height: 100dvh; background: #f1e7d0; color: #1d1a16; font: 400 17.5px/1.55 'Archivo', system-ui, sans-serif; }
+.fl ::selection { background: #1d1a16; color: #f1e7d0; }
+.fl .topbar { background: #1d1a16; color: #f1e7d0; }
+.fl main:focus { outline: none; }
+.fl main :focus-visible { outline-color: #1d1a16; }
+.fl h1, .fl h2 { font-weight: 800; font-stretch: 72%; line-height: 1; text-wrap: balance; }
+.fl .cov { display: block; width: 100%; height: 100%; }
+/* one file */
+.fi { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+.fi-c { position: sticky; top: 0; height: 100dvh; }
+.fi-t { padding: clamp(30px, 5vw, 76px) clamp(18px, 5vw, 84px) 90px; max-width: 860px; }
+.fi-k { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; font-weight: 700; }
+.fi-k .fav-b { min-height: 44px; min-width: 44px; margin-left: auto; color: inherit; border-color: rgb(29 26 22 / 0.4); }
+.fi-t h1 { margin-top: 22px; font-size: clamp(2.5rem, 5.4vw, 5.2rem); line-height: 0.95; overflow-wrap: anywhere; }
+.fi-o { margin-top: 10px; color: #5c5243; }
+.fi-hk { margin-top: 30px; font-size: clamp(1.35rem, 2.1vw, 1.85rem); line-height: 1.34; font-weight: 500; }
+.fi-r { margin-top: 32px; padding: 20px 24px; background: var(--w); color: var(--k); }
+.fi-r h2 { font-size: 1.25rem; font-stretch: 100%; font-weight: 700; }
+.fi-r p { margin-top: 6px; font-size: 1.2rem; line-height: 1.42; }
+.fi-t section { margin-top: 40px; }
+.fi-t section h2 { font-size: 1.7rem; }
+.fi-t section p { margin-top: 10px; max-width: 60ch; }
+.fi-go { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+.fl .b { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 22px; background: #1d1a16; color: #f1e7d0; font-weight: 700; text-decoration: none; }
+.fl .b:hover { background: #453c30; }
+.fl .b.is-l { background: transparent; color: #1d1a16; box-shadow: inset 0 0 0 2px #1d1a16; }
+.fl .b.is-l:hover { background: #1d1a16; color: #f1e7d0; }
+.fl .b .icon { width: 18px; height: 18px; }
+.fi-cr { margin-top: 46px; padding-top: 18px; border-top: 2px solid #1d1a16; font-size: 15.5px; color: #4c4336; }
+.fi-cr p + p { margin-top: 8px; }
+/* shelves of covers */
+.sh { display: grid; grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: 26px 18px; margin-top: 20px; }
+.sh a { display: grid; gap: 9px; color: inherit; text-decoration: none; }
+.sh .cv { aspect-ratio: 2 / 3; box-shadow: 0 8px 18px rgb(60 40 10 / 0.28); transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1); }
+.sh a:hover .cv, .sh a:focus-visible .cv { transform: translateY(-7px) rotate(-1deg); }
+.sh b { overflow-wrap: anywhere; font-size: 15.5px; line-height: 1.25; font-weight: 700; }
+.sh small { font-size: 14.5px; color: #5c5243; line-height: 1.35; }
+.fl-p { max-width: 1280px; margin: 0 auto; padding: clamp(30px, 5vw, 64px) clamp(16px, 4vw, 48px) 90px; }
+.fi-t h1.is-long { font-size: clamp(1.6rem, 2.9vw, 2.9rem); line-height: 1.02; }
+.fl-p h1 { overflow-wrap: anywhere; font-size: clamp(2.8rem, 7vw, 6rem); }
+.fl-p > section { margin-top: 56px; }
+.fl-p > section > h2 { font-size: clamp(1.6rem, 3vw, 2.3rem); }
+.fl-l { margin-top: 12px; max-width: 56ch; font-size: 1.15rem; }
+/* card index */
+.ix-f { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 12px; margin-top: 28px; }
+.ix-f input, .ix-f select { min-height: 58px; padding: 0 18px; border: 2px solid #1d1a16; border-radius: 0; background: #fffaf0; color: #1d1a16; font: 600 18px/1 'Archivo', sans-serif; }
+.ix-f input::placeholder { color: #6d6252; opacity: 1; }
+.ix-n { margin-top: 18px; font-weight: 600; }
+/* drawer */
+.mi-g { display: grid; gap: 0; margin-top: 16px; }
+.mi-g li { display: grid; grid-template-columns: 210px minmax(0, 1fr) auto; gap: 6px 20px; align-items: center; padding: 11px 0; border-top: 1px solid rgb(29 26 22 / 0.25); }
+.mi-g .bar { height: 16px; background: rgb(29 26 22 / 0.1); }
+.mi-g .bar i { display: block; height: 100%; background: var(--w); }
+.mi-last { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 28px; align-items: end; margin-top: 18px; }
+.mi-last .cv { aspect-ratio: 2 / 3; box-shadow: 0 8px 18px rgb(60 40 10 / 0.28); }
+.mi-last p { margin: 8px 0 18px; font-size: 1.15rem; }
+.mi-last b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; overflow: hidden; font-size: 1.7rem; font-stretch: 75%; line-height: 1.05; }
+.fl-p .mi-x { margin-top: 60px; }
+@media (max-width: 860px) {
+  .fi { grid-template-columns: minmax(0, 1fr); }
+  .fi-c { position: static; height: 62svh; }
+  .ix-f { grid-template-columns: 1fr; }
+  .ix-f input { grid-column: 1 / -1; }
+  .ix-f select, .ix-f .b { width: 100%; justify-content: center; }
+  .sh { grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); }
+  .mi-g li { grid-template-columns: minmax(0, 1fr) auto; }
+  .mi-g .bar { grid-column: 1 / -1; grid-row: 2; }
+  .mi-last { grid-template-columns: 112px minmax(0, 1fr); gap: 18px; }
+}
+/* U9/U11/U13 */
+.sh .cv { position: relative; } .cv-m { position: absolute; left: 0; top: 0; font-style: normal; padding: 5px 9px; background: #1d1a16; color: #fff6e3; font: 700 14px/1.2 'Archivo', sans-serif; }
+.ix-f { grid-template-columns: minmax(0, 1fr) auto; }
+.ix-t { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.ix-t button { min-height: 44px; padding: 0 16px; background: #fffaf0; color: #1d1a16; box-shadow: inset 0 0 0 2px #1d1a16; font: 600 16px/1 'Archivo', sans-serif; } .ix-t button:hover { background: #ffdf8f; } .ix-t [aria-pressed='true'] { background: #1d1a16; color: #f1e7d0; }
+.ix-h { margin-top: 34px; } .ix-h h2 { font-size: clamp(1.6rem, 3vw, 2.3rem); } .ix-n { margin-top: 34px; font-size: 1.15rem; }
+.ix-m { min-height: 44px; font-weight: 800; text-decoration: underline; text-underline-offset: 4px; }
+.mn3 { display: flex; flex-wrap: wrap; gap: 14px clamp(28px, 6vw, 90px); margin-top: 30px; } .mn3 div { display: grid; } .mn3 dt { order: 2; font-size: 1.05rem; } .mn3 dd { font: 800 clamp(3rem, 7vw, 5.6rem)/0.9 'Archivo', sans-serif; font-stretch: 74%; font-variant-numeric: tabular-nums; } .mn3 small { font-size: 0.45em; font-weight: 700; }
+.mts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 26px 18px; margin-top: 20px; }
+.mt { display: grid; gap: 4px; color: inherit; text-decoration: none; } .mt img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; background: #d8caa6; } .mt b { margin-top: 6px; font-size: 17px; line-height: 1.2; } .mt span { font-size: 16px; line-height: 1.35; color: #4c4336; } .mt:hover b { text-decoration: underline; }
+.mi-s { min-height: 1.6em; margin-top: 12px; font-weight: 700; } .fl label.b { cursor: pointer; } .fl label.b:focus-within { outline: 3px solid #b3261a; outline-offset: 3px; }
+@media (max-width: 860px) { .ix-f { grid-template-columns: 1fr; } .mts { grid-template-columns: 1fr 1fr; gap: 20px 12px; } .ix-t { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(-1 * clamp(16px, 4vw, 48px)); padding: 2px clamp(16px, 4vw, 48px); scrollbar-width: none; } .ix-t button { flex: none; } }
+
+/* M8: the signal that led here, and what the monitor has noticed */
+.fi-s { display: grid; gap: 4px; margin-bottom: 26px; padding: 14px 18px; background: #14110d; color: #ffd08a; font: 500 16px/1.4 'Archivo', sans-serif; } .fi-s b { font-weight: 700; } .fi-s span { color: #f3e9d6; }
+.mi-w { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; } .mi-w li { padding: 8px 14px; background: #14110d; color: #ffd08a; font: 600 17px/1.2 'Archivo', sans-serif; } .mi-w:empty { display: none; }
+.mi-t { padding: 20px 24px; background: #7a3b12; color: #fff3e2; } .mi-t .b { border-color: currentColor; color: inherit; }
+/* a heavy theme is announced before the buttons, and named only to whoever asks */
+.fi-hv { margin-top: 26px; padding-left: 16px; border-left: 5px solid currentColor; max-width: 60ch; }
+.fi-hv summary { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; min-height: 44px; cursor: pointer; list-style: none; } .fi-hv summary::-webkit-details-marker { display: none; }
+.fi-hv summary span { text-decoration: underline; text-underline-offset: 4px; } .fi-hv details[open] summary span { visibility: hidden; }
+.fi-hv details p { padding-bottom: 8px; }
+.fi-dr { display: block; width: min(300px, 100%); height: auto; margin-top: 14px; }

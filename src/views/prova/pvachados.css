@@ -1,0 +1,73 @@
+/* Lost and found. Inner names start with acd-; tools/scope.ts ties the sheet to .pv-achados. */
+.pv-achados { --acd-ink: #2a1c14; --acd-paper: #f7ecd0; --acd-red: #a3241d; --acd-green: #1d4639; background: var(--acd-green); color: #f7ecd0; }
+.pv-achados .topbar { background: #173a2f; border-color: #3d6b59; }
+.pv-achados .ft { background: #173a2f; color: #efe3c2; border-color: #3d6b59; }
+.pv-achados main:focus { outline: none; }
+.acd { position: relative; height: calc(100dvh - 58px); min-height: 430px; overflow: hidden; background: #2c6350; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; font: 400 17px/1.42 'Archivo', system-ui, sans-serif; }
+.acd > canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: none; -webkit-tap-highlight-color: transparent; }
+.acd [hidden] { display: none !important; }
+
+/* what a keyboard or a screen reader holds on to: the picture itself answers the hand */
+.acd-keys button { position: absolute; left: 0; top: 0; padding: 0; border-radius: 10px; pointer-events: none; }
+.acd-keys button > span { position: absolute; z-index: 2; left: 50%; bottom: 6px; transform: translateX(-50%); width: max-content; max-width: min(560px, 84vw); padding: 7px 12px 8px; border-radius: 3px; background: var(--acd-ink); color: #fff3d6; font: 600 16px/1.25 'Archivo', system-ui, sans-serif; opacity: 0; }
+.acd-keys button:focus-visible { outline: 4px solid #1b4fb0; outline-offset: 1px; box-shadow: 0 0 0 8px rgb(255 255 255 / 0.85); }
+.acd-keys button:focus-visible > span { opacity: 1; }
+.acd-keys .acd-obj > span { bottom: auto; top: calc(100% - 4px); }
+.acd-keys .acd-slot > span { bottom: auto; top: calc(100% + 14px); }
+.acd-keys .acd-slot.is-over > span { opacity: 1; }
+.acd-keys .acd-slot[data-i='0'] > span, .is-tall .acd-slot[data-i='5'] > span { left: 0; transform: none; }
+.acd-keys .acd-slot[data-i='9'] > span, .is-tall .acd-slot[data-i='4'] > span { left: auto; right: 0; transform: none; }
+.acd-keys .acd-radio > span { bottom: auto; top: 100%; }
+
+/* the tag: a stamp on one side, the story on the other */
+.acd-tag, .acd-card { position: absolute; z-index: 3; color: var(--acd-ink); background: var(--acd-paper) linear-gradient(100deg, #fffaea, #f3e4bd); box-shadow: 0 1px 0 #fffdf2 inset, 0 10px 18px rgb(16 20 16 / 0.38), 0 1px 2px rgb(16 20 16 / 0.5); }
+.acd-tag { right: 3.2%; bottom: 13%; width: 250px; min-height: 132px; padding: 18px 18px 14px 50px; display: grid; justify-items: start; align-content: center; gap: 7px; text-align: left; clip-path: none; border-radius: 4px 10px 10px 4px; transform: rotate(-2.2deg); transform-origin: 20px 50%; -webkit-tap-highlight-color: transparent; }
+.acd-tag i, .acd-card > i { position: absolute; left: 15px; top: 50%; width: 22px; height: 22px; margin-top: -11px; border-radius: 50%; border: 5px solid #c9773f; background: #7c857f; box-shadow: 0 1px 1px rgb(60 30 10 / 0.6); }
+.acd-tag b { font: 800 27px/1.02 'Big Shoulders Stencil', 'Archivo', sans-serif; letter-spacing: 0.01em; color: var(--acd-red); text-wrap: balance; }
+.acd-tag em { font: 500 16px/1.3 'Archivo', system-ui, sans-serif; font-style: normal; }
+.acd-tag u { font: 600 15px/1.2 'Archivo', system-ui, sans-serif; text-underline-offset: 3px; }
+.acd-tag:hover { background: #fffaea; }
+.acd-tag:focus-visible, .acd-card :focus-visible { outline: 3px solid #1b4fb0; outline-offset: 3px; }
+.acd-tag.is-ready { animation: acd-sway 1.5s ease-in-out 2; }
+.acd-tag.is-ready u { color: #14408f; }
+@keyframes acd-sway { 0%, 100% { transform: rotate(-2.2deg); } 25% { transform: rotate(3deg); } 60% { transform: rotate(-5deg); } 80% { transform: rotate(0deg); } }
+.acd-card { right: 2.4%; bottom: 5%; width: min(372px, 29vw); min-width: 300px; padding: 18px 22px 14px 26px; border-radius: 4px 4px 12px 12px; animation: acd-turn 0.32s ease-out; }
+.acd-card > i { left: 50%; top: 10px; margin: 0 0 0 -11px; }
+.acd-card h2 { margin-top: 22px; font: 800 26px/1.05 'Archivo', system-ui, sans-serif; letter-spacing: -0.01em; }
+.acd-card > p { margin-top: 8px; }
+.acd-card dl { margin-top: 12px; padding-top: 10px; border-top: 1.5px dashed #a98754; display: grid; gap: 7px; font-size: 16px; line-height: 1.32; }
+.acd-card dt { display: inline; font-weight: 700; }
+.acd-card dt::after { content: ':\00a0'; }
+.acd-card dd { display: inline; }
+.acd-card a { font-weight: 700; padding: 6px 0; color: #14408f; overflow-wrap: anywhere; }
+.acd-card button { min-height: 44px; margin: 6px 0 0 -10px; padding: 0 10px; font: 700 16px/1 'Archivo', system-ui, sans-serif; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.acd-card button:hover { color: var(--acd-red); }
+@keyframes acd-turn { from { transform: rotateY(84deg); } to { transform: none; } }
+
+/* what the flute says */
+.acd-say { position: absolute; z-index: 4; left: 0; top: 0; margin: 0; width: max-content; max-width: min(400px, calc(100% - 24px)); padding: 0; pointer-events: none; }
+.acd-say:not([hidden]) { translate: -50% -100%; padding: 13px 18px 15px; background: #fff7df; color: var(--acd-ink); font: 700 21px/1.26 'Archivo', system-ui, sans-serif; text-wrap: balance; border-radius: 16px 18px 15px 19px; box-shadow: 0 8px 18px rgb(10 24 18 / 0.36); }
+.acd-say::after { content: ''; position: absolute; left: 50%; top: calc(100% - 2px); margin-left: -11px; border: 11px solid transparent; border-top: 16px solid #fff7df; border-bottom: 0; }
+
+.acd-foot { padding: 46px clamp(18px, 5vw, 72px) 54px; background: #eadfbe; color: var(--acd-ink); font: 400 18px/1.5 'Archivo', system-ui, sans-serif; }
+.acd-foot h2 { font: 800 clamp(26px, 3vw, 38px)/1.05 'Archivo', system-ui, sans-serif; letter-spacing: -0.015em; }
+.acd-foot > div { margin-top: 16px; display: grid; grid-template-columns: repeat(2, minmax(0, 62ch)); gap: 14px 48px; }
+.acd-src { margin-top: 20px; font-size: 16px; }
+.acd-src a { font-weight: 700; color: #14408f; display: inline-block; padding: 8px 0; margin-right: 8px; }
+.acd-foot a:focus-visible { outline: 3px solid #1b4fb0; outline-offset: 3px; }
+
+@media (max-width: 1080px) { .acd-tag { width: 210px; } .acd-card { width: 320px; } }
+@media (max-width: 760px) { .acd-foot > div { grid-template-columns: 1fr; } }
+@media (max-width: 720px) { .acd { height: calc(100dvh - 58px - 59px - env(safe-area-inset-bottom, 0px)); } }
+.is-tall .acd-tag { right: 8px; bottom: 9px; width: min(43vw, 200px); min-height: 92px; padding: 10px 10px 9px 38px; gap: 5px; }
+.is-tall .acd-tag i { left: 9px; width: 20px; height: 20px; margin-top: -10px; }
+.is-tall .acd-tag b { font-size: 21px; }
+.is-tall .acd-tag em { font-size: 15px; line-height: 1.22; }
+.is-tall .acd-card { left: 8px; right: 8px; bottom: 8px; width: auto; min-width: 0; max-height: 62%; overflow-y: auto; padding: 10px 18px 6px 20px; font-size: 16px; line-height: 1.36; }
+.is-tall .acd-card h2 { margin-top: 26px; font-size: 22px; }
+.is-tall .acd-card > p { margin-top: 5px; }
+.is-tall .acd-card dl { margin-top: 8px; padding-top: 7px; gap: 4px; font-size: 15px; }
+.is-tall .acd-say:not([hidden]) { font-size: 18px; padding: 10px 14px 12px; }
+.calm .acd-tag.is-ready { animation: none; outline: 3px solid var(--acd-red); }
+.calm .acd-card { animation: none; }
+@media (prefers-reduced-motion: reduce) { .acd-tag.is-ready { animation: none; outline: 3px solid var(--acd-red); } .acd-card { animation: none; } }

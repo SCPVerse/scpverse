@@ -1,0 +1,109 @@
+/* SCP-1193: a basement in Arizona. Sand walls, a band of old green, a yellow telephone, ink the colour of a bruise. */
+.pv-1193 { --pg: #ecd9bf; --pi: #2a2438; --pi2: #5a4a57; --pa: #9c2f18; --pl: rgb(42 36 56 / 0.3); --ink: #2a2438; --paper: #fdf8ea; --pen: #263a78; --hand: 'Segoe Print', 'Bradley Hand', 'Noteworthy', 'Ink Free', cursive; }
+.pv-1193 .sp-top { height: 58px; padding-block: 0; background: #ecdcc4; box-shadow: 0 2px 0 rgb(84 48 48 / 0.22), 0 10px 18px -8px rgb(50 26 50 / 0.34); }
+.ah { position: relative; height: 100dvh; min-height: 420px; overflow: hidden; background: #d3b294; color: var(--ink); -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+.ah-cv { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* what is said, straight on the wall */
+.ah-say { position: absolute; display: flex; flex-direction: column; justify-content: flex-end; cursor: pointer; opacity: 0; transition: opacity 0.35s; }
+.ah-say.is-on { opacity: 1; }
+.ah-say:not(.is-on) { pointer-events: none; }
+.ah-say b { margin-bottom: 4px; font-size: max(16px, calc(var(--fs) * 0.52)); font-weight: 700; line-height: 1.2; color: #7a3524; }
+.ah-say[data-who='M'] b { color: #1f5a58; } .ah-say[data-who='P'] b { color: #4c3a8a; }
+.ah-say p { max-width: 24em; font-size: var(--fs); font-weight: 600; line-height: 1.22; letter-spacing: -0.008em; text-wrap: pretty; }
+.ah-say p + p { margin-top: 0.34em; }
+.ah-say i { font-style: normal; opacity: 0; transition: opacity 0.16s; }
+.ah-say i.is-on { opacity: 1; }
+/* and on a strip of paper when the eyes are on something else */
+.ah-say.is-strip { z-index: 1; --fs: clamp(18px, 1.75vw, 25px); left: 50%; top: 72px; width: max-content; min-width: min(360px, calc(100% - 24px)); max-width: min(780px, calc(100% - 24px)); min-height: 92px; padding: 12px 22px 15px; translate: -50% 0; justify-content: center; background: var(--paper); box-shadow: 0 8px 18px -4px rgb(30 14 40 / 0.45); clip-path: polygon(0 3%, 2% 0, 99% 2%, 100% 50%, 99.4% 97%, 60% 100%, 1% 98%); }
+.ah-say.is-strip b { --fs: 30px; margin-bottom: 1px; }
+
+/* what a hand can take: real buttons, lying over the things themselves */
+.ah-b { position: absolute; display: block; cursor: grab; touch-action: none; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+.ah-b.is-held { cursor: grabbing; }
+.ah-b[data-a='hook'], .ah-b[data-a='pick'], .ah-b[data-a='leaf'], .ah-b[data-a='clip'] { cursor: pointer; }
+.ah-b:focus-visible { outline: 3px solid var(--pen); outline-offset: -6px; border-radius: 14px; }
+.ah-tag { position: absolute; left: 50%; width: max-content; max-width: min(300px, 88vw); padding: 8px 15px 9px 27px; translate: calc(-50% + var(--dx, 0px)) 0; background: #fff3cd; color: var(--ink); font-size: 17px; font-weight: 700; line-height: 1.2; text-align: left; box-shadow: 0 5px 12px -2px rgb(30 14 40 / 0.5); clip-path: polygon(12px 0, 100% 0, 100% 100%, 12px 100%, 0 calc(100% - 11px), 0 11px); pointer-events: none; opacity: 0; transition: opacity 0.25s; }
+.ah-tag::before { content: ''; position: absolute; left: 10px; top: 50%; width: 8px; height: 8px; margin-top: -4px; border-radius: 50%; background: #8c6a3a; }
+.ah-b.has-tag .ah-tag { opacity: 1; }
+.ah-b.is-held .ah-tag { opacity: 0; }
+.ah-b.is-top .ah-tag { bottom: calc(100% - 8px); } .ah-b.is-bottom .ah-tag { top: calc(100% - 10px); } .ah-b.is-mid .ah-tag { top: 46%; }
+.ah-b[data-a='hook'] .ah-tag, .ah-b[data-a='pick'] .ah-tag { bottom: auto; top: calc(100% - 2px); }
+.ah-b[data-a='bolt'] .ah-tag { top: auto; bottom: 8px; }
+.ah-b[data-a='vellum'] .ah-tag { top: auto; bottom: 10px; }
+/* the telephone's label reads like a button, so it takes the finger too: it is part of the same one */
+.ah-b[data-a='hook'].has-tag .ah-tag, .ah-b[data-a='pick'].has-tag .ah-tag { pointer-events: auto; }
+.ah-b[data-a='pencil'] .ah-tag { top: auto; bottom: 10px; }
+.ah-b[data-a='tear'] .ah-tag { top: auto; bottom: 6px; }
+.ah-b[data-a='leaf'] .ah-tag { left: auto; right: 0; translate: 0 0; }
+
+/* walking in */
+.ah-title { position: absolute; left: 46%; top: 50%; z-index: 2; width: min(620px, 46vw); translate: 0 -60%; }
+.ah-title h1 { font-family: 'Archivo', sans-serif; font-size: clamp(5rem, 12.5vw, 11.5rem); font-weight: 800; line-height: 0.82; letter-spacing: -0.06em; }
+.ah-title h1 small { display: block; margin-bottom: 14px; font-size: clamp(1.25rem, 1.8vw, 1.6rem); font-weight: 700; line-height: 1; letter-spacing: 0; }
+.ah-title p { margin-top: 24px; font-size: clamp(1.15rem, 1.5vw, 1.4rem); font-weight: 600; line-height: 1.34; }
+.ah-title .ah-long { margin-top: 14px; font-size: 16px; font-weight: 500; }
+.ah-start { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.ah-go { min-height: 54px; padding: 12px 24px; background: var(--ink); color: #fff6e2; font-size: 18px; font-weight: 700; line-height: 1.15; text-align: left; transition: background-color 0.16s; }
+.ah-go:hover { background: #4a3d66; }
+.ah-go.is-2 { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+.ah-go.is-2:hover { background: rgb(42 36 56 / 0.12); }
+.ah-go:focus-visible { outline: 3px solid var(--pa); outline-offset: 3px; }
+
+/* typed upstairs, read downstairs */
+.ah-desk { position: absolute; inset: 58px 0 0; z-index: 3; display: grid; place-items: center end; padding: 16px clamp(12px, 5vw, 84px); overflow: auto; pointer-events: none; }
+.ah-desk > * { pointer-events: auto; }
+.ah-form { position: relative; width: min(430px, 100%); padding: 24px 30px 28px; background: var(--paper); color: var(--ink); font-family: 'Courier Prime', 'Courier New', monospace; box-shadow: 0 22px 44px -6px rgb(30 14 40 / 0.6); -webkit-user-select: text; user-select: text; animation: ah-in 0.5s cubic-bezier(0.2, 0.8, 0.3, 1); }
+.ah-form:focus { outline: none; }
+.ah-form header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; padding-bottom: 10px; border-bottom: 2px solid var(--ink); font-size: 16px; }
+.ah-form p { margin-top: 13px; font-size: 18px; line-height: 1.4; }
+.ah-form footer { margin-top: 14px; font-size: 16px; text-align: right; }
+.ah-form .ah-go { margin-top: 18px; font-family: 'Sofia Sans', system-ui, sans-serif; }
+.ah-form.is-off { translate: 0 60px; opacity: 0; transition: translate 0.4s ease-in, opacity 0.3s 0.08s; }
+@keyframes ah-in { from { translate: 0 70px; opacity: 0; } }
+/* beside the grate, not over the label that says what the wrench does */
+.ah-leave { place-self: end; margin-bottom: 14px; background: var(--paper); color: var(--ink); box-shadow: 0 8px 18px -4px rgb(30 14 40 / 0.6); }
+.ah-leave:hover { background: #fff; }
+.ah-form.is-last { width: min(480px, 100%); padding: 18px 26px 20px; }
+.ah-form.is-last p { margin-top: 9px; font-size: 17px; line-height: 1.32; }
+.ah-form h2 { margin-top: 18px; padding-top: 12px; border-top: 1px solid rgb(42 36 56 / 0.4); font: 700 16px/1.3 'Courier Prime', 'Courier New', monospace; }
+.ah-form dl > div { display: grid; grid-template-columns: minmax(0, 1fr) 92px; align-items: center; gap: 12px; min-height: 38px; padding: 5px 0; border-bottom: 1px dotted rgb(42 36 56 / 0.4); }
+.ah-form dt { font-size: 16px; line-height: 1.25; }
+.ah-form dd svg { height: 32px; max-width: 92px; margin-left: auto; overflow: visible; fill: none; stroke: var(--pen); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+.ah-stamp { display: block; width: max-content; margin: 2px 6px 6px auto; padding: 5px 12px 4px; border: 4px solid; color: #1d5f8a; font: 800 25px/1 'Archivo', sans-serif; letter-spacing: 0.02em; rotate: -4deg; opacity: 0; mix-blend-mode: multiply; pointer-events: none; }
+.ah-stamp.is-torn { color: #b5331d; }
+.is-stamped .ah-stamp { opacity: 0.8; animation: ah-stamp 0.22s cubic-bezier(0.3, 0, 0.6, 1); }
+@keyframes ah-stamp { from { scale: 1.7; opacity: 0; } }
+.ah-again { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.ah-form .ah-again .ah-go { min-height: 48px; margin: 0; padding: 9px 16px; font-size: 16px; }
+
+@media (max-width: 860px), (orientation: portrait) {
+  .ah-title { left: 0; right: 0; top: auto; bottom: 0; width: auto; padding: 120px 20px max(22px, env(safe-area-inset-bottom)); translate: none; background: linear-gradient(rgb(28 58 66 / 0), rgb(24 46 56 / 0.94) 30%); color: #fff3da; }
+  .ah-title h1 { font-size: clamp(5rem, 25vw, 9rem); }
+  .ah-title p { margin-top: 14px; font-size: 1.12rem; }
+  .ah-title .ah-long { margin-top: 10px; }
+  .ah-start { margin-top: 16px; }
+  .ah-title .ah-go { background: #f2b526; color: var(--ink); } .ah-title .ah-go:hover { background: #ffd05c; }
+  .ah-title .ah-go.is-2 { background: transparent; color: #fff3da; box-shadow: inset 0 0 0 2px #fff3da; }
+  .ah-desk { place-items: end center; padding: 12px 12px max(14px, env(safe-area-inset-bottom)); }
+  .ah-leave { place-self: end center; }
+  .ah-form { padding: 20px 22px 22px; } .ah-form p { margin-top: 11px; font-size: 17px; line-height: 1.34; }
+  .ah-say.is-strip { min-height: 100px; padding: 10px 16px 13px; }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  .ah { min-height: 330px; }
+  .ah-title { top: 58px; bottom: 34px; translate: none; display: grid; align-content: center; padding: 0; background: none; color: var(--ink); left: 47%; right: 20px; width: auto; }
+  .ah-title h1 { font-size: 4.4rem; } .ah-title h1 small { margin-bottom: 4px; } .ah-title p { margin-top: 10px; font-size: 1rem; } .ah-title .ah-long { display: none; } .ah-start { margin-top: 12px; }
+  .ah-title .ah-go { background: var(--ink); color: #fff6e2; } .ah-title .ah-go.is-2 { background: none; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+  .ah-say.is-strip { top: 62px; min-height: 56px; padding: 6px 16px 8px; --fs: 17px; }
+  .ah-desk { place-items: center end; }
+  .ah-leave { place-self: end; margin: 0 0 8px; }
+}
+/* two labels, one under the other, and neither over the writing */
+@media (orientation: portrait) { .ah-b[data-a='tear'] .ah-tag { top: calc(100% + 56px); bottom: auto; } }
+.calm .ah *, .calm .ah *::before { animation: none !important; transition: none !important; }
+@media (prefers-reduced-motion: reduce) { .ah *, .ah *::before { animation: none !important; transition: none !important; } }
+/* a phone with the browser's bar showing: the telephone stands on the edge of the screen, so its label goes over its feet */
+@media (max-width: 479px) and (orientation: portrait) { .ah-b.is-low:is([data-a='hook'], [data-a='pick']) .ah-tag { top: auto; bottom: 6px; } }
+/* ordinary phones: the offer of sound stands on the wall, off the words under the button */
+@media (min-width: 380px) and (max-width: 479px) { body:has(> #app > .pv-1193) > .gate-offer { inset: 68px auto auto 10px; } body:has(> #app > .pv-1193) > .gate-offer button { min-width: 44px; min-height: 44px; padding: 0 10px; gap: 8px; font-size: 15px; } }

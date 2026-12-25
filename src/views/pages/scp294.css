@@ -1,0 +1,108 @@
+/* SCP-294: a break room in turquoise tile, a burgundy machine */
+.sp-294 { --pg: #176b6c; --pi: #fffaf0; --pi2: #e2f1ec; --pa: #ffd9a0; --pl: rgb(255 250 240 / 0.4); --pb: 'Archivo', system-ui, sans-serif; background: linear-gradient(rgb(255 255 255 / 0.05) 3px, transparent 3px) 0 0 / 100% 92px, linear-gradient(90deg, rgb(255 255 255 / 0.05) 3px, transparent 3px) 0 0 / 92px 100%, #176b6c; }
+.sp-294 main { padding-top: 74px; }
+.v { display: grid; grid-template-columns: minmax(0, 1fr) minmax(330px, 560px); gap: 20px clamp(24px, 5vw, 80px); align-items: end; max-width: 1360px; margin: 0 auto; padding: 22px clamp(16px, 4vw, 48px) 0; }
+.v h1 { font-size: clamp(3.6rem, 9vw, 8.4rem); font-weight: 800; font-stretch: 66%; line-height: 0.86; letter-spacing: -0.03em; }
+.v-p { margin-top: 14px; max-width: 34ch; font-size: clamp(1.15rem, 1.7vw, 1.5rem); font-weight: 600; line-height: 1.25; }
+.v-cup { display: grid; justify-items: center; margin-top: 8px; }
+.v-cup canvas { width: min(560px, 100%); aspect-ratio: 1; max-height: 44dvh; object-fit: contain; }
+.v-s { min-height: 3.2em; max-width: 46ch; margin: 0 auto; font-size: 1.2rem; font-weight: 600; text-align: center; text-wrap: balance; }
+.v-f { align-self: stretch; display: grid; align-content: start; gap: 16px; padding: clamp(18px, 2.4vw, 32px); background: linear-gradient(90deg, #701522, #8c1c2b 12%, #8c1c2b 86%, #5d101b); box-shadow: 0 30px 50px rgb(0 40 44 / 0.5); border-radius: 18px 18px 0 0; }
+.v-led { padding: 18px 16px; background: #120507; overflow: hidden; }
+.v-led span { display: block; font: 700 clamp(18px, 2.1vw, 26px)/1.1 'Martian Mono', monospace; color: #ff7a4a; min-height: 1.1em; overflow-wrap: anywhere; }
+.v-in { display: grid; gap: 6px; font-weight: 600; }
+.v-in input { height: 54px; padding: 0 16px; border: 0; background: #fffaf0; color: #3a0b12; font: 600 20px/1 'Archivo', sans-serif; }
+.v-k { display: grid; gap: 6px; }
+.v-k div { display: flex; justify-content: center; gap: 6px; }
+.v-k button { flex: 1; max-width: 52px; min-height: 48px; background: #efe4cd; color: #3a0b12; font: 700 17px/1 'Archivo', sans-serif; border-radius: 6px; box-shadow: 0 4px 0 #b9a985; touch-action: manipulation; }
+.v-k button:hover { background: #fff; }
+.v-k button:active { translate: 0 3px; box-shadow: 0 1px 0 #b9a985; }
+.v-k .is-w { max-width: 60%; }
+.v-k .is-d { max-width: 110px; }
+.v-go { min-height: 62px; background: #ffd9a0; color: #3a0b12; font: 800 22px/1 'Archivo', sans-serif; }
+.v-go:hover { background: #fff; }
+.v-i { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.v-i p { width: 100%; font-size: 1rem; }
+.v-i button { min-height: 44px; padding: 0 16px; background: #5d101b; color: #fffaf0; font-weight: 600; font-size: 16px; }
+.v-i button:hover { background: #fffaf0; color: #5d101b; }
+/* the counter, and the cups people left on it */
+.v-cup { position: relative; isolation: isolate; }
+.v-cup::before { content: ''; position: absolute; z-index: -1; inset: auto clamp(-48px, -3vw, -16px) 0; height: 24%; background: linear-gradient(#e9d6ae, #d5bd8c 78%, #8a6a3a 78%, #6f5229); box-shadow: 0 14px 20px rgb(0 40 44 / 0.34); }
+/* the bay the cup stands in: the same burgundy as the keys beside it */
+.v-cup::after { content: ''; position: absolute; z-index: -2; inset: 0 auto 20% 50%; width: clamp(172px, 34dvh, 330px); translate: -50% 0; background: linear-gradient(90deg, #240509, #3d0a13 22%, #4a0d18 60%, #2c070d) 50% 100% / calc(100% - 28px) calc(100% - 22px) no-repeat, linear-gradient(90deg, #701522, #8c1c2b 20%, #8c1c2b 80%, #5d101b); border-radius: 14px 14px 0 0; }
+.v-u { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; pointer-events: none; }
+.v-u[hidden] { display: none; }
+.v-u li { position: absolute; bottom: 9%; }
+.v-u button { display: block; width: clamp(48px, 5vw, 66px); padding: 0; pointer-events: auto; } .v-u svg { display: block; width: 100%; }
+.v-u button:focus-visible { outline: 3px solid #fffaf0; outline-offset: 2px; }
+.v-u li[data-i='0'] { left: 22%; bottom: 7%; } .v-u li[data-i='1'] { right: 21%; bottom: 10%; rotate: 2deg; } .v-u li[data-i='2'] { left: 11%; bottom: 11%; rotate: -3deg; }
+.v-u li[data-i='3'] { right: 10%; bottom: 6%; } .v-u li[data-i='4'] { left: 0; bottom: 6%; } .v-u li[data-i='5'] { right: -1%; bottom: 11%; rotate: -2deg; }
+.v-u .is-new { animation: v-put 380ms cubic-bezier(0.2, 0.9, 0.4, 1.1); } @keyframes v-put { from { translate: 60px -10px; opacity: 0; } }
+.v-u li[data-i='1'].is-new, .v-u li[data-i='3'].is-new, .v-u li[data-i='5'].is-new { animation-name: v-put2; } @keyframes v-put2 { from { translate: -60px -10px; opacity: 0; } }
+.v-s { position: relative; margin-top: 12px; }
+.v { isolation: isolate; padding-bottom: 46px; } .v-f { position: relative; border-radius: 18px; } .v-f::after { content: ''; position: absolute; z-index: -1; inset: auto 34px -14px; height: 14px; background: linear-gradient(90deg, #2c070d 0 64px, transparent 64px calc(100% - 64px), #2c070d calc(100% - 64px)); }
+/* the display: long ideas run across it */
+.v-led span { white-space: pre-line; }
+.v-led .is-run { width: max-content; white-space: nowrap; animation: v-run 10s linear both; } @keyframes v-run { from { transform: translateX(min(560px, 100vw)); } to { transform: translateX(-100%); } }
+/* fifty cups later: the lights behind the keys go out */
+.v-k, .v-in, .v-go, .v-i { transition: filter 1.4s; } .is-dry :is(.v-k, .v-in, .v-go, .v-i) { filter: brightness(0.42) saturate(0.6); } .is-dry .v-k button:active { translate: none; }
+.is-dry .v-led span { animation: v-dim 4s ease-in-out infinite alternate; } @keyframes v-dim { to { opacity: 0.72; } }
+:root.calm :is(.v-u .is-new, .is-dry .v-led span) { animation: none; } :root.calm :is(.v-k, .v-in, .v-go, .v-i) { transition: none; }
+@media (prefers-reduced-motion: reduce) { .v-u .is-new, .is-dry .v-led span { animation: none; } }
+/* the cup is yours */
+.v-cup canvas.is-full { cursor: pointer; }
+.v-d { position: absolute; z-index: 2; bottom: 4px; left: 50%; translate: -50% 0; min-height: 48px; padding: 0 26px; background: #ffd9a0; color: #3a0b12; font: 800 19px/1 'Archivo', sans-serif; box-shadow: 0 4px 0 #a97b3a; } .v-d[hidden], .v-n[hidden], .v-fx[hidden] { display: none; }
+.v-d:hover { background: #fff; } .v-d:active { translate: -50% 3px; box-shadow: 0 1px 0 #a97b3a; }
+/* a note on the wall, from whoever was missing that cup */
+.v-n { position: absolute; z-index: 2; top: 0; right: clamp(-10px, -1vw, 0px); width: min(236px, 34%); padding: 24px 14px 14px; background: linear-gradient(rgb(60 40 10 / 0.08) 1px, transparent 1px) 0 22px / 100% 22px, #fff6c9; color: #2b2214; font: 600 15px/22px 'Archivo', sans-serif; text-align: left; rotate: 2.5deg; box-shadow: 0 10px 18px rgb(0 40 44 / 0.4); transform-origin: 50% 0; }
+.v-n::before { content: ''; position: absolute; top: -8px; left: 50%; width: 74px; height: 22px; margin-left: -37px; background: rgb(255 250 230 / 0.72); rotate: -3deg; }
+.v-n:hover { background-color: #fffbe2; } .v-n.is-new { animation: v-pin 0.5s ease-out; } @keyframes v-pin { from { rotate: 16deg; translate: 40px -30px; opacity: 0; } }
+.v-u { transition: opacity 0.8s; } .v-u.is-gone { opacity: 0; }
+/* it hums and shakes before it gives in: slow enough to watch, and off in calm mode */
+.v-f.is-shake { animation: v-shake 0.36s ease-in-out infinite alternate; } @keyframes v-shake { from { transform: translate(-3px, 1px) rotate(-0.25deg); } to { transform: translate(3px, -1px) rotate(0.25deg); } }
+:root.calm .v-f.is-shake { animation: none; } @media (prefers-reduced-motion: reduce) { .v-f.is-shake { animation: none; } }
+/* what the drink does to the room */
+.v-fx { position: fixed; z-index: 6; inset: 0; width: 100vw; height: 100dvh; pointer-events: none; }
+.sp-294 { transition: background-color 1.8s; } .v { transition: filter 1.8s; }
+.sp-294.is-tint, .sp-294.is-glow { background-color: color-mix(in srgb, var(--sip) 34%, #14393c); }
+.sp-294.is-warm { background-color: #7a4526; } .sp-294.is-cold { background-color: #1c5f7c; } .sp-294.is-slow { background-color: #6b4312; } .sp-294.is-dusk { background-color: #573049; } .sp-294.is-red { background-color: #6e1a18; } .sp-294.is-fear, .sp-294.is-hush { background-color: #0e3233; } .sp-294.is-salt { background-color: #6f6243; } .sp-294.is-light { background-color: #2b7a72; }
+.sp-294.is-grey { background-color: #4c5556; } .sp-294.is-grey .v { filter: grayscale(0.94); } .sp-294.is-hush .v { filter: saturate(0.45); } .sp-294.is-light .v { filter: brightness(1.1); } .sp-294.is-dusk .v { filter: sepia(0.42) saturate(0.85); }
+.sp-294.is-breach { background-color: #64202a; }
+.sp-294.is-mirror .v-led span { transform: scaleX(-1); } .sp-294.is-mirror .v-u { transform: scaleX(-1); }
+.sp-294.is-wake .v-k button { animation: v-jump 0.42s ease-in-out infinite alternate; } .v-k button:nth-child(3n + 1) { animation-delay: -0.14s; } .v-k button:nth-child(3n + 2) { animation-delay: -0.3s; } @keyframes v-jump { from { translate: 0 2px; } to { translate: 0 -3px; } }
+.sp-294.is-music .v-k button { animation: v-beat 0.6s ease-in-out infinite alternate; } @keyframes v-beat { to { background: #ffcf7a; } }
+.sp-294.is-fizz .v-k button { animation: v-bob 1.5s ease-in-out infinite alternate; } @keyframes v-bob { to { translate: 0 -7px; } }
+.sp-294.is-slow .v-k button:active { translate: 0 5px; } .sp-294.is-slow .v-k button { transition: translate 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.9s; }
+.sp-294.is-float .v-u li { animation: v-float 6.5s ease-in-out infinite alternate; } .sp-294.is-float .v-u li:nth-child(2n) { animation-duration: 5.2s; } @keyframes v-float { 30%, 100% { transform: translateY(-110px) rotate(24deg); } } .sp-294.is-float .v { rotate: 1.2deg; } .v { transition: filter 1.8s, rotate 2.4s; }
+.sp-294.is-brain .v-k button { background: #d9f2e4; box-shadow: 0 4px 0 #6fae8d; } .sp-294.is-brain .v-f { background: linear-gradient(90deg, #0f3d3a, #14524c 12%, #14524c 86%, #0c302e); }
+.sp-294.is-salt .v-led span { color: #ffc27a; }
+:root.calm .sp-294 :is(.v-k button, .v-u li, .v-n) { animation: none; } :root.calm .sp-294 .v { transition: none; rotate: none; }
+@media (prefers-reduced-motion: reduce) { .v-k button, .v-u li, .v-n { animation: none !important; } .sp-294 .v { transition: none; rotate: none; } }
+/* phones: the display is the text field, so cup, keys and button share one screen */
+@media (max-width: 860px) {
+  .sp-294 main { padding-top: 68px; }
+  .v { grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 12px 10px 0; }
+  .v h1 { font-size: 2.3rem; } .v-p { margin: 4px 0 10px; max-width: none; font-size: 1rem; }
+  .v-cup { margin: 0; } .v-cup canvas { width: min(210px, 23dvh); }
+  .v-s { min-height: 4.1em; font-size: 1.02rem; line-height: 1.32; }
+  .v-f { position: relative; gap: 8px; padding: 10px; }
+  .v-led { padding: 14px 12px; } .v-led span { font-size: 17px; }
+  .v-in { position: absolute; inset: 10px 10px auto; } .v-in span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .v-in input { width: 100%; height: 47px; background: none; color: transparent; caret-color: transparent; font-size: 16px; } .v-in input:focus { outline: 3px solid #ffd9a0; }
+  .v-k { gap: 5px; } .v-k div { gap: 4px; } .v-k div:first-child { display: none; } .v-k button { min-width: 0; min-height: 44px; padding: 0; }
+  .v-go { min-height: 52px; } .v-i { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .v-i p { display: none; } .v-i button { flex: none; }
+  .v-u button { width: clamp(44px, 12.5vw, 52px); } .v-u li[data-i='0'] { left: 15%; } .v-u li[data-i='1'] { right: 15%; } .v-u li[data-i='2'] { left: 1%; } .v-u li[data-i='3'] { right: 1%; }
+  .v-cup::before { inset-inline: -10px; }
+  .v-d { min-height: 44px; padding: 0 20px; font-size: 17px; }
+  /* no room for the text: a folded paper on the wall, read by a tap */
+  .v-n { top: 6px; right: 0; width: 58px; height: 62px; padding: 0; background: linear-gradient(rgb(60 40 10 / 0.5) 2px, transparent 2px) 9px 20px / 40px 9px repeat-y, #fff6c9; font-size: 0; } .v-n::before { width: 34px; margin-left: -17px; height: 14px; }
+}
+@media (max-width: 860px) and (max-height: 800px) { .v-p { display: none; } .v-cup canvas { width: 21dvh; } .v-f { gap: 6px; } }
+/* the kind refusal: the numbers are links a thumb can hit */
+.v-care { display: inline-block; padding: 10px 4px; margin: -10px -4px; color: inherit; font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 379px) { body:has(> #app > .sp-294) > .gate-offer { inset: 66px 10px auto auto; } body:has(> #app > .sp-294) > .gate-offer button { min-width: 44px; padding: 0 10px; gap: 8px; font-size: 15px; } }
+/* phones: every key is a little wider, and no tap falls between two of them */
+@media (max-width: 560px) { .v { padding-inline: 5px; } .v-f { padding-inline: 5px; } .v-in { inset-inline: 5px; } .v-k { padding-inline: 0; } .v-k button { position: relative; } .v-k button::after { content: ''; position: absolute; inset: -2.5px -2px; } }
+/* a phone with the browser's bar showing: cup, keys, the button and the ideas in one screen */
+@media (min-width: 380px) and (max-width: 479px) and (max-height: 740px) { .v { padding-top: 4px; } .v-cup canvas { width: 18dvh; } .v-s { min-height: 2.8em; margin-top: 8px; } .v-go { min-height: 48px; } }
+/* ordinary phones: the offer of sound stands clear of the controls */
+@media (min-width: 380px) and (max-width: 479px) { body:has(> #app > .sp-294) > .gate-offer { inset: 66px 10px auto auto; } body:has(> #app > .sp-294) > .gate-offer button { min-width: 44px; min-height: 44px; padding: 0 10px; gap: 8px; font-size: 15px; } }

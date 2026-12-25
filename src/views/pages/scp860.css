@@ -1,0 +1,48 @@
+/* SCP-860: a sun print. White paper, one blue, and a wide brush round the edges. The words are ink on the paper, below. */
+.sp-860 { --pg: #f4f1e4; --pi: #0c2f5a; --pi2: #35587c; --pa: #1c3f9e; --pl: rgb(12 47 90 / 0.3); --ph: 'Archivo', sans-serif; --pb: 'Archivo', system-ui, sans-serif; }
+.bk { position: relative; display: grid; grid-template-rows: 70px minmax(0, 1fr) auto; height: 100dvh; min-height: 600px; overflow: hidden; background: #f4f1e4; color: #0c2f5a; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.bk [hidden] { display: none !important; }
+.bk-print { position: relative; grid-row: 2; margin: 0 clamp(0px, 3.4vw, 48px); overflow: hidden; background: #3b7dab; }
+.bk-print > * { position: absolute; inset: 0; width: 100%; height: 100%; }
+.bk-cv { touch-action: none; cursor: crosshair; outline: none; } .bk-front { overflow: hidden; } .bk-pl { display: block; width: 100%; height: 100%; }
+.bk-print::after { content: ''; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 0 2px #f4f1e4; }
+.bk-print > .bk-e { pointer-events: none; height: 22px; inset: -3px 0 auto; z-index: 3; } .bk-e svg { display: block; width: 100%; height: 100%; } .bk-print > .bk-e.is-b { inset: auto 0 -3px; transform: scaleY(-1); }
+.bk-print:has(.bk-cv:focus-visible)::after { box-shadow: inset 0 0 0 4px #1c3f9e; }
+.bk-front { transition: opacity 700ms; } .bk-front.is-off { opacity: 0; pointer-events: none; }
+
+/* the door and the key */
+.bk-front svg g:focus { outline: none; } .bk-key, .bk-box { cursor: pointer; } .bk-key:focus-visible .bk-kb > path:nth-of-type(-n+2), .bk-box:focus-visible > rect:first-child { stroke: #ffffff; stroke-width: 14; }
+.bk-key { transform: translate(var(--kx, 250px), var(--ky, 655px)); display: block; cursor: grab; touch-action: none; transition: transform 520ms cubic-bezier(0.3, 0.8, 0.3, 1); } .bk-key.is-held { cursor: grabbing; transition: none; } .bk-kb { transform-origin: 340px 0; transition: transform 420ms, opacity 200ms; }
+.bk-key.is-near .bk-kb { transform: scale(0.72); } .bk-key.is-gone { pointer-events: none; } .bk-key.is-gone .bk-kb { transform: scale(0.2); opacity: 0; }
+.bk-num text { font: 750 35px/1 'Archivo', sans-serif; fill: #f4f1e4; text-anchor: middle; opacity: 0; } .is-dated .bk-num text { opacity: 1; transition: opacity 700ms calc(var(--i) * 110ms + 500ms); }
+.bk-in { opacity: 0; transform-origin: 640px 562px; transition: transform 460ms cubic-bezier(0.5, 0, 0.3, 1.2); } .is-in .bk-in { opacity: 1; cursor: pointer; } .is-turned .bk-in { transform: rotate(90deg); }
+.bk-leaf { transform-origin: 330px 500px; transition: transform 1100ms cubic-bezier(0.4, 0, 0.3, 1); } .is-open .bk-leaf { transform: scaleX(0.13) skewY(-5deg); } .is-ajar .bk-leaf { transform: scaleX(0.42) skewY(-3deg); }
+.bk-way { visibility: hidden; } .is-open .bk-way, .is-ajar .bk-way { visibility: visible; } .is-open .bk-way { cursor: pointer; } .is-shy .bk-box { animation: bk-no 160ms 3 alternate; } @keyframes bk-no { to { transform: translateX(5px); } }
+.is-low .bk-pl { animation: bk-low 260ms ease-in-out 9 alternate; } @keyframes bk-low { to { transform: translateY(2.5px); } }
+.bk-deep { opacity: 0; animation: bk-deep 5s 600ms ease-in both; } @keyframes bk-deep { to { opacity: 0.8; } }
+/* seven months in the sun take the blue away */
+.bk-front.is-pale, .bk-front.is-old { background: #f4f1e4; }
+.bk-front.is-pale .bk-pl { animation: bk-pale 4.5s 900ms ease-in-out both; } @keyframes bk-pale { to { opacity: 0.1; } } .bk-front.is-old .bk-pl { opacity: 0.58; animation: bk-old 1.8s ease-out both; } @keyframes bk-old { from { opacity: 0.1; } }
+
+/* the words */
+.bk-low { grid-row: 3; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 6px 28px; min-height: 136px; padding: 10px clamp(16px, 5.4vw, 78px) 20px; }
+.bk-t { display: flex; align-items: baseline; gap: 6px 22px; flex-wrap: wrap; } .bk-t h1 { font-weight: 850; font-size: clamp(34px, 4.4vw, 58px); line-height: 1; letter-spacing: -0.035em; } .bk-t p { max-width: 24em; font-size: clamp(18px, 1.6vw, 22px); line-height: 1.3; font-weight: 550; color: #35587c; text-wrap: balance; }
+.bk-say { min-height: 2.6em; font-size: clamp(19px, 1.9vw, 26px); line-height: 1.3; font-weight: 620; letter-spacing: -0.012em; text-wrap: pretty; max-width: 36em; } .bk-say b { display: block; font-size: 16px; line-height: 1.4; font-weight: 550; letter-spacing: 0; color: #35587c; } .bk-say.is-new span { animation: bk-ink 500ms ease-out; } @keyframes bk-ink { from { opacity: 0; } }
+.bk-say.is-me span { font-weight: 500; }
+.bk-do { min-height: 52px; padding: 0 24px; border: 0; border-radius: 0; background: #1c3f9e; color: #fff; font: 680 19px/1.15 var(--pb); cursor: pointer; touch-action: manipulation; } .bk-do:hover { background: #0c2f5a; } .bk-do.is-ask { background: none; color: #1c3f9e; box-shadow: inset 0 0 0 2px #1c3f9e; } .bk-do.is-ask:hover { background: #1c3f9e; color: #fff; } .bk :focus-visible { outline: 3px solid #1c3f9e; outline-offset: 3px; }
+@media (max-width: 720px) {
+  .bk { grid-template-rows: 70px minmax(0, 1fr) 176px; } .bk-say { font-size: 18px; } .bk-low { grid-template-columns: 1fr; grid-template-rows: 88px 56px; align-items: start; gap: 6px; min-height: 0; padding: 8px 16px 14px; } .bk-t h1 { font-size: 32px; } .bk-say b { font-size: 15px; line-height: 1.25; } .bk-say { line-height: 1.22; } .bk-do { justify-self: end; align-self: end; min-height: 48px; max-width: calc(100vw - 32px); padding: 0 16px; font-size: 17px; }
+  /* the offer of sound sits at the bottom left until somebody answers it */
+  body:has(.gate-offer) .sp-860 .bk-do { max-width: calc(100vw - 236px); padding: 0 10px; font-size: 16px; }
+}
+@media (max-width: 720px) and (max-height: 700px) { .bk { grid-template-rows: 66px minmax(0, 1fr) 168px; } }
+.calm .sp-860 *, .calm .sp-860 *::before { animation-duration: 1ms !important; animation-delay: 0ms !important; transition-duration: 1ms !important; transition-delay: 0ms !important; }
+@media (prefers-reduced-motion: reduce) { .sp-860 *, .sp-860 *::before { animation-duration: 1ms !important; animation-delay: 0ms !important; transition-duration: 1ms !important; transition-delay: 0ms !important; } }
+
+/* phone on its side (844x390) and the smallest phone (320 wide) */
+@media (orientation: landscape) and (max-height: 480px) {
+  .bk { grid-template-rows: 64px minmax(0, 1fr); grid-template-columns: minmax(0, 1fr) 250px; min-height: 340px; } .bk-low { grid-row: 2; grid-column: 2; grid-template-columns: 1fr; align-content: center; padding: 8px 16px; min-height: 0; }
+}
+@media (max-width: 340px) {
+  .bk { min-height: 540px; }
+}

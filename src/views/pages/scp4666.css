@@ -1,0 +1,46 @@
+/* SCP-4666: a winter field seen from inside a house. Cold blue, one warm lamp. */
+.sp-4666 { --pg: #0c121d; --pi: #e4ebf1; --pi2: #9fb0c2; --pa: #f4b765; --pl: rgb(190 212 235 / 0.2); --ph: 'Archivo', sans-serif; --pb: 'Archivo', system-ui, sans-serif; font-size: 16.5px; }
+.y-win { position: relative; min-height: 100svh; display: grid; align-items: end; overflow: hidden; }
+.y-win canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; }
+.y-win canvas:focus-visible { outline-offset: -6px; }
+.y-copy { position: relative; z-index: 2; pointer-events: none; width: 100%; padding: 90px clamp(18px, 4vw, 48px) 26px; background: linear-gradient(0deg, rgb(7 11 19 / 0.92), rgb(7 11 19 / 0.72) 55%, transparent); }
+.y-copy > * { pointer-events: auto; }
+.sp-4666 h1 { font-size: clamp(44px, 8vw, 104px); font-weight: 200; font-stretch: 125%; line-height: 0.92; letter-spacing: -0.03em; }
+.sp-4666 h1 small { display: block; margin-top: 10px; font-size: clamp(18px, 2vw, 24px); font-weight: 400; font-stretch: 100%; letter-spacing: 0; color: var(--pi2); }
+.sp-4666 h2, .sp-4666 h3 { font-weight: 500; font-stretch: 112%; }
+.y-diary { max-width: 58ch; margin-top: 22px; min-height: 6.4em; }
+.y-diary b { display: block; font-weight: 600; color: var(--pa); }
+.y-diary p { font: 400 clamp(17px, 1.6vw, 20px)/1.5 'Courier Prime', monospace; }
+.y-nights { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 4px; max-width: 720px; margin-top: 14px; }
+.y-nights button { min-height: 44px; border-top: 3px solid var(--pl); font-weight: 500; font-variant-numeric: tabular-nums; color: var(--pi); transition: border-color 200ms, color 200ms; }
+.y-nights button:hover:not(:disabled) { color: var(--pa); }
+.y-nights button[aria-pressed='true'] { border-color: var(--pa); color: var(--pa); }
+.y-nights button:disabled { color: #6f8095; cursor: default; }
+.y-note { margin-top: 10px; font-size: 14px; color: var(--pi2); }
+.y-warn { position: absolute; inset: 0; z-index: 8; display: grid; align-content: center; gap: 18px; padding: 90px clamp(18px, 9vw, 140px) 40px; background: #0c121d; }
+.y-warn h2 { font-size: clamp(28px, 4vw, 46px); }
+.y-warn p { max-width: 58ch; }
+.y-warn div { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+.y-b { display: inline-flex; align-items: center; min-height: 46px; padding: 0 20px; border: 1px solid var(--pl); font-weight: 600; text-decoration: none; }
+.y-b:hover { border-color: var(--pa); color: var(--pa); }
+.y-b.is-main { background: var(--pa); border-color: var(--pa); color: #1b1206; }
+.y-b.is-main:hover { background: #ffd08f; color: #1b1206; }
+@media (max-width: 720px) { .y-nights { grid-template-columns: repeat(6, minmax(0, 1fr)); } .y-diary { min-height: 8em; } }
+/* J18: the farm by day, for the other eleven months */
+.y-traces { position: absolute; inset: 0; z-index: 3; pointer-events: none; } .y-win:not(.is-day) .y-traces { display: none; }
+.y-traces button { position: absolute; width: 48px; height: 48px; margin: -24px 0 0 -24px; border-radius: 50%; pointer-events: auto; background: radial-gradient(circle, #0c121d 0 6px, #fff 6.5px 9px, transparent 9.5px), radial-gradient(circle, transparent 0 17px, #fff 17.5px 20px, rgb(12 18 29 / 0.7) 20.5px 22px, transparent 22.5px); }
+.y-traces button:hover, .y-traces button[aria-pressed='true'] { background: radial-gradient(circle, var(--pa) 0 9px, #0c121d 9.5px 11px, transparent 11.5px), radial-gradient(circle, transparent 0 17px, var(--pa) 17.5px 21px, #0c121d 21.5px 23px, transparent 23.5px); }
+.y-traces button.is-seen:not(:hover, [aria-pressed='true']) { background: radial-gradient(circle, var(--pa) 0 6px, #0c121d 6.5px 9px, transparent 9.5px); }
+.y-traces :focus-visible { outline: 3px solid #0c121d; box-shadow: 0 0 0 6px #fff; }
+.y-win.is-day { align-items: center; }
+.is-day canvas, .is-day .y-traces { left: 42%; width: 58%; right: auto; }
+.is-day .y-copy { width: 42%; padding-block: 96px 40px; background: none; }
+.is-day h1 { font-size: clamp(38px, 5vw, 68px); }
+.y-left { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; min-height: 46px; margin-top: 10px; font-size: 18px; } .y-left b { font-weight: 600; }
+.y-diary .y-ct, .y-diary .y-all { margin-top: 8px; font: 500 16px/1.45 var(--pb); color: var(--pi2); } .y-diary .y-all { color: var(--pi); }
+.y-note { font-size: 16px; }
+@media (max-width: 900px) {
+  .y-win.is-day { align-items: start; } .is-day canvas, .is-day .y-traces { top: 72px; left: 0; width: 100%; height: 50svh; bottom: auto; }
+  .is-day .y-copy { width: 100%; margin-top: calc(50svh + 72px); padding-block: 18px 28px; } .is-day .y-diary { margin-top: 14px; min-height: 0; } .is-day .y-nights { margin-top: 8px; }
+  .is-day h1 { font-size: 34px; } .is-day h1 small { display: inline; margin: 0 0 0 10px; }
+}

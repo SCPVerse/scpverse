@@ -1,0 +1,87 @@
+/* SCP-1983: cut paper. A yellow noon outside, clear night blue inside, and the lined sheet of somebody left-handed. */
+.pv-1983 { --pg: #f5e3a6; --pi: #1b2c4e; --pi2: #4a4a5c; --pa: #a5351f; --pl: rgb(27 44 78 / 0.3); --ink: #1b2c4e; --paper: #fffaf0; --pen: #34438c; --hand: 'Segoe Print', 'Bradley Hand', 'Noteworthy', 'Ink Free', cursive; }
+.pv-1983 .sp-top { height: 58px; padding-block: 0; background: #f5e3a6; box-shadow: 0 2px 0 rgb(27 44 78 / 0.25); }
+.no { position: relative; height: 100dvh; min-height: 420px; overflow: hidden; overflow: clip; background: #2b4a7e; color: var(--ink); touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+.no:focus { outline: none; }
+.no.is-title, .no.is-end { touch-action: auto; }
+.no.on-b { cursor: pointer; }
+.no-cv { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* what a hand can take: real buttons over the things. The stage deals with the pointer. */
+.no-b { position: absolute; left: 0; top: 0; border-radius: 14px; pointer-events: none; }
+.no-b.is-held { box-shadow: inset 0 0 0 3px #fff6cf; }
+.no-b:focus-visible { outline: 3px solid #fff6cf; outline-offset: 0; box-shadow: 0 0 0 6px #1b2c4e; }
+.no-b.is-out .no-tag { visibility: hidden; }
+.no-tag { position: absolute; left: 50%; bottom: calc(100% + 4px); width: max-content; max-width: min(260px, 82vw); padding: 7px 13px 8px; translate: calc(-50% + var(--dx, 0px)) 0; background: var(--paper); color: var(--ink); font-size: 16px; font-weight: 700; line-height: 1.2; text-align: center; box-shadow: 0 4px 0 rgb(21 13 34 / 0.45); clip-path: none; opacity: 0; transition: opacity 0.2s; }
+.no-b.is-low .no-tag { bottom: auto; top: calc(100% + 6px); }
+.no-b.has-tag .no-tag, .no-b:focus-visible .no-tag { opacity: 1; }
+.no-b.is-held .no-tag { opacity: 0; }
+
+/* what is heard, written where it is heard */
+.no-word { position: absolute; left: 0; top: 0; z-index: 1; width: max-content; max-width: min(420px, calc(100% - 24px)); padding: 3px 10px 4px; background: rgb(21 36 68 / 0.82); color: #f1f7ff; font-size: 18px; font-weight: 600; line-height: 1.25; text-align: center; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+.no-word.is-on { opacity: 1; }
+
+/* his handwriting */
+.no-ink { font-family: var(--hand); color: var(--pen); }
+.no-ink p { font-size: 17px; line-height: 1.62; transform: skewX(5deg); }
+.no-ink p + p { margin-top: 12px; }
+.no-ink svg { width: 72px; height: 20px; margin-left: 5px; vertical-align: middle; fill: none; stroke: var(--pen); stroke-width: 3; stroke-linecap: round; }
+.no-ink em { font: 600 16px/1.4 'Sofia Sans', system-ui, sans-serif; color: #57526a; }
+.no-ink .is-now { color: #a5351f; }
+.no-desk { position: absolute; inset: 58px 0 0; z-index: 3; display: grid; place-items: center end; padding: 16px clamp(12px, 7vw, 120px); overflow: auto; overscroll-behavior: contain; pointer-events: none; }
+.no-desk > * { pointer-events: auto; }
+.no-sheet { width: min(480px, 100%); padding: 26px 30px 24px 52px; background: linear-gradient(90deg, transparent 38px, #e7a3a0 38px 40px, transparent 40px), var(--paper); box-shadow: 9px 9px 0 rgb(21 13 34 / 0.5); clip-path: polygon(0 0, 100% 0.6%, 99.2% 100%, 60% 99.2%, 0.6% 100%); touch-action: pan-y; animation: no-in 0.34s cubic-bezier(0.2, 0.8, 0.3, 1); }
+.no-sheet:focus { outline: none; }
+@keyframes no-in { from { translate: 0 46px; opacity: 0; } }
+.no-go { min-height: 52px; margin-top: 20px; padding: 12px 22px; background: #a5351f; color: #fff6e6; font-size: 18px; font-weight: 700; line-height: 1.15; text-align: left; transition: background-color 0.16s; }
+.no-go:hover { background: #7f2413; }
+.no-go.is-2 { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+.no-go.is-2:hover { background: rgb(27 44 78 / 0.12); }
+.no-go:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.no-sheet.is-end { width: min(540px, 100%); padding: 20px 28px 22px 52px; }
+.no-roll { display: block; width: 210px; margin-bottom: 8px; }
+.no-sheet .no-say { margin-top: 12px; font-size: 17px; line-height: 1.42; }
+.no-sheet .no-mark { margin-top: 14px; font-size: 19px; font-weight: 800; line-height: 1.3; color: #a5351f; }
+.no-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.no-row .no-go { min-height: 48px; margin: 0; padding: 9px 16px; font-size: 16px; }
+
+/* one line of his, pinned up */
+.no-scrap { position: absolute; left: 50%; top: 82px; z-index: 1; width: max-content; max-width: min(560px, calc(100% - 28px)); padding: 12px 20px 14px; translate: -50% 0; rotate: -1deg; background: var(--paper); color: var(--pen); font-family: var(--hand); font-size: clamp(18px, 1.8vw, 24px); line-height: 1.5; box-shadow: 5px 6px 0 rgb(21 13 34 / 0.45); pointer-events: none; }
+.no-scrap p { transform: skewX(5deg); }
+.no-scrap.is-last { width: min(560px, calc(100% - 28px)); min-height: 4.6em; }
+.no-scrap i { display: inline-block; width: 3px; height: 1em; margin-left: 2px; vertical-align: -0.12em; background: currentcolor; }
+
+/* the road, before going in */
+.no-title { position: absolute; left: clamp(24px, 60vw, 920px); right: 24px; top: 50%; z-index: 2; max-width: 450px; translate: 0 -50%; }
+.no-title h1 { font-family: 'Archivo', sans-serif; font-size: clamp(3.6rem, 7.2vw, 6.6rem); font-weight: 800; line-height: 0.9; letter-spacing: -0.045em; }
+.no-title h1 small { display: block; margin-bottom: 12px; font-size: 1.35rem; font-weight: 700; line-height: 1; letter-spacing: 0; }
+.no-title p { margin-top: 20px; font-size: 1.22rem; font-weight: 600; line-height: 1.36; }
+.no-title .no-long { margin-top: 16px; font-size: 16px; font-weight: 500; }
+.no-start { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+
+@media (max-width: 860px), (orientation: portrait) {
+  .no-title { left: 0; right: 0; top: auto; bottom: 0; max-width: none; padding: 26px 20px max(20px, env(safe-area-inset-bottom)); translate: none; background: #f5e3a6; }
+  .no-title h1 { font-size: clamp(3rem, 14.5vw, 6rem); }
+  .no-title p { margin-top: 12px; font-size: 1.08rem; }
+  .no-title .no-long { margin-top: 12px; }
+  .no-start .no-go { margin-top: 14px; }
+  .no-desk { place-items: end center; padding: 12px 12px max(14px, env(safe-area-inset-bottom)); }
+  .no-sheet { padding: 18px 20px 18px 44px; background: linear-gradient(90deg, transparent 30px, #e7a3a0 30px 32px, transparent 32px), var(--paper); }
+  .no-ink p { font-size: 16.5px; line-height: 1.5; } .no-ink p + p { margin-top: 9px; }
+  .no-go { margin-top: 14px; }
+  .no-sheet.is-end { padding: 16px 18px 16px 44px; } .no-sheet .no-say { margin-top: 9px; font-size: 16px; line-height: 1.36; } .no-roll { width: 160px; }
+  .no-scrap { top: 74px; }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  .no { min-height: 330px; }
+  .no-title { left: 54%; right: 0; top: 58px; bottom: 0; display: grid; align-content: center; padding: 10px 18px; translate: none; background: #f5e3a6; }
+  .no-title h1 { font-size: 2.7rem; } .no-title h1 small { margin-bottom: 5px; font-size: 1.05rem; } .no-title p { margin-top: 9px; font-size: 1rem; } .no-title .no-long { display: none; } .no-start .no-go { min-height: 46px; margin-top: 10px; }
+  .no-desk { place-items: center end; padding: 8px 12px; }
+  .no-sheet { width: min(560px, 74%); padding: 10px 18px 10px 40px; } .no-sheet.is-end { width: min(790px, 100%); padding: 10px 20px 12px 44px; } .no-sheet.is-end .no-roll { display: none; } .no-sheet .no-say { margin-top: 6px; line-height: 1.3; } .no-sheet .no-mark { margin-top: 7px; }
+  .no-ink p { font-size: 16px; line-height: 1.36; } .no-ink p + p { margin-top: 6px; } .no-go { min-height: 46px; margin-top: 10px; }
+  .no-scrap { top: 64px; padding: 7px 16px 9px; font-size: 17px; line-height: 1.4; } .no-scrap.is-last { min-height: 0; }
+}
+.calm .no *, .calm .no *::before { animation: none !important; transition: none !important; }
+@media (prefers-reduced-motion: reduce) { .no *, .no *::before { animation: none !important; transition: none !important; } }
+/* the offer of sound stays off the words */
+@media (max-width: 479px) { body:has(> #app > .pv-1983) > .gate-offer { inset: 66px 10px auto auto; } body:has(> #app > .pv-1983) > .gate-offer button { min-width: 44px; min-height: 44px; padding: 0 10px; gap: 8px; font-size: 15px; } }

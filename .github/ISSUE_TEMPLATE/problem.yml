@@ -1,0 +1,12 @@
+name: Problem · Problema
+description: Something broke, or is hard to use
+labels: [bug]
+body:
+  - type: input
+    attributes: { label: "Where? (address) · Onde? (endereço)" }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: "What happened, and what did you expect? · O que aconteceu e o que você esperava?" }
+    validations: { required: true }
+  - type: input
+    attributes: { label: "Phone or computer, and browser · Celular ou computador, e navegador" }

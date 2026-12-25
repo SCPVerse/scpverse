@@ -1,0 +1,47 @@
+/* SCP-330: a green leather desk under one lamp, and the only bright thing on it */
+.sp-330 { --pg: #0b2f29; --pi: #f3ecd9; --pi2: #b4cdbd; --pa: #ff9fbd; --pl: rgb(200 240 215 / 0.28); --ph: 'Sofia Sans Extra Condensed', sans-serif;
+  --hand: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M9 3c1.600 0 2.300 1 2.300 2.500V13l1.400.2V11c0-2.500 4-2.500 4 0v2.500l1.300.2V12c0-2.300 3.700-2.300 3.700 0v2.300l1.200.3c0-2.300 3.300-2 3.300.4V20c0 3-1.600 4.500-2.200 6.500V30H11v-3c-2-2-5-5.500-6-8-.9-2.300 1.500-3.200 2.700-1.500L6.700 16V5.500C6.700 4 7.400 3 9 3z' fill='%23f6f3ea' stroke='%23364a48' stroke-width='1.400'/%3E%3C/svg%3E") 9 3, pointer;
+  --cuff: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M6 7h20l3 24H3z' fill='%23dfe7e6' stroke='%23364a48' stroke-width='1.400'/%3E%3Cellipse cx='16' cy='7' rx='10' ry='4.500' fill='%23162423' stroke='%23364a48' stroke-width='1.400'/%3E%3C/svg%3E") 16 5, pointer;
+  cursor: var(--hand); }
+.sp-330 :is(a, button) { cursor: inherit; }
+.sp-330.is-cut { cursor: var(--cuff); }
+.k-stage { position: relative; height: 100svh; min-height: 640px; overflow: hidden; background: #0b2f29; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.k-cv { position: absolute; inset: 0; width: 100%; height: 100%; }
+@media (hover: hover) and (pointer: fine) { .k-stage { cursor: none; } }
+.k-stage .k-words, .k-stage .k-again { cursor: var(--hand); }
+.sp-330.is-cut .k-stage :is(.k-words, .k-again) { cursor: var(--cuff); }
+.k-pad { position: absolute; border-radius: 50%; touch-action: none; }
+.k-pad-n { border-radius: 0; }
+.k-hot { position: absolute; border-radius: 50%; pointer-events: none; color: transparent; font-size: 1px; overflow: hidden; }
+.k-mine { border-radius: 12px; }
+.k-hot:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+.k-words { position: absolute; z-index: 2; left: clamp(18px, 4vw, 60px); top: 13vh; width: min(25vw, 380px); pointer-events: none; }
+.k-words:focus { outline: none; }
+.k-words > button { pointer-events: auto; }
+.sp-330 h1 { font-weight: 900; font-size: clamp(74px, 9.6vw, 164px); line-height: 0.8; letter-spacing: -0.02em; max-width: 4.2ch; color: #e9dcb4; }
+.k-id { margin-top: 16px; font: 700 22px/1 var(--pb); color: var(--pi2); }
+.k-say { margin-top: 26px; font-size: 20px; line-height: 1.4; max-width: 26ch; }
+.k-taste { font: 800 clamp(30px, 2.9vw, 44px)/1.02 var(--ph); max-width: 17ch; color: color-mix(in oklab, var(--c, #fff) 48%, white); }
+.k-taste:not(:empty) { margin-top: 26px; }
+.k-say:empty { margin: 0; }
+.k-when { margin-top: 10px; font-size: 18px; color: var(--pi2); }
+.k-again { display: inline-flex; align-items: center; gap: 12px; min-height: 48px; margin-top: 16px; font-weight: 700; font-size: 17px; text-align: left; line-height: 1.2; text-decoration: underline; text-underline-offset: 5px; }
+.k-again:hover { color: var(--pa); }
+.k-ck { position: relative; flex: none; width: 40px; height: 40px; border-radius: 50%; background: #f3ecd9; box-shadow: inset 0 0 0 4px #a9b8b4, 0 3px 8px rgb(0 20 14 / 0.6); }
+.k-ck i { position: absolute; left: 19px; bottom: 50%; width: 3px; height: 9px; background: #16302b; transform-origin: 50% 100%; rotate: 0deg; }
+.k-ck i + i { width: 2px; left: 19.500px; height: 13px; transform: rotate(130deg); }
+.k-smell { position: absolute; z-index: 2; left: clamp(18px, 4vw, 60px); bottom: 34px; width: min(26vw, 360px); font: 700 23px/1.2 var(--pb); color: var(--pa); pointer-events: none; text-wrap: balance; }
+@media (max-width: 819px) {
+  .k-stage { min-height: 640px; }
+  .k-words { top: 66px; left: 18px; right: 18px; width: auto; }
+  .sp-330 h1 { font-size: 50px; max-width: none; }
+  .k-id { position: absolute; right: 0; top: 14px; margin: 0; font-size: 18px; }
+  .k-say { margin-top: 10px; font-size: 17px; line-height: 1.3; max-width: 44ch; }
+  .k-taste { font-size: 25px; max-width: none; } .k-taste:not(:empty) { margin-top: 10px; }
+  .k-when { margin-top: 2px; font-size: 16px; } .sp-330.is-cut .k-when { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .k-again { margin-top: 2px; min-height: 44px; font-size: 16px; } .k-ck { width: 30px; height: 30px; } .k-ck i { left: 14px; height: 7px; } .k-ck i + i { left: 14.500px; height: 10px; }
+  .k-smell { left: 18px; right: 18px; top: 176px; bottom: auto; width: auto; font-size: 17px; }
+}
+/* 360 px by 640: the clock and its line stay above the bowl */
+@media (max-width: 379px) and (max-height: 700px) { .sp-330 h1 { font-size: 41px; } .k-id { top: 8px; } .k-say { margin-top: 4px; font-size: 16px; line-height: 1.25; } .k-when { margin-top: 0; font-size: 15px; line-height: 1.25; } .k-again { margin-top: -5px; } .k-taste { font-size: 22px; } .k-taste:not(:empty) { margin-top: 4px; } }
+@media (max-width: 379px) and (min-height: 701px) { .k-say { margin-top: 6px; } .k-when { margin-top: 0; font-size: 15px; line-height: 1.3; } .k-again { margin-top: -4px; } }

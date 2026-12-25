@@ -1,0 +1,71 @@
+// SCP-1370: the drawings, in centimetres, feet at 0,0 and y going up as a negative number. No ids: the kit is used by
+// the page, the tape's neighbour and the room of the Site. From the file: about a metre tall, made of electrical devices
+// and tools, a voltmeter soldered on upside down for a head (its scale is the smile), a speaker in the chest, no motor.
+export const INK = { iron: '#c9402b', ironD: '#97291a', ironL: '#e4664a', bake: '#26231f', bakeL: '#46413a', dial: '#f7eed3', brass: '#c79a3c', brassD: '#8d6821', steel: '#aab6b8', steelD: '#6f7d80', steelL: '#dbe4e4', wood: '#d9912f', woodD: '#a5681a', china: '#f2ece0', line: '#1c1a17' }
+const I = INK
+const p = (d: string, f: string, s = '', w = 0) => `<path d="${d}" fill="${f}"${s ? ` stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"` : ''}/>`
+const l = (d: string, s: string, w: number) => p(d, 'none', s, w)
+const c = (a: number, b: number, r: number, f: string, s = '', w = 0) => `<circle cx="${a}" cy="${b}" r="${r}" fill="${f}"${s ? ` stroke="${s}" stroke-width="${w}"` : ''}/>`
+const r = (a: number, b: number, w: number, h: number, f: string, q = 0) => `<rect x="${a}" y="${b}" width="${w}" height="${h}" rx="${q}" fill="${f}"/>`
+const e = (a: number, b: number, w: number, h: number, f: string) => `<ellipse cx="${a}" cy="${b}" rx="${w}" ry="${h}" fill="${f}"/>`
+const n = (k: number, f: (i: number) => string) => Array.from({ length: k }, (_, i) => f(i)).join('')
+const rad = (d: number) => (d * Math.PI) / 180
+
+/** The head: a panel meter the wrong way up. Two terminals look like eyes, the scale looks like a mouth. */
+const tick = (d: number, a: number, b: number) => `M${(Math.cos(rad(d)) * a).toFixed(1)} ${(-25 + Math.sin(rad(d)) * a).toFixed(1)}L${(Math.cos(rad(d)) * b).toFixed(1)} ${(-25 + Math.sin(rad(d)) * b).toFixed(1)}`
+const arc = (a: number, b: number, q: number) => `M${(Math.cos(rad(a)) * q).toFixed(1)} ${(-25 + Math.sin(rad(a)) * q).toFixed(1)}A${q} ${q} 0 0 0 ${(Math.cos(rad(b)) * q).toFixed(1)} ${(-25 + Math.sin(rad(b)) * q).toFixed(1)}`
+const eye = (a: number, t: number) => c(a, -30.6, 3.7, I.brassD) + c(a, -31, 3.3, I.brass) + c(a - 0.7, -31.8, 1.5, '#ecc873') + `<path d="M-2.300 0h4.600" transform="translate(${a} -31) rotate(${t})" stroke="${I.line}" stroke-width="1.100"/>`
+const head = r(-15.5, -36, 31, 36, I.bake, 3.4) + r(-15.5, -36, 31, 3, I.bakeL, 1.5) + `<g data-j="face">${r(-13, -26, 26, 23, '#fffaf0', 2)}${r(-12.2, -25.2, 24.4, 21.4, I.dial, 1.4)}${p(`${arc(152, 28, 17.4)}L${(Math.cos(rad(28)) * 14.4).toFixed(1)} ${(-25 + Math.sin(rad(28)) * 14.4).toFixed(1)}A14.4 14.4 0 0 1 ${(Math.cos(rad(152)) * 14.4).toFixed(1)} ${(-25 + Math.sin(rad(152)) * 14.4).toFixed(1)}z`, '#efe0b4')}${l(arc(152, 28, 14.4), I.line, 1.5)}${l(n(9, (i) => tick(152 - i * 15.5, 14.4, i % 2 ? 16.4 : 18)), I.line, 0.8)}${l(arc(52, 28, 16.1), I.iron, 1.9)}<text x="0" y="0" transform="translate(-7.600 -20.600) rotate(180)" font-family="Archivo" font-weight="800" font-size="5" fill="${I.line}" text-anchor="middle">V</text></g><g data-j="needle"><path d="M-.700 0L0 15.500L.700 0z" fill="${I.iron}"/></g>${c(0, -25, 2.6, I.bake)}${eye(-7.4, 20)}${eye(7.4, -34)}${l('M-13 -5L-6 -25', 'rgb(255 255 255 / .5)', 1.6)}`
+
+const ins = (a: number) => c(a, -61, 5, I.china, '#c9bfa9', 0.8) + c(a, -61, 2, I.brass)
+const slot = n(5, (i) => `M${-7.4 + Math.abs(i - 2) * 1.5} ${-54.4 + i * 3}H${7.4 - Math.abs(i - 2) * 1.5}`)
+const chest = r(-18.5, -66, 37, 35, I.ironD, 3) + r(-18.5, -66, 35.5, 33, I.iron, 3) + r(-17, -65, 32, 2.4, I.ironL, 1.2) + c(0, -48.4, 11.4, I.bake) + c(0, -48.4, 10, '#37332d') + `<g data-j="cone">${l(slot, '#8f877a', 1.5)}</g>` + n(4, (i) => c([-15.6, 14.4][i % 2], [-63, -35.4][i >> 1], 1, I.ironD)) + c(-13, -36.6, 2, I.brass) + c(13, -58, 2.2, I.bake) + l('M13 -58l1.400 -1.600', I.china, 0.7) + p('M9 -66l3 6 -2 1 3 7', 'none', I.ironD, 0.7) + r(6.6, -38.2, 8.6, 3.6, I.china, 0.5) + l('M8 -36.400h5.800', '#5b544a', 0.7)
+const arm = (s: 1 | -1) => `<g data-j="${s < 0 ? 'al' : 'ar'}"><g transform="scale(${s} 1)">${n(6, (i) => e(0, 2.6 + i * 2.5, 2.7, 1.7, i % 2 ? I.steelD : I.steel))}</g><g transform="translate(0 17)"><g data-j="${s < 0 ? 'fl' : 'fr'}"><g transform="scale(${s} 1)">${r(-1.9, 0, 3.8, 14, s < 0 ? I.wood : '#3b6f86', 1.6)}${r(-1.9, 0, 1.2, 14, s < 0 ? '#eeb45c' : '#6aa0b5', 0.6)}${c(0, 0, 3.2, I.brass, I.brassD, 0.7)}<g data-j="${s < 0 ? 'pl' : 'pr'}a">${p('M-1.600 12.500Q-6 16.500 -3.400 23Q-2 25 -.500 24.500Q-3 18.500 .400 14z', I.steel, I.steelD, 0.6)}</g><g data-j="${s < 0 ? 'pl' : 'pr'}b">${p('M1.600 12.500Q6 16.500 3.400 23Q2 25 .500 24.500Q3 18.500 -.400 14z', I.steelL, I.steelD, 0.6)}</g>${c(0, 13.6, 1.7, I.steelD)}</g></g></g></g>`
+const foot = (s: 1 | -1) => (s < 0 ? p('M-9 4.500Q-8.500 -1.500 0 -1.800H5V4.500z', I.steelD) + p('M-9 4.500Q-8.500 -1 0 -1.300H5V2.600z', I.steel) + l('M-4.500 -2.600Q-1 -7 3.600 -2.600', I.bake, 1.8) : r(-5.2, -2.6, 13.4, 7.1, I.china, 1.6) + r(-5.2, 2.6, 13.4, 1.9, '#cfc6b2', 0.9) + c(-0.8, 0, 1.1, I.line) + c(3.4, 0, 1.1, I.line))
+const leg = (s: 1 | -1) => `<g data-j="${s < 0 ? 'll' : 'lr'}">${r(-1.8, 0, 3.6, 14, s < 0 ? I.steel : I.steelD, 1.2)}<g transform="translate(0 14)"><g data-j="${s < 0 ? 'kl' : 'kr'}">${l('M0 0V11', s < 0 ? I.steelD : I.steel, 2.6)}${s < 0 ? c(0, 0, 3.4, I.brass, I.brassD, 0.7) : p('M-3.600 -1.800L0 -3.800L3.600 -1.800V1.800L0 3.800L-3.600 1.800z', I.steel, I.steelD, 0.7)}<g transform="translate(0 11.500)">${foot(s)}</g></g></g></g>`
+/** The raincoat, over his head. */
+const veil = p('M-22 -40Q-14 -52 0 -51Q15 -52 22 -40Q31 -14 33 11Q24 17 15 11Q8 18 -1 12Q-10 18 -17 11Q-26 16 -33 9Q-30 -16 -22 -40z', '#f2c230') + p('M4 -51Q18 -50 22 -40Q31 -14 33 11Q24 17 15 11Q17 -24 4 -51z', '#d6a11c') + l('M-9 -46Q-14 -18 -17 9M1 -48Q4 -20 -1 10', '#d6a11c', 1.2) + c(0, -34, 1.5, I.bake) + c(0.5, -20, 1.5, I.bake)
+export const robot = `<g data-j="cord"><path data-j="wire" fill="none" stroke="${I.bake}" stroke-width="1.800" stroke-linecap="round"/><g data-j="plug">${r(-3, -2.4, 6, 4.8, I.bake, 1.2)}${l('M3 -1.200h3.400M3 1.200h3.400', I.brass, 1)}</g></g><g data-j="body"><g transform="translate(-8 -32)">${leg(-1)}</g><g transform="translate(8 -32)">${leg(1)}</g>${r(-11, -34, 22, 4.4, I.steelD, 1.4)}<g data-j="top">${l('M0 -64V-71', I.steelD, 5)}${l('M-3 -68.500H3M-3 -70.600H3', I.steelL, 1)}${chest}${ins(-19.5)}${ins(19.5)}<g transform="translate(0 -70.500)"><g data-j="head">${head}<g data-j="veil" visibility="hidden">${veil}</g></g></g><g transform="translate(-21 -61)">${arm(-1)}</g><g transform="translate(21 -61)">${arm(1)}</g></g></g>`
+
+// ------------------------------------------------ the things in the gallery
+const GR = ['#2f7d43', '#3f9553', '#276a3a']
+/** One leaf of the philodendron (the plant in the file), on its stem, growing up from 0,0: a heart that hangs from the tip. */
+const frond = (len: number, i: number) => {
+  const y = -len + 20, g = GR[i % 3]
+  return p(`M0 0Q${i % 2 ? 3 : -3} ${-len / 2} 0 ${y}`, 'none', '#4d8f4a', 3.4) + p(`M0 ${y + 4}C-9 ${y + 11} -19 ${y + 4} -16 ${y - 9}C-13 ${y - 21} -4 ${y - 26} 0 ${y - 36}C4 ${y - 26} 13 ${y - 21} 16 ${y - 9}C19 ${y + 4} 9 ${y + 11} 0 ${y + 4}z`, g) + p(`M0 ${y + 4}V${y - 28}M0 ${y - 3}L-10 ${y - 9}M0 ${y - 3}L10 ${y - 9}M0 ${y - 12}L-8 ${y - 18}M0 ${y - 12}L8 ${y - 18}`, 'none', '#9fcf92', 1.3)
+}
+export const FRONDS = [-64, 58, -40, 36, -16, 14, 0]
+export const plant = `<g data-j="pot"><g transform="translate(0 -29)">${FRONDS.map((_, i) => `<g data-j="f${i}">${frond([44, 46, 54, 52, 60, 58, 64][i], i)}</g>`).join('')}</g>${p('M-18 -31H18L13.500 0H-13.500z', '#c8683c')}${p('M5 -31H18L13.500 0H3z', '#a95230')}${r(-20, -35, 40, 7, '#d97c4d', 1.4)}${r(4, -35, 16, 7, '#bb6038', 1.4)}${l('M-14 -17H14', '#f0d9b5', 1.6)}</g>`
+export const rack = `<g data-j="pole">${l('M0 -4L-19 0M0 -4L19 0M0 -5V0', '#4e2f1b', 4)}${r(-2, -168, 4, 165, '#7b4a2a', 2)}${r(-2, -168, 1.4, 165, '#a56b41', 0.7)}${c(0, -169, 3.6, I.brass)}${l('M0 -152Q-15 -150 -18 -162M0 -152Q15 -150 18 -162M0 -134Q-13 -133 -15 -143M0 -134Q13 -133 15 -143', '#7b4a2a', 3)}<g transform="translate(17 -165)">${e(0, 2, 14, 3.4, '#5c4637')}${p('M-8.500 2Q-9 -9 -4 -9.500Q0 -7 4 -9.500Q9 -9 8.500 2z', '#7a5f4b')}${p('M-8.800 -.500H8.800V2.200H-8.800z', '#2b211b')}</g><g data-j="coat" transform="translate(-17 -156)">${p('M-3 -3Q0 -7 3 -3L11 6Q15 34 16 66Q0 72 -16 66Q-15 34 -11 6z', '#f2c230')}${p('M3 -3L11 6Q15 34 16 66Q10 69 4 69Q8 30 3 -3z', '#d6a11c')}${l('M0 0V67', '#d6a11c', 1.2)}${n(4, (i) => c(-2.6, 12 + i * 13, 1.4, I.bake))}</g><g transform="translate(15 -139)">${p('M-2 4L-4.500 52L0 60L4.500 52L2 4z', '#3b6f86')}${l('M0 4L0 56', '#2a5264', 1)}${l('M0 4V-4Q0 -9 5 -8', '#7b4a2a', 2)}</g></g>`
+export const vac = `<g data-j="can">${c(-15, -4, 4, I.bake)}${c(17, -4, 4, I.bake)}${r(-27, -30, 54, 25, '#5f9ea8', 12)}${r(-27, -30, 54, 9, '#86bfc6', 5)}${r(-9, -30.4, 3.4, 26, I.steelL)}${r(9, -30.4, 3.4, 26, I.steelL)}${c(-26, -17.6, 5.4, I.bake)}${l('M-12 -31Q0 -41 13 -31', I.bake, 2.6)}<g data-j="pedal">${r(15, -34, 9, 4, I.iron, 1.2)}</g></g><path data-j="hose" fill="none" stroke="${I.bake}" stroke-width="5" stroke-linecap="round"/><path data-j="rings" fill="none" stroke="#5a544b" stroke-width="5" stroke-dasharray="1.100 2.600"/><g data-j="mouth">${p('M-3 -3H6L11 -8V8L6 3H-3z', I.steel, I.steelD, 0.7)}</g>`
+const wheel = (a: number) => c(a, -2.4, 2.8, I.bake)
+export const chair = `<g data-j="base">${l('M0 -12L-22 -5M0 -12L22 -5M0 -12L-9 -4M0 -12L11 -4', I.steelD, 3.4)}${wheel(-22)}${wheel(22)}${wheel(-9)}${wheel(11)}${r(-2.2, -42, 4.4, 32, I.steel, 1)}</g><g data-j="spin"><g data-j="bk0">${l('M0 -46V-66', I.steelD, 4)}${r(-20, -100, 40, 36, '#7c3b57', 7)}${r(-16, -96, 32, 28, '#9a4d6d', 5)}</g>${r(-23, -50, 46, 9, '#7c3b57', 4.4)}${r(-23, -50, 46, 4.6, '#9a4d6d', 2.4)}<g data-j="bk1" visibility="hidden">${l('M0 -46V-66', I.steelD, 4)}${r(-20, -100, 40, 36, '#6a3049', 7)}${r(-3, -92, 6, 28, '#532339', 2)}</g></g>${l('M7 -41L19 -39', I.steelD, 2)}${c(20, -39, 2.2, I.iron)}`
+/** Looks at whoever moves. */
+export const cam = `${r(-3, -22, 6, 22, '#5b655f', 1)}${r(-9, -24, 18, 4, '#5b655f', 1.4)}<g data-j="eye">${r(-15, -5, 30, 14, '#e6e4da', 3)}${r(-15, 5, 30, 4, '#c2c0b4', 2)}${r(13, -3, 7, 10, I.bake, 1.6)}${e(20, 2, 1.8, 4, '#6fa0b5')}${c(-10, 2, 1.3, '#d4452e')}</g>`
+
+export const CASE = { w: 86, h: 132, foot: 24 }
+const K = CASE
+/** The case: iron painted green, glass that does not burn. The back is behind him, the front ahead. */
+export const caseBack = p(`M${-K.w / 2 - 5} 0V-18H${K.w / 2 + 5}V0z`, '#1f4a31') + r(-K.w / 2 - 7, -K.foot, K.w + 14, 7, '#2f6a47', 1) + r(-K.w / 2, -K.foot - K.h, K.w, K.h, '#dcebe2') + r(-K.w / 2 + 5, -K.foot - K.h + 5, K.w - 10, K.h - 9, '#eaf4ed') + r(-K.w / 2, -K.foot - 3, K.w, 5, '#b9cdbf') + l(`M${-K.w / 2 + 5} ${-K.foot - K.h + 5}V${-K.foot - 3}M${K.w / 2 - 5} ${-K.foot - K.h + 5}V${-K.foot - 3}`, '#b9cdbf', 1.2)
+export const caseFront = `<g data-j="door">${r(0, -K.foot - K.h + 3, K.w - 4, K.h - 4, 'rgb(176 222 208 / .2)')}${p(`M12 ${-K.foot - 3}L44 ${-K.foot - K.h + 6}H58L26 ${-K.foot - 3}zM36 ${-K.foot - 3}L68 ${-K.foot - K.h + 6}H72L40 ${-K.foot - 3}z`, 'rgb(255 255 255 / .34)')}${l(`M1.500 ${-K.foot - 1}V${-K.foot - K.h + 3}H${K.w - 5}V${-K.foot - 1}z`, '#2f6a47', 3)}<g transform="translate(${K.w - 6} ${-K.foot - K.h * 0.5})">${r(-5, -8, 9, 16, I.brassD, 1.5)}${r(-4, -7, 7, 13, I.brass, 1)}<g data-j="latch">${r(-9, -1.8, 15, 3.6, '#ecc873', 1.6)}</g></g></g>` + l(`M${-K.w / 2 + 1} ${-K.foot}V${-K.foot - K.h}M${K.w / 2 - 1} ${-K.foot}V${-K.foot - K.h}`, '#2f6a47', 4) + r(-K.w / 2 - 4, -K.foot - K.h - 8, K.w + 8, 10, '#2f6a47', 1) + r(-K.w / 2 - 4, -K.foot - K.h - 8, K.w + 8, 3, '#4c8c65', 1) + r(-17, -16, 34, 11, '#f5efdc', 0.6)
+/** The little speaker on its own. 0,0 is its middle. */
+export const speaker = `<svg viewBox="-12 -11 24 22" aria-hidden="true">${l('M7 -8L10 -10.500', I.bake, 0.8)}${r(-10, -8, 20, 17, '#a99c80', 3)}${r(-10, -8, 20, 15.4, '#f3e9d0', 3)}${c(-2, -0.4, 5.8, '#4b453b')}${n(3, (i) => l(`M-5.500 ${-2.6 + i * 2.2}H1.500`, '#a99c80', 0.9))}${c(6.8, -3.4, 1.4, I.iron)}${c(6.8, 1.6, 1.1, I.brass)}</svg>`
+
+/** Gallery 27 behind everything, for a stage of w × h pixels; f0 is where wall meets floor, u the pixels in a centimetre. */
+export function gallery(w: number, h: number, f0: number, u: number): string {
+  // pillars where no lettering goes; arches between them
+  const posts = w > h ? [0, 0.3, 0.955] : [0, 1]
+  const bays = w > h ? [[0.15, 0.2], [0.465, 0.2], [0.79, 0.2]] : [[0.215, 0.33], [0.7, 0.4]]
+  const panels = Math.ceil(w / (70 * u))
+  const rnd = (i: number) => (Math.sin(i * 91.7 + 47.3) * 43758.5453) % 1
+  const dado = f0 - 62 * u
+  const top = Math.max(40, f0 - 330 * u)
+  return r(0, -h, w, h + f0, '#d9e6d5') + r(0, -h, w, h + top, '#c3d6c1')
+    + bays.map(([m, q]) => { const b = q * w; const a = m * w - b / 2; const y = Math.max(top + 18 * u, f0 - 268 * u); return p(`M${a} ${dado - 6 * u}V${y + b * 0.5}Q${a} ${y} ${a + b * 0.5} ${y}T${a + b} ${y + b * 0.5}V${dado - 6 * u}z`, '#e3eede') }).join('')
+    + r(0, dado, w, f0 - dado, '#2f6a47') + r(0, dado, w, 5 * u, '#24573a') + r(0, dado - 3 * u, w, 4 * u, '#4c8c65') + n(panels, (i) => l(`M${(i * w) / panels + 7 * u} ${dado + 13 * u}H${((i + 1) * w) / panels - 7 * u}V${f0 - 14 * u}H${(i * w) / panels + 7 * u}z`, '#3d7c57', 1.6 * u))
+    + r(0, f0 - 8 * u, w, 8 * u, '#1c432d')
+    + posts.map((q0) => { const a = q0 * w - 6 * u; return r(a, -h, 12 * u, h + f0, '#24573a') + r(a, -h, 4 * u, h + f0, '#3d7c57') + r(a - 4 * u, f0 - 20 * u, 20 * u, 20 * u, '#1c432d') + n(4, (q) => c(a + 6 * u, f0 - (70 + q * 66) * u, 1.8 * u, '#17351f')) }).join('')
+    + r(0, f0, w, h - f0, '#eadfc8')
+    + n(9, (i) => { const y = f0 + (h - f0) * (i / 9) ** 1.7; return l(`M0 ${y.toFixed(1)}H${w}`, '#d6c8a9', 1.4) }) + n(17, (i) => { const a = w / 2 + (i - 8) * w * 0.085; return l(`M${a.toFixed(1)} ${f0}L${(w / 2 + (i - 8) * w * 0.2).toFixed(1)} ${h}`, '#d6c8a9', 1.4) })
+    + n(70, (i) => { const q = Math.abs(rnd(i)); const y = f0 + (h - f0) * (0.03 + 0.97 * Math.abs(rnd(i + 200)) ** 0.8); return e(+(q * w).toFixed(1), +y.toFixed(1), 2.2 * u, 0.8 * u, ['#c9402b', '#2f6a47', '#b79f73'][i % 3]).replace('/>', ' opacity=".34"/>') })
+}

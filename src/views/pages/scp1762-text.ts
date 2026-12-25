@@ -1,0 +1,56 @@
+// SCP-1762: the messages, in our own words from the documents in the file, and the little the page says.
+import type { Lang } from '../../i18n'
+export type Stuff = 'paper' | 'bark' | 'linen' | 'slate' | 'hide' | 'kami' | 'parchment' | 'scroll' | 'crystal' | 'book'
+export const T = {
+  en: {
+    title: ['Where The', 'Dragons', 'Went'], here: ['HERE BE', 'DRAGONS'], were: ['HERE WERE', 'DRAGONS'],
+    start: 'A cardboard box, sprayed silver. Somebody wrote on the lid with a marker.',
+    empty: 'You lift the lid. Silver inside too, and nothing in it.', knock: 'Something rustles, very far down.', smoke: 'The lid moves. Nobody touched it.',
+    out: ['They are made of paper, and they fly.', 'They are back, a whole flock, and they want to play.', 'None of these fly. They walked.', 'Ten of them, and three balls of yellow paper that something is shaking from inside.', 'Five. They put something on the floor and go straight back.', 'One.'],
+    home: 'They go back in, one after the other.', lid: 'Something is lying on the lid.', inside: 'You lift the lid. This time there is something inside.', floor: 'They left something on the floor.', sheet: 'It unfolded. There is writing on the white side.',
+    fire: 'Two hours later the box opens, and what comes out is fire. Something roars, a long way in.', scraps: 'For six weeks it opens and shuts, and then only torn paper comes out.', months: 'Seven months go by, and the lid stays shut.', burning: 'The words on the lid burn away.', water: 'Salt water runs out of the box. Where it runs, the burns close.', written: 'The lid has words again.',
+    still: 'It has not opened since.', purple: 'Nearly eight years later there is smoke again, and it is purple.', dust: 'You touched the box, and it fell apart.', threw: 'It has thrown two things out. One of them shines.', tome: 'The other one is a book.', thin: 'The smoke is still coming, thinner and thinner.', left: 'Two things are left.',
+    hint: ['Knock on the box.', 'Keep your hand still. They land on things that keep still.', 'Pick it up and read it.', 'Touch the box.'],
+    hold: 'Rest a finger on the page and leave it there. They land on things that keep still.',
+    box: 'Knock on the box', read: 'Read what is on the lid', readF: 'Pick it up', readI: 'Take it out of the box', stone: 'Pick up the crystal', book: 'Open the book', put: 'Put it down', never: 'I will not forget', again: 'Fold another Room',
+    notes: [
+      'You found us! We had stopped counting the years. All is quiet on our side, even the giants, who have broken nothing since your last visit. How is everyone at home? Can any of them still work the Room? Come whenever you like.',
+      'We hardly know your side any more. Here we fit in a hand, and at home our shadows cover hills. Did you grow? Our Room is as wide as it always was, and yours has shrunk. You said you would look after it. Please, start believing again.',
+      'Only a few of us could come, and we are too tired to fly. The rest stayed behind to calm the others, who do not want to wait any longer. Please mend the Room soon. Nobody imagines like your family.',
+      'The giants would not listen. They tried your Room before it was ready, and you saw what came through. We are carrying them home. We would like to see you again, and there is not much time.',
+      'It is getting dark at home. The serpents stand with us. The giants and the elves want to push their way through to you. They say your family does not think of us any more. Tell us they are wrong.',
+      'The war is here. This is goodbye.',
+      'Are you there? The home you made for us is gone, and the giants and the centaurs with it. The birds got away. We are filling in the Room, so that nothing can reach you through it. If somebody in your family ever folds another one, we would like that very much.',
+      'The master says this is where we part. He is making another Fantasy for us, with no door on your side. You gave us dreams and we gave you ours, and now that stops. We are frightened. We are too fond of you to lose your names. Will you keep ours?',
+      'Just this once more.',
+      'Serpents: the last ones went to sleep, or so I like to think. Giants: none left. Centaurs: none left. Elves: none that I know of. Birds: they flew away, and nobody saw where they came down. Dragons: I have not written this page yet.',
+    ],
+    on: ['On paper', 'Scratched into bark', 'On a strip of linen', 'On slate', 'On leather', 'Inside a red dragon', 'On stained parchment', 'On a papyrus scroll', 'Carved into an amethyst', 'In a large book bound in leather'],
+  },
+  'pt-BR': {
+    title: ['Onde os', 'Dragões', 'Foram'], here: ['AQUI HÁ', 'DRAGÕES'], were: ['AQUI HAVIA', 'DRAGÕES'],
+    start: 'Uma caixa de papelão pintada de prata. Alguém escreveu na tampa com canetão.',
+    empty: 'Você levanta a tampa. Por dentro também é prata, e não tem nada.', knock: 'Alguma coisa farfalha, bem lá no fundo.', smoke: 'A tampa se mexeu. Ninguém encostou nela.',
+    out: ['São de papel, e voam.', 'Voltaram, em bando, e querem brincar.', 'Destes, nenhum voa. Vieram andando.', 'Dez, e três bolas de papel amarelo que alguma coisa sacode por dentro.', 'Cinco. Deixam uma coisa no chão e voltam na mesma hora.', 'Um.'],
+    home: 'Eles voltam para dentro, um atrás do outro.', lid: 'Tem uma coisa em cima da tampa.', inside: 'Você levanta a tampa. Desta vez tem uma coisa lá dentro.', floor: 'Eles deixaram uma coisa no chão.', sheet: 'Ele se desdobrou. Tem coisa escrita no lado branco.',
+    fire: 'Duas horas depois a caixa se abre, e o que sai é fogo. Alguma coisa ruge, muito longe lá dentro.', scraps: 'Por seis semanas ela abre e fecha, e no fim só sai papel rasgado.', months: 'Passam sete meses, e a tampa não abre.', burning: 'As palavras da tampa queimam.', water: 'Sai água salgada da caixa. Por onde ela passa, o queimado fecha.', written: 'A tampa tem palavras de novo.',
+    still: 'Não abriu mais.', purple: 'Quase oito anos depois sai fumaça outra vez, e é roxa.', dust: 'Você encostou na caixa, e ela se desfez.', threw: 'Ela jogou duas coisas para fora. Uma delas brilha.', tome: 'A outra é um livro.', thin: 'A fumaça continua saindo, cada vez mais fina.', left: 'Sobraram duas coisas.',
+    hint: ['Bata na caixa.', 'Deixe a mão parada. Eles pousam no que fica parado.', 'Pegue e leia.', 'Encoste na caixa.'],
+    hold: 'Encoste um dedo na página e deixe parado. Eles pousam no que fica parado.',
+    box: 'Bater na caixa', read: 'Ler o que está na tampa', readF: 'Pegar do chão', readI: 'Tirar de dentro da caixa', stone: 'Pegar o cristal', book: 'Abrir o livro', put: 'Pôr de volta', never: 'Eu não vou esquecer', again: 'Dobrar outra Sala',
+    notes: [
+      'Vocês nos acharam! A gente tinha parado de contar os anos. Do nosso lado está tudo calmo, até os gigantes, que não quebraram nada desde a última visita. Como vão todos em casa? Alguém ainda sabe usar a Sala? Venham quando quiserem.',
+      'Quase não reconhecemos o lado de vocês. Aqui cabemos numa mão, e em casa a nossa sombra cobre morros. Vocês cresceram? A nossa Sala tem o tamanho de sempre, e a de vocês encolheu. Vocês disseram que iam cuidar dela. Por favor, voltem a acreditar.',
+      'Só alguns de nós puderam vir, e estamos cansados demais para voar. O resto ficou para acalmar os outros, que não querem mais esperar. Consertem logo a Sala, por favor. Ninguém imagina como a família de vocês.',
+      'Os gigantes não quiseram ouvir. Tentaram a Sala de vocês antes da hora, e vocês viram o que atravessou. Vamos levá-los para casa. A gente queria ver vocês de novo, e o tempo é pouco.',
+      'Está escurecendo em casa. As serpentes estão com a gente. Os gigantes e os elfos querem abrir caminho à força até vocês. Dizem que a sua família não pensa mais em nós. Digam que é mentira.',
+      'A guerra chegou. Isto é um adeus.',
+      'Vocês estão aí? A casa que fizeram para nós acabou, e com ela os gigantes e os centauros. Os pássaros conseguiram fugir. Estamos tapando a Sala, para que nada chegue até vocês por ela. Se um dia alguém da família dobrar outra, vamos gostar muito.',
+      'O mestre diz que a gente se separa aqui. Ele está fazendo outra Fantasia para nós, sem porta para o lado de vocês. Vocês nos davam sonhos, a gente dava os nossos, e agora isso acaba. Estamos com medo. Gostamos demais de vocês para esquecer os seus nomes. Vocês guardam os nossos?',
+      'Só mais esta vez.',
+      'Serpentes: as últimas foram dormir, ou é o que eu prefiro pensar. Gigantes: nenhum. Centauros: nenhum. Elfos: nenhum, que eu saiba. Pássaros: voaram para longe, e ninguém viu onde desceram. Dragões: esta página eu ainda não escrevi.',
+    ],
+    on: ['Em papel', 'Riscado numa casca de árvore', 'Numa tira de linho', 'Numa lousa', 'Em couro', 'Dentro de um dragão vermelho', 'Num pergaminho manchado', 'Num rolo de papiro', 'Gravado numa ametista', 'Num livro grande, encadernado em couro'],
+  },
+} satisfies Record<Lang, unknown>
+export const STUFF: Stuff[] = ['paper', 'bark', 'linen', 'slate', 'hide', 'kami', 'parchment', 'scroll', 'crystal', 'book']

@@ -1,0 +1,10 @@
+name: Lore mistake · Erro de lore
+description: Something on a page does not match the article
+labels: [lore]
+body:
+  - type: input
+    attributes: { label: "Which SCP? · Qual SCP?" }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: "What does the page show, and what does the article say? · O que a página mostra e o que a ficha diz?" }
+    validations: { required: true }

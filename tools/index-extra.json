@@ -1,0 +1,85 @@
+{
+  "about": "Files that the scp-data index leaves out, read by hand on the wiki itself. tools/build-index.py puts them back every time. \"at\": numbers whose door on the official list is another page. \"pt\": Portuguese titles corrected by hand. \"out\": numbers the wiki staff took out of use, and what their page says: removed (the file was taken down by the staff), held (a staff placeholder), unlisted (hidden while the licences are checked), reserved (kept after a vote). \"sure\": files with no licence box whose author was checked by hand, on the file, on the author's own page or in the file's discussion.",
+  "read": "2026-12-24",
+  "sure": ["1156", "2815", "3087", "3570", "3934", "4150", "4321", "4348", "6448"],
+  "at": {
+    "902": "902-warning",
+    "1231": "1231-warning",
+    "2615": "scp-2615-j"
+  },
+  "pt": {
+    "119": "Micro-ondas Temporal",
+    "1057": "Ausência de Tubarão"
+  },
+  "out": {
+    "removed": [
+      "321",
+      "590",
+      "963",
+      "1004"
+    ],
+    "held": [
+      "029",
+      "050",
+      "528",
+      "573",
+      "693",
+      "894",
+      "1337",
+      "1590"
+    ],
+    "unlisted": [
+      "1264",
+      "2424",
+      "2901",
+      "3901"
+    ],
+    "reserved": [
+      "9999"
+    ]
+  },
+  "files": [
+    {"id": "161", "title": "", "class": "esoteric-class", "authors": ["calhutcherson"], "sure": false, "date": "2026-12-23", "rating": 10, "tags": ["autonomous", "mechanical", "tool"], "refs": ["160", "162"]},
+    {"id": "834", "title": "", "class": "safe", "authors": ["Cremo"], "sure": true, "date": "2026-12-24", "rating": 2, "tags": [], "refs": ["833", "834", "835"]},
+    {"id": "1231", "title": "The Theoretical Family", "class": "euclid", "authors": ["Rejekyll"], "sure": true, "date": "2012-05-06", "rating": 592, "tags": ["autonomous", "computer", "infohazard", "loop", "media", "visual"], "refs": ["1230", "1231", "1232"]},
+    {"id": "1393", "title": "Somebody Else's Mess", "class": "euclid", "authors": ["LurkD"], "sure": true, "date": "2013-03-05", "rating": 190, "tags": [], "refs": ["1392", "1393", "1394", "2493", "364"]},
+    {"id": "2615", "title": "If You Believe", "class": "keter", "authors": ["HotCocoaNerd"], "sure": true, "date": "2015-06-10", "rating": 264, "tags": ["alive", "fantasy", "historical", "humanoid", "reality-bending", "sapient", "temporal"], "refs": ["2614", "2615", "2616"]},
+    {"id": "2638", "title": "Is Coming To Town", "class": "esoteric-class", "authors": ["TopDownUnder"], "sure": true, "date": "2026-12-24", "rating": 4, "tags": ["comedy", "uncontained"], "refs": ["2637", "2638", "2639"]},
+    {"id": "6973", "title": "Perfect Therapist", "class": "euclid", "authors": ["Archangel_777", "lunardestiny", "OriTiefling"], "sure": true, "date": "2026-11-23", "rating": 43, "tags": [], "refs": ["6972", "6973", "6974"]},
+    {"id": "9304", "title": "Faceless Cat Entity wants BBQ Chips", "class": "euclid", "authors": ["AmyMarieHenderson"], "sure": true, "date": "2026-11-28", "rating": 3, "tags": [], "refs": ["9303", "9304", "9305"]},
+    {"id": "9354", "title": "Focus On The Rain", "class": "euclid", "authors": ["thatcooljassy"], "sure": true, "date": "2026-12-06", "rating": -6, "tags": [], "refs": ["9353", "9354", "9355"]},
+    {"id": "9359", "title": "Children of Zeus", "class": "keter", "authors": ["Sweet-n-Sour-Potato"], "sure": true, "date": "2026-12-04", "rating": 0, "tags": [], "refs": ["106", "9358", "9359", "9360"]},
+    {"id": "9374", "title": "Math", "class": "safe", "authors": ["Anormalaccount"], "sure": false, "date": "2026-12-21", "rating": -5, "tags": [], "refs": []},
+    {"id": "9379", "title": "The Fox Theater", "class": "euclid", "authors": ["Dr third frog"], "sure": true, "date": "2026-11-30", "rating": -6, "tags": [], "refs": ["9378", "9379", "9380"]},
+    {"id": "9435", "title": "Never Sent", "class": "safe", "authors": ["Harry F"], "sure": true, "date": "2026-12-10", "rating": 10, "tags": [], "refs": ["9434", "9435", "9436"]},
+    {"id": "9439", "title": "Bravo is ticking", "class": "safe", "authors": ["backin54"], "sure": false, "date": "2026-12-14", "rating": -9, "tags": ["aquatic", "bleak", "historical", "horror", "mystery"], "refs": ["9438", "9440"]},
+    {"id": "9462", "title": "Voices in the Corner", "class": null, "authors": ["Penton"], "sure": false, "date": "2026-12-01", "rating": 4, "tags": [], "refs": ["9461", "9463"]},
+    {"id": "9467", "title": "The Benefactor", "class": "safe", "authors": ["tgert"], "sure": true, "date": "2026-12-13", "rating": -6, "tags": ["artifact"], "refs": ["9467"]},
+    {"id": "9475", "title": "Lovely Sweet Dream", "class": "safe", "authors": ["KediMiyav"], "sure": false, "date": "2026-12-21", "rating": -9, "tags": [], "refs": []},
+    {"id": "9478", "title": "Everlasting Booze", "class": "thaumiel", "authors": ["Archangel_777"], "sure": true, "date": "2026-12-12", "rating": 1, "tags": [], "refs": ["9477", "9478", "9479"]},
+    {"id": "9479", "title": "9/11 Remembrance Day: Save Your Complex", "class": "keter", "authors": ["popsioak"], "sure": true, "date": "2026-12-11", "rating": 64, "tags": [], "refs": ["9309", "9478", "9479", "9480", "9680", "9704"]},
+    {"id": "9483", "title": "YOU'VE GO- YOU'VE GOT MAIL!", "class": null, "authors": ["OttoBrahestadt"], "sure": true, "date": "2026-12-06", "rating": 17, "tags": [], "refs": ["9482", "9483", "9484"]},
+    {"id": "9492", "title": "Probable Cause", "class": "safe", "authors": ["Unknown Author"], "sure": false, "date": "2026-12-18", "rating": 9, "tags": [], "refs": ["187", "5560", "9491", "9492", "9493"]},
+    {"id": "9493", "title": "Angels We Have Heard While High", "class": "safe", "authors": ["GuilEspelunko"], "sure": true, "date": "2026-12-23", "rating": 16, "tags": ["plant", "religious"], "refs": ["9492", "9493", "9494"]},
+    {"id": "9521", "title": "", "class": "safe", "authors": ["DrCharger"], "sure": false, "date": "2026-12-23", "rating": -8, "tags": [], "refs": []},
+    {"id": "9524", "title": "Angles Within Triangles, Thorns for the Magic Throne", "class": "euclid", "authors": ["Dr Ch_M"], "sure": true, "date": "2026-12-24", "rating": 2, "tags": [], "refs": ["5968", "6517", "7463", "7786", "9524"]},
+    {"id": "9526", "title": "How Director Dearil Lost His Balls", "class": "safe", "authors": ["Wondrous Expanse"], "sure": true, "date": "2026-12-18", "rating": 6, "tags": [], "refs": ["9525", "9526", "9527"]},
+    {"id": "9534", "title": "The Mirror Witch", "class": "euclid", "authors": ["Neo Elysion"], "sure": true, "date": "2026-12-10", "rating": 7, "tags": [], "refs": ["9533", "9534", "9535"]},
+    {"id": "9562", "title": "NateNet", "class": "safe", "authors": ["ThatNerdyGuy0908"], "sure": false, "date": "2026-12-24", "rating": -11, "tags": [], "refs": [], "note": "marked for deletion on the wiki the day it was read"},
+    {"id": "9586", "title": "Vessels of the Vagabond", "class": "keter", "authors": ["Mr-Ghid"], "sure": true, "date": "2026-12-20", "rating": 15, "tags": [], "refs": ["2334", "9585", "9586", "9587"]},
+    {"id": "9617", "title": "The Ever-Growing Burl?", "class": "pending", "authors": ["Friendly Dude Bro"], "sure": true, "date": "2026-12-18", "rating": -7, "tags": [], "refs": ["9616", "9617", "9618"]},
+    {"id": "9624", "title": "Errant Enigma", "class": "esoteric-class", "authors": ["Yamihisomi"], "sure": false, "date": "2026-12-23", "rating": -12, "tags": [], "refs": [], "note": "marked for deletion on the wiki the day it was read"},
+    {"id": "9629", "title": "Concentration Plant", "class": "esoteric-class", "authors": ["fishqueen"], "sure": true, "date": "2026-12-08", "rating": 11, "tags": [], "refs": ["9629"]},
+    {"id": "9633", "title": "The Site-43 Sweet Tea Incident", "class": "decommissioned", "authors": ["darubyprincxx"], "sure": true, "date": "2026-12-20", "rating": 20, "tags": [], "refs": ["9632", "9633", "9634"]},
+    {"id": "9634", "title": "Red Nose Bumper", "class": "keter", "authors": ["A mango tree"], "sure": false, "date": "2026-12-24", "rating": -9, "tags": [], "refs": []},
+    {"id": "9641", "title": "There is nothing outside the bathroom.", "class": "esoteric-class", "authors": ["fishqueen"], "sure": true, "date": "2026-12-24", "rating": 4, "tags": [], "refs": ["9641"]},
+    {"id": "9644", "title": "The Great Escape", "class": "safe", "authors": ["stoner99"], "sure": false, "date": "2026-12-04", "rating": 3, "tags": [], "refs": ["9643", "9645"]},
+    {"id": "9685", "title": "A Rough Draft Of You", "class": "euclid", "authors": ["ReallyClumsy"], "sure": false, "date": "2026-12-13", "rating": -6, "tags": [], "refs": []},
+    {"id": "9689", "title": "Friendship Day: The Liability", "class": "pending", "authors": ["Merehrab"], "sure": true, "date": "2026-12-21", "rating": 38, "tags": [], "refs": ["6461", "7163", "7550", "8035", "8926", "9239", "9637", "9688", "9689", "9690", "9696"]},
+    {"id": "9736", "title": "The Metal Slab of (Possible) Doom", "class": "archon", "authors": ["Gingus"], "sure": false, "date": "2026-11-26", "rating": 1, "tags": [], "refs": ["9735", "9737"]},
+    {"id": "9793", "title": "Things we agree on That Fall", "class": "keter", "authors": ["junijuniJuniper"], "sure": true, "date": "2026-12-16", "rating": 5, "tags": ["plant"], "refs": ["9792", "9793", "9794"]},
+    {"id": "9854", "title": "Arći", "class": "euclid", "authors": ["ThatGuyNamedThis"], "sure": true, "date": "2026-12-17", "rating": -6, "tags": [], "refs": ["9853", "9854", "9855"]},
+    {"id": "9859", "title": "Our Country, 'Tis for Thee", "class": "keter", "authors": ["backin54"], "sure": false, "date": "2026-12-21", "rating": -11, "tags": [], "refs": ["9858", "9860"], "note": "marked for deletion on the wiki the day it was read"},
+    {"id": "9861", "title": "One More Day", "class": "archon", "authors": ["RadiantUmbra"], "sure": true, "date": "2026-12-03", "rating": 0, "tags": [], "refs": ["9852", "9860", "9861"]}
+  ]
+}

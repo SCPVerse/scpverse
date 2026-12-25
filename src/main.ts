@@ -1,0 +1,133 @@
+import './styles/base.css'
+import './styles/monitor.css'
+import './styles/page.css'
+import './styles/menu.css'
+import { createRouter, type View } from './router'
+import { showGate } from './ui/gate'
+import { interceptLinks } from './ui/channel'
+import { bindMenu } from './ui/menu'
+import { bindGloss } from './ui/gloss'
+import { bindApp } from './ui/app'
+import { bindMicro } from './ui/micro'
+import { bindTouch } from './ui/touch'
+import { bindDrag } from './ui/drag'
+import { bindCursor } from './ui/cursor'
+import { bindTrace } from './ui/trace'
+import { bindDelivery } from './views/pages/scp1296-stray'
+import { onLang, t } from './i18n'
+import { onCalm } from './ui/calm'
+import { setFavicon } from './ui/insignia'
+
+import { getNote, setNote, tab } from './store'
+const params = new URLSearchParams(location.search)
+const outlet = document.getElementById('app')!
+
+// addresses that moved: old links still arrive
+const moved = () => location.hash === '#/games' && location.replace('#/rooms')
+moved()
+window.addEventListener('hashchange', moved)
+
+// every file src/views/pages/scpNNN.ts is the page of SCP-NNN; it loads on demand, with its own styles
+const own = Object.fromEntries(
+  Object.entries(import.meta.glob<{ view: () => View }>(['./views/pages/scp*.ts', '!./views/pages/scp*-*.ts'])).flatMap(([f, get]) => {
+    const n = /scp(\d+)\.ts$/.exec(f)?.[1]
+    return n ? [[`/scp/${n}`, () => get().then((m) => m.view())]] : []
+  }),
+)
+
+// #/prova/NNN: a page waiting for the owner's yes. Only while developing: the published site has no trials in it.
+const trial = Object.fromEntries(
+  Object.entries(import.meta.env.DEV ? import.meta.glob<{ view: () => View }>('./views/prova/pv*.ts') : {}).flatMap(([f, get]) => {
+    const n = /pv(\w+)\.ts$/.exec(f)?.[1]
+    return n ? [[`/prova/${n}`, () => get().then((m) => m.view())]] : []
+  }),
+)
+
+const router = createRouter(
+  outlet,
+  {
+    ...own,
+    ...trial,
+    // the globe and its lists are heavy: whoever arrives by a direct link does not download them
+    '/': () => import('./views/monitor').then((m) => m.monitorView({ alertNow: params.has('alert') })),
+    '/scp/173': () => import('./views/scp173').then((m) => m.scp173View()),
+    '/credits': () => import('./views/credits').then((m) => m.creditsView()),
+    '/support': () => import('./views/support').then((m) => m.supportView()),
+    '/coverage': () => import('./views/coverage').then((m) => m.coverageView()),
+    '/notice': () => import('./views/notice').then((m) => m.noticeView()),
+    '/contact': () => import('./views/contact').then((m) => m.contactView()),
+    '/archive': () => import('./views/archive').then((m) => m.archiveView()),
+    '/night': () => import('./views/prova/pvarquivo').then((m) => m.view()),
+    '/depot': () => import('./views/prova/pvachados').then((m) => m.view()),
+    '/tale/bees': () => import('./views/prova/pvbees').then((m) => m.view()),
+    // bespoke pages load on demand, each with its own styles
+    '/cameras': () => import('./views/cameras').then((m) => m.camerasView()),
+    '/file/*': (n) => import('./views/files').then((m) => m.fileView(n)),
+    '/scp/*': (n) => import('./views/files').then((m) => m.fileView(n)),
+    '/files': () => import('./views/files').then((m) => m.indexView()),
+    '/mine': () => import('./views/files').then((m) => m.mineView()),
+    '/first': () => import('./views/first').then((m) => m.firstView()),
+    '/tapes': () => import('./views/tapes').then((m) => m.shelfView()),
+    '/tape/*': (id: string) => import('./views/tapes').then((m) => m.tapeView(id)),
+    '/taste': () => import('./views/find').then((m) => m.tasteView()),
+    '/board': () => import('./views/find').then((m) => m.boardView()),
+    '/years': () => import('./views/find').then((m) => m.yearsView()),
+    '/rooms': () => import('./views/rooms').then((m) => m.roomsView()),
+    '/rooms/*': (f) => import('./views/walk').then((m) => m.walkView(f)),
+    '/bench': () => import('./views/bench').then((m) => m.benchView()),
+    '/site/43': () => import('./views/site43').then((m) => m.site43View()),
+    '/dispatch': () => import('./views/dispatch').then((m) => m.dispatchView()),
+    '/owners': () => import('./views/owners').then((m) => m.ownersView()),
+    '/seized': () => import('./views/seized').then((m) => m.seizedView()),
+    '/second': () => import('./views/second').then((m) => m.secondView()),
+    '/second/*': (n: string) => import('./views/second').then((m) => m.secondView(n)),
+    '/daily': () => import('./views/daily').then((m) => m.dailyView()),
+    '/shift': () => import('./views/shift').then((m) => m.shiftView()),
+    '/create': () => import('./views/create').then((m) => m.createView()),
+    '/trails': () => import('./views/trails').then((m) => m.trailsView()),
+    '/trails/*': (id) => import('./views/trails').then((m) => m.trailsView(id)),
+    '/timeline': () => import('./views/timeline').then((m) => m.timelineView()),
+    '/compare': () => import('./views/compare').then((m) => m.compareView()),
+    '/compare/*': (ab) => import('./views/compare').then((m) => m.compareView(ab)),
+    '/mtf': () => import('./views/mtf').then((m) => m.mtfView()),
+    '/mtf/*': (id) => import('./views/mtf').then((m) => m.mtfView(id)),
+    '/factions': () => import('./views/factions').then((m) => m.factionsView()),
+    '/factions/*': (id) => import('./views/factions').then((m) => m.factionsView(id)),
+  },
+  '/',
+  () => import('./views/lost').then((m) => m.lostView()),
+  // S35: where the visitor stopped
+  (p, y) => {
+    if (/^\/(scp|file)\//.test(p)) setNote('last', { p, y })
+    const been = getNote<Record<string, number>>('been', {})
+    setNote('been', { ...been, [p]: (been[p] ?? 0) + 1 })
+  },
+)
+
+const setMeta = () => {
+  document.querySelector('meta[name="description"]')?.setAttribute('content', t().meta.description)
+  router.refreshTitle()
+}
+onLang(setMeta)
+
+onCalm(() => router.remount())
+
+interceptLinks()
+bindMenu()
+bindDrag()
+bindGloss()
+bindApp()
+bindMicro()
+bindTouch()
+bindCursor()
+bindTrace()
+bindDelivery()
+if (getNote('871.cell', null)) void import('./views/pages/scp871-stray').then((m) => m.bindStray())
+router.start()
+setMeta()
+showGate(params.get('gate') === 'off')
+// SCP-096 keeps coming after a reload; the module only loads when it is needed
+if (tab.get('scpverse.096')) void import('./ui/chase').then((m) => m.resumeChase())
+
+// I3: the tab icon is the Foundation logo (amber; red while an alert is on).
+setFavicon(false)

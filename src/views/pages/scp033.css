@@ -1,0 +1,39 @@
+/* SCP-033: an old school room by daylight. Green plaster, walnut, handmade paper, a plum cardigan. The page round it is
+   paper too, cut by a machine, and it is the only straight thing in sight until the end. */
+.sp-033 { --pg: #f3ead4; --pi: #2a1d18; --pi2: #6a5548; --pa: #7b2f4a; --pl: rgb(42 29 24 / 0.32); --ph: 'Archivo', sans-serif; --pb: 'Sofia Sans', system-ui, sans-serif; }
+.tn-room { position: relative; height: 100dvh; min-height: 540px; overflow: hidden; overflow: clip; background: #f3ead4; color: #2a1d18; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.tn-room button { -webkit-tap-highlight-color: transparent; }
+.tn-cv { position: absolute; inset: 0; width: 100%; height: 100%; }
+.tn-pad { position: absolute; touch-action: none; cursor: grab; } .is-down .tn-pad { cursor: grabbing; } .is-still .tn-pad, .is-over .tn-pad { pointer-events: none; }
+/* the first words of the page are on the sheet itself, and the first tear takes them */
+.tn-h { position: absolute; display: grid; place-items: center; padding: 0 5%; text-wrap: balance; text-align: center; pointer-events: none; font-weight: 820; letter-spacing: -0.035em; line-height: 0.94; color: #3a2a22; rotate: -2deg; transition: opacity 260ms; } .tn-h.is-gone { opacity: 0; }
+/* she talks from the wall */
+.tn-say { position: absolute; z-index: 3; display: flex; align-items: center; margin: 0; pointer-events: none; color: #22160f; font: 640 clamp(23px, 2vw, 31px)/1.24 var(--ph); letter-spacing: -0.012em; text-wrap: balance; }
+.tn-say span { display: block; } .tn-say.is-new span { animation: tn-say 340ms cubic-bezier(0.2, 0.9, 0.3, 1) both; } @keyframes tn-say { from { opacity: 0; translate: -10px 0; } }
+.tn-note { position: absolute; z-index: 1; margin: 0; padding: 20px 22px 24px 26px; rotate: -3deg; pointer-events: none; font: 600 18px/1.28 var(--ph); color: #3a2a22; filter: drop-shadow(3px 7px 7px rgb(24 8 4 / 0.45)); }
+.tn-note::before { content: ''; position: absolute; inset: 0; z-index: -1; background: #e7e9d2; clip-path: polygon(2% 5%, 95% 0, 100% 91%, 6% 100%); }
+.tn-note b { display: block; font-weight: 800; font-size: 20px; } .tn-note ul { list-style: none; margin: 9px 0 0; padding: 0; display: grid; gap: 7px; } .tn-note li { padding-left: 20px; position: relative; transition: color 200ms; } .tn-note li::before { content: ''; position: absolute; left: 0; top: 0.42em; width: 10px; height: 10px; rotate: 8deg; background: var(--c); }
+.tn-note li.is-on { font-weight: 800; color: #7b2f4a; }
+.tn-hot { position: absolute; background: none; border: 0; padding: 0; border-radius: 0; } .tn-hot:focus-visible, .tn-side:focus-visible { outline: 4px solid #7b2f4a; outline-offset: 2px; box-shadow: 0 0 0 2px #fff8e4; }
+.tn-off { z-index: 2; touch-action: none; cursor: grab; } .tn-board { cursor: help; }
+.tn-side { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; background: none; border: 0; pointer-events: none; }
+.tn-act { pointer-events: none; }
+/* the end: a leaf of her notebook, cut as badly as everything else here */
+.tn-book { position: absolute; z-index: 4; left: 50%; translate: -50% 0; width: min(620px, calc(100% - 56px)); padding: 34px 44px 30px 48px; color: #2a1d18; filter: drop-shadow(6px 14px 16px rgb(24 8 4 / 0.55)); animation: tn-book 700ms cubic-bezier(0.2, 0.9, 0.3, 1) both; } @keyframes tn-book { from { opacity: 0; translate: -50% 60px; rotate: 4deg; } }
+.tn-book[hidden] { display: none; } .tn-book:focus { outline: none; }
+.tn-book::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(100deg, #fbf3dc, #f0e2be); clip-path: polygon(1.500% 3%, 96% 0, 100% 95%, 4% 100%); }
+.tn-book h2 { font: 820 32px/1 var(--ph); letter-spacing: -0.03em; } .tn-book p { margin: 11px 0 0; font: 500 19px/1.36 var(--pb); } .tn-book p b { font-weight: 750; color: #7b2f4a; }
+.tn-book p b { white-space: nowrap; } .tn-book svg { float: right; width: 150px; height: auto; margin: 4px 0 10px 24px; rotate: 3deg; overflow: visible; }
+.tn-again { min-height: 48px; margin-top: 20px; padding: 10px 24px 11px; background: none; border: 0; position: relative; z-index: 0; color: #fff6e0; font: 700 18px/1.2 var(--ph); cursor: pointer; } .tn-again::before { content: ''; position: absolute; inset: 0; z-index: -1; background: #7b2f4a; clip-path: polygon(0 7%, 98% 0, 100% 90%, 2.500% 100%); transition: background-color 160ms; } .tn-again:hover::before { background: #5b1f35; }
+.tn-again:focus-visible { outline: 3px solid #2a1d18; outline-offset: 3px; }
+/* the file below lies on the same table of ideas: crooked rules */
+.sp-033 .sp-file footer, .sp-033 .nf-card { border-top: 0; position: relative; } .sp-033 .sp-file footer::before, .sp-033 .nf-card::before { content: ''; position: absolute; left: 0; right: 0; top: -2px; height: 5px; background: #bfa983; clip-path: polygon(0 0, 100% 62%, 100% 92%, 0 50%); }
+.sp-033 .lang-b.is-on { background: #7b2f4a; color: #fff6e0; }
+@media (max-width: 759px), (max-aspect-ratio: 9/10) {
+  .tn-say { font-size: 19px; line-height: 1.22; font-weight: 620; } .tn-note { display: none; }
+  .tn-book { width: calc(100% - 34px); padding: 24px 24px 24px 28px; } .tn-book h2 { font-size: 27px; } .tn-book p { font-size: 17.500px; line-height: 1.32; margin-top: 9px; } .tn-book svg { width: 78px; margin: 0 2px 4px 14px; } .tn-again { margin-top: 15px; }
+}
+@media (min-width: 600px) and (max-aspect-ratio: 9/10) { .tn-say { font-size: 26px; } }
+@media (max-width: 380px) { .tn-say { font-size: 17.500px; } }
+@media (prefers-reduced-motion: reduce) { .tn-say.is-new span, .tn-book { animation: none; } }
+.calm .tn-say.is-new span, .calm .tn-book { animation: none; }

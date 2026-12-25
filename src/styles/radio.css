@@ -1,0 +1,22 @@
+/* Round 25, S36: a small receiver that hangs under the top bar on every page. */
+.rd { position: fixed; right: 14px; top: 70px; z-index: 60; width: 350px; padding: 12px 14px 12px; background: #e2542b; color: #2b0d04; border-radius: 16px; box-shadow: 0 3px 0 #9c3212, 0 18px 34px -8px rgb(0 0 0 / 0.6); font: 500 1.06rem/1.4 'Sofia Sans', system-ui, sans-serif; }
+.rd-t { display: flex; align-items: center; gap: 6px; } .rd-t b { flex: 1; font-size: 1.12rem; font-weight: 800; }
+.rd button { min-width: 44px; min-height: 44px; display: grid; place-items: center; border-radius: 50%; background: #2b0d04; color: #fff3dc; font: 700 1.2rem/1 'Sofia Sans', sans-serif; }
+.rd button:hover { background: #5a1d0a; } .rd :is(a, button):focus-visible { outline: 3px solid #fff3dc; outline-offset: 2px; }
+.rd-s { position: relative; height: 26px; margin: 10px 0 0; background: repeating-linear-gradient(90deg, #6b4a2c 0 2px, #0000 2px 13px) 6px 8px / 100% 9px no-repeat, #fff3dc; border-radius: 8px 8px 0 0; overflow: hidden; }
+.rd-n { position: absolute; top: 0; bottom: 0; left: 4%; width: 4px; background: #d3121f; }
+.rd-c { min-height: 108px; padding: 10px 14px 14px; background: #fff3dc; color: #2b1509; border-radius: 0 0 8px 8px; } .rd-c a { display: inline-block; margin-top: 6px; padding: 6px 0; color: #9c2a08; font-weight: 700; }
+.rd-d { font: 700 1.8rem/1.2 'Martian Mono', monospace; }
+.rd-f { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; } .rd .rd-f button { padding: 0 20px; border-radius: 99px; font-size: 1.05rem; }
+.rd-m { display: none; margin-top: 8px; font-weight: 650; } .rd.is-mute .rd-m { display: block; }
+.rd.is-min { width: 300px; } .rd.is-min :is(.rd-s, .rd-c, .rd-f, .rd-m) { display: none; }
+.rd-x { display: none !important; }
+@media (max-width: 720px) {
+  .rd { left: 0; right: 0; top: auto; bottom: 0; width: auto; border-radius: 16px 16px 0 0; padding: 10px 12px; }
+  .rd.is-min { width: auto; padding: 6px 10px; border-radius: 0; } .rd.is-min .rd-x { display: grid !important; }
+  .rd.is-min .rd-t b { display: none; } .rd.is-min { display: flex; align-items: center; gap: 8px; } .rd.is-min .rd-t { order: 2; }
+  .rd.is-min .rd-c { display: block; flex: 1; min-width: 0; min-height: 0; padding: 8px 12px; border-radius: 8px; } .rd.is-min .rd-c p { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; font-size: 16px; line-height: 1.25; } .rd.is-min .rd-c a { display: none; } .rd.is-min .rd-d { font-size: 16px; }
+}
+@media print { .rd { display: none; } }
+/* 360 px: the radio sits on the tabs, so the way to the other pages stays free */
+@media (max-width: 720px) { body:has(.tabs) .rd { bottom: calc(58px + env(safe-area-inset-bottom, 0px)); } }

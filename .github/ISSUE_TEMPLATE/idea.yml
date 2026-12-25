@@ -1,0 +1,7 @@
+name: Idea · Ideia
+description: An SCP, a room or a detail you would like to see
+labels: [idea]
+body:
+  - type: textarea
+    attributes: { label: "The idea, and the fact in the article behind it · A ideia, e o fato da ficha que a sustenta" }
+    validations: { required: true }

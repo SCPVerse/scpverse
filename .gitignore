@@ -1,0 +1,20 @@
+node_modules/
+.dev.vars*
+.env*
+!.dev.vars.example
+.wrangler/
+dist/
+.impeccable/review/
+.impeccable/questions/
+.playwright-cli/
+
+# review videos stay local (large); prints and PDFs are kept
+.impeccable/**/*.webm
+.impeccable/**/*.mp4
+
+# copied from node_modules by scripts/copy-mediapipe.mjs (15 MB)
+public/mediapipe/vision_wasm_internal.*
+
+# test photos
+tools/check/out/
+tools/check/jobs/

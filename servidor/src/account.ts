@@ -1,0 +1,93 @@
+// What a person can see, take away and erase.
+import { need, signOff, who, type Account } from './auth.ts'
+import { Fail, json, ownPage, readJson, text } from './http.ts'
+import { take } from './limits.ts'
+import { newCode } from './names.ts'
+import { kept } from './progress.ts'
+import { HOUR, type Ctx } from './types.ts'
+
+const iso = (ms: number) => new Date(ms).toISOString()
+interface Gift { day: string; amount: number; currency: string; medal: string; removed: number }
+const gifts = async (c: Ctx, id: string) => (await c.db.prepare('SELECT day, amount, currency, medal, removed FROM donations WHERE account = ? ORDER BY at DESC').bind(id).all<Gift>()).results
+const wallOf = (a: Account) => ({ show: a.wall, name: a.wall_name, approved: !!a.wall_ok, value: !!a.wall_value })
+
+export async function me(c: Ctx): Promise<Response> {
+  const a = await who(c)
+  if (!a) return json({ account: null })
+  return json({ account: { codename: a.codename, since: iso(a.created), code: a.code, medals: (await gifts(c, a.id)).filter((g) => !g.removed).map((g) => ({ medal: g.medal, day: g.day })), wall: wallOf(a) } })
+}
+
+/** The code to paste in the donation message. One per account, made the first time it is asked for. */
+export async function code(c: Ctx): Promise<Response> {
+  ownPage(c)
+  const a = await need(c)
+  for (let i = 0; i < 8 && !a.code; i++) {
+    const next = newCode()
+    if (await c.db.prepare('SELECT 1 AS x FROM accounts WHERE code = ?').bind(next).first()) continue
+    // OR IGNORE: somebody else may have drawn the same one in this instant
+    await c.db.prepare('UPDATE OR IGNORE accounts SET code = ? WHERE id = ? AND code IS NULL').bind(next, a.id).run()
+    a.code = (await c.db.prepare('SELECT code FROM accounts WHERE id = ?').bind(a.id).first<{ code: string | null }>())?.code ?? null
+  }
+  if (!a.code) throw new Fail(503, 'try_later')
+  return json({ code: a.code })
+}
+
+/** How the plate shows: nothing (the way it starts), the codename, or a name the owner has to approve first. */
+export async function wall(c: Ctx): Promise<Response> {
+  ownPage(c)
+  const a = await need(c)
+  const b = await readJson(c.req, 1000)
+  const show = b.show
+  if (show !== 'anon' && show !== 'codename' && show !== 'name') throw new Fail(400, 'bad_field', { field: 'show' })
+  const name = show === 'name' ? text(b.name, 28, 'name').replace(/\s+/g, ' ') : null
+  if (show === 'name' && !name) throw new Fail(400, 'bad_field', { field: 'name' })
+  await take(c, 'wall', 20, HOUR, a.id)
+  const ok = name !== null && name === a.wall_name && a.wall_ok ? 1 : 0
+  await c.db.prepare('UPDATE accounts SET wall = ?, wall_name = ?, wall_ok = ?, wall_value = ? WHERE id = ?').bind(show, name, ok, b.value === true ? 1 : 0, a.id).run()
+  c.memo.delete('board')
+  return json({ wall: { show, name, approved: !!ok, value: b.value === true } })
+}
+
+/** Everything kept about this person, in one file. */
+export async function takeAway(c: Ctx): Promise<Response> {
+  const a = await need(c)
+  await take(c, 'export', 10, HOUR, a.id)
+  const [p, v, s] = await Promise.all([
+    c.db.prepare('SELECT data, at FROM progress WHERE account = ?').bind(a.id).first<{ data: string | null; at: number }>(),
+    c.db.prepare('SELECT poll, choice, at FROM votes WHERE account = ?').bind(a.id).all<{ poll: string; choice: string; at: number }>(),
+    c.db.prepare('SELECT until FROM sessions WHERE account = ?').bind(a.id).all<{ until: number }>(),
+  ])
+  const folder = kept(p?.data, c.now())
+  const body = {
+    // the same envelope as "Save my folder to a file", so this file also opens in "Open a saved file"
+    app: 'scpverse', v: 1, at: iso(c.now()), mine: folder?.mine ?? { seen: {}, fav: [], notes: {} }, extra: folder?.extra ?? {},
+    account: { google_account_number: a.google_sub, codename: a.codename, since: iso(a.created), donation_code: a.code, wall: wallOf(a), folder_saved: p?.data ? iso(p.at) : null },
+    votes: v.results.map((x) => ({ poll: x.poll, choice: x.choice, at: iso(x.at) })),
+    donations: (await gifts(c, a.id)).map((g) => ({ day: g.day, value: g.amount / 100, currency: g.currency, medal: g.medal, ...(g.removed ? { off_the_wall: true } : {}) })),
+    sessions_until: s.results.map((x) => iso(x.until)),
+  }
+  return json(body, 200, { 'Content-Disposition': 'attachment; filename="scpverse-meus-dados.json"' })
+}
+
+export async function erase(c: Ctx): Promise<Response> {
+  ownPage(c)
+  const a = await need(c)
+  const b = await readJson(c.req, 200)
+  if (b.confirm !== true) throw new Fail(400, 'bad_field', { field: 'confirm' })
+  await eraseAll(c, a.id)
+  return json({ ok: true }, 200, { 'Set-Cookie': signOff })
+}
+/** The one way an account ends, asked by its owner here or by letter at the desk. */
+export async function eraseAll(c: Ctx, id: string): Promise<void> {
+  await c.db.batch([
+    c.db.prepare('UPDATE vote_totals SET n = n - 1 WHERE EXISTS (SELECT 1 FROM votes v WHERE v.account = ? AND v.poll = vote_totals.poll AND v.choice = vote_totals.choice)').bind(id),
+    c.db.prepare('DELETE FROM votes WHERE account = ?').bind(id),
+    c.db.prepare('DELETE FROM progress WHERE account = ?').bind(id),
+    c.db.prepare('DELETE FROM sessions WHERE account = ?').bind(id),
+    // the donation stays in the books with nobody's name on it, and a repeated notice still finds it
+    c.db.prepare('UPDATE donations SET account = NULL WHERE account = ?').bind(id),
+    c.db.prepare('DELETE FROM limits WHERE key IN (?, ?, ?, ?)').bind(`vote:${id}`, `wall:${id}`, `export:${id}`, `drop:${id}`),
+    c.db.prepare('DELETE FROM accounts WHERE id = ?').bind(id),
+  ])
+  c.memo.delete('board')
+}

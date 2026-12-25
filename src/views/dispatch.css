@@ -1,0 +1,22 @@
+/* P26: the questions you ask, the street in the report, and whoever rings again. Goes with styles/dispatch.css. */
+.dp .qs { display: flex; flex-direction: column; align-items: start; gap: 10px; margin-top: 14px; } .dp .qs:empty { display: none; }
+.dp .qs button { position: relative; min-height: 50px; padding: 9px 22px 10px 18px; background: #fff3a8; color: var(--in); font: 600 1.14rem/1.25 var(--hand); text-align: left; box-shadow: 0 5px 0 rgb(20 24 9 / 0.45); clip-path: polygon(0 0, calc(100% - 13px) 0, 100% 50%, calc(100% - 13px) 100%, 0 100%); } .dp .qs button:nth-child(odd) { rotate: -0.8deg; } .dp .qs button:nth-child(even) { rotate: 0.6deg; margin-left: 18px; } .dp .qs button:hover { background: #fff; translate: 5px 0; } .dp .qs button:focus-visible { outline: 0; background: #fff; box-shadow: inset 0 0 0 4px var(--rd); }
+.dp .said:focus { outline: none; } .dp .said .yo { opacity: 1; color: #fff3a8; font: 600 1.12rem/1.35 var(--hand); } .dp .said .yo::before { content: '“'; } .dp .said .yo::after { content: '”'; }
+.dp .who.is-back { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 20px; } .dp .who.is-back span { font-weight: 700; } .dp .who.is-back ~ .go { align-self: start; margin-top: 26px; }
+.dp .rb { margin: auto 0 20px; } .dp .rb svg { width: 230px; height: auto; } .dp .rb .hs { animation: none !important; transform: translate(-64px, 30px) rotate(-24deg); }
+.sc { display: block; width: calc(100% + 0px); height: 150px; background: #1c2c48; }
+.sc-w { fill: #ffd34d; } .sc-e { fill: #fffbe8; opacity: 0; } .sc-s { opacity: 0; } .sc-x { opacity: 0; } .sc-v { transform: translate(150px); }
+.sc.is-ok .sc-w { fill: #2b3a5a; } .sc.is-ok .sc-x { opacity: 1; } .sc.is-ok .sc-l { opacity: 0.25; } .sc.is-no .sc-e, .sc.is-no .sc-s { opacity: 1; } .sc.is-no .sc-l { opacity: 0; }
+:root:not(.calm) .dp .sc-v { animation: sc-v 1.5s cubic-bezier(0.2, 0.7, 0.3, 1) both; } @keyframes sc-v { from { transform: translate(-130px); } }
+:root:not(.calm) .dp .is-ok .sc-w { animation: sc-w 2.6s both; } @keyframes sc-w { 0%, 70% { fill: #ffd34d; } }
+:root:not(.calm) .dp .is-ok .sc-x { animation: sc-x 0.6s 2.2s ease-out both; } @keyframes sc-x { from { opacity: 0; transform: translate(130px, 20px); } }
+:root:not(.calm) .dp .is-no .sc-e { animation: sc-e 3.4s 1.8s infinite both; } @keyframes sc-e { 0% { opacity: 0; } 14%, 100% { opacity: 1; } 60%, 66% { transform: none; } }
+:root:not(.calm) .dp .is-no .sc-s circle { animation: sc-s 2.4s 1.6s infinite both; } .dp .is-no .sc-s circle:nth-child(2) { animation-delay: 2.1s !important; } .dp .is-no .sc-s circle:nth-child(3) { animation-delay: 2.6s !important; } @keyframes sc-s { from { opacity: 0; transform: translateY(16px); } 40% { opacity: 1; } to { opacity: 0; transform: translateY(-14px); } }
+.dp .has-slip > :is(.who, .said, .ask, .qs) { display: none; }
+@media (min-width: 901px) { .dp .line { margin-top: 22px; } .dp .said { gap: 9px; margin-top: 12px; } .dp .said p:not(:last-child):not(.yo) { font-size: 1.14rem; } }
+@media (prefers-reduced-motion: reduce) { .dp .sc * { animation: none !important; } }
+@media (max-width: 900px) {
+  .dp .qs { gap: 6px; margin-top: 8px; } .dp .qs button { min-height: 46px; padding-block: 6px; font-size: 1.02rem; } .dp .qs button:nth-child(even) { margin-left: 8px; }
+  .dp .rb { margin: 14px auto 8px; } .dp .rb svg { width: 150px; }
+  .dp .said .yo { font-size: 0.98rem; } .dp .said p:nth-last-child(n + 4) { display: none; } .sc { height: 120px; }
+}

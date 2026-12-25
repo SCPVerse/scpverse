@@ -1,0 +1,8 @@
+.brk { min-height: 100svh; display: grid; place-items: center; padding: 32px 20px; background: #173a35; color: #f3ead6; font-family: 'Archivo', sans-serif; }
+.brk > div { max-width: 480px; }
+.brk h1 { margin: 0 0 16px; font-size: clamp(32px, 7vw, 52px); line-height: 1.05; font-weight: 800; }
+.brk p { margin: 0 0 28px; font-size: 18px; line-height: 1.5; }
+.brk-b { min-height: 48px; padding: 0 22px; margin: 0 20px 12px 0; border: 0; background: #ffb938; color: #1b1408; font: 700 17px 'Archivo', sans-serif; cursor: pointer; }
+.brk-b:hover { background: #ffcb66; }
+.brk a { color: #f3ead6; font-size: 17px; text-underline-offset: 4px; display: inline-block; padding: 12px 0; }
+.brk :focus-visible { outline: 3px solid #f3ead6; outline-offset: 3px; }

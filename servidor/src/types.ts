@@ -1,0 +1,47 @@
+// The little of Cloudflare's types that this server uses, written by hand so nothing has to be installed.
+export type Value = string | number | null
+export interface Result<T> { success: boolean; results: T[]; meta: { changes: number } }
+export interface Statement {
+  bind(...values: Value[]): Statement
+  first<T>(): Promise<T | null>
+  run(): Promise<Result<unknown>>
+  all<T>(): Promise<Result<T>>
+}
+export interface Database {
+  prepare(sql: string): Statement
+  /** One transaction: everything happens or nothing does. */
+  batch(list: Statement[]): Promise<Result<unknown>[]>
+}
+
+/** Everything the owner sets in the Cloudflare panel. A part whose keys are missing stays closed. */
+export interface Env {
+  DB: Database
+  /** Mixes the visitor's address before anything is counted, and makes the address LivePix calls. */
+  SITE_SECRET?: string
+  ADMIN_KEY?: string
+  GOOGLE_CLIENT_ID?: string
+  GOOGLE_CLIENT_SECRET?: string
+  GOOGLE_SCOPE?: string
+  TURNSTILE_SITE_KEY?: string
+  TURNSTILE_SECRET_KEY?: string
+  LIVEPIX_CLIENT_ID?: string
+  LIVEPIX_CLIENT_SECRET?: string
+  /** 'AAAA-MM-DD', the day donations opened: the first month earns the First Door. */
+  SUPPORT_OPENED?: string
+}
+
+/** What the outside world is, so the tests can bring their own. */
+export interface Deps { fetch: typeof fetch; now: () => number }
+export interface Ctx extends Deps {
+  req: Request
+  url: URL
+  env: Env
+  db: Database
+  /** Lives as long as this copy of the Worker: short-lived answers and the LivePix token. */
+  memo: Map<string, { v: unknown; until: number }>
+}
+export type Handler = (c: Ctx, id: string) => Promise<Response>
+
+export const MIN = 60_000
+export const HOUR = 60 * MIN
+export const DAY = 24 * HOUR

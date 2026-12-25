@@ -1,0 +1,41 @@
+CREATE TABLE IF NOT EXISTS accounts (
+  id TEXT PRIMARY KEY,
+  google_sub TEXT NOT NULL UNIQUE,
+  codename TEXT NOT NULL UNIQUE,
+  created INTEGER NOT NULL,
+  code TEXT UNIQUE,
+  wall TEXT NOT NULL DEFAULT 'anon',
+  wall_name TEXT,
+  wall_ok INTEGER NOT NULL DEFAULT 0,
+  wall_value INTEGER NOT NULL DEFAULT 0
+);
+
+CREATE TABLE IF NOT EXISTS sessions (
+  hash TEXT PRIMARY KEY,
+  account TEXT NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+  until INTEGER NOT NULL
+) WITHOUT ROWID;
+
+CREATE INDEX IF NOT EXISTS sessions_account ON sessions(account);
+
+CREATE TABLE IF NOT EXISTS progress (
+  account TEXT PRIMARY KEY REFERENCES accounts(id) ON DELETE CASCADE,
+  data TEXT,
+  rev TEXT NOT NULL,
+  at INTEGER NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS votes (
+  account TEXT NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+  poll TEXT NOT NULL,
+  choice TEXT NOT NULL,
+  at INTEGER NOT NULL,
+  PRIMARY KEY (account, poll)
+) WITHOUT ROWID;
+
+CREATE TABLE IF NOT EXISTS vote_totals (
+  poll TEXT NOT NULL,
+  choice TEXT NOT NULL,
+  n INTEGER NOT NULL,
+  PRIMARY KEY (poll, choice)
+) WITHOUT ROWID;
