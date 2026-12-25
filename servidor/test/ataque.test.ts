@@ -30,6 +30,8 @@ test('every door that changes something refuses another site, and every personal
   const before = all()
   // a door made tomorrow enters this test by itself
   for (const [path, ways] of Object.entries(ROUTES)) for (const m of Object.keys(ways)) {
+    // Stripe's own door: it is always "another site", and its lock is the signature (apoio.test.ts)
+    if (path === '/api/stripe') { assert.equal((await v.ask(m, path, { type: 'invoice.paid' })).status, 400); continue }
     if (m !== 'GET') for (const h of [{ Origin: 'https://evil.test' }, { Origin: null, 'Sec-Fetch-Site': 'cross-site' }] as Record<string, string | null>[]) {
       const r = await v.ask(m, path, { confirm: true, poll: 'prefer.dinner', choice: 'a', show: 'codename', v: 1, kind: 'bug', what: 'x' }, { ...admin, ...h })
       assert.deepEqual([r.status, r.body.error], [403, 'other_site'], `${m} ${path}`)
@@ -63,10 +65,10 @@ test('the wall never tells what is behind a plate', async () => {
   const v = w.visitor()
   await v.signIn('sub-secreto')
   const { codename } = (await v.ask('GET', '/api/me')).body.account
-  await v.ask('POST', '/api/me/wall', { show: 'name', name: 'Nome Escolhido', value: false })
+  await v.ask('POST', '/api/me/wall', { show: 'anon', value: false })
   w.db.db.exec("INSERT INTO donations SELECT 'm:numero-da-doacao', 'message', 1, '2027-01-19', 1234, 'BRL', 'lamp', id, 0 FROM accounts")
   const wall = await (await w.visitor().raw('GET', '/api/support')).text()
-  for (const x of ['sub-secreto', codename, 'Nome Escolhido', 'numero-da-doacao', '12.34', '1234']) assert.ok(!wall.includes(x), x)
+  for (const x of ['sub-secreto', codename, 'numero-da-doacao', '12.34', '1234']) assert.ok(!wall.includes(x), x)
 })
 
 test('the day the free quota is over, who comes back from Google sees the site and not a line of code', async () => {
@@ -128,21 +130,6 @@ test('one account cannot fill the table of votes', async () => {
   for (const k of keys) assert.match(k, /^[a-z0-9-]{1,40}$/)
 })
 
-test('a hundred lost donations come back in a handful of trips to the database', async () => {
-  const w = world()
-  const v = w.visitor()
-  await v.signIn('1')
-  const code = (await v.ask('POST', '/api/me/code')).body.code
-  const list = Array.from({ length: 100 }, (_, i) => ({ id: `61021c7bdabe5e00122${String(i).padStart(5, '0')}`, message: i === 7 ? `${newCode()} ${code}` : `${newCode()} ${newCode()} ${newCode()}`, amount: 500, currency: 'BRL', createdAt: '2027-01-19T10:00:00Z' }))
-  w.answers['POST https://oauth.livepix.gg/oauth2/token'] = () => Response.json({ access_token: 'tok', expires_in: 3600 })
-  w.answers['GET https://api.livepix.gg/v2/messages?'] = () => Response.json({ data: list })
-  w.db.trips = 0
-  assert.deepEqual((await v.ask('POST', '/api/admin/livepix', { action: 'fetch' }, admin)).body, { ok: true, added: 100, odd: 0 })
-  assert.ok(w.db.trips < 15, `${w.db.trips}`)
-  assert.deepEqual((await v.ask('GET', '/api/me')).body.account.medals.length, 1)
-  assert.deepEqual((await v.ask('POST', '/api/admin/livepix', { action: 'fetch' }, admin)).body, { ok: true, added: 0, odd: 0 })
-})
-
 test('no ordinary request talks to the database more than a few times', async () => {
   const w = world()
   const v = w.visitor()
@@ -191,9 +178,9 @@ test('erasing takes away every row that has the number of the account, in whatev
   await v.ask('POST', '/api/me/wall', { show: 'codename' })
   await v.ask('GET', '/api/me/data')
   const id = w.db.all('SELECT id FROM accounts')[0].id as string
-  w.db.db.exec(`INSERT INTO donations VALUES ('m:aaaaaaaa', 'message', 1, '2027-01-19', 500, 'BRL', 'lamp', '${id}', 0)`)
+  w.db.db.exec(`INSERT INTO donations VALUES ('p:pi_1', 'once', 1, '2027-01-19', 500, 'BRL', 'lamp', '${id}', 0); INSERT INTO monthly VALUES ('sub_1', '${id}')`)
   const where = () => w.db.all("SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%'").map((t) => t.name as string).filter((t) => JSON.stringify(w.db.all(`SELECT * FROM ${t}`)).includes(id))
-  assert.deepEqual(where().sort(), ['accounts', 'donations', 'limits', 'progress', 'sessions', 'votes'])
+  assert.deepEqual(where().sort(), ['accounts', 'donations', 'last_use', 'limits', 'monthly', 'progress', 'sessions', 'votes'])
   await v.ask('DELETE', '/api/me', { confirm: true })
   assert.deepEqual(where(), [])
 })

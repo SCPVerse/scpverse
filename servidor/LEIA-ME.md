@@ -1,9 +1,9 @@
 # Servidor do SCPVerse
 
-Um Worker da Cloudflare com um banco D1: relatos da portaria, login do Google, progresso em dois aparelhos, votos, pessoas de plantão e doações. Nada está no ar ainda, e o site não o chama.
+Um Worker da Cloudflare com um banco D1: relatos da portaria, login do Google, progresso em dois aparelhos, votos, pessoas de plantão e apoio pela Stripe. O site pergunta em `/api/status` o que está aberto e só mostra essas partes.
 
 - **Para o dono, no dia de ligar:** `PASSO-A-PASSO.md`.
-- **Política de privacidade, em rascunho:** `privacidade.md`.
+- **Privacidade e termos:** `src/data/legal.ts`, no site. Mudou o que o servidor guarda? O texto muda no mesmo dia, com a data.
 
 ## Para quem mexe no código
 
@@ -22,17 +22,6 @@ Um Worker da Cloudflare com um banco D1: relatos da portaria, login do Google, p
 - **diferente:** as duas são juntadas. No que o aparelho não mexeu (`same`), vale a daqui.
 - **de antes de esvaziar:** 409 `emptied`, e nada é gravado até a pessoa escolher.
 
-## No dia de ligar no site
-O servidor pode subir sem nada disto. Cada bloco é um envio.
+## Site e servidor juntos, neste computador
+`node servidor/test/local.ts 5390` (a partir do projeto, com o site construído) abre o site com o servidor de verdade, um banco na memória e um Google de mentira. `OFF=GOOGLE_CLIENT_ID,STRIPE_WEBHOOK_SECRET` antes do comando mostra como fica sem essas chaves.
 
-**Portaria (etapa 5 do passo a passo):** em `src/data/support.ts`, `links.reportUrl: '/api/contact'`.
-
-**Contas (etapa 6):**
-1. `src/online.ts`: `const API = '/api' as string | null`.
-2. `src/views/files.ts`, frase `mineL`, só para quem entrou. Sem conta, a frase de hoje continua certa.
-   - en: `Kept in this browser and in your account. What a page says stays in this browser stays here.`
-   - pt-BR: `Guardado neste navegador e na sua conta. O que uma página diz que fica neste navegador fica só aqui.`
-3. `src/views/files.ts`, botão de esvaziar: para quem entrou, `emptyFolder()` no lugar de `clearMine()`.
-4. Ao abrir o site com conta: `keepInStep(conta.codename, (motivo) => …)`. A página trata os quatro motivos descritos em `Stop`. O `other` pergunta "Esta pasta é sua?" antes de juntar.
-5. Ao sair: "Quer esvaziar a pasta deste aparelho?" (`emptyHere()`), e a opção "Sair de todos os aparelhos" (`signOut(true)`).
-6. Antes do botão do Google: a pergunta da idade e o endereço da política.

@@ -4,7 +4,7 @@ import { readdirSync, readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { FAV, joinFolders, joinNotes, STAYS, yieldTo, type Folder } from '../src/join.ts'
 import { clean, MAX } from '../src/progress.ts'
-import { SITE, world } from './help.ts'
+import { KEYS, SITE, world } from './help.ts'
 import { browse, SRC, type Browser } from './site.ts'
 
 const FIVE = 5 * 60_000
@@ -318,7 +318,7 @@ test('every road of online.ts exists on the server', async () => {
   const b = await browse(v)
   const o = b.online
   const go = <T>(run: () => T) => b.use(run)
-  assert.deepEqual(await go(() => o.status()), { contact: true, turnstile: null, login: true, support: true })
+  assert.deepEqual(await go(() => o.status()), { contact: true, turnstile: null, login: true, support: { once: KEYS.SUPPORT_LINK, monthly: KEYS.SUPPORT_LINK_MONTHLY } })
   assert.match((await go(() => o.me()))!.codename, /^[A-Z]/)
   assert.match((await go(() => o.donationCode()))!, /^[A-Z]+-\d\d-/)
   assert.equal((await go(() => o.setWall('codename', false))).ok, true)

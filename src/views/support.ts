@@ -10,6 +10,7 @@ import { reducedMotion } from '../ui/calm'
 import { setHere } from '../ui/here'
 import { icons } from '../ui/icons'
 import { getNote, setNote } from '../store'
+import { session } from '../session'
 import { loop, sfx } from '../audio/samples'
 import { hush, note } from '../audio/sound'
 import { books, dayText, MEDALS, medalSvg, reais, type Custo, type Doador, type MedalId } from '../data/support'
@@ -20,15 +21,15 @@ const T = {
     out: 'What goes out', what: 'Expense', val: 'Amount', since: 'Since {d}', later: 'No contract yet', todo: 'not entered yet', per: { mes: 'a month', ano: 'a year', 'uma vez': 'once' },
     todoP: 'A line in pencil is an expense we know about, with no amount in the book yet.', sum: 'Total a month', once: 'Paid once', part: 'Only the lines that have an amount and a period are added up.', nosum: 'No sum yet: the amounts are missing.',
     seen: 'Checked against the receipts on {d}', unseen: 'Nobody has signed the check yet.',
-    inn: 'What comes in', n0: 'No donation written down so far.', n1: 'One donation written down so far.', nn: '{n} donations written down so far.', pays: 'All of it pays for what is written under “What goes out”.',
-    rule: 'A donation opens nothing. Files, games and rooms are the same for those who give and those who do not.', thanks: 'What you get is a medal and a plate on the wall, with your name or without it.',
-    give: 'Leave a donation', soon: 'Donations are not open yet.', soonP: 'The way to receive them is still being chosen. When it is ready, the button appears right here.',
-    open: 'Open the safe', shut: 'Close the safe', in0: 'Empty, except for a moth. It is not on the payroll.', in1: 'One envelope. One donation.', inn2: '{n} envelopes, one for each donation.',
-    wall: 'The wall of those who helped', wall0: 'The wall is empty. The first plate is yours.', wall1: 'One plate for each donation. The amount only appears when the person wanted it to.',
-    case: 'Four medals', caseP: 'Touch one to pin it to the plate below.', try: 'See how yours would look', name: 'Name on the plate', ph: 'Your name or nickname', anon: 'Leave it without a name', only: 'This is only a trial. Nothing is sent or saved.', none: 'YOUR NAME HERE',
-    gone: '[DATA EXPUNGED]', anonSay: 'Donation without a name', order: 'Hang by', new: 'Most recent', big: 'Largest amount', free: 'Free place',
+    inn: 'What comes in', n0: 'Nothing written down so far.', n1: 'One contribution written down so far.', nn: '{n} contributions written down so far.', pays: 'All of it pays for what is written under “What goes out”.',
+    rule: 'Supporting opens nothing. Files, games and rooms are the same for those who give and those who do not.', thanks: 'What you get is a medal and a plate on the wall, with your codename or with no name.',
+    give: 'Support once, any amount', month: 'Support every month', how: 'Payment is made at Stripe, with a card or another way it offers in your country, in your own currency.', badge: 'Your badge is open: the medal goes to it.', noBadge: 'To receive the medal, open your badge in <a href="#/mine">My folder</a> first.', soon: 'Support is not open yet.', soonP: 'It will take cards and several currencies. When it is ready, the button appears right here.',
+    open: 'Open the safe', shut: 'Close the safe', in0: 'Empty, except for a moth. It is not on the payroll.', in1: 'One envelope. Somebody helped.', inn2: '{n} envelopes, one for each time somebody helped.',
+    wall: 'The wall of those who helped', wall0: 'The wall is empty. The first plate is yours.', wall1: 'One plate for each time somebody helped. The amount only appears when the person wanted it to.',
+    case: 'Four medals', caseP: 'Touch one to pin it to the plate below.', try: 'See how yours would look', name: 'Codename on the plate', ph: 'Vega-4172', anon: 'Leave it without a name', only: 'This is only a trial. Nothing is sent or saved.', none: 'YOUR CODENAME',
+    gone: '[DATA EXPUNGED]', anonSay: 'Somebody with no name', order: 'Hang by', new: 'Most recent', big: 'Largest amount', free: 'Free place',
     fan: 'A fan project', fanP: 'SCPVerse has no connection with the SCP Wiki or with its authors. The SCP universe is published under', fanL: 'CC BY-SA 3.0', fanC: 'Who made what is in the', credits: 'credits',
-    wiki: 'Whoever writes the files', wikiP: 'Donations here pay for this site. Nothing goes to the wiki. To support the people who write, read them and leave a comment at home:', wikiL: 'SCP Wiki',
+    wiki: 'Whoever writes the files', wikiP: 'What comes in here pays for this site. Nothing goes to the wiki. To support the people who write, read them and leave a comment at home:', wikiL: 'SCP Wiki',
     hands: 'Helping without money', handsP: 'Tell us what is broken or what is missing.', tell: 'Talk to the gatehouse', gh: 'GitHub', ghP: 'Code and open tasks', dc: 'Discord', dcP: 'To talk to people', way: 'on its way',
   },
   'pt-BR': {
@@ -36,15 +37,15 @@ const T = {
     out: 'O que sai', what: 'Gasto', val: 'Valor', since: 'Desde {d}', later: 'Ainda sem contrato', todo: 'a lançar', per: { mes: 'por mês', ano: 'por ano', 'uma vez': 'uma vez' },
     todoP: 'Linha a lápis é gasto que já se conhece, mas ainda sem valor anotado no livro.', sum: 'Total por mês', once: 'Pago uma vez', part: 'Só entram na soma as linhas que já têm valor e período.', nosum: 'Ainda sem soma: faltam os valores.',
     seen: 'Conferido com os recibos em {d}', unseen: 'Ninguém assinou a conferência ainda.',
-    inn: 'O que entra', n0: 'Nenhuma doação anotada até agora.', n1: 'Uma doação anotada até agora.', nn: '{n} doações anotadas até agora.', pays: 'Tudo paga o que está anotado em “O que sai”.',
-    rule: 'Doar não libera nada. As fichas, os jogos e as salas são iguais para quem doa e para quem não doa.', thanks: 'Você ganha uma medalha e uma placa na parede, com o seu nome ou sem ele.',
-    give: 'Deixar uma doação', soon: 'As doações ainda não abriram.', soonP: 'Falta escolher por onde receber. Quando estiver pronto, o botão aparece bem aqui.',
-    open: 'Abrir o cofre', shut: 'Fechar o cofre', in0: 'Vazio, fora uma traça. Ela não está na folha de pagamento.', in1: 'Um envelope. Uma doação.', inn2: '{n} envelopes, um para cada doação.',
-    wall: 'A parede de quem ajudou', wall0: 'A parede está vazia. A primeira placa é sua.', wall1: 'Uma placa para cada doação. O valor só aparece quando a pessoa quis.',
-    case: 'Quatro medalhas', caseP: 'Toque numa delas para prender na placa aqui embaixo.', try: 'Veja como a sua ficaria', name: 'Nome na placa', ph: 'Seu nome ou apelido', anon: 'Deixar sem nome', only: 'É só uma prova. Nada é enviado nem guardado.', none: 'SEU NOME AQUI',
-    gone: '[DADOS EXPURGADOS]', anonSay: 'Doação sem nome', order: 'Pendurar por', new: 'Mais recentes', big: 'Maior valor', free: 'Lugar vago',
+    inn: 'O que entra', n0: 'Nada anotado até agora.', n1: 'Um apoio anotado até agora.', nn: '{n} apoios anotados até agora.', pays: 'Tudo paga o que está anotado em “O que sai”.',
+    rule: 'Apoiar não libera nada. As fichas, os jogos e as salas são iguais para todo mundo.', thanks: 'Você ganha uma medalha e uma placa na parede, com o seu codinome ou sem nome.',
+    give: 'Apoiar uma vez, com qualquer valor', month: 'Apoiar todo mês', how: 'O pagamento é feito na Stripe, com cartão ou outro meio que ela ofereça no seu país, na sua moeda.', badge: 'Seu crachá está aberto: a medalha vai para ele.', noBadge: 'Para receber a medalha, abra antes o seu crachá em <a href="#/mine">Minha pasta</a>.', soon: 'O apoio ainda não abriu.', soonP: 'Vai aceitar cartão e várias moedas. Quando estiver pronto, o botão aparece bem aqui.',
+    open: 'Abrir o cofre', shut: 'Fechar o cofre', in0: 'Vazio, fora uma traça. Ela não está na folha de pagamento.', in1: 'Um envelope. Alguém ajudou.', inn2: '{n} envelopes, um para cada vez que alguém ajudou.',
+    wall: 'A parede de quem ajudou', wall0: 'A parede está vazia. A primeira placa é sua.', wall1: 'Uma placa para cada vez que alguém ajudou. O valor só aparece quando a pessoa quis.',
+    case: 'Quatro medalhas', caseP: 'Toque numa delas para prender na placa aqui embaixo.', try: 'Veja como a sua ficaria', name: 'Codinome na placa', ph: 'Vega-4172', anon: 'Deixar sem nome', only: 'É só uma prova. Nada é enviado nem guardado.', none: 'SEU CODINOME',
+    gone: '[DADOS EXPURGADOS]', anonSay: 'Alguém sem nome', order: 'Pendurar por', new: 'Mais recentes', big: 'Maior valor', free: 'Lugar vago',
     fan: 'Um projeto de fã', fanP: 'O SCPVerse não tem ligação com a SCP Wiki nem com os autores dela. O universo SCP é publicado sob a licença', fanL: 'CC BY-SA 3.0', fanC: 'Quem fez o quê está nos', credits: 'créditos',
-    wiki: 'Quem escreve as fichas', wikiP: 'A doação feita aqui paga este site. Nada vai para a wiki. Para apoiar quem escreve, leia e comente na casa deles:', wikiL: 'SCP Wiki',
+    wiki: 'Quem escreve as fichas', wikiP: 'O que entra aqui paga este site. Nada vai para a wiki. Para apoiar quem escreve, leia e comente na casa deles:', wikiL: 'SCP Wiki',
     hands: 'Ajudar sem dinheiro', handsP: 'Conte o que está quebrado ou o que está faltando.', tell: 'Falar com a portaria', gh: 'GitHub', ghP: 'O código e as tarefas abertas', dc: 'Discord', dcP: 'Para conversar', way: 'a caminho',
   },
 }
@@ -88,8 +89,8 @@ const sums = (list: Custo[], t: Words, L: Lang) => {
 
 export function supportView(): View {
   setHere(
-    tr('See what the site costs, open the safe and, if you like, help pay for it. Below, try your name on a plate.', 'Veja o que o site custa, abra o cofre e, se quiser, ajude a pagar. Mais embaixo, experimente o seu nome numa placa.'),
-    tr('A donation unlocks nothing: everything here is the same for everybody.', 'Doar não libera nada: tudo aqui é igual para todo mundo.'),
+    tr('See what the site costs, open the safe and, if you like, help pay for it. Below, try a codename on a plate.', 'Veja o que o site custa, abra o cofre e, se quiser, ajude a pagar. Mais embaixo, experimente um codinome numa placa.'),
+    tr('Supporting unlocks nothing: everything here is the same for everybody.', 'Apoiar não libera nada: tudo aqui é igual para todo mundo.'),
   )
   // the trial plate survives a change of language, and nothing else
   let name = ''
@@ -100,7 +101,7 @@ export function supportView(): View {
     const t: Words = T[L]
     const b = books()
     const n = b.doadores.length
-    const { donate, github, discord } = b.links
+    const { donate, monthly, github, discord } = b.links
     let by = getNote<'new' | 'big'>('support.order', 'new')
     const out = (href: string, label: string, cls = '') => `<a class="${cls}" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${label}${icons.external}${newTab()}</a>`
     const place = (href: string | null, label: string, line: string) => `<li>${href ? out(href, label) : `<b>${label}</b>`}<span>${href ? line : t.way}</span></li>`
@@ -121,7 +122,7 @@ export function supportView(): View {
           <div class="sup-pg"><h2>${t.inn}</h2>
             <p class="sup-n">${n ? put(n === 1 ? t.n1 : t.nn, { n }) : t.n0}</p><p>${t.pays}</p>
             <p class="sup-rule">${t.rule}</p><p>${t.thanks}</p>
-            ${donate ? out(donate, t.give, 'sup-give') : `<div class="sup-soon"><b>${t.soon}</b><p>${t.soonP}</p></div>`}</div>
+            ${donate ? `${out(donate, t.give, 'sup-give')}${monthly ? out(monthly, t.month, 'sup-give is-2') : ''}<p class="sup-sm">${t.how}</p>${session().open?.login ? `<p class="sup-sm">${session().account ? t.badge : t.noBadge}</p>` : ''}` : `<div class="sup-soon"><b>${t.soon}</b><p>${t.soonP}</p></div>`}</div>
         </div>
       </section>
       <section class="sup-wall">

@@ -17,7 +17,7 @@
 .ntc-a ul { font-size: 20px; }
 .ntc-b, .ntc-o { background: #fff6e2; }
 .ntc section a { color: #1c4f8a; font-weight: 700; text-underline-offset: 3px; overflow-wrap: anywhere; }
-.ntc-c { margin-top: 22px; }
+.ntc-r { margin-top: 24px; } .ntc-r .rt { font-weight: 700; } .ntc-c { margin-top: 22px; }
 .ntc-c .sound-b { min-height: 48px; padding: 0 18px; background: #fff6e2; color: #2a1710; border: 0; font: 700 17px/1 'Sofia Sans', system-ui, sans-serif; }
 /* everywhere else a small screen hides the name of this button; here the text above talks about it */
 .ntc-c .sound-b .sound-l { display: inline; position: static; width: auto; height: auto; overflow: visible; clip-path: none; }

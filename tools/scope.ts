@@ -7,8 +7,8 @@ import type { AcceptedPlugin, Rule } from 'postcss'
 /** Root class of each page's sheet. src/views/pages/scpNNN.css is .sp-NNN without a line here. */
 const ROOTS: Record<string, string[]> = {
   archive: ['arq-page'], bench: ['bn'], cameras: ['cams-page'], compare: ['cmp'], create: ['mk'], credits: ['cred-page'], daily: ['day'], dispatch: ['dp'],
-  factions: ['fx'], 'factions-a': ['fx'], 'factions-b': ['fx'], files: ['fl'], find: ['bo', 'ts', 'yr', 'mon'], 'find-board': ['fio'], first: ['fs'], mtf: ['mt'], owners: ['ow'], rooms: ['st'], walk: ['wlk'],
-  scp173: ['p173'], second: ['se'], seized: ['sz'], shift: ['sh'], site43: ['s43'], support: ['sup'], contact: ['ctt'], coverage: ['cov'], tapes: ['tp'], timeline: ['tl'], trails: ['trl'],
+  factions: ['fx'], 'factions-a': ['fx'], 'factions-b': ['fx'], files: ['fl'], account: ['fl'], find: ['bo', 'ts', 'yr', 'mon'], 'find-board': ['fio'], first: ['fs'], mtf: ['mt'], owners: ['ow'], rooms: ['st'], walk: ['wlk'],
+  scp173: ['p173'], second: ['se'], seized: ['sz'], shift: ['sh'], site43: ['s43'], support: ['sup'], contact: ['ctt'], coverage: ['cov'], privacy: ['prv'], tapes: ['tp'], timeline: ['tl'], trails: ['trl'],
 }
 /** A state may sit on the page's root itself (.is-dark .lamp), so these rules get both readings. */
 const STATE = /^\.(?:is|has|no)-[\w-]+/

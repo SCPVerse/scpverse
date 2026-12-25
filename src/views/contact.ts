@@ -14,6 +14,7 @@ import { getNote, setNote } from '../store'
 import { hush as quiet, loop, sfx, voice } from '../audio/samples'
 import { denySound, stampSound } from '../audio/sound'
 import { books } from '../data/support'
+import { load, session } from '../session'
 
 const KINDS = ['bug', 'idea', 'lore', 'rights'] as const
 type Kind = (typeof KINDS)[number]
@@ -32,8 +33,8 @@ const T = {
     want: { bug: 'What did you expect to happen?', idea: 'What would it make better?', lore: 'What does the file say? A link helps.', rights: 'What needs to change?' } as Record<Kind, string>,
     opt: '(if you like)', left: '{n} characters left', left1: '1 character left', along: 'Goes along with it', alongP: 'Untick whatever you would rather not send.', device: 'Device', lang: 'Site language', langName: 'English', touch: 'touch', calm: 'calm mode', screen: 'window',
     credits: 'Who made each work is in the', creditsL: 'credits',
-    priv: { send: 'Only what is on this sheet goes. We ask for no name and no e-mail. If you want an answer, write in the text how to reach you.', github: 'The report becomes public on GitHub, so leave personal data out of it. You need an account there.', copy: 'Sending straight from here is not connected yet. For now you take the text with you, and nothing leaves your browser.' } as Record<Road, string>,
-    go: { send: 'Hand it to the porter', github: 'Open it on GitHub', copy: 'Copy the report' } as Record<Road, string>, busy: 'Handing it over…', kept: 'The draft is kept in this browser.', wipe: 'Tear up and start again', wipeQ: 'Press again to tear it up',
+    priv: { send: 'Only what is on this sheet goes, and it is erased within a year. Leave out your name, age and other personal data. If you want an answer, write to contato@scpverse.com.', github: 'The report becomes public on GitHub, so leave personal data out of it. You need an account there.', copy: 'Sending straight from here is not connected yet. For now you take the text with you, and nothing leaves your browser.' } as Record<Road, string>,
+    privL: 'What happens to it', go: { send: 'Hand it to the porter', github: 'Open it on GitHub', copy: 'Copy the report' } as Record<Road, string>, busy: 'Handing it over…', kept: 'The draft is kept in this browser.', wipe: 'Tear up and start again', wipeQ: 'Press again to tear it up',
     end: {
       send: ['Received', 'The sheet went in', 'Your report arrived on {d}. Thank you for writing it down.'],
       github: ['One step left', 'It only arrives when you send it there', 'GitHub opened in another tab with the sheet filled in. Read it and press the button that creates the issue, which is GitHub’s word for a report. Without that, nobody gets it.'],
@@ -52,8 +53,8 @@ const T = {
     want: { bug: 'O que você esperava que acontecesse?', idea: 'O que ficaria melhor com ela?', lore: 'O que a ficha diz? Um link ajuda.', rights: 'O que precisa mudar?' } as Record<Kind, string>,
     opt: '(se quiser)', left: 'Restam {n} letras', left1: 'Resta 1 letra', along: 'Vai junto', alongP: 'Desmarque o que preferir não mandar.', device: 'Aparelho', lang: 'Idioma do site', langName: 'português', touch: 'toque', calm: 'modo calmo', screen: 'janela',
     credits: 'Quem fez cada obra está nos', creditsL: 'créditos',
-    priv: { send: 'Vai só o que está nesta folha. Não pedimos nome nem e-mail. Se quiser resposta, escreva no texto como falar com você.', github: 'O relato fica público no GitHub, então deixe seus dados pessoais de fora. É preciso ter conta lá.', copy: 'O envio direto daqui ainda não está ligado. Por enquanto você leva o texto com você, e nada sai do seu navegador.' } as Record<Road, string>,
-    go: { send: 'Entregar ao porteiro', github: 'Abrir no GitHub', copy: 'Copiar o relato' } as Record<Road, string>, busy: 'Entregando…', kept: 'O rascunho fica guardado neste navegador.', wipe: 'Rasgar e começar de novo', wipeQ: 'Aperte de novo para rasgar',
+    priv: { send: 'Vai só o que está nesta folha, e ela é apagada em até um ano. Deixe de fora nome, idade e outros dados seus. Se quiser resposta, escreva para contato@scpverse.com.', github: 'O relato fica público no GitHub, então deixe seus dados pessoais de fora. É preciso ter conta lá.', copy: 'O envio direto daqui ainda não está ligado. Por enquanto você leva o texto com você, e nada sai do seu navegador.' } as Record<Road, string>,
+    privL: 'O que acontece com ele', go: { send: 'Entregar ao porteiro', github: 'Abrir no GitHub', copy: 'Copiar o relato' } as Record<Road, string>, busy: 'Entregando…', kept: 'O rascunho fica guardado neste navegador.', wipe: 'Rasgar e começar de novo', wipeQ: 'Aperte de novo para rasgar',
     end: {
       send: ['Recebido', 'A folha entrou', 'Seu relato chegou em {d}. Obrigado por anotar.'],
       github: ['Falta um passo', 'Só chega quando você enviar por lá', 'O GitHub abriu em outra aba com a folha preenchida. Leia e aperte o botão que cria a issue, que é como o GitHub chama um relato. Sem isso, ninguém recebe.'],
@@ -188,6 +189,8 @@ export function contactView(): View {
     const timers: number[] = []
     let stop: AbortController | null = null
     let gone = false
+    /** Turnstile, only when the owner turned it on. */
+    let robot: { token: string; reset: () => void } | null = null
     const now = new Date()
     man.style.setProperty('--hh', `${(now.getHours() % 12) * 30 + now.getMinutes() / 2}deg`)
     man.style.setProperty('--mh', `${now.getMinutes() * 6}deg`)
@@ -213,7 +216,8 @@ export function contactView(): View {
         <p class="ctt-cr" ${d.kind === 'rights' ? '' : 'hidden'}>${t.credits} <a href="#/credits">${t.creditsL}</a>.</p>
         <fieldset class="ctt-al"><legend>${t.along}</legend><p>${t.alongP}</p>${(['device', 'lang'] as const).map((k) => `<label class="ctt-tg"><input type="checkbox" data-t="${k}" ${d[k] ? 'checked' : ''}/><span><b>${t[k]}</b> ${k === 'device' ? esc(device) : t.langName}</span></label>`).join('')}</fieldset>
         <div class="ctt-tp" aria-hidden="true"><label>${t.trap}<input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
-        <p class="ctt-pv">${t.priv[road]}</p>
+        <div class="ctt-hm" hidden></div>
+        <p class="ctt-pv">${t.priv[road]}${road === 'send' ? ` <a href="#/privacy">${t.privL}</a>` : ''}</p>
         <div class="ctt-bs"><button type="submit" class="ctt-go">${t.go[road]}${road === 'github' ? icons.external : ''}</button><button type="button" class="ctt-wp" data-wipe>${t.wipe}</button></div><p class="ctt-kp">${t.kept}</p></form>`
       const f = side.querySelector<HTMLFormElement>('form')!
       const count = (id: 'what' | 'want') => {
@@ -288,6 +292,15 @@ export function contactView(): View {
         }
         void leave(f)
       })
+      robot = null
+      if (road === 'send') void load().then(async () => {
+        const key = session().open?.turnstile
+        const at = f.querySelector<HTMLElement>('.ctt-hm')!
+        if (!key || !at.isConnected) return
+        const { person } = await import('../ui/person')
+        at.hidden = false
+        robot = await person(at, key, L)
+      }).catch(() => {})
       if (focus) f.querySelector<HTMLInputElement>('input[name="ctt-k"]:checked')!.focus({ preventScroll: true })
     }
 
@@ -325,7 +338,7 @@ export function contactView(): View {
       const late = window.setTimeout(() => cut.abort(), 12000)
       timers.push(late)
       const w = d.where.trim()
-      const body = { v: 1, kind: d.kind, where: lone(w), path: names.get(w.toLowerCase()) ?? null, what: lone(d.what.trim()), want: lone(d.want.trim()), device: d.device ? device : null, lang: d.lang ? L : null }
+      const body = { v: 1, kind: d.kind, where: lone(w), path: names.get(w.toLowerCase()) ?? null, what: lone(d.what.trim()), want: lone(d.want.trim()), device: d.device ? device : null, lang: d.lang ? L : null, ...(robot ? { turnstile: robot.token } : {}) }
       const seen = new Promise((r) => timers.push(window.setTimeout(r, reducedMotion() ? 0 : 750)))
       const ok = await fetch(reportUrl!, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: cut.signal, credentials: 'omit', referrerPolicy: 'no-referrer' }).then((r) => r.ok, () => false)
       clearTimeout(late)
@@ -333,7 +346,10 @@ export function contactView(): View {
       await seen
       stop = null
       if (gone) return
-      if (!ok) return finish('fail')
+      if (!ok) {
+        robot?.reset()
+        return finish('fail')
+      }
       finish('send')
       d = fresh()
       auto = true

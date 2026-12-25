@@ -26,6 +26,7 @@ import { whenEntered } from '../ui/gate'
 import { cap } from '../ui/captions'
 import { alertBrand, sealSvg, stampIn } from '../ui/insignia'
 import '../styles/find.css'
+import { onSession, session } from '../session'
 import type { View } from '../router'
 
 const pad = (n: number, l = 2) => String(Math.floor(n)).padStart(l, '0')
@@ -203,6 +204,7 @@ export function monitorView(opts: { alertNow: boolean }): View {
             <div><dt data-i18n="monitor.statSignals"></dt><dd class="st-signals">0000</dd></div>
             <div><dt data-i18n="monitor.statUptime"></dt><dd class="st-uptime">00:00:00</dd></div>
             <div><dt class="st-k"></dt><dd class="st-v"></dd></div>
+            <div class="st-duty" hidden><dt></dt><dd></dd></div>
           </dl>
         </section>
       </aside>
@@ -220,6 +222,14 @@ export function monitorView(opts: { alertNow: boolean }): View {
     <div class="sr-only announce" aria-live="polite"></div>
   `
   const $ = <T extends Element = HTMLElement>(s: string) => root.querySelector(s) as T
+  /** How many people have the site open now. The server only says it from five on. */
+  const duty = () => {
+    const n = session().duty
+    const row = $('.st-duty')
+    row.hidden = !n
+    row.querySelector('dt')!.textContent = getLang() === 'en' ? 'On duty now' : 'De plantão agora'
+    row.querySelector('dd')!.textContent = n ? String(n).padStart(2, '0') : ''
+  }
   const announce = $('.announce')
   const stage = $('.stage')
   const stageSection = $('.mon-stage')
@@ -301,6 +311,7 @@ export function monitorView(opts: { alertNow: boolean }): View {
     $('#sites-h').textContent = W.sitesH?.[L] ?? m.sites
     $('.fac-code').textContent = `FAC·${pad(W.places?.length ?? sites.length, 2)}`
     $('.st-k').textContent = W.stat?.[0][L] ?? m.sites
+    duty()
     $('.st-v').textContent = W.stat?.[1][L] ?? pad(sites.length + (taleOf('light').c[4] === 0 ? 1 : 0), 2)
     root.querySelector('.fac-seg')?.toggleAttribute('hidden', !!W.places)
     if (W.places) {
@@ -1267,6 +1278,7 @@ export function monitorView(opts: { alertNow: boolean }): View {
       unmountHooks.push(() => window.removeEventListener('scpverse:096', onHunt))
       let alive = true
       unmountHooks.push(() => (alive = false))
+      unmountHooks.push(onSession(duty))
       const onResize = () => root.querySelectorAll<HTMLElement>('.seg').forEach((s) => syncSeg(s))
       window.addEventListener('resize', onResize)
       // the buttons get their width after the fonts arrive: the yellow mark is measured again then

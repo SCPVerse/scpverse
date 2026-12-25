@@ -13,14 +13,6 @@ registerHooks({
     if (!mine || !what.startsWith('.')) return next(what, c)
     return { url: new URL(what + '.ts', c.parentURL).href + mine, format: 'module-typescript', shortCircuit: true }
   },
-  load(url, c, next) {
-    const r = next(url, c)
-    if (!/\/online\.ts\?b=/.test(url)) return r
-    const was = String(typeof r.source === 'string' ? r.source : Buffer.from(r.source as Uint8Array))
-    const on = was.replace('const API = null as string | null', "const API = '/api' as string | null")
-    if (on === was) throw new Error('online.ts no longer has the switch where the test looks for it')
-    return { ...r, source: on }
-  },
 })
 
 type Visitor = ReturnType<ReturnType<typeof world>['visitor']>

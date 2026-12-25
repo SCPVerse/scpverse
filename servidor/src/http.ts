@@ -29,8 +29,18 @@ export const redirect = (to: string, cookies: string[] = []): Response => {
 
 export type Body = Record<string, unknown>
 /** Reads the body with a ceiling. Counts what really arrives: Content-Length is only a promise. */
-export async function readJson(req: Request, max: number, anyType = false): Promise<Body> {
-  if (!anyType && !/^application\/json\b/i.test(req.headers.get('Content-Type') ?? '')) throw new Fail(415, 'not_json')
+export async function readJson(req: Request, max: number): Promise<Body> {
+  if (!/^application\/json\b/i.test(req.headers.get('Content-Type') ?? '')) throw new Fail(415, 'not_json')
+  let out: unknown
+  try {
+    out = JSON.parse(await readText(req, max))
+  } catch (e) {
+    throw e instanceof Fail ? e : new Fail(400, 'bad_json')
+  }
+  if (!out || typeof out !== 'object' || Array.isArray(out)) throw new Fail(400, 'bad_json')
+  return out as Body
+}
+export async function readText(req: Request, max: number): Promise<string> {
   if (Number(req.headers.get('Content-Length') ?? 0) > max) throw new Fail(413, 'too_big')
   if (!req.body) throw new Fail(400, 'empty')
   const reader = req.body.getReader()
@@ -52,14 +62,7 @@ export async function readJson(req: Request, max: number, anyType = false): Prom
     all.set(p, at)
     at += p.byteLength
   }
-  let out: unknown
-  try {
-    out = JSON.parse(new TextDecoder().decode(all))
-  } catch {
-    throw new Fail(400, 'bad_json')
-  }
-  if (!out || typeof out !== 'object' || Array.isArray(out)) throw new Fail(400, 'bad_json')
-  return out as Body
+  return new TextDecoder().decode(all)
 }
 
 /** For anything that changes something with a session: the request has to come from a page of this very site. */

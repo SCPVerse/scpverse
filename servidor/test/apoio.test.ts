@@ -1,157 +1,169 @@
 import assert from 'node:assert/strict'
-import { createHmac } from 'node:crypto'
 import { test } from 'node:test'
 import { codesIn, newCode } from '../src/names.ts'
-import { KEYS, SITE, world } from './help.ts'
+import { KEYS, month, paid, stripe, tell, world } from './help.ts'
 
-const path = `/api/livepix/aviso/${createHmac('sha256', KEYS.SITE_SECRET).update('livepix').digest('hex').slice(0, 40)}`
-const ID = '61021c7bdabe5e001225b65d'
-const said = (id = ID, type = 'message', event = 'new', clientId = KEYS.LIVEPIX_CLIENT_ID) => ({ userId: 'u', clientId, event, resource: { id, reference: 'r', type } })
-const outside = { Origin: null, 'CF-Connecting-IP': '192.0.2.1' }
 const admin = { Authorization: `Bearer ${KEYS.ADMIN_KEY}` }
-function setup(env = {}) {
-  const w = world(env)
+const ONCE = 'checkout.session.completed'
+const rows = (w: ReturnType<typeof world>) => w.db.all('SELECT * FROM donations ORDER BY id')
+async function person(w: ReturnType<typeof world>, sub = '1') {
   const v = w.visitor()
-  const messages: Record<string, unknown> = {}
-  const add = (id: string, message: string, amount = 1000, currency = 'BRL') => (messages[id] = { id, proof: 'p', reference: 'r', username: 'Fulano de Tal', message, amount, fee: 53, coverFees: false, currency, flagged: false, createdAt: '2027-01-19T23:30:00-03:00' })
-  w.answers['POST https://oauth.livepix.gg/oauth2/token'] = () => Response.json({ access_token: 'tok', expires_in: 3600 })
-  w.answers['GET https://api.livepix.gg/v2/messages/'] = (c) => {
-    const m = messages[c.url.split('/').pop()!]
-    return m ? Response.json({ data: m }) : Response.json({ message: 'Message not found' }, { status: 404 })
-  }
-  w.answers['GET https://api.livepix.gg/v2/messages?'] = () => Response.json({ data: Object.values(messages) })
-  return { w, v, add, call: (b: unknown, p = path) => w.visitor().ask('POST', p, b, outside) }
+  await v.signIn(sub)
+  return { v, code: (await v.ask('POST', '/api/me/code')).body.code as string, medals: async () => (await v.ask('GET', '/api/me')).body.account.medals.map((m: any) => m.medal) }
 }
 
-test('codes survive being typed by a person', () => {
+test('codes survive being typed by a person, and fit in a Stripe link', () => {
   for (let i = 0; i < 300; i++) {
     const c = newCode()
     assert.ok(c.length <= 12 && /^[A-Z]+-[2-9]{2}-[A-Z][2-9]$/.test(c), c)
+    assert.match(c, /^[A-Za-z0-9_-]+$/)
     for (const s of [c, c.toLowerCase(), c.replaceAll('-', ' '), c.replaceAll('-', ''), `oi! ${c}, valeu`]) assert.deepEqual(codesIn(s), [c], s)
   }
   assert.deepEqual(codesIn('Véga 27 k4'), ['VEGA-27-K4'])
   assert.deepEqual(codesIn('Olá! Ótimo conteúdo!'), [])
 })
 
-test('a donation with the code becomes a medal, once', async () => {
-  const { w, v, add, call } = setup()
-  await v.signIn('1')
-  const { code } = (await v.ask('POST', '/api/me/code')).body
+test('a payment with the code in the link becomes a medal, once', async () => {
+  const w = world()
+  const { v, code } = await person(w)
   assert.equal((await v.ask('POST', '/api/me/code')).body.code, code)
-  add(ID, `boa! ${code.toLowerCase()}`)
-  assert.equal((await call(said())).status, 200)
-  for (let i = 0; i < 3; i++) assert.equal((await call(said())).body.repeated, true)
-  assert.equal(w.db.all('SELECT * FROM donations').length, 1)
+  // 23h30 of the 19th in Brasília is already the 20th in London
+  w.time = Date.parse('2027-01-20T02:30:00Z')
+  assert.deepEqual((await tell(w, ONCE, paid('one', { client_reference_id: code }))).body, { ok: true, repeated: false })
+  for (let i = 0; i < 3; i++) assert.equal((await tell(w, ONCE, paid('one', { client_reference_id: code }))).body.repeated, true)
+  assert.equal(rows(w).length, 1)
   assert.deepEqual((await v.ask('GET', '/api/me')).body.account.medals, [{ medal: 'lamp', day: '2027-01-19' }])
-  assert.equal(w.calls.filter((c) => c.url.includes('oauth2/token')).length, 1)
-  assert.equal(w.calls.filter((c) => c.url.includes('/v2/messages/')).length, 1, 'a repeated notice does not even ask')
-  assert.match(w.calls.find((c) => c.url.includes('oauth.livepix'))!.body, /scope=messages%3Aread/)
-  assert.equal(w.calls.find((c) => c.url.includes('/v2/messages/'))!.headers.get('Authorization'), 'Bearer tok')
+  assert.equal(w.calls.filter((c) => c.url.includes('stripe')).length, 0, 'nobody is asked anything: the signature is the proof')
+  assert.ok(!/Fulano|example\.com/.test(JSON.stringify(w.db.all('SELECT * FROM donations'))), 'neither the name nor the e-mail of who paid is kept')
 })
 
-test('two notices at the same instant write one donation', async () => {
-  const { w, add, call } = setup()
-  add(ID, '')
-  assert.deepEqual((await Promise.all([call(said()), call(said()), call(said())])).map((r) => r.status), [200, 200, 200])
-  assert.equal(w.db.all('SELECT * FROM donations').length, 1)
+test('two notices at the same instant write one payment', async () => {
+  const w = world()
+  assert.deepEqual((await Promise.all([1, 2, 3].map(() => tell(w, ONCE, paid('one'))))).map((r) => r.status), [200, 200, 200])
+  assert.equal(rows(w).length, 1)
 })
 
-test('nobody else can announce a donation', async () => {
-  const { w, add, call } = setup()
-  add(ID, '')
-  assert.equal((await call(said(), `/api/livepix/aviso/${'0'.repeat(40)}`)).status, 404)
-  assert.equal((await call(said(ID, 'message', 'new', 'other'))).status, 403)
-  assert.equal((await call(said('../../v2/account'))).status, 400)
-  assert.equal((await call(said('61021c7bdabe5e0012250000'))).status, 502, 'LivePix does not know it')
-  assert.equal((await call({ junk: 'x'.repeat(9000) })).status, 413)
-  assert.equal((await w.visitor().ask('GET', path)).status, 200)
-  assert.equal((await w.visitor().ask('GET', `/api/livepix/aviso/${'0'.repeat(40)}`)).status, 404)
-  assert.equal((await call(said(ID, 'payment'))).body.ignored, true)
-  assert.equal(w.db.all('SELECT * FROM donations').length, 0)
+test('nobody else can announce a payment', async () => {
+  const w = world()
+  const bad = async (o: Parameters<typeof stripe>[3], h: Record<string, string | null> = {}) => {
+    const s = stripe(w, ONCE, paid('one'), o)
+    return (await w.visitor().raw('POST', '/api/stripe', { text: s.text, headers: { ...s.headers, ...h } })).status
+  }
+  assert.equal(await bad({ secret: 'whsec_of-somebody-else' }), 400)
+  assert.equal(await bad({}, { 'Stripe-Signature': null }), 400)
+  assert.equal(await bad({}, { 'Stripe-Signature': 't=1,v1=' }), 400)
+  assert.equal(await bad({ at: w.time - 6 * 60_000 }), 400, 'an old notice cannot be played again')
+  assert.equal(await bad({ at: w.time + 6 * 60_000 }), 400)
+  const s = stripe(w, ONCE, paid('one'))
+  assert.equal((await w.visitor().raw('POST', '/api/stripe', { text: s.text.replace('1000', '9000'), headers: s.headers })).status, 400, 'one digit changed')
+  assert.equal((await w.visitor().raw('POST', '/api/stripe', { text: s.text, headers: { ...s.headers, 'Stripe-Signature': s.headers['Stripe-Signature'].replace('v1=', 'v0=') } })).status, 400, 'only v1 counts')
+  assert.equal((await w.visitor().raw('POST', '/api/stripe', { text: 'x'.repeat(600_000), headers: s.headers })).status, 413)
+  assert.equal(rows(w).length, 0)
+  assert.equal(await bad({ extra: `v1=${'a'.repeat(64)},` }), 200, 'two signatures while the secret is being changed: one is enough')
+  assert.equal(rows(w).length, 1)
 })
 
-test('while LivePix is down the notice is not swallowed', async () => {
-  const { w, add, call } = setup()
-  add(ID, '')
-  const ok = w.answers['GET https://api.livepix.gg/v2/messages/']
-  w.answers['GET https://api.livepix.gg/v2/messages/'] = () => new Response('', { status: 500 })
-  assert.equal((await call(said())).status, 502)
-  w.answers['GET https://api.livepix.gg/v2/messages/'] = () => Response.json({ data: { id: ID, amount: '1000; DROP', currency: 'BRL', createdAt: 'x' } })
-  assert.equal((await call(said())).status, 502)
-  w.answers['GET https://api.livepix.gg/v2/messages/'] = ok
-  assert.equal((await call(said())).status, 200)
-  assert.equal(w.db.all('SELECT * FROM donations').length, 1)
+test('only real money that has arrived is written', async () => {
+  const w = world()
+  const none = async (...a: any[]) => assert.deepEqual((await (tell as any)(w, ...a)).body, { ok: true, ignored: true }, JSON.stringify(a).slice(0, 90))
+  await none(ONCE, paid('test'), { live: false })
+  await none(ONCE, paid('slow', { payment_status: 'unpaid' }))
+  await none(ONCE, paid('free', { amount_total: 0 }))
+  await none('checkout.session.expired', paid('gone'))
+  await none('customer.created', { id: 'cus_1' })
+  await none('invoice.paid', { id: 'in_1', amount_paid: 1000, currency: 'brl', parent: null })
+  assert.equal((await tell(w, ONCE, paid('odd', { amount_total: '1000; DROP' }))).status, 400)
+  assert.equal((await tell(w, ONCE, paid('odd', { currency: 'reais' }))).status, 400)
+  assert.equal(rows(w).length, 0)
+  assert.equal((await tell(w, 'checkout.session.async_payment_succeeded', paid('slow'))).status, 200)
+  assert.equal(rows(w).length, 1)
+})
+
+test('a currency with no cents is not worth a hundred times less', async () => {
+  const w = world()
+  await tell(w, ONCE, paid('yen', { amount_total: 1500, currency: 'jpy' }))
+  await tell(w, ONCE, paid('euro', { amount_total: 1500, currency: 'eur' }))
+  assert.deepEqual(rows(w).map((r) => [r.currency, r.amount]), [['EUR', 1500], ['JPY', 150_000]])
+})
+
+test('money given back takes the medal and the plate away', async () => {
+  const w = world()
+  const { code, medals, v } = await person(w)
+  await tell(w, ONCE, paid('one', { client_reference_id: code }))
+  assert.deepEqual(await medals(), ['lamp'])
+  await tell(w, 'charge.refunded', { id: 'ch_1', payment_intent: 'pi_one', refunded: false })
+  assert.deepEqual(await medals(), ['lamp'], 'a part given back changes nothing')
+  await tell(w, 'charge.refunded', { id: 'ch_1', payment_intent: 'pi_one', refunded: true })
+  assert.deepEqual(await medals(), [])
+  assert.equal((await v.ask('GET', '/api/support')).body.total, 0)
 })
 
 test('the wall says nothing the person did not choose', async () => {
-  const { w, v, add, call } = setup()
-  await v.signIn('1')
-  const { code } = (await v.ask('POST', '/api/me/code')).body
-  add(ID, code, 2550)
-  add('61021c7bdabe5e001225b600', 'sem código')
-  await call(said())
-  await call(said('61021c7bdabe5e001225b600'))
+  const w = world()
+  const { v, code } = await person(w)
+  await tell(w, ONCE, paid('one', { client_reference_id: code, amount_total: 2550 }))
+  await tell(w, ONCE, paid('two'))
   const board = async () => (await v.ask('GET', '/api/support')).body
-  const quiet = { nome: null, valor: null, data: '2027-01-19', medalha: 'lamp' }
+  const quiet = { nome: null, valor: null, data: '2027-01-20', medalha: 'lamp' }
   assert.deepEqual(await board(), { total: 2, doadores: [quiet, quiet] })
-  assert.ok(!JSON.stringify(w.db.all('SELECT * FROM donations')).includes('Fulano'), 'the payer name is not even kept')
   const mine = async () => (await board()).doadores.filter((d: any) => d.nome || d.valor)
-  await v.ask('POST', '/api/me/wall', { show: 'codename', value: true })
+  assert.deepEqual((await v.ask('POST', '/api/me/wall', { show: 'codename', value: true })).body, { wall: { show: 'codename', value: true } })
   const { codename } = (await v.ask('GET', '/api/me')).body.account
   assert.deepEqual(await mine(), [{ ...quiet, nome: codename, valor: 25.5 }])
-  // a name typed by the person waits for the owner
-  await v.ask('POST', '/api/me/wall', { show: 'name', name: '  Zé   da Luz ' })
-  assert.deepEqual(await mine(), [])
-  const wait = (await v.ask('GET', '/api/admin/donations', undefined, admin)).body.names
-  assert.deepEqual(wait, [{ codename, name: 'Zé da Luz' }])
-  await v.ask('POST', '/api/me/wall', { show: 'name', name: 'Outro' })
-  assert.equal((await v.ask('POST', '/api/admin/donations', { codename, name: 'Zé da Luz', ok: true }, admin)).status, 409, 'approved one name, another was there')
-  assert.equal((await v.ask('POST', '/api/admin/donations', { codename, name: 'Outro', ok: true }, admin)).status, 200)
-  assert.equal((await mine())[0].nome, 'Outro')
-  await v.ask('POST', '/api/me/wall', { show: 'name', name: 'Palavrão' })
-  assert.deepEqual(await mine(), [], 'a new name waits again')
-  assert.equal((await v.ask('POST', '/api/me/wall', { show: 'name', name: 'x'.repeat(29) })).status, 400)
+  // nothing a person types is shown to others
+  assert.equal((await v.ask('POST', '/api/me/wall', { show: 'name', name: 'Zé da Luz' })).status, 400)
   await v.ask('DELETE', '/api/me', { confirm: true })
   assert.deepEqual(await board(), { total: 2, doadores: [quiet, quiet] })
 })
 
-test('first month, subscriptions and twelve months', async () => {
-  const { w, v, add, call } = setup({ SUPPORT_OPENED: '2027-01-05' })
-  add(ID, '')
-  await call(said())
-  assert.equal(w.db.all('SELECT medal FROM donations')[0].medal, 'door')
-  const S = '61021c7bdabe5e001225b700'
-  let months = 1
-  w.answers['GET https://api.livepix.gg/v2/subscriptions/'] = () => Response.json({ data: { id: S, subscriber: 'fulano', months, currency: 'BRL', amount: 1000, recurrence: 'monthly', status: 'active', updatedAt: new Date(w.time).toISOString() } })
-  await call(said(S, 'subscription'))
-  await call(said(S, 'subscription'))
-  await v.signIn('1')
-  const { codename } = (await v.ask('GET', '/api/me')).body.account
-  assert.equal((await v.ask('POST', '/api/admin/donations', { id: `s:${S}:1`, codename: 'Ninguem-1' }, admin)).status, 404)
-  assert.equal((await v.ask('POST', '/api/admin/donations', { id: `s:${S}:1`, codename }, admin)).status, 200)
-  w.time += 365 * 86_400_000
-  months = 12
-  await call(said(S, 'subscription'))
-  await v.signIn('1')
-  assert.deepEqual((await v.ask('GET', '/api/me')).body.account.medals.map((m: any) => m.medal), ['year', 'watch'], 'linked by hand once, the next months follow')
-  assert.equal((await call(said(S, 'subscription', 'cancelled'))).body.ignored, true)
-  await v.ask('POST', '/api/admin/donations', { id: `s:${S}:1`, removed: true }, admin)
-  assert.equal((await v.ask('GET', '/api/support')).body.total, 2)
+test('the first month opens the First Door', async () => {
+  const w = world({ SUPPORT_OPENED: '2027-01-05' })
+  await tell(w, ONCE, paid('one'))
+  w.time += 40 * 86_400_000
+  await tell(w, ONCE, paid('two'))
+  assert.deepEqual(w.db.all('SELECT medal FROM donations ORDER BY at').map((r) => r.medal), ['door', 'lamp'])
 })
 
-test('the owner turns the notice on, and fetches what was lost', async () => {
-  const { w, v, add } = setup()
-  const hooks = [{ id: 'old', url: `https://old.test/api/livepix/aviso/${'1'.repeat(40)}` }, { id: 'other', url: 'https://other.test/x' }]
-  w.answers['GET https://api.livepix.gg/v2/webhooks'] = () => Response.json({ data: hooks })
-  w.answers['DELETE https://api.livepix.gg/v2/webhooks/old'] = () => new Response(null, { status: 204 })
-  w.answers['POST https://api.livepix.gg/v2/webhooks'] = (c) => (hooks.push({ id: 'new', ...JSON.parse(c.body) }), Response.json({ data: { id: 'new' } }, { status: 201 }))
-  assert.equal((await v.ask('POST', '/api/admin/livepix', { action: 'connect' })).status, 403)
-  assert.deepEqual((await v.ask('POST', '/api/admin/livepix', { action: 'connect' }, admin)).body, { ok: true, already: false })
-  assert.equal(hooks[2].url, SITE + path)
-  assert.deepEqual(w.calls.filter((c) => c.method === 'DELETE').map((c) => c.url), ['https://api.livepix.gg/v2/webhooks/old'])
-  assert.equal((await v.ask('POST', '/api/admin/livepix', { action: 'connect' }, admin)).body.already, true)
-  add(ID, '')
-  add('61021c7bdabe5e001225b600', '')
-  assert.equal((await v.ask('POST', '/api/admin/livepix', { action: 'fetch' }, admin)).body.added, 2)
-  assert.equal((await v.ask('POST', '/api/admin/livepix', { action: 'fetch' }, admin)).body.added, 0)
+test('a subscription finds its owner whichever notice comes first, and the twelfth month is a year', async () => {
+  for (const first of ['money', 'code']) {
+    const w = world()
+    const { code, medals } = await person(w)
+    const link = () => tell(w, ONCE, paid('sub', { mode: 'subscription', subscription: 'sub_1', payment_intent: null, client_reference_id: code }))
+    if (first === 'code') await link()
+    await tell(w, 'invoice.paid', month('sub_1', 'm1'))
+    if (first === 'money') await link()
+    assert.deepEqual(await medals(), ['watch'], first)
+    for (let i = 2; i <= 12; i++) {
+      w.time += 1000
+      await tell(w, 'invoice.paid', month('sub_1', `m${i}`))
+      await tell(w, 'invoice.paid', month('sub_1', `m${i}`))
+    }
+    assert.deepEqual(await medals(), ['year', ...Array(11).fill('watch')], first)
+    await tell(w, 'invoice.paid', month('sub_10', 'x'))
+    assert.equal((await medals()).length, 12, 'another subscription that starts the same way')
+  }
+})
+
+test('a subscription linked by hand once keeps its owner, also in the older shape of the notice', async () => {
+  const w = world()
+  const { v, medals } = await person(w)
+  const { codename } = (await v.ask('GET', '/api/me')).body.account
+  await tell(w, 'invoice.paid', month('sub_1', 'm1', { parent: undefined, subscription: 'sub_1' }))
+  const id = 's:sub_1:in_m1'
+  assert.equal((await v.ask('POST', '/api/admin/donations', { id, codename: 'Ninguem-1' }, admin)).status, 404)
+  assert.equal((await v.ask('POST', '/api/admin/donations', { id, codename }, admin)).status, 200)
+  await tell(w, 'invoice.paid', month('sub_1', 'm2'))
+  assert.deepEqual(await medals(), ['watch', 'watch'])
+  await v.ask('POST', '/api/admin/donations', { id, codename: null }, admin)
+  await tell(w, 'invoice.paid', month('sub_1', 'm3'))
+  assert.equal((await medals()).length, 1, 'taken off by hand: the next months go to nobody')
+})
+
+test('the site only learns about links that are real', async () => {
+  const open = async (env: object) => (await world(env).visitor().ask('GET', '/api/status')).body.support
+  assert.deepEqual(await open({}), { once: KEYS.SUPPORT_LINK, monthly: KEYS.SUPPORT_LINK_MONTHLY })
+  assert.deepEqual(await open({ SUPPORT_LINK_MONTHLY: '' }), { once: KEYS.SUPPORT_LINK, monthly: null })
+  for (const bad of ['', 'javascript:alert(1)', 'https://buy.stripe.com.evil.test/abcd', 'http://buy.stripe.com/abcd', 'https://buy.stripe.com/a"b']) assert.equal(await open({ SUPPORT_LINK: bad }), null, bad)
+  assert.equal(await open({ STRIPE_WEBHOOK_SECRET: undefined }), null)
+  assert.equal((await world({ STRIPE_WEBHOOK_SECRET: undefined }).visitor().ask('POST', '/api/stripe', {})).status, 503)
 })

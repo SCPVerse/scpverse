@@ -7,6 +7,8 @@ import { hush, note, tick } from '../audio/sound'
 import { sfx, voice } from '../audio/samples'
 import { scps } from '../data/scps'
 import { getNote, setNote } from '../store'
+import { online, vote, votes, type Votes } from '../online'
+import { load, session } from '../session'
 import type { View } from '../router'
 import { reducedMotion } from '../ui/calm'
 import { cover } from '../ui/cover'
@@ -18,13 +20,13 @@ import { MARKS, portrait, SCENES } from './compare-art'
 
 const T = {
   en: {
-    h: 'Would you rather', or: 'or', table: 'Compare two files', go: 'Next one', end: 'See who I became', other: 'And on the other side?', back: 'Back to my side', if: 'If it had been this side', file: 'Open file {n}',
+    h: 'Would you rather', or: 'or', table: 'Compare two files', go: 'Next one', end: 'See who I became', other: 'And on the other side?', back: 'Back to my side', if: 'If it had been this side', file: 'Open file {n}', same: '{p}% of the people who answered went the same way.', less: '{p}% of the people who answered went this way.', few: 'Your answer is counted. The total shows from twenty answers on.',
     hint: 'That is you, in the middle. Pull yourself to one side, or press the scene you would choose.', drag: 'You, between the two. Pull to one side.',
     port: 'This is what stuck to you', avoid: 'What you walked away from most often: {x}.', rather: 'You would rather {a} than {b}.', job: 'If you worked here, they would send you to {x}.', read: 'Read next', save: 'Take the portrait', again: 'Ask me more',
     why: ['You chose it, and this is where it is told', 'You left it behind', 'For someone like you'], ours: 'The situations, the portrait and the jobs are ours. The facts about each SCP come from its article on the SCP Wiki, by {x}. CC BY-SA 3.0.', by: 'SCPVerse · Would you rather', one: 'one', and: ' and ',
   },
   'pt-BR': {
-    h: 'Você prefere', or: 'ou', table: 'Comparar duas fichas', go: 'Próxima', end: 'Ver quem eu virei', other: 'E do outro lado?', back: 'Voltar para o meu lado', if: 'Se fosse este lado', file: 'Abrir a ficha {n}',
+    h: 'Você prefere', or: 'ou', table: 'Comparar duas fichas', go: 'Próxima', end: 'Ver quem eu virei', other: 'E do outro lado?', back: 'Voltar para o meu lado', if: 'Se fosse este lado', file: 'Abrir a ficha {n}', same: '{p}% de quem respondeu foi para o mesmo lado.', less: '{p}% de quem respondeu foi para este lado.', few: 'Sua resposta entrou na conta. O total aparece a partir de vinte.',
     hint: 'Essa figura no meio é você. Puxe para um dos lados ou aperte a cena que você escolheria.', drag: 'Você, entre os dois. Puxe para um lado.',
     port: 'Foi isto que grudou em você', avoid: 'Do que você mais se afastou: {x}.', rather: 'Você prefere {a} a {b}.', job: 'Se trabalhasse aqui, iriam mandar você para {x}.', read: 'Para ler agora', save: 'Levar o retrato', again: 'Me pergunte mais',
     why: ['Você escolheu, e é aqui que está contado', 'Você deixou para trás', 'Para alguém como você'], ours: 'As situações, o retrato e os cargos são nossos. Os fatos de cada SCP vêm do artigo dele na SCP Wiki, de {x}. CC BY-SA 3.0.', by: 'SCPVerse · Você prefere?', one: 'um', and: ' e ',
@@ -157,6 +159,25 @@ export function preferView(first?: string): View {
         window.removeEventListener('keydown', keys)
       }
 
+      // what other people chose: only a real count, and only when there is one
+      let poll: Votes | null = null
+      const others = (now: 0 | 1) => {
+        const p = card.querySelector<HTMLElement>('.wr-o')
+        if (!p) return
+        const n = poll?.counts?.[now ? 'b' : 'a']
+        p.textContent = poll?.total && n !== undefined ? fill(peek ? s.less : s.same, { p: String(Math.round((n / poll.total) * 100)) }) : poll?.mine ? s.few : ''
+      }
+      const count = async (side: 0 | 1, isNew: boolean) => {
+        if (!online()) return
+        const key = `prefer.${d.key}`
+        if (getNote<string | null>('sync.who', null)) await load()
+        if (isNew && session().account) {
+          const a = await vote(key, side ? 'b' : 'a')
+          poll = a.ok ? a.data : null
+        } else poll = await votes(key)
+        if (st.isConnected && took >= 0) others(peek ? ((1 - took) as 0 | 1) : (took as 0 | 1))
+      }
+
       const show = (focus: boolean) => {
         const mine = took as 0 | 1
         const now = peek ? ((1 - mine) as 0 | 1) : mine
@@ -172,7 +193,8 @@ export function preferView(first?: string): View {
         const last = at === run.length - 1
         card.hidden = false
         card.className = `wr-c is-${now}`
-        card.innerHTML = `<p class="wr-n">${peek ? `${s.if} · ` : ''}SCP-${o.id}${f ? `, ${esc(titleOf(f, L))}` : ''}</p><h2>${o.say[i][0].toUpperCase()}${o.say[i].slice(1)}</h2><p class="wr-t">${o.then[i]}</p><p class="wr-a"><button type="button" class="wr-go">${last ? s.end : s.go}</button><a href="${hrefOf(o.id)}">${fill(s.file, { n: o.id })}</a>${!last && picks.length > 3 ? `<button type="button" class="wr-q2">${s.end}</button>` : ''}</p>`
+        card.innerHTML = `<p class="wr-n">${peek ? `${s.if} · ` : ''}SCP-${o.id}${f ? `, ${esc(titleOf(f, L))}` : ''}</p><h2>${o.say[i][0].toUpperCase()}${o.say[i].slice(1)}</h2><p class="wr-t">${o.then[i]}</p><p class="wr-o" role="status"></p><p class="wr-a"><button type="button" class="wr-go">${last ? s.end : s.go}</button><a href="${hrefOf(o.id)}">${fill(s.file, { n: o.id })}</a>${!last && picks.length > 3 ? `<button type="button" class="wr-q2">${s.end}</button>` : ''}</p>`
+        others(now)
         if (focus) window.setTimeout(() => card.querySelector<HTMLElement>('.wr-go')?.focus({ preventScroll: true }), 60)
         if (!raf) raf = requestAnimationFrame(loop)
       }
@@ -197,9 +219,13 @@ export function preferView(first?: string): View {
         const all = fig.querySelectorAll('.wr-mk-in')
         all[all.length - 1]?.classList.add('is-new')
         show(true)
+        void count(k, true)
       }
 
-      if (took >= 0) show(false)
+      if (took >= 0) {
+        show(false)
+        void count(took as 0 | 1, false)
+      }
       put()
       if (took < 0) void voice(`compare.${d.key}`, { vol: 0.9 })
 

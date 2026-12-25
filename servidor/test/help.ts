@@ -1,3 +1,4 @@
+import { createHmac } from 'node:crypto'
 import { createApp } from '../src/app.ts'
 import type { Env } from '../src/types.ts'
 import { LocalD1 } from './d1.ts'
@@ -6,7 +7,7 @@ export const SITE = 'https://scpverse.test'
 // made up for the tests, and only for them
 export const KEYS = {
   SITE_SECRET: 'test-secret-test-secret-test', ADMIN_KEY: 'test-admin-key-test-admin-key', GOOGLE_CLIENT_ID: 'client-of-test', GOOGLE_CLIENT_SECRET: 'google-secret-of-test',
-  LIVEPIX_CLIENT_ID: 'livepix-client-of-test', LIVEPIX_CLIENT_SECRET: 'livepix-secret-of-test',
+  STRIPE_WEBHOOK_SECRET: 'whsec_of-test-of-test-of-test', SUPPORT_LINK: 'https://buy.stripe.com/test1234', SUPPORT_LINK_MONTHLY: 'https://buy.stripe.com/test5678',
 }
 const b64 = (o: unknown) => Buffer.from(JSON.stringify(o)).toString('base64url')
 
@@ -74,3 +75,19 @@ export function world(env: Partial<Env> = {}) {
   w.restart()
   return w
 }
+
+/** A notice as Stripe sends it: signed over the time and the exact body. */
+export function stripe(w: ReturnType<typeof world>, type: string, object: Record<string, unknown>, o: { live?: boolean; secret?: string; at?: number; extra?: string } = {}) {
+  const text = JSON.stringify({ id: 'evt_1', object: 'event', type, livemode: o.live ?? true, created: Math.floor(w.time / 1000), data: { object } }, null, 2)
+  const t = Math.floor((o.at ?? w.time) / 1000)
+  const v1 = createHmac('sha256', o.secret ?? KEYS.STRIPE_WEBHOOK_SECRET).update(`${t}.${text}`).digest('hex')
+  return { text, headers: { Origin: null, 'CF-Connecting-IP': '192.0.2.1', 'Stripe-Signature': `t=${t},${o.extra ?? ''}v1=${v1},v0=${'0'.repeat(64)},secret=whsec_xxx` } }
+}
+export async function tell(w: ReturnType<typeof world>, ...a: Parameters<typeof stripe> extends [unknown, ...infer R] ? R : never) {
+  const r = await w.visitor().raw('POST', '/api/stripe', stripe(w, ...a))
+  return { status: r.status, body: await r.json() as any }
+}
+/** One payment of any value, through the link. */
+export const paid = (n: string, o: Record<string, unknown> = {}) => ({ id: `cs_live_${n}`, object: 'checkout.session', mode: 'payment', payment_status: 'paid', payment_intent: `pi_${n}`, amount_total: 1000, currency: 'brl', client_reference_id: null, subscription: null, customer_details: { name: 'Fulano de Tal', email: 'fulano@example.com' }, ...o })
+/** One month of a subscription. */
+export const month = (sub: string, n: string, o: Record<string, unknown> = {}) => ({ id: `in_${n}`, object: 'invoice', amount_paid: 1000, currency: 'brl', customer_name: 'Fulano de Tal', parent: { type: 'subscription_details', subscription_details: { subscription: sub } }, ...o })

@@ -7,6 +7,7 @@ import { getNote, setNote } from '../store'
 import { isStarted, playUi, startAudio } from '../audio/sound'
 import { bindTopbar, calmToggle, langSwitch } from './topbar'
 import { icons } from './icons'
+import { rating } from './rating'
 import { BOOT, runBoot } from './boot'
 
 let resolveEntered: () => void = () => {}
@@ -75,7 +76,7 @@ export function showGate(skip: boolean): void {
       <p class="gate-hint" data-i18n="gate.soundHint"></p>
       <p class="gate-first"><a href="#/first" data-i18n="gate.first"></a></p>
     </div>
-    <p class="gate-foot"><span data-i18n="gate.horror"></span> <a href="#/notice" data-i18n="gate.notice"></a><br /><span data-i18n="common.fanNote"></span></p>
+    <div class="gate-foot"><span class="gate-age"></span><p><span data-i18n="gate.horror"></span> <a href="#/notice" data-i18n="gate.notice"></a> · <a href="#/privacy" data-i18n="nav.privacy"></a> · <a href="#/terms" data-i18n="nav.terms"></a><br /><span data-i18n="common.fanNote"></span></p></div>
   `
   document.body.append(el)
   const outlet = document.getElementById('app')!
@@ -89,6 +90,7 @@ export function showGate(skip: boolean): void {
   }
   const refresh = () => {
     applyI18n(el)
+    el.querySelector('.gate-age')!.innerHTML = rating()
     typeLines()
   }
   refresh()

@@ -126,7 +126,7 @@ ol, ul { padding: 0; list-style: none; }
 .gate-hint { margin-top: 14px; font-size: 13px; color: var(--text-2); }
 .gate-first { margin-top: 18px; }
 .gate-first a { display: inline-block; padding: 10px 0; font-weight: 600; }
-.gate-foot { font: 400 15px/1.5 var(--f-ui); color: var(--text-2); }
+.gate-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; font: 400 15px/1.5 var(--f-ui); color: var(--text-2); }
 .gate-foot a { display: inline-block; padding: 6px 0; color: var(--text); font-weight: 600; }
 /* the places wait behind the door: on a phone their bar used to cover the end of this screen */
 .gate-open .tabs { visibility: hidden; }
@@ -227,3 +227,8 @@ html[lang^='pt'] .gate-logo { filter: drop-shadow(0 0 14px rgb(254 223 0 / 0.18)
 .gate-offer button + button { padding: 0 13px; border-left: 1px solid #cbbd9b; } .gate-offer button:hover { background: #1c1813; color: #f3e9d3; }
 .top-link, .topbar .sound-b, .top-clock { white-space: nowrap; }
 @media (max-width: 960px) { .topbar .top-clock { display: none; } }
+/* the folder has a question (two devices, or two badges): one line that leads to it */
+.acct-n { position: fixed; left: 16px; bottom: 16px; z-index: 57; } .acct-n a { display: flex; align-items: center; min-height: 48px; padding: 0 18px; background: #ffd98a; color: #1d1a16; font: 700 17px/1.2 'Sofia Sans', system-ui, sans-serif; box-shadow: 0 12px 34px rgb(0 0 0 / 0.45); text-underline-offset: 3px; } .acct-n a:focus-visible { outline: 3px solid #1f4f63; }
+body:has(.tabs) .acct-n { bottom: 16px; } @media (max-width: 860px) { body:has(.tabs) .acct-n { bottom: 74px; } }
+/* the Brazilian age mark (ui/rating.ts): size and colour are set by the official guide */
+.rt { display: inline-flex; align-items: center; gap: 12px; text-align: left; } .rt > b { flex: none; display: grid; place-items: center; width: 70px; height: 70px; border: 3px solid #fff; border-radius: 14px; background: rgb(236 29 37); color: #fff; font: 800 27px/1 'Archivo', system-ui, sans-serif; letter-spacing: -0.02em; } .rt > span { max-width: 30ch; font-size: 16px; line-height: 1.35; }

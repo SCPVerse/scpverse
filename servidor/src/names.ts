@@ -10,10 +10,10 @@ export const newCodename = (): string => {
   const w = word()
   return `${w[0]}${w.slice(1).toLowerCase()}-${1000 + draw(9000)}`
 }
-/** "VEGA-27-K4": short, because a LivePix message holds 32 characters, and with no O, I, 0 or 1 in the end part. */
+/** "VEGA-27-K4": letters, digits and dashes only, because Stripe drops anything else without a word, and no O, I, 0 or 1 in the end part. */
 export const newCode = (): string => `${word()}-${2 + draw(8)}${2 + draw(8)}-${LETTERS[draw(LETTERS.length)]}${2 + draw(8)}`
 
 const FIND = new RegExp(`(${WORDS.join('|')})([2-9]{2})([${LETTERS}][2-9])`, 'g')
-/** Finds codes in a message typed by a person: accents, case, spaces and dashes do not matter. */
+/** Finds codes in what a person typed or a link carried: accents, case, spaces and dashes do not matter. */
 export const codesIn = (message: string): string[] =>
   [...message.normalize('NFD').toUpperCase().replace(/[^A-Z0-9]/g, '').matchAll(FIND)].slice(0, 5).map((m) => `${m[1]}-${m[2]}-${m[3]}`)

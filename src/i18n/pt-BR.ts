@@ -10,7 +10,7 @@ export const ptBR: Dict = {
     titleArchive: 'Arquivo de Insígnias · SCPVerse',
     description: 'Um portal de fã do universo da Fundação SCP: um monitor da Terra que encontra anomalias e uma página feita à mão para cada SCP.',
   },
-  nav: { coverage: 'Quanto já está aqui', support: 'Apoie o site', contact: 'Contato', notice: 'Avisos e privacidade', monitor: 'Monitor', files: 'Fichas', rooms: 'O Sítio', mtf: 'Forças-tarefa', factions: 'Facções', mine: 'Minha pasta', archive: 'Arquivo de insígnias', library: 'Biblioteca do Sítio', libraryP: 'Aqui a gente sai da história e fala da SCP Wiki.', globe: 'Globo', teams: 'Equipes', folder: 'Pasta' },
+  nav: { coverage: 'Quanto já está aqui', support: 'Apoie o site', contact: 'Contato', notice: 'Antes de entrar', privacy: 'Privacidade', terms: 'Termos de uso', monitor: 'Monitor', files: 'Fichas', rooms: 'O Sítio', mtf: 'Forças-tarefa', factions: 'Facções', mine: 'Minha pasta', archive: 'Arquivo de insígnias', library: 'Biblioteca do Sítio', libraryP: 'Aqui a gente sai da história e fala da SCP Wiki.', globe: 'Globo', teams: 'Equipes', folder: 'Pasta' },
   common: {
     brand: 'SCPVerse',
     language: 'Idioma',
@@ -44,7 +44,7 @@ export const ptBR: Dict = {
     enterSilent: 'Entrar sem som',
     first: 'Nunca leu uma ficha SCP? Comece aqui.',
     horror: 'Ficção de terror: tem sustos e luz piscando.',
-    notice: 'Avisos e privacidade',
+    notice: 'Antes de entrar',
     soundHint: 'Melhor com fone de ouvido. Dá para tirar o som quando quiser.',
   },
   boot: {

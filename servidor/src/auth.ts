@@ -1,6 +1,6 @@
-// Signing in with Google, on the server: authorization code + PKCE (S256) + state + nonce. Only the account number
-// Google gives us (`sub`) is kept. No e-mail, no name, no Google token is ever stored.
-import { b64url, fromB64url, random, same, sha256, sha256hex } from './crypto.ts'
+// Signing in with Google, on the server: authorization code + PKCE (S256) + state + nonce. Of the account number
+// Google gives us (`sub`) only a scrambled form is kept. No e-mail, no name, no Google token is ever stored.
+import { b64url, fromB64url, hmac, random, same, sha256, sha256hex } from './crypto.ts'
 import { cookie, Fail, json, ownPage, readCookie, redirect } from './http.ts'
 import { secretOk, take } from './limits.ts'
 import { newCodename } from './names.ts'
@@ -16,11 +16,11 @@ const landing = (c: Ctx, back: string, how?: string) => `${c.url.origin}/${how ?
 const pageOf = (s: string | null | undefined): string => (s && /^\/[\w/-]{0,60}$/.test(s) ? s : '/mine')
 const callback = (c: Ctx) => `${c.url.origin}/api/auth/google/callback`
 
-export interface Account { id: string; google_sub: string; codename: string; created: number; code: string | null; wall: string; wall_name: string | null; wall_ok: number; wall_value: number }
+export interface Account { id: string; google_key: string; codename: string; created: number; code: string | null; wall: string; wall_value: number }
 
 export async function begin(c: Ctx): Promise<Response> {
   if (!loginOpen(c)) throw new Fail(503, 'closed')
-  // the page asks first; without the answer there is no account (see privacidade.md, "Menores de idade")
+  // the page asks first; without the answer there is no account (18, as the privacy page says)
   if (c.url.searchParams.get('age') !== 'ok') throw new Fail(400, 'age')
   // a link on another site cannot answer for the person: they land on our page, where the question is
   if (/^(cross|same)-site$/.test(c.req.headers.get('Sec-Fetch-Site') ?? '')) return redirect(landing(c, '/mine'))
@@ -95,6 +95,8 @@ export async function finish(c: Ctx): Promise<Response> {
     await c.db.batch([
       c.db.prepare('DELETE FROM sessions WHERE hash = ?').bind(old ? await sha256hex(old) : ''),
       c.db.prepare('INSERT INTO sessions (hash, account, until) VALUES (?, ?, ?)').bind(await sha256hex(token), id, c.now() + KEEP),
+      // a session lasts thirty days, so signing in is the only use worth writing down
+      c.db.prepare('INSERT INTO last_use (account, at) VALUES (?1, ?2) ON CONFLICT (account) DO UPDATE SET at = ?2').bind(id, c.now()),
       // ten devices are plenty: the oldest one leaves
       c.db.prepare('DELETE FROM sessions WHERE account = ?1 AND hash NOT IN (SELECT hash FROM sessions WHERE account = ?1 ORDER BY until DESC LIMIT 10)').bind(id),
     ])
@@ -106,12 +108,15 @@ export async function finish(c: Ctx): Promise<Response> {
   return redirect(landing(c, back), [forget(TRIP), cookie(SESSION, token, KEEP / 1000)])
 }
 
+/** The number itself can lead to a person's public Google page, so what is written is its HMAC with the site's secret. Because of
+ *  this SITE_SECRET is never changed: with another one nobody would find their account again. */
 async function accountFor(c: Ctx, sub: string): Promise<string> {
+  const key = await hmac(c.env.SITE_SECRET!, `google|${sub}`)
   for (let i = 0; i < 8; i++) {
-    const had = await c.db.prepare('SELECT id FROM accounts WHERE google_sub = ?').bind(sub).first<{ id: string }>()
+    const had = await c.db.prepare('SELECT id FROM accounts WHERE google_key = ?').bind(key).first<{ id: string }>()
     if (had) return had.id
     // two windows at once, or a codename already taken: nothing is written and we look again
-    await c.db.prepare('INSERT INTO accounts (id, google_sub, codename, created) VALUES (?, ?, ?, ?) ON CONFLICT DO NOTHING').bind(random(12), sub, newCodename(), c.now()).run()
+    await c.db.prepare('INSERT INTO accounts (id, google_key, codename, created) VALUES (?, ?, ?, ?) ON CONFLICT DO NOTHING').bind(random(12), key, newCodename(), c.now()).run()
   }
   throw new Fail(503, 'try_later')
 }

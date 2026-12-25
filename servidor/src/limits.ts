@@ -1,8 +1,9 @@
-// Counting abuse without keeping anybody's address. The address is mixed with the secret and with the day, so the
-// same visitor has another number tomorrow, and nobody can walk back from the number to the address.
-import { hmac } from './crypto.ts'
+// Counting abuse without keeping anybody's address. The address is mixed with a key drawn by lot each day and thrown away
+// after it: the same visitor has another number tomorrow, and once the key is gone nobody can walk back to the address,
+// not even with the site's own secret in hand.
+import { hmac, random } from './crypto.ts'
 import { Fail } from './http.ts'
-import type { Ctx } from './types.ts'
+import { DAY, type Ctx } from './types.ts'
 
 /** An IPv6 home owns a whole /64, so the first four groups are "one place". */
 export function placeOf(ip: string): string {
@@ -19,10 +20,24 @@ export function placeOf(ip: string): string {
 /** A short secret counts as none, everywhere: a part is either open and working or closed. */
 export const secretOk = (c: Ctx): boolean => (c.env.SITE_SECRET?.length ?? 0) >= 24
 
+const dayOf = (ms: number) => new Date(ms).toISOString().slice(0, 10)
+async function keyOfDay(c: Ctx): Promise<string> {
+  const day = dayOf(c.now())
+  const had = c.memo.get('day-key')
+  if (had && had.until > c.now()) return had.v as string
+  const r = await c.db.batch([
+    c.db.prepare('INSERT INTO day_keys (day, key) VALUES (?, ?) ON CONFLICT (day) DO NOTHING').bind(day, random()),
+    c.db.prepare('DELETE FROM day_keys WHERE day < ?').bind(day),
+    c.db.prepare('SELECT key FROM day_keys WHERE day = ?').bind(day),
+  ])
+  const v = (r[2].results as { key: string }[])[0].key
+  c.memo.set('day-key', { v, until: Date.parse(day) + DAY })
+  return v
+}
+
 export async function origin(c: Ctx, what: string): Promise<string> {
   if (!secretOk(c)) throw new Fail(503, 'closed')
-  const day = new Date(c.now()).toISOString().slice(0, 10)
-  return (await hmac(c.env.SITE_SECRET!, `${what}|${day}|${placeOf(c.req.headers.get('CF-Connecting-IP') ?? 'local')}`)).slice(0, 32)
+  return (await hmac(c.env.SITE_SECRET! + (await keyOfDay(c)), `${what}|${placeOf(c.req.headers.get('CF-Connecting-IP') ?? 'local')}`)).slice(0, 32)
 }
 
 /** Counts one more for `who` and refuses past `max` in `ms`. Past the limit nothing else is written. */

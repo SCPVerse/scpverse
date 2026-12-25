@@ -3,7 +3,8 @@ import './styles/monitor.css'
 import './styles/page.css'
 import './styles/menu.css'
 import { createRouter, type View } from './router'
-import { showGate } from './ui/gate'
+import { showGate, whenEntered } from './ui/gate'
+import { bindSession } from './session'
 import { interceptLinks } from './ui/channel'
 import { bindMenu } from './ui/menu'
 import { bindGloss } from './ui/gloss'
@@ -52,10 +53,12 @@ const router = createRouter(
     '/': () => import('./views/monitor').then((m) => m.monitorView({ alertNow: params.has('alert') })),
     '/scp/173': () => import('./views/scp173').then((m) => m.scp173View()),
     '/credits': () => import('./views/credits').then((m) => m.creditsView()),
-    '/support': () => import('./views/support').then((m) => m.supportView()),
+    '/support': () => Promise.all([import('./views/support'), import('./data/support').then((m) => m.readWall())]).then(([m]) => m.supportView()),
     '/coverage': () => import('./views/coverage').then((m) => m.coverageView()),
-    '/notice': () => import('./views/notice').then((m) => m.noticeView()),
-    '/contact': () => import('./views/contact').then((m) => m.contactView()),
+    '/privacy': () => import('./views/privacy').then((m) => m.privacyView()),
+    '/terms': () => import('./views/privacy').then((m) => m.termsView()),
+    '/notice': () => Promise.all([import('./views/notice'), import('./data/support').then((m) => m.readWall(false))]).then(([m]) => m.noticeView()),
+    '/contact': () => Promise.all([import('./views/contact'), import('./data/support').then((m) => m.readWall(false))]).then(([m]) => m.contactView()),
     '/archive': () => import('./views/archive').then((m) => m.archiveView()),
     '/night': () => import('./views/prova/pvarquivo').then((m) => m.view()),
     '/depot': () => import('./views/prova/pvachados').then((m) => m.view()),
@@ -126,6 +129,7 @@ if (getNote('871.cell', null)) void import('./views/pages/scp871-stray').then((m
 router.start()
 setMeta()
 showGate(params.get('gate') === 'off')
+bindSession(whenEntered())
 // SCP-096 keeps coming after a reload; the module only loads when it is needed
 if (tab.get('scpverse.096')) void import('./ui/chase').then((m) => m.resumeChase())
 

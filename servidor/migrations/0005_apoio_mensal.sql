@@ -1,0 +1,6 @@
+CREATE TABLE IF NOT EXISTS monthly (
+  id TEXT PRIMARY KEY,
+  account TEXT NOT NULL REFERENCES accounts(id) ON DELETE CASCADE
+) WITHOUT ROWID;
+
+CREATE INDEX IF NOT EXISTS monthly_account ON monthly(account);

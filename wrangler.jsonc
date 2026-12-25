@@ -1,38 +1,30 @@
 // MODELO. No repositório público este arquivo fica na RAIZ, ao lado do package.json do site, e a pasta servidor/ fica
 // logo abaixo. Os caminhos já estão escritos para lá. Nenhum segredo entra aqui: eles ficam no painel da Cloudflare.
-//
-// ETAPA 2: só o site. Nenhum código roda, nenhum banco existe. A parte do servidor está no fim, comentada, para a etapa 5.
 {
   "$schema": "https://unpkg.com/wrangler/config-schema.json",
   // tem que ser igual ao nome do Worker no painel
   "name": "scpverse",
   "compatibility_date": "2026-12-01",
+  "main": "servidor/src/index.ts",
   "assets": {
     "directory": "./dist",
     // endereço sem página: o 404.html leva para o lugar certo dentro do site
-    "not_found_handling": "404-page"
+    "not_found_handling": "404-page",
+    // os arquivos do site saem direto e não contam como pedido; só /api/* acorda o código
+    "run_worker_first": ["/api/*"]
   },
+  // criado em 25/12/2026 preso à União Europeia: isso só se escolhe na criação
+  "d1_databases": [
+    { "binding": "DB", "database_name": "scpverse", "database_id": "bfcd09a3-6850-456d-8c50-62d8f2eb11cd", "migrations_dir": "servidor/migrations" }
+  ],
+  // de hora em hora, joga fora o que venceu
+  "triggers": { "crons": ["17 * * * *"] },
+  // o que se escreve no painel não é apagado a cada publicação
+  "keep_vars": true,
+  // o registro guarda só os erros que o código escreve; o endereço de quem visita fica de fora
+  "observability": { "enabled": true, "redact_query_string": true, "logs": { "enabled": true, "invocation_logs": false } },
   // sem endereços extras de prévia
   "preview_urls": false,
   // o endereço de teste workers.dev fica desligado: o site é um só, o scpverse.com, ligado no painel
   "workers_dev": false
-
-  // ETAPA 5, com o banco criado: ponha uma vírgula depois do "false" aí em cima, troque o bloco "assets" pelo daqui e
-  // tire os // das linhas abaixo.
-  // "assets": {
-  //   "directory": "./dist",
-  //   "not_found_handling": "404-page",
-  //   // os arquivos do site saem direto e não contam como pedido; só /api/* acorda o código
-  //   "run_worker_first": ["/api/*"]
-  // },
-  // "main": "servidor/src/index.ts",
-  // "d1_databases": [
-  //   { "binding": "DB", "database_name": "scpverse", "database_id": "COLE-AQUI-O-ID-DO-BANCO", "migrations_dir": "servidor/migrations" }
-  // ],
-  // // de hora em hora, joga fora o que venceu
-  // "triggers": { "crons": ["17 * * * *"] },
-  // // o que o dono escreve no painel não é apagado a cada publicação
-  // "keep_vars": true,
-  // // o registro guarda só os erros que o código escreve; o endereço de quem visita fica de fora
-  // "observability": { "enabled": true, "redact_query_string": true, "logs": { "enabled": true, "invocation_logs": false } }
 }

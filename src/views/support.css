@@ -69,7 +69,8 @@
 .sup-n { font-weight: 800; font-size: 20px; }
 .sup-rule { padding: 12px 14px; background: #fffdf0; box-shadow: 0 3px 6px rgb(20 48 43 / 0.3); rotate: -0.6deg; font-weight: 700; }
 .sup-give { display: inline-flex; align-items: center; align-self: flex-start; min-height: 56px; margin-top: 24px; padding: 0 24px; background: #b3261e; color: #fff; font-size: 20px; font-weight: 800; text-decoration: none; box-shadow: 0 5px 0 #6b100b; }
-.sup-give:hover { background: #14302b; }
+.sup-give.is-2 { margin-top: 14px; background: #14302b; box-shadow: 0 5px 0 #06140f; }
+.sup-give:hover { background: #14302b; } .sup-give.is-2:hover { background: #b3261e; }
 .sup-give:active { translate: 0 4px; box-shadow: 0 1px 0 #6b100b; }
 .sup-soon { margin-top: 24px; padding: 16px 18px; border: 2px dashed #14302b; background: rgb(231 239 214 / 0.9); }
 .sup-soon b { font-size: 19px; }

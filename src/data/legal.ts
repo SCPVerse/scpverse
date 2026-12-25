@@ -1,0 +1,100 @@
+// The privacy policy and the terms, in one place: the pages #/privacy and #/terms show them, and the build writes them as plain
+// pages (/privacidade/, /termos/, /privacy/, /terms/) for whoever reads without JavaScript, Google's reviewers included.
+// It says what the code in servidor/ does. Change one, change the other on the same day, and move the date.
+export const MAIL = 'contato@scpverse.com'
+export const SINCE = '2026-12-25'
+/** Accounts are for adults: 18 keeps the data of teenagers out of here. */
+export const AGE = 18
+/** What the site rates itself, by the Brazilian criteria (Guia Prático de Classificação Indicativa, 5th edition). */
+export const RATING = 16
+
+type Row = [string, string, string]
+type Part = string | { list: string[] } | { head: Row; rows: Row[] }
+export interface Section { id: string; h: string; body: Part[] }
+export interface Paper { title: string; lead: string; dated: string; sections: Section[] }
+type Lang = 'pt-BR' | 'en'
+const mail = `<a href="mailto:${MAIL}">${MAIL}</a>`
+
+export const privacy: Record<Lang, Paper> = {
+  'pt-BR': {
+    title: 'Privacidade',
+    lead: 'O SCPVerse é de graça, não tem anúncios e funciona inteiro sem conta. Não rastreamos ninguém, não vendemos dados e não montamos perfil.',
+    dated: 'Vale desde {d}. Algumas partes abrem aos poucos, e o site só mostra o que já funciona.',
+    sections: [
+      { id: 'quem', h: 'Quem cuida dos seus dados', body: [`O SCPVerse é um projeto pessoal, mantido por uma pessoa física que mora no Brasil. Ela é a controladora dos dados. Escreva para ${mail}: lemos tudo, e o canal é o mesmo para qualquer assunto de privacidade.`, 'A identificação completa dessa pessoa é entregue à ANPD, à Justiça e a quem precisar dela para exercer um direito.'] },
+      { id: 'aparelho', h: 'O que fica só no seu aparelho', body: ['As fichas que você abriu e guardou, seus recordes, até onde você foi em cada página, o que escreveu em algumas delas, rascunhos, volume e idioma. Sem conta, nada disso chega até nós. Você apaga em “Minha pasta” ou limpando os dados do site no navegador.', 'A câmera só é usada no SCP-173, e só se você ligar. A imagem é lida no seu aparelho. Ela não é gravada nem enviada.'] },
+      { id: 'sem-conta', h: 'O que chega até nós sem conta', body: [{ head: ['O quê', 'Para quê', 'Por quanto tempo'], rows: [
+        ['Seu endereço de internet, por um instante. Ele vira um código embaralhado com uma chave sorteada a cada dia, e a chave é jogada fora. O endereço não vai para o nosso banco', 'Barrar abuso e contar quantas pessoas estão no site agora. Interesse legítimo', 'Contagem de abuso: até um dia. Pessoas agora: cerca de uma hora'],
+        ['O relato da portaria: o texto, o lugar do site e, se você deixar marcado, o navegador, o tamanho da janela e o idioma', 'Consertar o site e responder. Interesse legítimo', 'Até um ano'],
+        ['Os e-mails que você nos manda', 'Responder. Interesse legítimo', 'Até resolver o assunto, e no máximo um ano'],
+      ] }, 'O formulário não pede nome, idade nem e-mail. Se você escrever um dado seu no texto, ele fica guardado junto. Por isso, evite. Quando o envio direto está fechado, a folha avisa e o relato vai para o GitHub, onde é público.'] },
+      { id: 'conta', h: 'Se você criar uma conta', body: [`A conta é opcional e só para quem tem ${AGE} anos ou mais. Escolhemos essa idade para não guardar dados de crianças e adolescentes. Você entra com o Google, e dele recebemos só o número da sua conta. Não pedimos nem recebemos seu nome, seu e-mail ou sua foto.`, { head: ['O quê', 'Para quê', 'Por quanto tempo'], rows: [
+        ['O número da sua conta Google, embaralhado: o número em si não fica escrito em lugar nenhum', 'Reconhecer você quando voltar', 'Até você apagar a conta'],
+        ['Um codinome sorteado, como Vega-4172, e o dia da sua última entrada', 'Ser o seu nome no site e saber quando a conta foi esquecida', 'Até você apagar a conta'],
+        ['Sua pasta: fichas abertas e guardadas, recordes e até onde você foi, com o que escreveu em algumas páginas. As que avisam “fica neste navegador” ficam de fora', 'Abrir a mesma pasta em outro aparelho', 'Até você esvaziar a pasta ou apagar a conta'],
+        ['Suas respostas no “Você prefere?”', 'Mostrar o total, só a partir de 20 respostas', 'Até você mudar a resposta ou apagar a conta'],
+        ['Um cookie de sessão', 'Manter você dentro. É o único que dura', '30 dias, ou até você sair'],
+      ] }, 'Tudo isso existe para entregar o serviço que você pediu ao criar a conta. Durante a entrada pelo Google há outro cookie, que dura até dez minutos. Não usamos cookies para mais nada.', 'Conta sem nenhuma entrada por dois anos é apagada sozinha.'] },
+      { id: 'apoio', h: 'Se você apoiar o site', body: ['O pagamento acontece na Stripe, com as regras dela. Seu cartão nunca passa por aqui. No painel da Stripe, quem cuida do site consegue ver o nome e o e-mail que você digitou lá, como em qualquer loja.', 'No nosso banco ficam só o número do pagamento, o dia, o valor, a moeda, a medalha e, se você tiver conta, a ligação com ela. Nome e e-mail não são guardados. Esse registro fica no livro de contas. Se você apagar a conta, ele continua lá sem nenhuma ligação com você.', 'Na parede de quem ajudou, sua placa aparece sem nome e sem valor. Só você muda isso, e o nome que aparece é sempre o codinome.'] },
+      { id: 'outros', h: 'Quem mais participa, e onde', body: [{ list: ['<b>Cloudflare</b> entrega as páginas e guarda o banco. Para entregar, ela vê seu endereço de internet. O banco fica na União Europeia. A empresa é dos Estados Unidos e tem máquinas no mundo todo.', '<b>Hostinger</b> guarda a caixa de e-mail, só se você escrever para nós.', '<b>Google</b>, só se você entrar com a conta dele.', '<b>Stripe</b>, só se você apoiar o site.'] }, 'Então, sim: parte dos seus dados sai do Brasil, só para o site funcionar do jeito descrito aqui. Não entregamos dados a mais ninguém, a não ser por ordem da Justiça.'] },
+      { id: 'direitos', h: 'O que você pode fazer', body: ['Em “Minha pasta”, com a conta aberta, você <b>baixa</b> tudo o que temos sobre você, <b>esvazia</b> a pasta, <b>sai</b> de todos os aparelhos e <b>apaga</b> a conta na hora. Cópias de segurança do banco somem em até sete dias.', `Você também pode confirmar se temos dados seus, corrigir, pedir uma cópia, se opor a um uso, saber com quem foram divididos e reclamar na <a href="https://www.gov.br/anpd/pt-br" target="_blank" rel="noopener noreferrer">ANPD</a>. Escreva para ${mail}. É de graça, e respondemos em até 15 dias.`, 'Se você não consegue mais entrar, pedimos o código do crachá ou o dia em que a conta foi criada, para ninguém apagar a conta de outra pessoa. Os relatos da portaria não têm dono no banco: para apagar um, conte o dia e o assunto.', 'Para tirar o SCPVerse da sua conta Google, abra <a href="https://myaccount.google.com/connections" target="_blank" rel="noopener noreferrer">myaccount.google.com/connections</a>.'] },
+      { id: 'menores', h: 'Para pais e responsáveis', body: [`O site conta histórias de terror e se classifica como não recomendado para menores de ${RATING} anos. Tem susto, som de repente, luz piscando, monstros, perseguição e morte. O modo calmo, no alto de toda página, tira clarões, tremores e sirenes.`, 'Não há conversa entre visitantes, perfil público, anúncio, compra dentro dos jogos, sorteio pago nem notificação. Tudo pode ser lido e jogado sem dar dado nenhum. Quem apoia o site não ganha vantagem.', `Se alguém com menos de ${AGE} anos criou uma conta, ou escreveu um dado pessoal na portaria, conte para ${mail} e nós apagamos.`] },
+      { id: 'seguranca', h: 'Segurança e mudanças', body: ['O caminho é todo cifrado, e as entradas e o número do Google ficam embaralhados no banco. Se um vazamento puder causar risco a você, avisamos aqui no site e avisamos a ANPD em até seis dias úteis.', 'Quando este texto muda, a data no começo muda junto. Mudança grande aparece como aviso no site antes de valer.'] },
+    ],
+  },
+  en: {
+    title: 'Privacy',
+    lead: 'SCPVerse is free, has no ads and works in full without an account. We track nobody, sell no data and build no profile.',
+    dated: 'In force since {d}. Some parts open little by little, and the site only shows what already works. If the two versions disagree, the Portuguese one counts.',
+    sections: [
+      { id: 'who', h: 'Who looks after your data', body: [`SCPVerse is a personal project, kept by one private person who lives in Brazil and is the controller of the data. Write to ${mail}: everything is read, and it is the same address for any privacy matter.`, 'That person’s full identification is given to the Brazilian data authority (ANPD), to the courts and to anyone who needs it to exercise a right.'] },
+      { id: 'device', h: 'What stays on your device only', body: ['The files you opened and kept, your records, how far you got on each page, what you wrote on some of them, drafts, volume and language. Without an account, none of it reaches us. You erase it in “My folder”, or by clearing the data of this site in your browser.', 'The camera is only used on SCP-173, and only if you turn it on. The picture is read on your device. It is not recorded or sent.'] },
+      { id: 'no-account', h: 'What reaches us without an account', body: [{ head: ['What', 'What for', 'For how long'], rows: [
+        ['Your internet address, for an instant. It becomes a scrambled code, made with a key drawn each day and then thrown away. The address does not go into our database', 'Stopping abuse, and counting how many people are on the site now. Legitimate interest', 'Abuse count: up to a day. People now: about an hour'],
+        ['The gatehouse report: the text, the place on the site and, if you leave them ticked, your browser, window size and language', 'Fixing the site and answering. Legitimate interest', 'Up to a year'],
+        ['The e-mails you send us', 'Answering. Legitimate interest', 'Until the matter is settled, and a year at most'],
+      ] }, 'The form asks for no name, age or e-mail. If you write something personal in the text, it is kept with it, so please avoid that. When direct sending is closed, the sheet says so and the report goes to GitHub, where it is public.'] },
+      { id: 'account', h: 'If you make an account', body: [`An account is optional, and only for people aged ${AGE} or over. We chose that age so as not to keep the data of children and teenagers. You sign in with Google, and from it we receive only the number of your account. We neither ask for nor receive your name, e-mail or picture.`, { head: ['What', 'What for', 'For how long'], rows: [
+        ['The number of your Google account, scrambled: the number itself is not written anywhere', 'Knowing you when you come back', 'Until you erase the account'],
+        ['A codename drawn by lot, such as Vega-4172, and the day you last signed in', 'Being your name on the site, and knowing when an account was forgotten', 'Until you erase the account'],
+        ['Your folder: files opened and kept, records and how far you got, with what you wrote on some pages. The ones that say “it stays in this browser” are left out', 'Opening the same folder on another device', 'Until you empty the folder or erase the account'],
+        ['Your answers in “Would you rather”', 'Showing the total, only from 20 answers on', 'Until you change the answer or erase the account'],
+        ['A session cookie', 'Keeping you signed in. It is the only lasting one', '30 days, or until you sign out'],
+      ] }, 'All of this exists to provide the service you asked for by making the account. While you sign in with Google there is another cookie, which lasts up to ten minutes. We use cookies for nothing else.', 'An account with no sign-in for two years is erased by itself.'] },
+      { id: 'support', h: 'If you support the site', body: ['Payment happens at Stripe, under its own rules. Your card never passes through here. In the Stripe panel, whoever keeps the site can see the name and e-mail you typed there, as in any shop.', 'Our database holds only the number of the payment, the day, the amount, the currency, the medal and, if you have an account, the link to it. Name and e-mail are not kept. That record stays in the books. If you erase the account, it stays there with no link to you.', 'On the wall of those who helped, your plate shows no name and no amount. Only you can change that, and the name shown is always the codename.'] },
+      { id: 'others', h: 'Who else takes part, and where', body: [{ list: ['<b>Cloudflare</b> delivers the pages and holds the database. To deliver them, it sees your internet address. The database is in the European Union. The company is American and has machines all over the world.', '<b>Hostinger</b> holds the mailbox, only if you write to us.', '<b>Google</b>, only if you sign in with its account.', '<b>Stripe</b>, only if you support the site.'] }, 'So yes, part of your data leaves Brazil, only for the site to work as described here. We hand data to nobody else, unless a court orders it.'] },
+      { id: 'rights', h: 'What you can do', body: ['In “My folder”, when signed in, you can <b>download</b> everything we have about you, <b>empty</b> the folder, <b>sign out</b> of every device and <b>erase</b> the account at once. Safety copies of the database are gone within seven days.', `You can also confirm whether we hold data about you, correct it, ask for a copy, object to a use, know who it was shared with and complain to <a href="https://www.gov.br/anpd/pt-br" target="_blank" rel="noopener noreferrer">ANPD</a>. Write to ${mail}, from any country. It is free, and we answer within 15 days.`, 'If you can no longer sign in, we ask for the code on your badge or the day the account was made, so that nobody erases somebody else’s. Gatehouse reports have no owner in the database: to erase one, tell us the day and the subject.', 'To remove SCPVerse from your Google account, open <a href="https://myaccount.google.com/connections" target="_blank" rel="noopener noreferrer">myaccount.google.com/connections</a>.'] },
+      { id: 'parents', h: 'For parents and guardians', body: [`The site tells horror stories and rates itself as not recommended for people under ${RATING}. Expect scares, sudden sounds, flashing lights, monsters, chases and death. Calm mode, at the top of every page, takes out flashes, shaking and sirens.`, 'There is no chat between visitors, no public profile, no ads, no purchase inside the games, no paid draws and no notifications. Everything can be read and played without giving any data. Supporting the site gives no advantage.', `If someone under ${AGE} made an account, or wrote something personal in the gatehouse, tell ${mail} and we erase it.`] },
+      { id: 'safety', h: 'Safety and changes', body: ['The whole way is encrypted, and the sign-ins and the Google number are scrambled in the database. If a leak may put you at risk, we say so here on the site and tell ANPD within six working days.', 'When this text changes, the date at the top changes with it. A big change shows up as a notice on the site before it applies.'] },
+    ],
+  },
+}
+
+export const terms: Record<Lang, Paper> = {
+  'pt-BR': {
+    title: 'Termos de uso',
+    lead: 'Regras curtas para um site de fã, de graça.',
+    dated: 'Valem desde {d}.',
+    sections: [
+      { id: 'site', h: 'O que é o site', body: ['O SCPVerse é um projeto de fã, sem ligação com a SCP Wiki nem com os autores dela. Aqui tudo é ficção. Ele é mantido por uma pessoa, do jeito que dá: pode sair do ar, mudar ou ter erro.', `É terror, e o site se classifica como não recomendado para menores de ${RATING} anos.`] },
+      { id: 'conta', h: 'Conta', body: [`Só para quem tem ${AGE} anos ou mais, e opcional: tudo se lê e se joga sem ela. Cuide da sua conta Google, porque é ela que abre a sua pasta. Você apaga a conta quando quiser. Podemos fechar uma conta usada para atacar o site ou burlar votos.`] },
+      { id: 'conteudo', h: 'De quem é o conteúdo', body: ['As histórias e os personagens vêm da <a href="https://scp-wiki.wikidot.com/" target="_blank" rel="noopener noreferrer">SCP Wiki</a> e dos autores citados em cada ficha. O que é da wiki, e o que fizemos a partir dela, está sob a licença <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.pt-br" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>: pode copiar, mudar e até vender, desde que dê o crédito, avise o que mudou e use a mesma licença. Nada nestes termos tira esse direito de você.'] },
+      { id: 'apoio', h: 'Apoio em dinheiro', body: [`É voluntário e paga o custo do site. Não é compra nem doação para caridade, e não libera nada. A medalha é só um agradecimento. Para desistir de um apoio, escreva para ${mail} em até sete dias e devolvemos. O apoio mensal pode ser cancelado quando você quiser.`] },
+      { id: 'avisar', h: 'Avisar de um problema', body: [`Achou algo ilegal, que fere um direito seu ou que não deveria estar aqui? Use a <a href="/#/contact">portaria</a>, que funciona sem conta, ou escreva para ${mail}. Valem as leis do Brasil.`] },
+    ],
+  },
+  en: {
+    title: 'Terms of use',
+    lead: 'Short rules for a free fan site.',
+    dated: 'In force since {d}. If the two versions disagree, the Portuguese one counts.',
+    sections: [
+      { id: 'site', h: 'What the site is', body: ['SCPVerse is a fan project with no connection with the SCP Wiki or its authors. Everything here is fiction. One person keeps it going as best they can: it may go offline, change or have mistakes.', `It is horror, and the site rates itself as not recommended for people under ${RATING}.`] },
+      { id: 'account', h: 'Accounts', body: [`Only for people aged ${AGE} or over, and optional: everything can be read and played without one. Look after your Google account, because it opens your folder. You can erase the account whenever you want. We may close an account used to attack the site or cheat in the votes.`] },
+      { id: 'content', h: 'Whose content it is', body: ['The stories and characters come from the <a href="https://scp-wiki.wikidot.com/" target="_blank" rel="noopener noreferrer">SCP Wiki</a> and the authors named in each file. What belongs to the wiki, and what we made from it, is under <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>: you may copy, change and even sell it, as long as you give credit, say what you changed and use the same licence. Nothing in these terms takes that right away.'] },
+      { id: 'support', h: 'Supporting with money', body: [`It is voluntary and pays for the site. It is neither a purchase nor a gift to charity, and it unlocks nothing. The medal is only a thank you. To take a payment back, write to ${mail} within seven days and we return it. Monthly support can be cancelled at any time.`] },
+      { id: 'report', h: 'Reporting a problem', body: [`Found something illegal, something that hurts a right of yours or that should not be here? Use the <a href="/#/contact">gatehouse</a>, which works without an account, or write to ${mail}. The laws of Brazil apply.`] },
+    ],
+  },
+}
+
+export const paperHtml = (p: Paper, L: Lang): string => `<h1>${p.title}</h1><p class="lead">${p.lead}</p><p class="dated">${p.dated.replace('{d}', new Date(`${SINCE}T12:00:00Z`).toLocaleDateString(L, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }))}</p>${p.sections.map((s) => `<section id="${s.id}"><h2>${s.h}</h2>${s.body.map((b) => (typeof b === 'string' ? `<p>${b}</p>` : 'list' in b ? `<ul>${b.list.map((x) => `<li>${x}</li>`).join('')}</ul>` : `<div class="tb"><table><thead><tr>${b.head.map((x) => `<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${b.rows.map((r) => `<tr>${r.map((x, i) => `<td data-h="${b.head[i]}">${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`)).join('')}</section>`).join('')}`

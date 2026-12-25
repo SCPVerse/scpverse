@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto'
 import { existsSync, readFileSync } from 'node:fs'
 import type { Plugin } from 'vite'
 import { rooms, slug } from '../src/data/rooms'
+import { paperHtml, privacy, terms } from '../src/data/legal'
 
 /** Set SITE_URL when publishing (https://example.com/): pictures in previews need a full address. */
 const SITE = (process.env.SITE_URL ?? '').replace(/\/?$/, '/')
@@ -40,6 +41,21 @@ export function pages(): Plugin {
 </html>
 ` })
       }
+      // read without JavaScript: these two have to be real pages (Google asks for it, and so does whoever wants to print them)
+      const papers = [['privacidade', privacy, 'pt-BR', 'privacy'], ['termos', terms, 'pt-BR', 'terms'], ['privacy', privacy, 'en', 'privacidade'], ['terms', terms, 'en', 'termos']] as const
+      for (const [path, which, L, other] of papers) this.emitFile({ type: 'asset', fileName: `${path}/index.html`, source: `<!doctype html>
+<html lang="${L}">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>${which[L].title} · SCPVerse</title>
+    <meta name="description" content="${esc(which[L].lead)}" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <style>body{margin:0;background:#2f6b57;color:#1c2a24;font:18px/1.55 system-ui,sans-serif}main{max-width:760px;margin:0 auto;padding:clamp(20px,5vw,56px);background:#fbf8ec}h1{font-size:2.6rem;line-height:1.05}h2{margin-top:2.2em;line-height:1.2}a{color:#155a8a;font-weight:600;overflow-wrap:anywhere}nav a{display:inline-block;padding:10px 18px 10px 0}.tb{overflow-x:auto}table{border-collapse:collapse;min-width:560px}th{text-align:left}th,td{padding:10px 14px 10px 0;border-bottom:1px solid #cfd3bf;vertical-align:top}</style>
+  </head>
+  <body><main><nav><a href="/">SCPVerse</a><a href="/${other}/" hreflang="${L === 'en' ? 'pt-BR' : 'en'}">${L === 'en' ? 'Em português' : 'In English'}</a><a href="/${which === privacy ? (L === 'en' ? 'terms' : 'termos') : L === 'en' ? 'privacy' : 'privacidade'}/">${(which === privacy ? terms : privacy)[L].title}</a></nav>${paperHtml(which[L], L)}</main></body>
+</html>
+` })
       // an address typed without the # (scpverse.com/credits) goes to its place; one that leads nowhere finds the lost page
       this.emitFile({ type: 'asset', fileName: '404.html', source: `<!doctype html>
 <html lang="pt-BR">

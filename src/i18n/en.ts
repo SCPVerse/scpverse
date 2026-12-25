@@ -8,7 +8,7 @@ export const en = {
     titleCredits: 'Credits and licences · SCPVerse',
     description: 'A fan portal for the SCP Foundation universe: an Earth monitor that finds anomalies, and one hand-made page per SCP.',
   },
-  nav: { coverage: 'How much is here', support: 'Support us', contact: 'Contact', notice: 'Notices and privacy', monitor: 'Monitor', files: 'Files', rooms: 'The Site', mtf: 'Task forces', factions: 'Other groups', mine: 'My folder', archive: 'Insignia archive', library: 'Library of the Site', libraryP: 'Here we step out of the story and talk about the SCP Wiki.', globe: 'Globe', teams: 'Teams', folder: 'Folder' },
+  nav: { coverage: 'How much is here', support: 'Support us', contact: 'Contact', notice: 'Before you go in', privacy: 'Privacy', terms: 'Terms of use', monitor: 'Monitor', files: 'Files', rooms: 'The Site', mtf: 'Task forces', factions: 'Other groups', mine: 'My folder', archive: 'Insignia archive', library: 'Library of the Site', libraryP: 'Here we step out of the story and talk about the SCP Wiki.', globe: 'Globe', teams: 'Teams', folder: 'Folder' },
   common: {
     brand: 'SCPVerse',
     language: 'Language',
@@ -42,7 +42,7 @@ export const en = {
     enterSilent: 'Enter without sound',
     first: 'Never read an SCP file? Start here.',
     horror: 'Horror fiction: expect scares and flashing lights.',
-    notice: 'Notices and privacy',
+    notice: 'Before you go in',
     soundHint: 'Headphones recommended. You can mute at any time.',
   },
   boot: {

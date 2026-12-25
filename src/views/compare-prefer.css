@@ -37,6 +37,7 @@
 .wr-c.is-1 { left: auto; right: clamp(18px, 3.4vw, 56px); }
 .wr-n { margin: 0; font-weight: 700; font-size: 16px; }
 .wr-c h2 { margin: 4px 0 12px; font: 900 clamp(1.9rem, 3vw, 2.9rem)/0.98 'Sofia Sans Extra Condensed', sans-serif; text-wrap: balance; }
+.wr-o { margin: 8px 0 0; font-weight: 700; font-size: 1.05rem; } .wr-o:empty { display: none; }
 .wr-t { margin: 0; font-size: clamp(1.1rem, 1.35vw, 1.25rem); line-height: 1.48; text-wrap: pretty; }
 .wr-a { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin: 18px 0 0; } .wr-a a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; font-weight: 700; }
 .wr-go, .wr-q2 { min-height: 52px; padding: 0 24px; background: var(--in); color: var(--pa); font: 800 18px/1.1 'Archivo', sans-serif; } .wr-go:hover { background: #c9341f; color: #fff; }

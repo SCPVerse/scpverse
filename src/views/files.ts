@@ -16,6 +16,9 @@ import { EXTRA } from '../data/join'
 import { acsMini, called } from '../ui/acs-bar'
 import { acsOpen, secret } from '../ui/acs-of'
 import { loadFile, saveFile } from '../data/transfer'
+import { badge } from './account'
+import { session } from '../session'
+import { emptyFolder } from '../online'
 import { forget, ready, themeWords } from '../data/profile'
 import { anyTrace, loose, rusting, strolling, wipe } from '../data/traces'
 import { SHORT } from '../data/short'
@@ -24,7 +27,7 @@ import { CARE, caresOf, CLASSES, GROUPS, hookOf, hrefOf, loadFiles, nameOf, rule
 
 const T: Record<Lang, Record<string, string>> = {
   en: {
-    themes: 'Themes', hand: 'With a page of their own', maybe: 'Did you mean', empty: 'Nothing here yet. Whatever you open or keep on this site shows up in this folder.', begin: 'Start with orientation', rooms: 'See the Site', nSeen: 'files opened', nRooms: 'rooms visited', nRec: 'notes on your work', recs: 'Notes on your work', todo: 'Rooms still dark', know: 'What the monitor has noticed about you', knowL: 'The signals on the globe lean towards these themes. Nothing leaves this browser.', knowN: 'Nothing yet. Open a file or two and the signals start to follow your taste.', forget: 'Make it forget', forgot: 'Forgotten. It starts from scratch.', trace: 'Something is still on you', trace106: 'Rust from SCP-106. It fades in about six hours.', trace1370: 'A scrap robot is out of its case and follows you around the site.', trace529: 'Josie took a nap with you. Until tomorrow she may walk through the corner of a page.', trace087: 'The knocking on the door of SCP-087. It goes on for two weeks.', clean: 'Wipe it off', move: 'Take it to another device', moveL: 'There are no accounts. Save this file and open it in the other browser: the two folders are joined.', out: 'Save my folder to a file', in: 'Open a saved file', inY: 'Done. The two folders are now one.', inN: 'This file is not an SCPVerse folder.',
+    themes: 'Themes', hand: 'With a page of their own', maybe: 'Did you mean', empty: 'Nothing here yet. Whatever you open or keep on this site shows up in this folder.', begin: 'Start with orientation', rooms: 'See the Site', nSeen: 'files opened', nRooms: 'rooms visited', nRec: 'notes on your work', recs: 'Notes on your work', todo: 'Rooms still dark', know: 'What the monitor has noticed about you', knowL: 'The signals on the globe lean towards these themes. Nothing leaves this browser.', knowN: 'Nothing yet. Open a file or two and the signals start to follow your taste.', forget: 'Make it forget', forgot: 'Forgotten. It starts from scratch.', trace: 'Something is still on you', trace106: 'Rust from SCP-106. It fades in about six hours.', trace1370: 'A scrap robot is out of its case and follows you around the site.', trace529: 'Josie took a nap with you. Until tomorrow she may walk through the corner of a page.', trace087: 'The knocking on the door of SCP-087. It goes on for two weeks.', clean: 'Wipe it off', move: 'Take it to another device', moveL: 'Save this file and open it in the other browser: the two folders are joined.', out: 'Save my folder to a file', in: 'Open a saved file', inY: 'Done. The two folders are now one.', inN: 'This file is not an SCPVerse folder.',
     sig: 'Signal picked up at {h} UTC, {p}', load: 'Opening the drawer…', fail: 'The drawer is stuck: the list did not load. Reload to try again.', none: 'The wiki’s main list has no such file. Check the number in the address, or search by name.', noneGo: 'Search the card index', all: 'Card index',
     rule: 'Main rule', noRule: 'We have not summed this one up yet. In the original, the rule is under “Special Containment Procedures”, right at the top.',
     about: 'What to expect', aboutNone: 'The wiki’s tags say little about this one.', from: 'From the tags readers gave it on the wiki: {x}.',
@@ -33,11 +36,11 @@ const T: Record<Lang, Record<string, string>> = {
     by: '“{t}”, SCP-{id}, by {a}, from the SCP Wiki, {d}. CC BY-SA 3.0; this summary is under the same licence.', posted: '“{t}”, SCP-{id}, from the SCP Wiki. Page posted by {a} on {d}; the original’s licence box has the final word on authorship. CC BY-SA 3.0; this summary is under the same licence.',
     cov: 'The cover is drawn by SCPVerse: by hand for the most loved files, by class and subject for the others.', src: 'List from scp-data and the wiki, {d}.', orig: 'Original title: {t}',
     ixL: 'Every file on the main list: {n} of them. Search by number, name, author or theme.', ixP: 'Number, name or theme', cls: 'Class', any: 'Any class', n: '{n} files', best: 'Most loved by readers', nothing: 'No file matches.',
-    mine: 'My folder', mineL: 'Everything here is kept in this browser and goes nowhere else.', last: 'Where you stopped', go: 'Go on reading', favs: 'Kept files', favN: 'Nothing kept yet. The bookmark at the top of each file puts it here.',
+    mine: 'My folder', mineL: 'Everything here is kept in this browser and goes nowhere else.', mineA: 'Kept in this browser and in your account. What a page says stays in this browser stays here.', last: 'Where you stopped', go: 'Go on reading', favs: 'Kept files', favN: 'Nothing kept yet. The bookmark at the top of each file puts it here.',
     seen: 'Opened files', seenN: 'You have not opened any file yet.', met: 'Classes you have met', grp: 'Groups you have met', grpN: 'None yet. Groups show up in the files they touched.', rep: 'Your reports', bench: 'Examination of SCP-{id}', benchV: '{n} of 6 entries', m914: 'SCP-914 test log', m914V: '{n} of 30 results', repN: 'No reports yet.', find: 'Find a file', wipe: 'Empty my folder', wipeQ: 'Press again to erase everything here', wiped: 'Your folder is empty.', of: '{n} of {t}',
   },
   'pt-BR': {
-    themes: 'Temas', hand: 'Com página própria', maybe: 'Você quis dizer', empty: 'Nada por aqui ainda. O que você abrir ou guardar neste site aparece nesta pasta.', begin: 'Começar pela orientação', rooms: 'Ver o Sítio', nSeen: 'fichas abertas', nRooms: 'salas visitadas', nRec: 'anotações do seu trabalho', recs: 'Anotações do seu trabalho', todo: 'Salas ainda no escuro', know: 'O que o monitor já notou em você', knowL: 'Os sinais do globo puxam para estes temas. Nada sai deste navegador.', knowN: 'Nada ainda. Abra uma ou duas fichas e os sinais passam a seguir o seu gosto.', forget: 'Fazer ele esquecer', forgot: 'Esquecido. Ele começa do zero.', trace: 'Tem alguma coisa grudada em você', trace106: 'Ferrugem do SCP-106. Some em umas seis horas.', trace1370: 'Um robô de sucata saiu da vitrine e anda atrás de você pelo site.', trace529: 'A Josie cochilou com você. Até amanhã ela pode passar pelo canto de uma página.', trace087: 'As batidas na porta do SCP-087. Duram duas semanas.', clean: 'Limpar', move: 'Levar para outro aparelho', moveL: 'O site não tem contas. Salve este arquivo e abra no outro navegador: as duas pastas se juntam.', out: 'Salvar minha pasta', in: 'Abrir um arquivo salvo', inY: 'Pronto. As duas pastas agora são uma só.', inN: 'Isto não é um arquivo do SCPVerse.',
+    themes: 'Temas', hand: 'Com página própria', maybe: 'Você quis dizer', empty: 'Nada por aqui ainda. O que você abrir ou guardar neste site aparece nesta pasta.', begin: 'Começar pela orientação', rooms: 'Ver o Sítio', nSeen: 'fichas abertas', nRooms: 'salas visitadas', nRec: 'anotações do seu trabalho', recs: 'Anotações do seu trabalho', todo: 'Salas ainda no escuro', know: 'O que o monitor já notou em você', knowL: 'Os sinais do globo puxam para estes temas. Nada sai deste navegador.', knowN: 'Nada ainda. Abra uma ou duas fichas e os sinais passam a seguir o seu gosto.', forget: 'Fazer ele esquecer', forgot: 'Esquecido. Ele começa do zero.', trace: 'Tem alguma coisa grudada em você', trace106: 'Ferrugem do SCP-106. Some em umas seis horas.', trace1370: 'Um robô de sucata saiu da vitrine e anda atrás de você pelo site.', trace529: 'A Josie cochilou com você. Até amanhã ela pode passar pelo canto de uma página.', trace087: 'As batidas na porta do SCP-087. Duram duas semanas.', clean: 'Limpar', move: 'Levar para outro aparelho', moveL: 'Salve este arquivo e abra no outro navegador: as duas pastas se juntam.', out: 'Salvar minha pasta', in: 'Abrir um arquivo salvo', inY: 'Pronto. As duas pastas agora são uma só.', inN: 'Isto não é um arquivo do SCPVerse.',
     sig: 'Sinal captado às {h} UTC, {p}', load: 'Abrindo a gaveta…', fail: 'A gaveta emperrou: a lista não carregou. Recarregue para tentar de novo.', none: 'A lista principal da wiki não tem esta ficha. Confira o número no endereço ou procure pelo nome.', noneGo: 'Procurar no fichário', all: 'Fichário',
     rule: 'Regra principal', noRule: 'Ainda não resumimos esta. No original, a regra fica em “Special Containment Procedures”, logo no começo.',
     about: 'O que esperar', aboutNone: 'As etiquetas da wiki dizem pouco sobre esta.', from: 'Pelas etiquetas que ela recebeu na wiki: {x}.',
@@ -46,7 +49,7 @@ const T: Record<Lang, Record<string, string>> = {
     by: '“{t}”, SCP-{id}, de {a}, da SCP Wiki, {d}. CC BY-SA 3.0; este resumo usa a mesma licença.', posted: '“{t}”, SCP-{id}, da SCP Wiki. Página publicada por {a} em {d}; sobre a autoria, vale o que diz a caixa de licença do original. CC BY-SA 3.0; este resumo usa a mesma licença.',
     cov: 'A capa é desenhada pelo SCPVerse: à mão nas fichas mais votadas, e pela classe e pelo assunto nas outras.', src: 'Lista do scp-data e da wiki, de {d}.', orig: 'Título original: {t}',
     ixL: 'Todas as fichas da lista principal: {n}. Procure por número, nome, autor ou tema.', ixP: 'Número, nome ou tema', cls: 'Classe', any: 'Qualquer classe', n: '{n} fichas', best: 'As preferidas dos leitores', nothing: 'Nenhuma ficha combina.',
-    mine: 'Minha pasta', mineL: 'Tudo aqui fica guardado neste navegador e não vai para nenhum outro lugar.', last: 'Onde você parou', go: 'Continuar lendo', favs: 'Fichas guardadas', favN: 'Nada guardado ainda. O marcador no topo de cada ficha põe ela aqui.',
+    mine: 'Minha pasta', mineL: 'Tudo aqui fica guardado neste navegador e não vai para nenhum outro lugar.', mineA: 'Guardado neste navegador e na sua conta. O que uma página diz que fica neste navegador fica só aqui.', last: 'Onde você parou', go: 'Continuar lendo', favs: 'Fichas guardadas', favN: 'Nada guardado ainda. O marcador no topo de cada ficha põe ela aqui.',
     seen: 'Fichas abertas', seenN: 'Você ainda não abriu nenhuma ficha.', met: 'Classes que você já conheceu', grp: 'Grupos que você já conheceu', grpN: 'Nenhum ainda. Os grupos aparecem nas fichas em que se meteram.', rep: 'Seus relatórios', bench: 'Exame do SCP-{id}', benchV: '{n} de 6 anotações', m914: 'Registro de testes do SCP-914', m914V: '{n} de 30 resultados', repN: 'Nenhum relatório ainda.', find: 'Procurar uma ficha', wipe: 'Esvaziar minha pasta', wipeQ: 'Aperte de novo para apagar tudo daqui', wiped: 'Sua pasta está vazia.', of: '{n} de {t}',
   },
 }
@@ -289,7 +292,9 @@ export function indexView(): View {
 export function mineView(): View {
   let armed = 0
   let said: '' | 'inY' | 'inN' = ''
-  return shell(
+  let card: ReturnType<typeof badge> | null = null
+  let lead = () => {}
+  const page = shell(
     (L) => T[L].mine,
     (main, d, L) => {
       const s = T[L]
@@ -310,8 +315,11 @@ export function mineView(): View {
       const groups = Object.keys(GROUPS).map((g) => ({ g, f: seen.filter((x) => x.tags.includes(g)) })).filter((x) => x.f.length)
       const tile = (r: Room, line: string) => `<li><a class="mt" href="${r.href}"><img src="${import.meta.env.BASE_URL}thumbs/${slug(r.href)}.webp" alt="" width="640" height="400" loading="lazy" /><b>${esc(r.name[L])}</b><span>${esc(line)}</span></a></li>`
       const none = !seen.length && !done.length && !recs.length
-      main.innerHTML = `<div class="fl-p mine"><h1>${s.mine}</h1><p class="fl-l">${none ? s.empty : s.mineL}</p>
+      const held = card?.el.contains(document.activeElement) ? (document.activeElement as HTMLElement) : null
+      lead = () => { main.querySelector('[data-lead]')!.textContent = none ? s.empty : session().account ? s.mineA : s.mineL }
+      main.innerHTML = `<div class="fl-p mine"><h1>${s.mine}</h1><p class="fl-l" data-lead></p>
         ${none ? `<p class="fi-go"><a class="b" href="#/first">${s.begin}${icons.arrow}</a><a class="b is-l" href="#/rooms">${s.rooms}</a></p>` : `<dl class="mn3"><div><dd>${seen.length.toLocaleString(L)}</dd><dt>${s.nSeen}</dt></div><div><dd>${done.length}<small>/${known.length}</small></dd><dt>${s.nRooms}</dt></div><div><dd>${recs.length}</dd><dt>${s.nRec}</dt></div></dl>`}
+        <section data-badge hidden></section>
         ${lf ? `<section><h2>${s.last}</h2><div class="mi-last"><span class="cv">${cover(lf)}</span><div><b>${esc(titleOf(lf, L))}</b><p>${esc(hookOf(lf.id, L))}</p><button type="button" class="b" data-resume>${s.go}${icons.arrow}</button></div></div></section>` : ''}
         ${anyTrace() ? `<section class="mi-t"><h2>${s.trace}</h2><p class="fl-l">${rusting() ? s.trace106 : loose() ? s.trace1370 : strolling() ? s.trace529 : s.trace087}</p><p class="fi-go"><button type="button" class="b is-l" data-clean>${s.clean}</button></p></section>` : ''}
         ${recs.length ? `<section><h2>${s.recs}</h2><ul class="mts">${recs.map((x) => tile(x.r, x.t!)).join('')}</ul></section>` : ''}
@@ -323,6 +331,11 @@ export function mineView(): View {
         ${seen.length ? `<section><h2>${s.seen}</h2>${shelf(seen.slice(0, 24), L)}</section>` : ''}
         <section><h2>${s.move}</h2><p class="fl-l">${s.moveL}</p><p class="fi-go"><button type="button" class="b is-l" data-out>${s.out}</button><label class="b is-l">${s.in}<input type="file" accept="application/json,.json" class="sr-only" data-in /></label></p><p class="mi-s" role="status">${said && s[said]}</p></section>
         <p class="fi-go mi-x"><a class="b" href="#/files">${s.find}</a>${none ? '' : `<button type="button" class="b is-l" data-wipe>${armed ? s.wipeQ : s.wipe}</button>`}</p></div>`
+      // the badge is the same element from one drawing to the next: what is typed in it, and the focus, survive
+      card ??= badge(lead)
+      main.querySelector('[data-badge]')!.replaceWith(card.el)
+      held?.focus({ preventScroll: true })
+      lead()
       main.querySelectorAll<HTMLImageElement>('.mt img').forEach((i) => i.addEventListener('error', () => (i.style.visibility = 'hidden')))
       const know = main.querySelector<HTMLElement>('[data-know]')
       if (know) void ready().then(() => {
@@ -368,7 +381,8 @@ export function mineView(): View {
             if (w) w.textContent = T[getLang()].wipe
           }, 6000)
         } else {
-          clearMine()
+          if (session().account) void emptyFolder()
+          else clearMine()
           try { [...Object.keys(EXTRA), 'scpverse.arquivo'].forEach((k) => localStorage.removeItem(k)) } catch { /* storage blocked */ }
           armed = 0
           said = ''
@@ -380,4 +394,5 @@ export function mineView(): View {
     },
     'mine',
   )
+  return { ...page, unmount() { card?.stop(); page.unmount() } }
 }

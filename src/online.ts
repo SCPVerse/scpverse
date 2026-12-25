@@ -1,15 +1,15 @@
-// The site's side of the server (see ../servidor in the project, or servidor/ in the public repository). Off while API
-// is null: nothing here asks anybody anything, and every call answers null. No page uses it yet.
+// The site's side of the server (see ../servidor in the project, or servidor/ in the public repository). With API null it is
+// off: nothing here asks anybody anything, and every call answers null. Pages reach the account through session.ts.
 import { clearMine, getMine, getNote, onMine, setNote } from './store'
 import { EXTRA, FAV, STAYS, type Folder } from './data/join'
 import { joinHere, recordsHere } from './data/transfer'
 import type { Doador, MedalId } from './data/support'
 
-/** Where the server answers. '/api' when it is on, in the same address as the site. null = off. */
-const API = null as string | null
+/** Where the server answers, in the same address as the site. null = off. What is open on it, /api/status says. */
+const API = '/api' as string | null
 
-export interface Status { contact: boolean; turnstile: string | null; login: boolean; support: boolean }
-export interface Wall { show: 'anon' | 'codename' | 'name'; name: string | null; approved: boolean; value: boolean }
+export interface Status { contact: boolean; turnstile: string | null; login: boolean; support: { once: string; monthly: string | null } | null }
+export interface Wall { show: 'anon' | 'codename'; value: boolean }
 export interface Account { codename: string; since: string; code: string | null; medals: { medal: MedalId; day: string }[]; wall: Wall }
 export interface Votes { total: number | null; counts: Record<string, number> | null; mine: string | null }
 export type Answer<T> = { ok: true; data: T } | { ok: false; error: string; seconds?: number }
@@ -50,7 +50,7 @@ export const signOut = async (everywhere = false) => (await ask('POST', everywhe
 export const myDataUrl = () => (API ? `${API}/me/data` : null)
 export const eraseAccount = async () => { const a = await ask('DELETE', '/me', { confirm: true }); if (a.ok) forgetAccount(); return a.ok }
 export const donationCode = async () => { const a = await ask<{ code: string }>('POST', '/me/code'); return a.ok ? a.data.code : null }
-export const setWall = (show: Wall['show'], value: boolean, name?: string) => ask<{ wall: Wall }>('POST', '/me/wall', { show, value, name })
+export const setWall = (show: Wall['show'], value: boolean) => ask<{ wall: Wall }>('POST', '/me/wall', { show, value })
 export const votes = (poll: string) => get<Votes>(`/votes?poll=${encodeURIComponent(poll)}`)
 export const vote = (poll: string, choice: string) => ask<Votes>('POST', '/votes', { poll, choice })
 /** People on duty now, or null while there are fewer than five. Call it at most every five minutes. */
@@ -105,9 +105,12 @@ function bring(rev: string, folder: Folder, same: string[]): void {
   window.dispatchEvent(new Event('scpverse:mine'))
 }
 
+/** The person said "keep what is here" and the server has not heard it yet (it asked to wait, or did not answer). */
+let insist = false
 /** Brings what came from another device and sends this folder. Answers how long to wait before the next time, or why there is
  *  none. `anyway` is the person's answer to 'emptied': keep what is here. */
-export async function syncFolder(anyway = false): Promise<number | Stop> {
+export async function syncFolder(anyway = insist): Promise<number | Stop> {
+  insist = anyway
   // a device that has just arrived sees the folder at once, even if another one wrote a minute ago
   if (!revHere()) {
     const a = await ask<{ rev: string | null; folder: Folder | null }>('GET', '/progress')
@@ -118,6 +121,7 @@ export async function syncFolder(anyway = false): Promise<number | Stop> {
   const sent = folderHere()
   const a = await ask<Saved>('PUT', '/progress', { rev: revHere(), same: anyway ? [] : untouched(), anyway, folder: sent })
   if (!a.ok) return a.error === 'signed_out' || a.error === 'too_big' || a.error === 'emptied' ? a.error : (a.seconds ?? 300) * 1000
+  insist = false
   if (a.data.folder && a.data.rev !== revHere()) bring(a.data.rev, a.data.folder, anyway ? [] : untouched())
   else standAt(a.data.rev, sent)
   return EVERY

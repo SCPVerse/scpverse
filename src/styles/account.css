@@ -1,0 +1,40 @@
+/* The badge in My folder: a plastic card on a clip, beside what it does. */
+.fl .ac { padding: clamp(20px, 3vw, 34px); background: #1f4f63; color: #fdf6e4; }
+.fl .ac > h2 { font-size: clamp(1.6rem, 3vw, 2.3rem); }
+.ac-g { display: grid; grid-template-columns: 236px minmax(0, 1fr); gap: 20px clamp(24px, 4vw, 54px); align-items: start; margin-top: 18px; }
+.ac-g p { max-width: 62ch; font-size: 1.08rem; line-height: 1.5; }
+.ac-g > div > * + * { margin-top: 14px; }
+.ac-c { position: relative; display: grid; justify-items: center; align-content: start; gap: 6px; min-height: 306px; padding: 54px 18px 22px; background: #fdf6e4; color: #1d1a16; border-radius: 14px; text-align: center; box-shadow: inset 0 -58px 0 #e9b13c, 0 12px 22px rgb(6 24 32 / 0.4); transform: rotate(-1.6deg); }
+.ac-h { position: absolute; top: 16px; left: 50%; width: 62px; height: 14px; margin-left: -31px; background: #1f4f63; border-radius: 8px; }
+.ac-l svg { display: block; width: 104px; height: 104px; } .ac-l { color: #1d1a16; }
+.ac-c b { margin-top: 8px; font: 800 1.7rem/1.05 'Archivo', sans-serif; overflow-wrap: anywhere; }
+.ac-c > span:last-child { position: absolute; inset: auto 8px 17px; font-weight: 700; }
+.ac-c.is-blank .ac-l { opacity: 0.28; } .ac-c.is-blank b { font-size: 1.35rem; }
+.fl .ac a:not(.b) { color: #ffd98a; font-weight: 700; text-underline-offset: 3px; }
+.fl .ac .b { background: #fdf6e4; color: #1d1a16; } .fl .ac .b:hover { background: #e9b13c; }
+.fl .ac .b.is-l { background: transparent; color: #fdf6e4; box-shadow: inset 0 0 0 2px #fdf6e4; } .fl .ac .b.is-l:hover { background: #fdf6e4; color: #1d1a16; }
+.fl .ac .b.is-red { background: #b3261a; color: #fff; } .fl .ac .b.is-red:hover { background: #8d1a10; }
+.fl .ac .b:disabled { opacity: 0.6; }
+.ac-k { display: flex; align-items: center; gap: 12px; min-height: 44px; font-weight: 700; font-size: 1.08rem; cursor: pointer; }
+.ac-k input { flex: none; width: 24px; height: 24px; accent-color: #e9b13c; color-scheme: light; }
+/* the look of this button is Google's rule, not ours */
+.ac-go { display: inline-flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 18px 0 14px; background: #fff; color: #1f1f1f; border: 1px solid #747775; border-radius: 4px; font: 500 16px/1 'Roboto', Arial, sans-serif; cursor: pointer; }
+.ac-go:hover { background: #eef3fb; } .ac-go svg { width: 20px; height: 20px; }
+.ac-m { opacity: 0.9; }
+.ac-s { font-weight: 700; } .ac-s.is-warn { padding: 12px 16px; background: #ffd98a; color: #1d1a16; }
+.ac-q { margin-top: 16px; padding: 18px 20px; background: #ffd98a; color: #1d1a16; } .ac-q p { font-size: 1.12rem; font-weight: 700; max-width: 60ch; }
+.ac-q div { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.fl .ac .ac-q .b { background: #1d1a16; color: #fdf6e4; } .fl .ac .ac-q .b.is-l { background: transparent; color: #1d1a16; box-shadow: inset 0 0 0 2px #1d1a16; }
+.ac-b { display: flex; flex-wrap: wrap; gap: 12px; }
+.ac summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; } .ac details p { margin-top: 10px; }
+.ac h3 { font-size: 1.25rem; }
+.ac-ms { display: flex; flex-wrap: wrap; gap: 18px; } .ac-ms li { display: grid; justify-items: center; width: 118px; text-align: center; } .ac-ms svg { width: 84px; height: auto; } .ac-ms span { font-size: 0.95rem; }
+.ac-d { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; } .ac-d output { padding: 10px 16px; background: #fdf6e4; color: #1d1a16; font: 700 1.3rem/1.2 'Martian Mono', monospace; }
+.ac-w { display: grid; gap: 12px; justify-items: start; } .ac-w legend { font: 800 1.25rem/1.2 'Archivo', sans-serif; margin-bottom: 6px; } .ac-w fieldset { border: 0; padding: 0; }
+.ac :focus-visible { outline: 3px solid #ffd98a; outline-offset: 3px; } .ac-q :focus-visible { outline-color: #1f4f63; }
+@media (max-width: 760px) {
+  .ac-g { grid-template-columns: minmax(0, 1fr); }
+  .ac-c { grid-template-columns: 74px minmax(0, 1fr); justify-items: start; align-content: center; gap: 0 14px; min-height: 0; padding: 40px 16px 60px; text-align: left; transform: none; box-shadow: inset 0 -46px 0 #e9b13c, 0 10px 18px rgb(6 24 32 / 0.4); }
+  .ac-l svg { width: 74px; height: 74px; } .ac-c b { margin: 0; align-self: center; } .ac-c > span:last-child { inset: auto 16px 12px; }
+  .ac-go, .ac-b .b { width: 100%; justify-content: center; }
+}

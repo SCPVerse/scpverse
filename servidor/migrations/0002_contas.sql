@@ -1,12 +1,10 @@
 CREATE TABLE IF NOT EXISTS accounts (
   id TEXT PRIMARY KEY,
-  google_sub TEXT NOT NULL UNIQUE,
+  google_key TEXT NOT NULL UNIQUE,
   codename TEXT NOT NULL UNIQUE,
   created INTEGER NOT NULL,
   code TEXT UNIQUE,
   wall TEXT NOT NULL DEFAULT 'anon',
-  wall_name TEXT,
-  wall_ok INTEGER NOT NULL DEFAULT 0,
   wall_value INTEGER NOT NULL DEFAULT 0
 );
 

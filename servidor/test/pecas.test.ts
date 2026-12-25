@@ -23,15 +23,12 @@ test('the model of wrangler.jsonc points at files that exist, and holds no secre
   // in the public repository the file has already moved to the root
   const at = ['../wrangler.jsonc', '../../wrangler.jsonc'].map((p) => new URL(p, import.meta.url)).find((p) => existsSync(p))!
   const raw = readFileSync(at, 'utf8')
-  const read = (s: string) => JSON.parse(s.replace(/^\s*\/\/.*$/gm, ''))
-  // step 2: only the site. No code, no database, nothing on a clock
-  const first = read(raw)
-  assert.deepEqual(Object.keys(first).sort(), ['$schema', 'assets', 'compatibility_date', 'name', 'preview_urls', 'workers_dev'])
-  assert.equal(first.assets.run_worker_first, undefined)
-  // step 5: the lines after the mark, with their first // taken off, are the rest of the same file
-  const [head, tail] = raw.split(/^.*ETAPA 5, .*$/m)
-  const later = tail.split('\n').slice(2).map((l) => l.replace(/^ {2}\/\/ /, '  ')).join('\n')
-  const cfg = read(`${head.trimEnd()},\n${later}`)
+  const cfg = JSON.parse(raw.replace(/^\s*\/\/.*$/gm, ''))
+  assert.match(cfg.d1_databases[0].database_id, /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/)
+  assert.equal(cfg.keep_vars, true)
+  assert.equal(cfg.workers_dev, false)
+  assert.equal(cfg.triggers.crons.length, 1)
+  assert.equal(cfg.observability.logs.invocation_logs, false)
   // written for the root of the public repository, where servidor/ is one step down
   for (const p of [cfg.main, cfg.d1_databases[0].migrations_dir]) assert.ok(existsSync(new URL(`../../${p}`, import.meta.url)), p)
   assert.deepEqual(cfg.assets.run_worker_first, ['/api/*'])

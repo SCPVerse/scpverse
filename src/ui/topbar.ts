@@ -57,7 +57,7 @@ export function topbar(active: Here): string {
 }
 
 /** The quiet end of every plain page: what used to sit in the bar. */
-export const foot = () => `<footer class="ft"><nav aria-label="SCPVerse"><a href="#/rooms" data-i18n="nav.rooms"></a><a href="#/archive" data-i18n="nav.archive"></a><a href="#/coverage" data-i18n="nav.coverage"></a><a href="#/credits" data-i18n="common.credits"></a><a href="#/support" data-i18n="nav.support"></a><a href="#/contact" data-i18n="nav.contact"></a><a href="#/notice" data-i18n="nav.notice"></a></nav><p data-i18n="common.fanNote"></p></footer>`
+export const foot = () => `<footer class="ft"><nav aria-label="SCPVerse"><a href="#/rooms" data-i18n="nav.rooms"></a><a href="#/archive" data-i18n="nav.archive"></a><a href="#/coverage" data-i18n="nav.coverage"></a><a href="#/credits" data-i18n="common.credits"></a><a href="#/support" data-i18n="nav.support"></a><a href="#/contact" data-i18n="nav.contact"></a><a href="#/notice" data-i18n="nav.notice"></a><a href="#/privacy" data-i18n="nav.privacy"></a><a href="#/terms" data-i18n="nav.terms"></a></nav><p data-i18n="common.fanNote"></p></footer>`
 
 /** Wire every language switch and sound toggle inside root. Returns an unbinder. */
 export function bindTopbar(root: HTMLElement): () => void {

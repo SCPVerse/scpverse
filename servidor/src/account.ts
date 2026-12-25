@@ -1,15 +1,15 @@
 // What a person can see, take away and erase.
 import { need, signOff, who, type Account } from './auth.ts'
-import { Fail, json, ownPage, readJson, text } from './http.ts'
+import { Fail, json, ownPage, readJson } from './http.ts'
 import { take } from './limits.ts'
 import { newCode } from './names.ts'
 import { kept } from './progress.ts'
-import { HOUR, type Ctx } from './types.ts'
+import { DAY, HOUR, type Ctx } from './types.ts'
 
 const iso = (ms: number) => new Date(ms).toISOString()
 interface Gift { day: string; amount: number; currency: string; medal: string; removed: number }
 const gifts = async (c: Ctx, id: string) => (await c.db.prepare('SELECT day, amount, currency, medal, removed FROM donations WHERE account = ? ORDER BY at DESC').bind(id).all<Gift>()).results
-const wallOf = (a: Account) => ({ show: a.wall, name: a.wall_name, approved: !!a.wall_ok, value: !!a.wall_value })
+const wallOf = (a: Account) => ({ show: a.wall, value: !!a.wall_value })
 
 export async function me(c: Ctx): Promise<Response> {
   const a = await who(c)
@@ -17,7 +17,7 @@ export async function me(c: Ctx): Promise<Response> {
   return json({ account: { codename: a.codename, since: iso(a.created), code: a.code, medals: (await gifts(c, a.id)).filter((g) => !g.removed).map((g) => ({ medal: g.medal, day: g.day })), wall: wallOf(a) } })
 }
 
-/** The code to paste in the donation message. One per account, made the first time it is asked for. */
+/** The code that goes in the support link, and that proves by letter whose account it is. One each, made when first asked. */
 export async function code(c: Ctx): Promise<Response> {
   ownPage(c)
   const a = await need(c)
@@ -32,20 +32,18 @@ export async function code(c: Ctx): Promise<Response> {
   return json({ code: a.code })
 }
 
-/** How the plate shows: nothing (the way it starts), the codename, or a name the owner has to approve first. */
+/** How the plate shows: with nothing (the way it starts) or with the codename. Nothing typed by a person is ever shown to
+ *  others on this site: that would bring the duties of a service where people publish. */
 export async function wall(c: Ctx): Promise<Response> {
   ownPage(c)
   const a = await need(c)
   const b = await readJson(c.req, 1000)
   const show = b.show
-  if (show !== 'anon' && show !== 'codename' && show !== 'name') throw new Fail(400, 'bad_field', { field: 'show' })
-  const name = show === 'name' ? text(b.name, 28, 'name').replace(/\s+/g, ' ') : null
-  if (show === 'name' && !name) throw new Fail(400, 'bad_field', { field: 'name' })
+  if (show !== 'anon' && show !== 'codename') throw new Fail(400, 'bad_field', { field: 'show' })
   await take(c, 'wall', 20, HOUR, a.id)
-  const ok = name !== null && name === a.wall_name && a.wall_ok ? 1 : 0
-  await c.db.prepare('UPDATE accounts SET wall = ?, wall_name = ?, wall_ok = ?, wall_value = ? WHERE id = ?').bind(show, name, ok, b.value === true ? 1 : 0, a.id).run()
+  await c.db.prepare('UPDATE accounts SET wall = ?, wall_value = ? WHERE id = ?').bind(show, b.value === true ? 1 : 0, a.id).run()
   c.memo.delete('board')
-  return json({ wall: { show, name, approved: !!ok, value: b.value === true } })
+  return json({ wall: { show, value: b.value === true } })
 }
 
 /** Everything kept about this person, in one file. */
@@ -53,7 +51,7 @@ export async function takeAway(c: Ctx): Promise<Response> {
   const a = await need(c)
   await take(c, 'export', 10, HOUR, a.id)
   const [p, v, s] = await Promise.all([
-    c.db.prepare('SELECT data, at FROM progress WHERE account = ?').bind(a.id).first<{ data: string | null; at: number }>(),
+    c.db.prepare('SELECT p.data, p.at, u.at AS used FROM accounts a LEFT JOIN progress p ON p.account = a.id LEFT JOIN last_use u ON u.account = a.id WHERE a.id = ?').bind(a.id).first<{ data: string | null; at: number; used: number | null }>(),
     c.db.prepare('SELECT poll, choice, at FROM votes WHERE account = ?').bind(a.id).all<{ poll: string; choice: string; at: number }>(),
     c.db.prepare('SELECT until FROM sessions WHERE account = ?').bind(a.id).all<{ until: number }>(),
   ])
@@ -61,7 +59,7 @@ export async function takeAway(c: Ctx): Promise<Response> {
   const body = {
     // the same envelope as "Save my folder to a file", so this file also opens in "Open a saved file"
     app: 'scpverse', v: 1, at: iso(c.now()), mine: folder?.mine ?? { seen: {}, fav: [], notes: {} }, extra: folder?.extra ?? {},
-    account: { google_account_number: a.google_sub, codename: a.codename, since: iso(a.created), donation_code: a.code, wall: wallOf(a), folder_saved: p?.data ? iso(p.at) : null },
+    account: { google_account: a.google_key, codename: a.codename, since: iso(a.created), last_sign_in: p?.used ? iso(p.used) : null, donation_code: a.code, wall: wallOf(a), folder_saved: p?.data ? iso(p.at) : null },
     votes: v.results.map((x) => ({ poll: x.poll, choice: x.choice, at: iso(x.at) })),
     donations: (await gifts(c, a.id)).map((g) => ({ day: g.day, value: g.amount / 100, currency: g.currency, medal: g.medal, ...(g.removed ? { off_the_wall: true } : {}) })),
     sessions_until: s.results.map((x) => iso(x.until)),
@@ -77,6 +75,12 @@ export async function erase(c: Ctx): Promise<Response> {
   await eraseAll(c, a.id)
   return json({ ok: true }, 200, { 'Set-Cookie': signOff })
 }
+/** Two years without signing in: the account ends by itself (the privacy page says so). A few each hour are enough. */
+export const LONG = 730 * DAY
+export async function eraseForgotten(c: Ctx): Promise<void> {
+  const { results } = await c.db.prepare('SELECT account FROM last_use WHERE at <= ? ORDER BY at LIMIT 5').bind(c.now() - LONG).all<{ account: string }>()
+  for (const r of results) await eraseAll(c, r.account)
+}
 /** The one way an account ends, asked by its owner here or by letter at the desk. */
 export async function eraseAll(c: Ctx, id: string): Promise<void> {
   await c.db.batch([
@@ -87,6 +91,8 @@ export async function eraseAll(c: Ctx, id: string): Promise<void> {
     // the donation stays in the books with nobody's name on it, and a repeated notice still finds it
     c.db.prepare('UPDATE donations SET account = NULL WHERE account = ?').bind(id),
     c.db.prepare('DELETE FROM limits WHERE key IN (?, ?, ?, ?)').bind(`vote:${id}`, `wall:${id}`, `export:${id}`, `drop:${id}`),
+    c.db.prepare('DELETE FROM monthly WHERE account = ?').bind(id),
+    c.db.prepare('DELETE FROM last_use WHERE account = ?').bind(id),
     c.db.prepare('DELETE FROM accounts WHERE id = ?').bind(id),
   ])
   c.memo.delete('board')

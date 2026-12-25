@@ -1,24 +1,10 @@
 // What the security review of 24/12/2026 found. Each one failed before its repair.
 import assert from 'node:assert/strict'
-import { createHmac } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
-import { KEYS, SITE, world } from './help.ts'
+import { KEYS, paid, SITE, tell, world } from './help.ts'
 
 const admin = { Authorization: `Bearer ${KEYS.ADMIN_KEY}` }
-const hook = `/api/livepix/aviso/${createHmac('sha256', KEYS.SITE_SECRET).update('livepix').digest('hex').slice(0, 40)}`
-const outside = { Origin: null, 'CF-Connecting-IP': '192.0.2.1' }
-const said = (id: string, type = 'message') => ({ userId: 'u', clientId: KEYS.LIVEPIX_CLIENT_ID, event: 'new', resource: { id, reference: 'r', type } })
-const message = (id: string, o: Record<string, unknown> = {}) => ({ id, username: 'x', message: '', amount: 1000, currency: 'BRL', createdAt: '2027-01-19T23:30:00-03:00', ...o })
-const ID = '61021c7bdabe5e001225b65d'
-function paying(list: Record<string, unknown>[]) {
-  const w = world()
-  w.answers['POST https://oauth.livepix.gg/oauth2/token'] = () => Response.json({ access_token: 'tok', expires_in: 3600 })
-  w.answers['GET https://api.livepix.gg/v2/messages/'] = (c) => Response.json({ data: list.find((m) => c.url.endsWith(`/${m.id}`)) })
-  w.answers['GET https://api.livepix.gg/v2/messages?'] = () => Response.json({ data: list })
-  return w
-}
-
 /** Just enough of a page to run the desk's own script. */
 async function openDesk(w: ReturnType<typeof world>) {
   const v = w.visitor()
@@ -39,67 +25,32 @@ async function openDesk(w: ReturnType<typeof world>) {
   return { open: !$('#in').hidden, money: words($('#d')) }
 }
 
-test('a donation in USDT does not lock the owner out of the desk', async () => {
-  const w = paying([message(ID, { currency: 'USDT' })])
-  assert.equal((await w.visitor().ask('POST', hook, said(ID), outside)).status, 200)
+test('a payment in a currency the browser does not know does not lock the owner out of the desk', async () => {
+  const w = world()
+  assert.equal((await tell(w, 'checkout.session.completed', paid('one', { currency: 'zzz' }))).status, 200)
   const d = await openDesk(w)
   assert.equal(d.open, true)
-  assert.match(d.money, /10,00.USDT/)
+  assert.match(d.money, /10,00/)
 })
 
-test('one donation we cannot read does not hold back the others', async () => {
-  const w = paying([message('61021c7bdabe5e0012250001'), message('61021c7bdabe5e0012250002', { amount: null }), message('61021c7bdabe5e0012250003')])
-  const r = await w.visitor().ask('POST', '/api/admin/livepix', { action: 'fetch' }, admin)
-  assert.deepEqual([r.status, r.body], [200, { ok: true, added: 2, odd: 1 }])
-})
-
-test('a month of a subscription is written with its owner in one go', async () => {
+test('an account erased while its payment arrives leaves the payment with nobody', async () => {
   const w = world()
   const v = w.visitor()
   await v.signIn('1')
-  const { codename } = (await v.ask('GET', '/api/me')).body.account
-  let months = 1
-  w.answers['POST https://oauth.livepix.gg/oauth2/token'] = () => Response.json({ access_token: 'tok', expires_in: 3600 })
-  w.answers['GET https://api.livepix.gg/v2/subscriptions/'] = () => Response.json({ data: { id: ID, months, currency: 'BRL', amount: 1000, updatedAt: new Date(w.time).toISOString() } })
-  await v.ask('POST', hook, said(ID, 'subscription'), outside)
-  await v.ask('POST', '/api/admin/donations', { id: `s:${ID}:1`, codename }, admin)
-  // the quota of the day ends right after the donation is written; LivePix calls again later
-  months = 2
-  const prepare = w.db.prepare.bind(w.db)
-  w.db.prepare = (sql) => {
-    if (sql.startsWith('UPDATE donations')) throw new Error('D1_ERROR: quota')
-    return prepare(sql)
-  }
-  const was = console.error
-  console.error = () => {}
-  await v.ask('POST', hook, said(ID, 'subscription'), outside)
-  console.error = was
-  w.db.prepare = prepare
-  assert.equal((await v.ask('POST', hook, said(ID, 'subscription'), outside)).status, 200)
-  assert.equal((await v.ask('GET', '/api/me')).body.account.medals.length, 2)
-})
-
-test('an account erased while its donation arrives leaves the donation with nobody', async () => {
-  const list = [message(ID)]
-  const w = paying(list)
-  const v = w.visitor()
-  await v.signIn('1')
-  list[0].message = (await v.ask('POST', '/api/me/code')).body.code
+  const { code } = (await v.ask('POST', '/api/me/code')).body
   const prepare = w.db.prepare.bind(w.db)
   w.db.prepare = (sql) => {
     if (sql.startsWith('INSERT INTO donations')) w.db.db.exec('DELETE FROM accounts')
     return prepare(sql)
   }
-  assert.equal((await v.ask('POST', hook, said(ID), outside)).status, 200)
+  assert.equal((await tell(w, 'checkout.session.completed', paid('one', { client_reference_id: code }))).status, 200)
   assert.deepEqual(w.db.all('SELECT account FROM donations'), [{ account: null }])
 })
 
 test('a short SITE_SECRET opens no door, and the status says so', async () => {
   const v = world({ SITE_SECRET: 'curta' }).visitor()
-  assert.deepEqual((await v.ask('GET', '/api/status')).body, { contact: false, turnstile: null, login: false, support: false })
+  assert.deepEqual((await v.ask('GET', '/api/status')).body, { contact: false, turnstile: null, login: false, support: null })
   assert.equal((await v.ask('GET', '/api/auth/google?age=ok')).status, 503)
-  const short = `/api/livepix/aviso/${createHmac('sha256', 'curta').update('livepix').digest('hex').slice(0, 40)}`
-  assert.equal((await v.ask('GET', short)).status, 503)
 })
 
 test('nothing is answered without encryption, except on the machine of who develops', async () => {

@@ -125,7 +125,7 @@ test('taking everything away, and erasing everything', async () => {
     await x.ask('POST', '/api/votes', { poll: 'prefer.dinner', choice: 'a' })
   }
   await v.ask('POST', '/api/me/code')
-  const id = w.db.all("SELECT id FROM accounts WHERE google_sub = '1'")[0].id as string
+  const id = w.db.all("SELECT id FROM accounts ORDER BY rowid")[0].id as string
   w.db.db.exec(`INSERT INTO donations VALUES ('m:aaaaaaaa', 'message', 1, '2027-01-19', 500, 'BRL', 'lamp', '${id}', 0)`)
   const d = await v.ask('GET', '/api/me/data')
   assert.match(d.headers.get('Content-Disposition')!, /attachment/)
@@ -142,4 +142,37 @@ test('taking everything away, and erasing everything', async () => {
   assert.deepEqual(w.db.all('SELECT account FROM donations'), [{ account: null }])
   assert.deepEqual(w.db.all('SELECT n FROM vote_totals'), [{ n: 1 }])
   assert.ok((await u.ask('GET', '/api/me')).body.account)
+})
+
+test('two years without signing in and the account ends by itself', async () => {
+  const w = world()
+  const gone = w.visitor('203.0.113.1')
+  const back = w.visitor('203.0.113.2')
+  await gone.signIn('forgotten')
+  await back.signIn('comes-back')
+  await gone.ask('POST', '/api/votes', { poll: 'prefer.dinner', choice: 'a' })
+  w.time += 400 * 86_400_000
+  await back.signIn('comes-back')
+  w.time += 329 * 86_400_000
+  await w.app.scheduled(null, w.env)
+  assert.equal(w.db.all('SELECT id FROM accounts').length, 2, 'one day short of two years: everybody is still here')
+  w.time += 2 * 86_400_000
+  await w.app.scheduled(null, w.env)
+  assert.equal(w.db.all('SELECT id FROM accounts').length, 1)
+  assert.ok((await back.ask('GET', '/api/me')).body.account === null, 'the session ended long ago')
+  for (const t of ['votes', 'progress', 'sessions']) assert.equal(w.db.all(`SELECT * FROM ${t}`).length, 0, t)
+  assert.equal(w.db.all('SELECT * FROM last_use').length, 1)
+  assert.equal(w.db.all('SELECT n FROM vote_totals')[0].n, 0, 'the answer leaves the count')
+})
+
+test('the number Google gives is never written, and still opens the same account', async () => {
+  const w = world()
+  const v = w.visitor()
+  await v.signIn('112233445566778899001')
+  const all = JSON.stringify(w.db.all("SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%'").map((t) => w.db.all(`SELECT * FROM ${t.name}`)))
+  assert.ok(!all.includes('112233445566778899001'))
+  const { codename } = (await v.ask('GET', '/api/me')).body.account
+  const other = w.visitor('203.0.113.9')
+  await other.signIn('112233445566778899001')
+  assert.equal((await other.ask('GET', '/api/me')).body.account.codename, codename)
 })

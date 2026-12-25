@@ -16,7 +16,7 @@ export interface Database {
 /** Everything the owner sets in the Cloudflare panel. A part whose keys are missing stays closed. */
 export interface Env {
   DB: Database
-  /** Mixes the visitor's address before anything is counted, and makes the address LivePix calls. */
+  /** Mixes the visitor's address before anything is counted. */
   SITE_SECRET?: string
   ADMIN_KEY?: string
   GOOGLE_CLIENT_ID?: string
@@ -24,9 +24,12 @@ export interface Env {
   GOOGLE_SCOPE?: string
   TURNSTILE_SITE_KEY?: string
   TURNSTILE_SECRET_KEY?: string
-  LIVEPIX_CLIENT_ID?: string
-  LIVEPIX_CLIENT_SECRET?: string
-  /** 'AAAA-MM-DD', the day donations opened: the first month earns the First Door. */
+  /** What Stripe signs its notices with (whsec_…). It moves no money. */
+  STRIPE_WEBHOOK_SECRET?: string
+  /** Payment links made in the Stripe panel: any amount once, and a fixed one every month. */
+  SUPPORT_LINK?: string
+  SUPPORT_LINK_MONTHLY?: string
+  /** 'AAAA-MM-DD', the day support opened: the first month earns the First Door. */
   SUPPORT_OPENED?: string
 }
 
@@ -37,10 +40,10 @@ export interface Ctx extends Deps {
   url: URL
   env: Env
   db: Database
-  /** Lives as long as this copy of the Worker: short-lived answers and the LivePix token. */
+  /** Lives as long as this copy of the Worker: short-lived answers. */
   memo: Map<string, { v: unknown; until: number }>
 }
-export type Handler = (c: Ctx, id: string) => Promise<Response>
+export type Handler = (c: Ctx) => Promise<Response>
 
 export const MIN = 60_000
 export const HOUR = 60 * MIN
