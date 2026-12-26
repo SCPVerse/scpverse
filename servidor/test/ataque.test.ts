@@ -16,8 +16,8 @@ const quietly = async <T>(run: () => Promise<T>): Promise<T> => {
 }
 const folder = (notes: Record<string, unknown> = {}) => ({ mine: { seen: {}, fav: [], notes }, extra: {} })
 
-test('the file Cloudflare opens exports only the server', () => {
-  assert.deepEqual(Object.keys(entry), ['default'])
+test('the file Cloudflare opens exports only the server and the rooms for two', () => {
+  assert.deepEqual(Object.keys(entry).sort(), ['PairRoom', 'default'])
   assert.deepEqual(Object.keys(entry.default).sort(), ['fetch', 'scheduled'])
 })
 
@@ -180,7 +180,7 @@ test('erasing takes away every row that has the number of the account, in whatev
   const id = w.db.all('SELECT id FROM accounts')[0].id as string
   w.db.db.exec(`INSERT INTO donations VALUES ('p:pi_1', 'once', 1, '2027-01-19', 500, 'BRL', 'lamp', '${id}', 0); INSERT INTO monthly VALUES ('sub_1', '${id}')`)
   const where = () => w.db.all("SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%'").map((t) => t.name as string).filter((t) => JSON.stringify(w.db.all(`SELECT * FROM ${t}`)).includes(id))
-  assert.deepEqual(where().sort(), ['accounts', 'donations', 'last_use', 'limits', 'monthly', 'progress', 'sessions', 'votes'])
+  assert.deepEqual(where().sort(), ['accounts', 'badge', 'donations', 'last_use', 'limits', 'monthly', 'progress', 'sessions', 'votes'])
   await v.ask('DELETE', '/api/me', { confirm: true })
   assert.deepEqual(where(), [])
 })

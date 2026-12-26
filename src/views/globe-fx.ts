@@ -5,6 +5,7 @@ import { sites } from '../data/sites'
 import { variant } from '../variants'
 import type { World } from '../data/realities'
 import type { GlobeCtl } from './globe'
+import { lightNow } from '../ui/light'
 
 const RADAR = variant('radar', ['a', 'b', 'c'] as const, 'a') // a sweep with a trail · b the line only · c none
 const NIGHT = variant('night', ['a', 'b', 'c'] as const, 'a') // a soft shade · b shade + glowing terminator · c none
@@ -63,7 +64,7 @@ export function mountGlobeFx(stage: HTMLElement, globe: GlobeCtl, reduced: boole
     for (let i = 0; i < DARK.length; i++) {
       // civil twilight band: full night below about -10 degrees
       let a = NIGHT === 'c' || W?.mode === 'never' ? 0 : W?.mode === 'always' ? 1 : Math.min(1, Math.max(0, (0.06 - (i / 2048 - 1)) / 0.24))
-      DARK[i] = a * a * (3 - 2 * a) * (W?.shade ?? 0.74)
+      DARK[i] = a * a * (3 - 2 * a) * (W?.shade ?? (lightNow() === 'light' ? 0.2 : 0.5))
     }
     data.fill(0)
   }
@@ -127,13 +128,15 @@ export function mountGlobeFx(stage: HTMLElement, globe: GlobeCtl, reduced: boole
     const line = NIGHT === 'b'
     const always = W?.mode === 'always'
     const [lr, lg, lb] = W?.limb ?? [255, 178, 92]
-    const [dr, dg, db] = W?.dark ?? [4, 3, 2]
+    // our own Earth is flat colour: no air glowing at its edge
+    const air = W ? 1 : 0
+    const [dr, dg, db] = W?.dark ?? (lightNow() === 'light' ? [110, 38, 28] : [6, 8, 24])
     for (let i = 0, k = 0; i < GRID.length; i += 4, k += 2) {
       const p = GRID[i]
       const d = GRID[i + 1] * sx + GRID[i + 2] * sy + GRID[i + 3] * sz // cos of the sun's angle above the horizon
       let a = DARK[((d + 1) * 2048 + 0.5) | 0]
       // 5: the atmosphere. Air is thickest seen edge-on, so the limb brightens (dimmer at night).
-      const limb = RIM[k] && RIM[k] * (always ? 2.4 : 1 - a * 0.85)
+      const limb = air && RIM[k] && RIM[k] * (always ? 2.4 : 1 - a * 0.85)
       if (limb > a) {
         data[p] = lr
         data[p + 1] = lg
@@ -157,6 +160,11 @@ export function mountGlobeFx(stage: HTMLElement, globe: GlobeCtl, reduced: boole
   }
   globe.onFrame(draw)
   return {
+    setLight() {
+      frame = 0
+      last = ''
+      dress()
+    },
     setWorld(w: World) {
       W = w.night
       frame = 0

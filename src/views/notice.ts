@@ -26,6 +26,7 @@ const T = {
     c2: 'Cloudflare delivers the site. Like any host, it receives your internet address and the kind of browser you use. We use the address only to stop abuse and to count who is here now, and we do not keep it.',
     c3: 'A report from the <a href="#/contact">gatehouse</a> comes to us and is erased within a year. Leave personal data out.',
     c3g: 'A report from the <a href="#/contact">gatehouse</a> goes to GitHub for now, where you send it with your own account and anyone can read it. Leave personal data out.',
+    c5: 'Some things are done by everybody together. A note you leave on a wall is one of our ready phrases, with no name on it. The vigil of SCP-173 receives only how many seconds the cell was on your screen. The cell for two sends the other person only whether your eyes are open, and “I am going to blink”. Votes and the work of the sectors need an account.',
     c4: 'Links to other sites, such as the SCP Wiki, follow the rules of those sites.',
     all: 'The whole privacy text', q: 'Questions about this?',
   },
@@ -45,6 +46,7 @@ const T = {
     c2: 'Quem entrega o site é a Cloudflare. Como qualquer hospedagem, ela recebe o seu endereço de internet e o tipo do seu navegador. Nós usamos o endereço só para barrar abuso e contar quem está aqui agora, e não guardamos.',
     c3: 'O relato feito na <a href="#/contact">portaria</a> chega até nós e é apagado em até um ano. Deixe seus dados pessoais de fora.',
     c3g: 'Por enquanto, o relato feito na <a href="#/contact">portaria</a> vai para o GitHub, onde você envia com a sua conta e qualquer pessoa pode ler. Deixe seus dados pessoais de fora.',
+    c5: 'Algumas coisas são feitas por todo mundo junto. O bilhete que você deixa na parede é uma frase pronta nossa, sem nome nenhum. A vigília do SCP-173 recebe só por quantos segundos a cela ficou na sua tela. A cela para dois manda para a outra pessoa só se os seus olhos estão abertos e o “vou piscar”. Votos e o trabalho dos setores pedem conta.',
     c4: 'Os links para outros sites, como a SCP Wiki, seguem as regras de lá.',
     all: 'O texto inteiro de privacidade', q: 'Dúvida sobre isto?',
   },
@@ -59,7 +61,7 @@ export const noticeView = (): View => {
       <h1>${t.h}</h1>
       <section class="ntc-a"><h2>${t.a}</h2>${list(t.a1, t.a2, t.a3)}<div class="ntc-r">${rating()}</div><div class="ntc-c">${calmToggle()}</div><p>${t.a4}</p></section>
       <section class="ntc-b"><h2>${t.b}</h2>${list(t.b1, t.b2, t.b3)}</section>
-      <section class="ntc-o"><h2>${t.c}</h2>${list(t.c1, t.c2, session().open?.contact ? t.c3 : t.c3g, t.c4)}<p><a href="#/privacy">${t.all}</a></p><p>${t.q} <a href="mailto:${MAIL}">${MAIL}</a></p></section>
+      <section class="ntc-o"><h2>${t.c}</h2>${list(t.c1, t.c2, session().open?.contact ? t.c3 : t.c3g, t.c5, t.c4)}<p><a href="#/privacy">${t.all}</a></p><p>${t.q} <a href="mailto:${MAIL}">${MAIL}</a></p></section>
     </div>`
   })
 }

@@ -6,6 +6,7 @@ import type { Tone } from '../data/alerts'
 import type { Lang } from '../i18n'
 import type { GlobeCtl } from './globe'
 import { subsolar } from './globe-fx'
+import { lightNow } from '../ui/light'
 
 type At = [number, number]
 type RGB = [number, number, number]
@@ -30,6 +31,10 @@ export function along(a: At, b: At, t: number): At {
 }
 
 const TONES: Record<Tone, RGB> = { hold: [255, 181, 71], in: [126, 224, 150], log: [186, 170, 142], lost: [255, 106, 85], star: [196, 230, 255] }
+/** The same marks over a pale sea. */
+const INKS: Record<Tone, RGB> = { hold: [138, 72, 0], in: [18, 102, 74], log: [92, 62, 46], lost: [176, 32, 16], star: [28, 84, 140] }
+let pale = false
+const toneOf = (t: Tone) => (pale ? INKS : TONES)[t]
 interface Trip { from: At; to: At; t0: number; ms: number; c: RGB; big: boolean; done?: () => void }
 interface Ring { at: At; t0: number; c: RGB; far: number; ms: number }
 
@@ -102,6 +107,7 @@ export function mountGlobeLive(stage: HTMLElement, globe: GlobeCtl, reduced: boo
       sun = vec(S.lat / D, S.lon / D)
       dusk = cities.map((c) => ({ c, a: Math.min(1, (0.05 - dot(c.v, sun)) / 0.18) })).filter((o) => o.a >= 0)
     }
+    pale = !W && lightNow() === 'light'
     const real = !W?.night
     if (flat && real) night(w, h, sun)
     if (real && !mid) {
@@ -167,7 +173,7 @@ export function mountGlobeLive(stage: HTMLElement, globe: GlobeCtl, reduced: boo
     const p = globe.project(...m.at)
     if (!p.visible) return
     const [x, y] = [p.x * w, p.y * h]
-    const c = TONES[m.tone]
+    const c = toneOf(m.tone)
     const beat = reduced ? 0.5 : (Math.sin(now / 700) + 1) / 2
     if (m.tone === 'star') {
       g.globalCompositeOperation = 'lighter'
@@ -213,7 +219,7 @@ export function mountGlobeLive(stage: HTMLElement, globe: GlobeCtl, reduced: boo
     const s = p.big ? 30 : 20
     g.drawImage(glow, q.x * w - s / 2, q.y * h - s / 2, s, s)
     g.globalCompositeOperation = 'source-over'
-    g.fillStyle = '#fff8e8'
+    g.fillStyle = pale ? '#7d2f22' : '#fff8e8'
     g.beginPath()
     g.arc(q.x * w, q.y * h, p.big ? 3.2 : 2.2, 0, 7)
     g.fill()
@@ -235,11 +241,11 @@ export function mountGlobeLive(stage: HTMLElement, globe: GlobeCtl, reduced: boo
         for (let i = 0; i < NW; i++) {
           const up = dot(vec(90 - ((j + 0.5) / NH) * 180, lon0 - 180 + ((i + 0.5) / NW) * 360), sun)
           let a = Math.min(1, Math.max(0, (0.06 - up) / 0.24))
-          a = a * a * (3 - 2 * a) * 0.72
+          a = a * a * (3 - 2 * a) * (pale ? 0.2 : 0.5)
           const p = (j * NW + i) * 4
-          img.data[p] = 5
-          img.data[p + 1] = 4
-          img.data[p + 2] = 3
+          img.data[p] = pale ? 110 : 6
+          img.data[p + 1] = pale ? 38 : 8
+          img.data[p + 2] = pale ? 28 : 24
           img.data[p + 3] = a * 255
         }
       sg.putImageData(img, 0, 0)
@@ -251,10 +257,10 @@ export function mountGlobeLive(stage: HTMLElement, globe: GlobeCtl, reduced: boo
 
   globe.onFrame(frame)
   return {
-    trip: (from, to, o = {}) => void trips.push({ from, to, t0: performance.now(), ms: o.ms ?? 7000, c: TONES[o.tone ?? 'hold'], big: !!o.big, done: o.done }),
+    trip: (from, to, o = {}) => void trips.push({ from, to, t0: performance.now(), ms: o.ms ?? 7000, c: toneOf(o.tone ?? 'hold'), big: !!o.big, done: o.done }),
     ring(at, o = {}) {
       const t0 = performance.now()
-      for (let i = 0; i < (reduced ? 1 : 2); i++) rings.push({ at, t0: t0 + i * 320, c: TONES[o.tone ?? 'hold'], far: o.far ?? 14, ms: o.ms ?? 1800 })
+      for (let i = 0; i < (reduced ? 1 : 2); i++) rings.push({ at, t0: t0 + i * 320, c: toneOf(o.tone ?? 'hold'), far: o.far ?? 14, ms: o.ms ?? 1800 })
     },
     marks: (list) => void (marks = list),
     hit(x, y) {

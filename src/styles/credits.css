@@ -41,3 +41,6 @@
 .art-ic { width: 40px; height: 40px; flex: none; padding: 4px; background: #ece4d0; }
 .art-ic img { width: 100%; height: 100%; object-fit: contain; display: block; }
 .cred small { display: block; margin-top: 3px; font: 400 14px/1.4 var(--f-ui); color: var(--text-2); }
+/* L3: the same page with the light on */
+html[data-light='light'] .cred-page { --bg: #f3e6cd; --bg-2: #fffaf0; --bg-3: #f6e2c0; --line: rgb(60 36 14 / 0.2); --line-2: rgb(60 36 14 / 0.42); --amber: #8a3a08; --amber-2: #7a4a1c; --text: #26190e; --text-2: #5a4632; --red: #b3261a; --red-ink: #a3271a; color: #26190e; }
+html[data-light='light'] .cred-page .cred-panel { background: #fffaf0; }

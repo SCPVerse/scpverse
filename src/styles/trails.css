@@ -107,3 +107,4 @@
 }
 @media (prefers-reduced-motion: reduce) { .tr-su, .tr-fog, .tr-cv, .tr-sg { transition: none; } }
 .calm .tr-su, .calm .tr-fog, .calm .tr-cv, .calm .tr-sg { transition: none; }
+html[data-light='dark'] .trl .tr-map canvas { filter: brightness(0.42) saturate(0.75); }

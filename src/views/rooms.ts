@@ -4,6 +4,7 @@
 import { labelOf } from '../data/label'
 import './rooms.css'
 import { applyI18n, getLang, onLang, type Lang } from '../i18n'
+import { lightPick, onLight } from '../ui/light'
 import type { View } from '../router'
 import { bindTopbar, foot, topbar } from '../ui/topbar'
 import type { Floor, Room } from '../data/rooms'
@@ -21,6 +22,7 @@ import { C, E, K, P, R, S, walker, type Man } from './site-art'
 import { cloud, ground, hills } from './site-art-ground'
 import { drawOf, shapeOf, works } from './site-art-index'
 import { OWN } from './site-art-more'
+import { openWorks, worksAt } from './rooms-works'
 import { intercom, type Car } from './rooms-calls'
 
 const x = (en: string, pt: string): Text => ({ en, 'pt-BR': pt })
@@ -131,7 +133,7 @@ export function roomsView(): View {
     const p = plan(small.matches ? 'tall' : 'wide')
     const on = call()
     const when = yuleNow()
-    const light = lightOf(when.getHours())
+    const light: Light = lightPick() === 'auto' ? lightOf(when.getHours()) : lightPick() === 'dark' ? 'night' : 'day'
     const sky = weather(when)
     const winter = when.getMonth() === 11 || when.getMonth() < 2
     const list = (f: Floor) => p.list.filter((r) => r.floor === f)
@@ -143,6 +145,7 @@ export function roomsView(): View {
       <div class="bld"><div class="sky" aria-hidden="true"><i class="orb"></i>${light === 'night' || light === 'dusk' ? `<svg class="stars" viewBox="0 0 1000 400" preserveAspectRatio="xMidYMin slice">${Array.from({ length: 90 }, (_, i) => [(i * 137.5) % 1000, (i * 83.3) % 380, i % 3]).filter(([a, b]) => a > 640 || b < 105 || b > 178).map(([a, b, c]) => C(a, b, 0.5 + c * 0.35, '#fff')).join('')}</svg>` : ''}${sky !== 'clear' ? [0.9, 1.3, 0.7].map((s, i) => `<span class="cl" style="--i:${i}">${cloud(s)}</span>`).join('') : `<span class="cl" style="--i:1">${cloud(0.8)}</span>`}${hills(p)}</div>
         ${ground(p, L)}
         <div class="wx" aria-hidden="true">${calm ? '' : sky === 'snow' ? bits(small.matches ? 16 : 34, 'flake') : sky === 'rain' ? bits(small.matches ? 18 : 40, 'drop') : ''}</div>
+        ${worksAt(p, L)}
         <div class="shaft" style="--x:${p.shaft.x};--w:${p.shaft.w};--y:${p.ground - (p.kind === 'wide' ? 140 : 86)}" aria-hidden="true"><div class="car"><svg viewBox="0 0 70 96" preserveAspectRatio="none">${R(0, 0, 70, 96, '#e0a13a', 4)}${R(6, 9, 58, 80, '#fff0b8')}${R(0, 0, 70, 6, '#ffcf5a', 3)}${P('M6 89L20 78H50L64 89z', '#c98a3a')}</svg><span class="you">${walker({ coat: '#2f7f77', s: 3, hair: 'short' })}</span></div></div>
         ${heads.map((f) => { const h = f.id === 'library' ? { ...p.lib, y: p.lib.y } : p.halls.find((v) => v.floor === f.id)!; return `<section class="fl" data-f="${f.id}" aria-labelledby="fl-${f.id}"><h2 id="fl-${f.id}" tabindex="-1" style="${place(h)}"${f.id === 'library' ? ' class="is-lib"' : ''}>${f.n ? `<span class="sr-only">${t.floor} </span><b>${f.n}</b> ` : ''}<span class="fl-w">${f.name}</span><span class="sr-only">. </span><span class="fl-t">${f.tip}</span></h2>${f.id === 'library' ? '' : `<a class="on-foot" href="#/rooms/${f.id}" style="${place(h)}">${icons.walk}<span>${t.walk}</span><span class="sr-only"> (${f.name})</span></a>`}${list(f.id).map((r) => door(r, L, on, p.kind)).join('')}</section>` }).join('')}
         <div class="ppl" aria-hidden="true">${p.halls.map((h) => `<div class="hall" data-f="${h.floor}" style="${place(h)}"></div>`).join('')}</div>
@@ -290,6 +293,8 @@ export function roomsView(): View {
     dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close() })
     main.querySelectorAll('.st-find').forEach((b) => b.addEventListener('click', () => { dlg.showModal(); box.focus(); sfx('gaveta', { vol: 0.25 }) }))
 
+    main.querySelector<HTMLElement>('.wks')?.addEventListener('click', (e) => { sfx('martelo', { vol: 0.2 }); openWorks(e.currentTarget as HTMLElement) })
+
     // ---- now and then a floor calls: rooms-calls.ts
     stop.push(intercom({ main, bld, plan: p, L, calm, car: cab, quiet: on[0] === 'first' }))
 
@@ -368,7 +373,7 @@ export function roomsView(): View {
       applyI18n(root)
       draw()
       small.addEventListener('change', draw)
-      off = [bindTopbar(root), onLang(draw), () => small.removeEventListener('change', draw)]
+      off = [bindTopbar(root), onLang(draw), onLight(draw), () => small.removeEventListener('change', draw)]
     },
     unmount() {
       stop.forEach((f) => f())

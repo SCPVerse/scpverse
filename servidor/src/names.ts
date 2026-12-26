@@ -17,3 +17,8 @@ const FIND = new RegExp(`(${WORDS.join('|')})([2-9]{2})([${LETTERS}][2-9])`, 'g'
 /** Finds codes in what a person typed or a link carried: accents, case, spaces and dashes do not matter. */
 export const codesIn = (message: string): string[] =>
   [...message.normalize('NFD').toUpperCase().replace(/[^A-Z0-9]/g, '').matchAll(FIND)].slice(0, 5).map((m) => `${m[1]}-${m[2]}-${m[3]}`)
+
+/** The code of a room for two, said over the telephone or typed: eight letters with no vowels, so it never spells a word. */
+const SPOKEN = 'CDFHJKMNPRTVXY'
+export const newRoom = (): string => Array.from({ length: 8 }, () => SPOKEN[draw(SPOKEN.length)]).join('')
+export const isRoom = (s: string): boolean => s.length === 8 && [...s].every((l) => SPOKEN.includes(l))

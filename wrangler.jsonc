@@ -17,6 +17,10 @@
   "d1_databases": [
     { "binding": "DB", "database_name": "scpverse", "database_id": "bfcd09a3-6850-456d-8c50-62d8f2eb11cd", "migrations_dir": "servidor/migrations" }
   ],
+  // a sala da dupla do SCP-173: um objeto por sala, que some sozinho (servidor/src/pair-room.ts). No plano grátis só vale o tipo "sqlite".
+  // Esta "migração" cria o tipo de objeto na primeira publicação. Não mude nem apague a linha: a próxima ganha "v2" embaixo.
+  "durable_objects": { "bindings": [{ "name": "PAIR", "class_name": "PairRoom" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["PairRoom"] }],
   // de hora em hora, joga fora o que venceu
   "triggers": { "crons": ["17 * * * *"] },
   // o que se escreve no painel não é apagado a cada publicação

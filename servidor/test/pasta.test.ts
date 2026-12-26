@@ -318,7 +318,7 @@ test('every road of online.ts exists on the server', async () => {
   const b = await browse(v)
   const o = b.online
   const go = <T>(run: () => T) => b.use(run)
-  assert.deepEqual(await go(() => o.status()), { contact: true, turnstile: null, login: true, support: { once: KEYS.SUPPORT_LINK, monthly: KEYS.SUPPORT_LINK_MONTHLY } })
+  assert.deepEqual(await go(() => o.status()), { contact: true, turnstile: null, login: true, support: { once: KEYS.SUPPORT_LINK, monthly: KEYS.SUPPORT_LINK_MONTHLY }, beta: true, pair: false })
   assert.match((await go(() => o.me()))!.codename, /^[A-Z]/)
   assert.match((await go(() => o.donationCode()))!, /^[A-Z]+-\d\d-/)
   assert.equal((await go(() => o.setWall('codename', false))).ok, true)

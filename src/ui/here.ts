@@ -50,7 +50,11 @@ export function stuck(say: (n: number) => void, o: { after?: number; times?: num
 }
 
 /** The end of a round, drawn by the page itself, takes the focus so a screen reader hears it. */
+let end: { el: HTMLElement; at: number } | null = null
+/** Where the last round ended on this page, for what the others chose (ui/together.ts). */
+export const lastEnd = () => (end?.el.isConnected ? end : null)
 export function focusEnd(el: HTMLElement): void {
+  end = { el, at: Date.now() }
   el.tabIndex = -1
   window.setTimeout(() => el.isConnected && el.focus({ preventScroll: true }), 60)
 }

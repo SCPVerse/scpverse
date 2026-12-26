@@ -49,7 +49,9 @@ export interface Links {
 // --------------------------------------------------------------------------- o dono preenche daqui
 export const custos: Custo[] = [
   { nome: { en: 'Voices, made by a paid service', 'pt-BR': 'Vozes, geradas por um serviço pago' }, valor: null, periodo: null, desde: '2026-12-24' },
-  { nome: { en: 'Hosting, the place where the site lives', 'pt-BR': 'Hospedagem, o lugar onde o site mora' }, valor: null, periodo: null, desde: null },
+  { nome: { en: 'The address, scpverse.com', 'pt-BR': 'O endereço, scpverse.com' }, valor: null, periodo: null, desde: '2026-12-04' },
+  // plano grátis da Cloudflare (ONLINE.md)
+  { nome: { en: 'Hosting, the place where the site lives, on a free plan', 'pt-BR': 'Hospedagem, o lugar onde o site mora, num plano grátis' }, valor: 0, periodo: 'mes', desde: '2026-12-25' },
 ]
 
 /** Dia em que os números acima foram conferidos com os recibos. null = ninguém conferiu ainda. */

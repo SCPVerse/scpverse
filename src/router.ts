@@ -4,6 +4,7 @@ import { visited } from './ui/history'
 import { setHere } from './ui/here'
 import { setScene } from './audio/sound'
 import { leavePage } from './audio/samples'
+import { dawn } from './ui/dawn'
 import { brokenView } from './ui/broken'
 export interface View {
   el: HTMLElement
@@ -48,6 +49,8 @@ export function createRouter(outlet: HTMLElement, routes: Record<string, Factory
       document.title = view.title()
       window.scrollTo(0, y)
       view.mount()
+      dawn(view.el, first)
+      window.dispatchEvent(new Event('scpverse:page'))
       // "go on reading" asks for a height; wait for the page to have one
       const want = Number(tab.get('scpverse.y') ?? 0) || y
       tab.del('scpverse.y')

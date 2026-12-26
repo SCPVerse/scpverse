@@ -1,6 +1,7 @@
 // P24: the case desk (#/daily). A sealed envelope a day, the same for everybody. You write a file on a strip of paper, and the
 // strip comes back marked in pencil: a ring is the same, a line through it is different, an arrow says which way to look.
 // Rules in data/cases.ts, files and clues in data/cases-pool.ts.
+import { work } from '../ui/together'
 import './daily.css'
 import type { Lang } from '../i18n'
 import type { View } from '../router'
@@ -224,6 +225,7 @@ function desk(main: HTMLElement, L: Lang, end: (f: () => void) => void, d: Files
           log[cur.key] = won() ? cur.ids.length : 0
           setNote('daily.log', log)
           setNote('rec.daily.best', Object.values(log).filter(Boolean).length)
+          if (won()) work('case')
         }
       }
       setTimeout(() => { if (main.isConnected) stampSound() }, reducedMotion() ? 0 : 1500)

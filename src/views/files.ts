@@ -17,6 +17,8 @@ import { acsMini, called } from '../ui/acs-bar'
 import { acsOpen, secret } from '../ui/acs-of'
 import { loadFile, saveFile } from '../data/transfer'
 import { badge } from './account'
+import { LEVELS, levelNow, NOTES, type Level } from '../data/clearance'
+import { askSectors, dossier, fileMemo, mail, pieces, sectorCase } from './folder-parts'
 import { session } from '../session'
 import { emptyFolder } from '../online'
 import { forget, ready, themeWords } from '../data/profile'
@@ -160,6 +162,7 @@ export function fileView(param: string): View {
           ${hook ? `<p class="fi-hk">${esc(hook)}</p>` : ''}
           <div class="fi-r"><h2>${s.rule}</h2>${id === '2521' ? DRAWN(L) : `<p>${esc(rule || s.noRule)}</p>`}</div>
           ${grave ? `<div class="fi-hv">${HUSH.has(id) ? `<p><b>${s.heavy}</b> ${s.hush}</p>` : `<details><summary><b>${s.heavy}</b> <span>${s.which}</span></summary><p>${put(s.deals, { x: list(heavy.map((k) => HEAVY_NAME[k][L]), L) })}</p></details>`}</div>` : ''}
+          ${footnotes(id, L)}
           <div class="fi-go">${own ? `<a class="b" href="${own.route}">${s.own}${icons.arrow}</a>` : ''}
             ${L === 'pt-BR' && f.pt ? `<a class="b" href="https://scp-pt-br.wikidot.com/scp-${id}" target="_blank" rel="noopener noreferrer">${s.readPt}${newTab()}${icons.external}</a>` : ''}
             <a class="b${L === 'pt-BR' && f.pt ? ' is-l' : ''}" href="${wikiOf(f)}" target="_blank" rel="noopener noreferrer">${s.read}${newTab()}${icons.external}</a>
@@ -178,6 +181,19 @@ export function fileView(param: string): View {
       }
     },
   )
+}
+
+/** I4: what a level adds to a file. Ink only: the file is the same for everybody, and one line says where the next note is. */
+function footnotes(id: string, L: Lang): string {
+  const n = NOTES[id]
+  if (!n) return ''
+  const k = L === 'en' ? 'en' : 'pt'
+  const now = levelNow()
+  const has = ([2, 3, 4] as const).filter((l) => n[l])
+  const mine = has.filter((l) => l <= now)
+  const next = has.find((l) => l > now)
+  const w = L === 'en' ? { h: 'Notes from the Site', next: 'There is another note here for level {n}, {r}.', how: 'Your level', by: 'Written by SCPVerse, outside the article.' } : { h: 'Anotações do Sítio', next: 'Há mais uma nota aqui para o nível {n}, {r}.', how: 'Ver o seu nível', by: 'Escritas pelo SCPVerse, fora do artigo.' }
+  return `<aside class="fi-n"><h2>${w.h}</h2>${mine.map((l) => `<p class="is-${l}">${esc(n[l]![k])}<span>${esc(LEVELS[l as Level].name[k])}</span></p>`).join('')}${next ? `<p class="fi-nx">${put(w.next, { n: next, r: LEVELS[next].name[k].toLowerCase() })} <a href="#/mine">${w.how}</a></p>` : ''}${mine.length ? `<p class="fi-nx">${w.by}</p>` : ''}</aside>`
 }
 
 /** SCP-2521 takes whatever is written about it, so its rule is drawn: no writing, no talking, drawing is fine. */
@@ -289,11 +305,21 @@ export function indexView(): View {
   }
 }
 
+/** What used to be three big numbers, as a person would say it. */
+function sum(L: Lang, files: number, places: number, notes: number): string {
+  const n = (v: number, one: string, many: string) => `<b>${v.toLocaleString(L)}</b> ${v === 1 ? one : many}`
+  return L === 'en'
+    ? `You have opened ${n(files, 'file', 'files')}, been to ${n(places, 'room', 'rooms')} and left ${n(notes, 'note', 'notes')} on your work.`
+    : `Você abriu ${n(files, 'ficha', 'fichas')}, passou por ${n(places, 'sala', 'salas')} e deixou ${n(notes, 'anotação', 'anotações')} de trabalho.`
+}
+
 export function mineView(): View {
   let armed = 0
   let said: '' | 'inY' | 'inN' = ''
   let card: ReturnType<typeof badge> | null = null
   let lead = () => {}
+  let refresh = () => {}
+  const onSector = () => refresh()
   const page = shell(
     (L) => T[L].mine,
     (main, d, L) => {
@@ -315,11 +341,13 @@ export function mineView(): View {
       const groups = Object.keys(GROUPS).map((g) => ({ g, f: seen.filter((x) => x.tags.includes(g)) })).filter((x) => x.f.length)
       const tile = (r: Room, line: string) => `<li><a class="mt" href="${r.href}"><img src="${import.meta.env.BASE_URL}thumbs/${slug(r.href)}.webp" alt="" width="640" height="400" loading="lazy" /><b>${esc(r.name[L])}</b><span>${esc(line)}</span></a></li>`
       const none = !seen.length && !done.length && !recs.length
-      const held = card?.el.contains(document.activeElement) ? (document.activeElement as HTMLElement) : null
+      const held = card?.el.contains(document.activeElement) || card?.desk.contains(document.activeElement) ? (document.activeElement as HTMLElement) : null
       lead = () => { main.querySelector('[data-lead]')!.textContent = none ? s.empty : session().account ? s.mineA : s.mineL }
       main.innerHTML = `<div class="fl-p mine"><h1>${s.mine}</h1><p class="fl-l" data-lead></p>
-        ${none ? `<p class="fi-go"><a class="b" href="#/first">${s.begin}${icons.arrow}</a><a class="b is-l" href="#/rooms">${s.rooms}</a></p>` : `<dl class="mn3"><div><dd>${seen.length.toLocaleString(L)}</dd><dt>${s.nSeen}</dt></div><div><dd>${done.length}<small>/${known.length}</small></dd><dt>${s.nRooms}</dt></div><div><dd>${recs.length}</dd><dt>${s.nRec}</dt></div></dl>`}
-        <section data-badge hidden></section>
+        <section data-badge></section>
+        ${none ? `<p class="fi-go"><a class="b" href="#/first">${s.begin}${icons.arrow}</a><a class="b is-l" href="#/rooms">${s.rooms}</a></p>` : `<p class="mi-sum">${sum(L, seen.length, done.length, recs.length)}</p>`}
+        <div class="mi-two"><div>${dossier(L)}</div><div>${mail(L)}${sectorCase(L)}</div></div>
+        ${pieces(L)}
         ${lf ? `<section><h2>${s.last}</h2><div class="mi-last"><span class="cv">${cover(lf)}</span><div><b>${esc(titleOf(lf, L))}</b><p>${esc(hookOf(lf.id, L))}</p><button type="button" class="b" data-resume>${s.go}${icons.arrow}</button></div></div></section>` : ''}
         ${anyTrace() ? `<section class="mi-t"><h2>${s.trace}</h2><p class="fl-l">${rusting() ? s.trace106 : loose() ? s.trace1370 : strolling() ? s.trace529 : s.trace087}</p><p class="fi-go"><button type="button" class="b is-l" data-clean>${s.clean}</button></p></section>` : ''}
         ${recs.length ? `<section><h2>${s.recs}</h2><ul class="mts">${recs.map((x) => tile(x.r, x.t!)).join('')}</ul></section>` : ''}
@@ -329,11 +357,26 @@ export function mineView(): View {
         ${met.length ? `<section><h2>${s.met}</h2><ul class="mi-g">${met.map((x) => `<li><b>${x.c}</b><span class="bar" style="--w:${inksOf(x.i)[0]}"><i style="width:${(x.n / Math.max(...met.map((y) => y.n))) * 100}%"></i></span><span>${put(s.n, { n: x.n })}</span></li>`).join('')}</ul></section>` : ''}
         ${groups.length ? `<section><h2>${s.grp}</h2><ul class="mi-g">${groups.map((x) => `<li><b>${GROUPS[x.g]}</b><span>${x.f.map((f) => `<a href="${hrefOf(f.id)}">SCP-${f.id}</a>`).join(', ')}</span></li>`).join('')}</ul></section>` : ''}
         ${seen.length ? `<section><h2>${s.seen}</h2>${shelf(seen.slice(0, 24), L)}</section>` : ''}
-        <section><h2>${s.move}</h2><p class="fl-l">${s.moveL}</p><p class="fi-go"><button type="button" class="b is-l" data-out>${s.out}</button><label class="b is-l">${s.in}<input type="file" accept="application/json,.json" class="sr-only" data-in /></label></p><p class="mi-s" role="status">${said && s[said]}</p></section>
-        <p class="fi-go mi-x"><a class="b" href="#/files">${s.find}</a>${none ? '' : `<button type="button" class="b is-l" data-wipe>${armed ? s.wipeQ : s.wipe}</button>`}</p></div>`
+        <section class="mi-move"${session().account ? ' hidden' : ''}><h2>${s.move}</h2><p class="fl-l">${s.moveL}</p><p class="fi-go"><button type="button" class="b is-l" data-out>${s.out}</button><label class="b is-l">${s.in}<input type="file" accept="application/json,.json" class="sr-only" data-in /></label></p><p class="mi-s" role="status">${said && s[said]}</p></section>
+        <p class="fi-go mi-x"><a class="b" href="#/files">${s.find}</a>${none ? '' : `<button type="button" class="b is-l" data-wipe>${armed ? s.wipeQ : s.wipe}</button>`}</p><section data-desk hidden></section></div>`
       // the badge is the same element from one drawing to the next: what is typed in it, and the focus, survive
-      card ??= badge(lead)
+      card ??= badge(() => { lead(); refresh() })
       main.querySelector('[data-badge]')!.replaceWith(card.el)
+      main.querySelector('[data-desk]')!.replaceWith(card.desk)
+      // the parts that depend on who is signed in, or on the sector, are drawn again by themselves
+      refresh = () => {
+        const swap = (q: string, html: string) => {
+          const old = main.querySelector(q)
+          if (old) html ? (old.outerHTML = html) : old.remove()
+        }
+        swap('.ds', dossier(getLang()))
+        const cs = sectorCase(getLang())
+        if (main.querySelector('.cs')) swap('.cs', cs)
+        else if (cs) main.querySelector('.mi-two > :last-child')?.insertAdjacentHTML('beforeend', cs)
+        main.querySelector<HTMLElement>('.mi-move')?.toggleAttribute('hidden', !!session().account)
+        void askSectors(refresh)
+      }
+      void askSectors(refresh)
       held?.focus({ preventScroll: true })
       lead()
       main.querySelectorAll<HTMLImageElement>('.mt img').forEach((i) => i.addEventListener('error', () => (i.style.visibility = 'hidden')))
@@ -360,7 +403,12 @@ export function mineView(): View {
         sessionStorage.setItem('scpverse.y', String(l.y))
         location.hash = `#${l.p}`
       } else if (b?.matches('[data-out]')) saveFile()
-      else if (b?.matches('[data-clean]')) {
+      else if (b?.matches('[data-file-memo]')) {
+        fileMemo()
+        const box = b.closest('section')!
+        box.outerHTML = mail(getLang())
+        document.querySelector<HTMLElement>('.ml h2')?.scrollIntoView({ block: 'nearest' })
+      } else if (b?.matches('[data-clean]')) {
         wipe()
         window.dispatchEvent(new Event('scpverse:trace'))
         repaint()
@@ -394,5 +442,9 @@ export function mineView(): View {
     },
     'mine',
   )
-  return { ...page, unmount() { card?.stop(); page.unmount() } }
+  return {
+    ...page,
+    mount() { page.mount(); window.addEventListener('scpverse:sector', onSector) },
+    unmount() { window.removeEventListener('scpverse:sector', onSector); card?.stop(); page.unmount() },
+  }
 }

@@ -2,6 +2,7 @@
 // building is open in front of you, dark where nobody is talking; the telephone rings, somebody asks, you answer, and
 // what you said comes back before dawn. Three of the five stories each night (shift-lines.ts), chosen by a seed. You
 // begin with the note of the last night and end by leaving yours.
+import { work } from '../ui/together'
 import './shift.css'
 import type { View } from '../router'
 import { room, tr } from '../ui/room'
@@ -535,6 +536,7 @@ export function shiftView(): View {
         setNote('shift.last', 1)
         setNote('shift.nights', getNote('shift.nights', 0) + 1)
         record('shift', getNote('shift.nights', 1))
+        work('shift')
         finish([a, b, c])
       }
       const finish = (told: Thread[]) => {

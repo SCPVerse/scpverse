@@ -1,7 +1,7 @@
 // M5: two small panels every page shares. The lens finds a file; the sliders hold the settings and
 // answer "what do I do here?". Places are not in here: they are named in the bar.
 import { getLang, onLang, type Lang } from '../i18n'
-import { calmToggle, ccToggle, langSwitch, radioToggle, volumes } from './topbar'
+import { calmToggle, ccToggle, langSwitch, lightChoice, radioToggle, volumes } from './topbar'
 import { setNote } from '../store'
 import { icons } from './icons'
 import { canInstall, install, shareUrl } from './app'
@@ -31,7 +31,7 @@ export function menu(): string {
   const L = getLang()
   const t = T[L]
   return shell('set', icons.gear, `<div class="mn-h">${about(L)}</div>
-      <div class="mn-s" role="group" aria-label="${t.set}">${calmToggle()}${ccToggle()}${radioToggle()}${langSwitch()}</div>${volumes()}
+      ${lightChoice()}<div class="mn-s" role="group" aria-label="${t.set}">${calmToggle()}${ccToggle()}${radioToggle()}${langSwitch()}</div>${volumes()}
       <div class="mn-x"><button type="button" class="mn-c" data-copy>${t.copy}</button>${canInstall() ? `<button type="button" class="mn-c" data-install>${t.install}</button>` : ''}</div>`)
 }
 

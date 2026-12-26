@@ -128,7 +128,7 @@ test('odd addresses', async () => {
   assert.equal(s.headers.get('Access-Control-Allow-Origin'), null)
   assert.equal(s.headers.get('X-Content-Type-Options'), 'nosniff')
   const bare = world({ SITE_SECRET: undefined, GOOGLE_CLIENT_ID: undefined, STRIPE_WEBHOOK_SECRET: undefined })
-  assert.deepEqual((await bare.visitor().ask('GET', '/api/status')).body, { contact: false, turnstile: null, login: false, support: null })
+  assert.deepEqual((await bare.visitor().ask('GET', '/api/status')).body, { contact: false, turnstile: null, login: false, support: null, beta: true, pair: false })
   assert.equal((await bare.visitor().ask('POST', '/api/contact', sheet())).status, 503)
   assert.equal(SITE.startsWith('https'), true)
 })

@@ -1,5 +1,7 @@
 import './styles/base.css'
 import './styles/monitor.css'
+import './styles/roof.css'
+import './styles/lamp.css'
 import './styles/page.css'
 import './styles/menu.css'
 import { createRouter, type View } from './router'
@@ -7,6 +9,10 @@ import { showGate, whenEntered } from './ui/gate'
 import { bindSession } from './session'
 import { interceptLinks } from './ui/channel'
 import { bindMenu } from './ui/menu'
+import { bindBeta } from './ui/beta'
+import { bindSign } from './ui/sign'
+import { bindTogether } from './ui/together'
+import { placeSlips } from './ui/slips'
 import { bindGloss } from './ui/gloss'
 import { bindApp } from './ui/app'
 import { bindMicro } from './ui/micro'
@@ -51,6 +57,8 @@ const router = createRouter(
     ...trial,
     // the globe and its lists are heavy: whoever arrives by a direct link does not download them
     '/': () => import('./views/monitor').then((m) => m.monitorView({ alertNow: params.has('alert') })),
+    '/watch': () => import('./views/watch').then((m) => m.watchView('')),
+    '/watch/*': (code: string) => import('./views/watch').then((m) => m.watchView(code)),
     '/scp/173': () => import('./views/scp173').then((m) => m.scp173View()),
     '/credits': () => import('./views/credits').then((m) => m.creditsView()),
     '/support': () => Promise.all([import('./views/support'), import('./data/support').then((m) => m.readWall())]).then(([m]) => m.supportView()),
@@ -117,6 +125,7 @@ onCalm(() => router.remount())
 
 interceptLinks()
 bindMenu()
+bindBeta()
 bindDrag()
 bindGloss()
 bindApp()
@@ -130,6 +139,10 @@ router.start()
 setMeta()
 showGate(params.get('gate') === 'off')
 bindSession(whenEntered())
+bindSign()
+bindTogether()
+window.addEventListener('scpverse:page', () => void placeSlips())
+onLang(() => window.setTimeout(() => { document.querySelector('.slp')?.remove(); void placeSlips() }))
 // SCP-096 keeps coming after a reload; the module only loads when it is needed
 if (tab.get('scpverse.096')) void import('./ui/chase').then((m) => m.resumeChase())
 

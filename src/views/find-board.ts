@@ -1,6 +1,7 @@
 // P23: the red string (#/board). Somebody pinned a note: get from this file to that one. Every string says why its two files
 // belong together (data/links.ts, reasons checked by tools/build-links.py), and pulling one brings its card to your hand.
 // The wool itself lives in find-board-string.ts.
+import { work } from '../ui/together'
 import './find-board.css'
 import type { Lang } from '../i18n'
 import type { View } from '../router'
@@ -380,6 +381,7 @@ function board(main: HTMLElement, L: Lang, end: (f: () => void) => void, d: File
       play.over = 'won'
       save()
       record('board', (best('board') ?? 0) + 1)
+      work('case')
       return finish(true)
     }
     if (d1 > d0) help.miss()

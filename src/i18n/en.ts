@@ -14,6 +14,7 @@ export const en = {
     language: 'Language',
     soundOn: 'Sound on',
     soundLabel: 'Sound',
+    light: 'Light', light_light: 'Light on', light_dark: 'Light off', light_auto: 'Automatic', beta: 'Early version',
     calm: 'Calm mode',
     radio: 'Radio',
     radioHint: 'Foundation Radio: bulletins, numbers and static while you read',
@@ -32,6 +33,7 @@ export const en = {
     skip: 'Skip to content',
   },
   gate: {
+    beta: 'Early version: the Site is still being built and something may break.',
     lines: [
       'Earth monitor, node 03',
       'Linking to the Foundation sensor grid',
@@ -56,6 +58,7 @@ export const en = {
     ready: 'READY',
   },
   monitor: {
+    roof: 'The globe stands on the roof of the Site. The rooms are right below.', down: 'Go down into the Site',
     day1: 'First day here?', day1P: 'Before you watch the globe, go through orientation. It takes five minutes.', day1Go: 'Go to orientation',
     heading: 'Earth monitor',
     log: 'Signal log',

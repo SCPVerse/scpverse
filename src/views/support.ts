@@ -23,7 +23,7 @@ const T = {
     seen: 'Checked against the receipts on {d}', unseen: 'Nobody has signed the check yet.',
     inn: 'What comes in', n0: 'Nothing written down so far.', n1: 'One contribution written down so far.', nn: '{n} contributions written down so far.', pays: 'All of it pays for what is written under “What goes out”.',
     rule: 'Supporting opens nothing. Files, games and rooms are the same for those who give and those who do not.', thanks: 'What you get is a medal and a plate on the wall, with your codename or with no name.',
-    give: 'Support once, any amount', month: 'Support every month', how: 'Payment is made at Stripe, with a card or another way it offers in your country, in your own currency.', badge: 'Your badge is open: the medal goes to it.', noBadge: 'To receive the medal, open your badge in <a href="#/mine">My folder</a> first.', soon: 'Support is not open yet.', soonP: 'It will take cards and several currencies. When it is ready, the button appears right here.',
+    give: 'Support once', month: 'Support every month', how: 'You choose the amount, from R$ 5 to R$ 1,000. Payment is made at Stripe, by card or by Pix.', notYet: 'Monthly support is not open yet, nor are its two medals.', badge: 'Your badge is open: the medal goes to it.', noBadge: 'To receive the medal, open your badge in <a href="#/mine">My folder</a> first.', soon: 'Support is not open yet.', soonP: 'It will take cards and Pix. When it is ready, the button appears right here.',
     open: 'Open the safe', shut: 'Close the safe', in0: 'Empty, except for a moth. It is not on the payroll.', in1: 'One envelope. Somebody helped.', inn2: '{n} envelopes, one for each time somebody helped.',
     wall: 'The wall of those who helped', wall0: 'The wall is empty. The first plate is yours.', wall1: 'One plate for each time somebody helped. The amount only appears when the person wanted it to.',
     case: 'Four medals', caseP: 'Touch one to pin it to the plate below.', try: 'See how yours would look', name: 'Codename on the plate', ph: 'Vega-4172', anon: 'Leave it without a name', only: 'This is only a trial. Nothing is sent or saved.', none: 'YOUR CODENAME',
@@ -39,7 +39,7 @@ const T = {
     seen: 'Conferido com os recibos em {d}', unseen: 'Ninguém assinou a conferência ainda.',
     inn: 'O que entra', n0: 'Nada anotado até agora.', n1: 'Um apoio anotado até agora.', nn: '{n} apoios anotados até agora.', pays: 'Tudo paga o que está anotado em “O que sai”.',
     rule: 'Apoiar não libera nada. As fichas, os jogos e as salas são iguais para todo mundo.', thanks: 'Você ganha uma medalha e uma placa na parede, com o seu codinome ou sem nome.',
-    give: 'Apoiar uma vez, com qualquer valor', month: 'Apoiar todo mês', how: 'O pagamento é feito na Stripe, com cartão ou outro meio que ela ofereça no seu país, na sua moeda.', badge: 'Seu crachá está aberto: a medalha vai para ele.', noBadge: 'Para receber a medalha, abra antes o seu crachá em <a href="#/mine">Minha pasta</a>.', soon: 'O apoio ainda não abriu.', soonP: 'Vai aceitar cartão e várias moedas. Quando estiver pronto, o botão aparece bem aqui.',
+    give: 'Apoiar uma vez', month: 'Apoiar todo mês', how: 'Você escolhe o valor, de R$ 5 a R$ 1.000. O pagamento é feito na Stripe, com cartão ou Pix.', notYet: 'O apoio de todo mês ainda não abriu, nem as duas medalhas dele.', badge: 'Seu crachá está aberto: a medalha vai para ele.', noBadge: 'Para receber a medalha, abra antes o seu crachá em <a href="#/mine">Minha pasta</a>.', soon: 'O apoio ainda não abriu.', soonP: 'Vai aceitar cartão e Pix. Quando estiver pronto, o botão aparece bem aqui.',
     open: 'Abrir o cofre', shut: 'Fechar o cofre', in0: 'Vazio, fora uma traça. Ela não está na folha de pagamento.', in1: 'Um envelope. Alguém ajudou.', inn2: '{n} envelopes, um para cada vez que alguém ajudou.',
     wall: 'A parede de quem ajudou', wall0: 'A parede está vazia. A primeira placa é sua.', wall1: 'Uma placa para cada vez que alguém ajudou. O valor só aparece quando a pessoa quis.',
     case: 'Quatro medalhas', caseP: 'Toque numa delas para prender na placa aqui embaixo.', try: 'Veja como a sua ficaria', name: 'Codinome na placa', ph: 'Vega-4172', anon: 'Deixar sem nome', only: 'É só uma prova. Nada é enviado nem guardado.', none: 'SEU CODINOME',
@@ -79,7 +79,7 @@ const sorted = (l: Doador[], by: 'new' | 'big') => [...l].sort((a, b) => (by ===
 
 const row = (k: Custo, t: Words, L: Lang) => `<tr class="${k.valor === null ? 'is-pencil' : ''}"><th scope="row">${esc(k.nome[L])}<small>${k.desde ? put(t.since, { d: dayText(k.desde, L) }) : t.later}</small></th><td>${k.valor === null ? t.todo : `${reais(k.valor, L)}${k.periodo ? `<small>${t.per[k.periodo]}</small>` : ''}`}</td></tr>`
 const sums = (list: Custo[], t: Words, L: Lang) => {
-  const known = list.filter((k) => k.valor !== null)
+  const known = list.filter((k) => k.valor)
   const month = known.filter((k) => k.periodo === 'mes' || k.periodo === 'ano')
   const once = known.filter((k) => k.periodo === 'uma vez')
   const add = (l: Custo[]) => l.reduce((s, k) => s + (k.periodo === 'ano' ? k.valor! / 12 : k.valor!), 0)
@@ -122,7 +122,7 @@ export function supportView(): View {
           <div class="sup-pg"><h2>${t.inn}</h2>
             <p class="sup-n">${n ? put(n === 1 ? t.n1 : t.nn, { n }) : t.n0}</p><p>${t.pays}</p>
             <p class="sup-rule">${t.rule}</p><p>${t.thanks}</p>
-            ${donate ? `${out(donate, t.give, 'sup-give')}${monthly ? out(monthly, t.month, 'sup-give is-2') : ''}<p class="sup-sm">${t.how}</p>${session().open?.login ? `<p class="sup-sm">${session().account ? t.badge : t.noBadge}</p>` : ''}` : `<div class="sup-soon"><b>${t.soon}</b><p>${t.soonP}</p></div>`}</div>
+            ${donate ? `${out(donate, t.give, 'sup-give')}${monthly ? out(monthly, t.month, 'sup-give is-2') : ''}<p class="sup-sm">${t.how}</p>${monthly ? '' : `<p class="sup-sm">${t.notYet}</p>`}${session().open?.login ? `<p class="sup-sm">${session().account ? t.badge : t.noBadge}</p>` : ''}` : `<div class="sup-soon"><b>${t.soon}</b><p>${t.soonP}</p></div>`}</div>
         </div>
       </section>
       <section class="sup-wall">

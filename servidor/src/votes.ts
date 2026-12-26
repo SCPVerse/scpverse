@@ -7,9 +7,11 @@ import { HOUR, type Ctx } from './types.ts'
 
 export const ENOUGH = 20
 /** Far more questions than the site has. A name made up by hand is also counted, so there has to be an end to them. */
-export const MOST = 200
-/** The kinds of question that exist, and the answers each one takes. `prefer.<key>` comes from site/src/data/prefer.ts. */
-const POLLS: Record<string, string[]> = { prefer: ['a', 'b'] }
+export const MOST = 500
+const EIGHT = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h']
+/** The kinds of question that exist, and the answers each one takes. `prefer.<key>` comes from site/src/data/prefer.ts,
+ *  `end.scp-079` is how somebody's visit to that page ended, and `ask.<key>` is any other question of the site. */
+const POLLS: Record<string, string[]> = { prefer: ['a', 'b'], end: EIGHT, ask: EIGHT }
 const answers = (poll: string): string[] => {
   const m = /^([a-z]+)\.[a-z0-9-]{1,40}$/.exec(poll)
   const l = m && Object.hasOwn(POLLS, m[1]) ? POLLS[m[1]] : null

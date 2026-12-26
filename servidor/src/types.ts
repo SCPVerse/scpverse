@@ -13,9 +13,14 @@ export interface Database {
   batch(list: Statement[]): Promise<Result<unknown>[]>
 }
 
+/** One Durable Object per name. */
+export interface Rooms { idFromName(name: string): unknown; get(id: unknown): { fetch(req: Request): Promise<Response> } }
+
 /** Everything the owner sets in the Cloudflare panel. A part whose keys are missing stays closed. */
 export interface Env {
   DB: Database
+  /** The rooms where two people watch SCP-173 together (pair-room.ts). Without it that part stays closed. */
+  PAIR?: Rooms
   /** Mixes the visitor's address before anything is counted. */
   SITE_SECRET?: string
   ADMIN_KEY?: string

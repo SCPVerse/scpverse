@@ -16,6 +16,7 @@ export const ptBR: Dict = {
     language: 'Idioma',
     soundOn: 'Som ligado',
     soundLabel: 'Som',
+    light: 'Luz do site', light_light: 'Claro', light_dark: 'Escuro', light_auto: 'Automático', beta: 'Versão inicial',
     calm: 'Modo calmo',
     radio: 'Rádio',
     radioHint: 'Rádio da Fundação: boletins, números e estática enquanto você lê',
@@ -34,6 +35,7 @@ export const ptBR: Dict = {
     skip: 'Pular para o conteúdo',
   },
   gate: {
+    beta: 'Versão inicial: o Sítio ainda está em obras e algo pode falhar.',
     lines: [
       'Monitor da Terra, nó 03',
       'Conectando à rede de sensores da Fundação',
@@ -58,6 +60,7 @@ export const ptBR: Dict = {
     ready: 'PRONTO',
   },
   monitor: {
+    roof: 'O globo fica no telhado do Sítio. As salas estão logo abaixo.', down: 'Descer para o Sítio',
     day1: 'Primeiro dia aqui?', day1P: 'Antes de vigiar o globo, passe pela orientação. São cinco minutos.', day1Go: 'Ir para a orientação',
     heading: 'Monitor da Terra',
     log: 'Registro de sinais',

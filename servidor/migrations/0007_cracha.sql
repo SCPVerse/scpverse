@@ -1,0 +1,5 @@
+CREATE TABLE IF NOT EXISTS badge (
+  account TEXT PRIMARY KEY REFERENCES accounts(id) ON DELETE CASCADE,
+  names TEXT,
+  sector TEXT
+) WITHOUT ROWID;

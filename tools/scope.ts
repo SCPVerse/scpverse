@@ -8,7 +8,7 @@ import type { AcceptedPlugin, Rule } from 'postcss'
 const ROOTS: Record<string, string[]> = {
   archive: ['arq-page'], bench: ['bn'], cameras: ['cams-page'], compare: ['cmp'], create: ['mk'], credits: ['cred-page'], daily: ['day'], dispatch: ['dp'],
   factions: ['fx'], 'factions-a': ['fx'], 'factions-b': ['fx'], files: ['fl'], account: ['fl'], find: ['bo', 'ts', 'yr', 'mon'], 'find-board': ['fio'], first: ['fs'], mtf: ['mt'], owners: ['ow'], rooms: ['st'], walk: ['wlk'],
-  scp173: ['p173'], second: ['se'], seized: ['sz'], shift: ['sh'], site43: ['s43'], support: ['sup'], contact: ['ctt'], coverage: ['cov'], privacy: ['prv'], tapes: ['tp'], timeline: ['tl'], trails: ['trl'],
+  scp173: ['p173'], watch: ['w2'], second: ['se'], seized: ['sz'], shift: ['sh'], site43: ['s43'], support: ['sup'], contact: ['ctt'], coverage: ['cov'], privacy: ['prv'], tapes: ['tp'], timeline: ['tl'], trails: ['trl'],
 }
 /** A state may sit on the page's root itself (.is-dark .lamp), so these rules get both readings. */
 const STATE = /^\.(?:is|has|no)-[\w-]+/

@@ -1,6 +1,8 @@
 // SCP-914 (P21): four things from outside the site, out of the experiment log, and what the lab asks for.
 // The watch that turns into a bird, the ball that gets bouncier until it leaves the planet and the chess game played
 // on 1:1 are tests of the log, in our words. The badge and the lab's orders are ours.
+import { cardNow } from '../../data/person'
+import { cardSvg } from '../../ui/card'
 import type { Lang } from '../../i18n'
 import type { Text } from '../../ui/scp-page'
 import { getNote, setNote } from '../../store'
@@ -13,7 +15,8 @@ const svg = (vb: string, body: string, w: number, extra = '') => `<svg viewBox="
 const go = (label: string, cls = 'o-link') => `<button type="button" class="${cls}" data-do>${label}</button>`
 const bits = (list: [number, number, number, string][]) => `<span class="o-bits">${list.map(([x, y, r, h]) => `<span style="left:${x}%;top:${y}%;transform:rotate(${r}deg)">${h}</span>`).join('')}</span>`
 
-// ---- the badge
+// ---- the badge: the card of whoever is here (I3)
+const mineCard = (L: Lang, finish: number | null) => `<span class="o-cdc">${cardSvg({ ...cardNow(L), finish, rust: false, goo: false }, L, 'aria-hidden="true"')}</span>`
 const FACE = (eyes = true, hair = 'M14 20c0-14 24-14 24 0-4-6-20-6-24 0z') => `<rect width="52" height="46" fill="#a9c4bb"/><path d="M4 46c2-13 13-15 22-15s20 2 22 15z" fill="#24524a"/><ellipse cx="26" cy="20" rx="11" ry="13" fill="#c98f6b"/><path d="${hair}" fill="#2b1a12"/>${eyes ? '<g data-eyes><circle cx="21.500" cy="20" r="1.700" fill="#16130f"/><circle cx="30.500" cy="20" r="1.700" fill="#16130f"/></g>' : ''}`
 const pass = (L: Lang, level: string, o: { face?: string; big?: boolean; c?: string } = {}) =>
   `<span class="m9-pass" style="--lv:${o.c ?? '#d58550'}"><i></i>${svg('0 0 52 46', o.face ?? FACE(), 58)}<b>${level}</b><span>${L === 'en' ? 'Site-19' : 'Sítio-19'}</span></span>`
@@ -98,19 +101,19 @@ const turnAct = (n: number) => (box: HTMLElement, a: Api) => {
 
 export const MORE: (Item & { out: Live[] })[] = [
   {
-    id: 'badge', name: tr('Your visitor badge', 'O seu crachá de visitante'),
-    html: (L) => pass(L, lv(L, 0)),
+id: 'badge', name: tr('Your badge', 'O seu crachá'),
+    html: (L) => mineCard(L, null),
     out: [
-      { name: tr('Shredded plastic', 'Plástico picado'), say: tr('Shredded plastic. The cord came out whole, still in the shape of a neck.', 'Plástico picado. O cordão saiu inteiro, ainda no formato de um pescoço.'), html: () => bits(Array.from({ length: 16 }, (_, i) => [(i * 37) % 88, 20 + ((i * 53) % 62), i * 47, `<i style="display:block;width:${8 + (i % 4) * 4}px;height:7px;background:${['#f4efe3', '#d58550', '#a9c4bb', '#24524a'][i % 4]}"></i>`])) },
-      { name: tr('Photo, plastic and cord', 'Foto, plástico e cordão'), say: tr('Three piles: the photo, the plastic and the cord. The photo looks relieved.', 'Três montes: a foto, o plástico e o cordão. A foto parece aliviada.'), html: () => bits([[0, 8, -8, svg('0 0 52 46', FACE(), 56)], [52, 22, 6, '<i style="display:block;width:40px;height:56px;border:3px solid #f4efe3"></i>'], [30, 74, 0, '<i style="display:block;width:70px;height:18px;border:4px solid #d58550;border-radius:50%"></i>']]) },
-      { name: tr('Somebody else’s badge', 'O crachá de outra pessoa'), say: tr('Same level, another face. That person was here yesterday and never handed it back.', 'Mesmo nível, outro rosto. Essa pessoa esteve aqui ontem e não devolveu.'), html: (L) => pass(L, lv(L, 0), { face: FACE(true, 'M12 34V18c0-18 28-18 28 0v16l-5 2V17c-6-5-12-5-18 0v19z') }) },
-      { name: tr('A level 1 badge', 'Um crachá de nível 1'), say: tr('It went up one level. Nobody signed for it.', 'Subiu um nível. Ninguém assinou.'), html: (L) => pass(L, lv(L, 1), { c: '#7fd6a4' }) },
+      { name: tr('Shredded plastic', 'Plástico picado'), say: tr('Shredded plastic. The cord came out whole, still in the shape of a neck.', 'Plástico picado. O cordão saiu inteiro, ainda no formato de um pescoço.'), html: (L) => mineCard(L, 0) },
+      { name: tr('Photo, plastic and cord', 'Foto, plástico e cordão'), say: tr('Three piles: the photo, the plastic and the cord. The photo looks relieved.', 'Três montes: a foto, o plástico e o cordão. A foto parece aliviada.'), html: (L) => mineCard(L, 1) },
+      { name: tr('Somebody else’s badge', 'O crachá de outra pessoa'), say: tr('Same level, another face. That person was here yesterday and never handed it back.', 'Mesmo nível, outro rosto. Essa pessoa esteve aqui ontem e não devolveu.'), html: (L) => mineCard(L, 2) },
+      { name: tr('A badge one level up', 'Um crachá um nível acima'), say: tr('It went up one level. Nobody signed for it.', 'Subiu um nível. Ninguém assinou.'), html: (L) => mineCard(L, 3) },
       {
-        name: tr('A badge that keeps an eye on you', 'Um crachá que fica de olho'), say: tr('It is your photograph, and it is checking whether you look like it.', 'É a sua foto, e ela está conferindo se você parece com ela.'), html: (L) => pass(L, lv(L, 0), { c: '#ff7a63' }),
+        name: tr('A badge that keeps an eye on you', 'Um crachá que fica de olho'), say: tr('The emblem looks back, and it is checking whether you look like yourself.', 'O emblema olha de volta e está conferindo se você parece com você.'), html: (L) => mineCard(L, 4),
         act: (box, a) => a.on(document, 'pointermove', (e) => {
           const r = box.getBoundingClientRect()
           const k = Math.atan2(e.clientY - r.top - r.height / 2, e.clientX - r.left - r.width / 2)
-          box.querySelector('[data-eyes]')?.setAttribute('transform', `translate(${(Math.cos(k) * 2.4).toFixed(1)} ${(Math.sin(k) * 2.4).toFixed(1)})`)
+          box.querySelector('.cd-pupil')?.setAttribute('transform', `translate(${(Math.cos(k) * 22).toFixed(1)} ${(Math.sin(k) * 9).toFixed(1)})`)
         }),
       },
     ],

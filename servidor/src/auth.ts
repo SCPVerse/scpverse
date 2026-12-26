@@ -1,14 +1,15 @@
 // Signing in with Google, on the server: authorization code + PKCE (S256) + state + nonce. Of the account number
 // Google gives us (`sub`) only a scrambled form is kept. No e-mail, no name, no Google token is ever stored.
+import { firstNames } from './badge.ts'
 import { b64url, fromB64url, hmac, random, same, sha256, sha256hex } from './crypto.ts'
 import { cookie, Fail, json, ownPage, readCookie, redirect } from './http.ts'
 import { secretOk, take } from './limits.ts'
 import { newCodename } from './names.ts'
 import { DAY, HOUR, type Ctx } from './types.ts'
 
-const SESSION = '__Host-scpv'
+export const SESSION = '__Host-scpv'
 const TRIP = '__Host-scpv-login'
-const KEEP = 30 * DAY
+export const KEEP = 30 * DAY
 const forget = (name: string) => cookie(name, '', 0)
 export const loginOpen = (c: Ctx): boolean => !!(c.env.GOOGLE_CLIENT_ID && c.env.GOOGLE_CLIENT_SECRET && secretOk(c))
 const landing = (c: Ctx, back: string, how?: string) => `${c.url.origin}/${how ? `?login=${how}` : ''}#${back}`
@@ -116,7 +117,11 @@ async function accountFor(c: Ctx, sub: string): Promise<string> {
     const had = await c.db.prepare('SELECT id FROM accounts WHERE google_key = ?').bind(key).first<{ id: string }>()
     if (had) return had.id
     // two windows at once, or a codename already taken: nothing is written and we look again
-    await c.db.prepare('INSERT INTO accounts (id, google_key, codename, created) VALUES (?, ?, ?, ?) ON CONFLICT DO NOTHING').bind(random(12), key, newCodename(), c.now()).run()
+    const [id, codename] = [random(12), newCodename()]
+    await c.db.batch([
+      c.db.prepare('INSERT INTO accounts (id, google_key, codename, created) VALUES (?, ?, ?, ?) ON CONFLICT DO NOTHING').bind(id, key, codename, c.now()),
+      firstNames(c, id, codename),
+    ])
   }
   throw new Fail(503, 'try_later')
 }

@@ -1,0 +1,8 @@
+CREATE TABLE IF NOT EXISTS vigil (
+  id INTEGER PRIMARY KEY,
+  seconds INTEGER NOT NULL,
+  since INTEGER NOT NULL,
+  last INTEGER NOT NULL,
+  gap_from INTEGER,
+  gap_to INTEGER
+);

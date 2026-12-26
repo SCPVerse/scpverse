@@ -3,6 +3,7 @@
 // tell the person what to do until the team gets there, and later the same person rings again. A wrong plug gets that team calling back, and a team that has
 // been sent is out for the next two calls. From the third call on, two lines ring at once. The lamp over the plates
 // can be switched off, for whoever knows the teams by heart. The night ends in the logbook.
+import { work } from '../ui/together'
 import '../styles/dispatch.css'
 import './dispatch.css'
 import { gsap } from 'gsap'
@@ -569,7 +570,7 @@ export function dispatchView(): View {
       main.classList.remove('is-play')
       count.textContent = ''
       const n = log.filter((x) => x.got === x.c.ok).length
-      if (fresh) record('dispatch', n)
+      if (fresh) record('dispatch', n), n && work('case')
       if (fresh && dark) record('dispatch', n, 'hard')
       const says = (x: Log) => (!x.got ? t.lost : put(x.got === x.c.ok ? t.ok : t.no, { a: teamOf(x.got).nick, b: teamOf(x.c.ok).nick }))
       const day = new Date().toLocaleDateString(L, { day: 'numeric', month: 'long' })

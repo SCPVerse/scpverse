@@ -4,6 +4,7 @@ import { gsap } from 'gsap'
 import { relays, sites, type Site } from '../data/sites'
 import type { World } from '../data/realities'
 import { variant } from '../variants'
+import type { Light } from '../ui/light'
 
 // Round 3 taste variations.
 const ARCS = variant('arcs', ['a', 'b', 'c'] as const, 'a') // 10: a packets travel · b standing links + packets · c none
@@ -30,6 +31,8 @@ export interface GlobeCtl {
   setLus(on: boolean): void
   /** S28: the colours, markers and traffic of another canon. */
   setWorld(w: World): void
+  /** H1: the light of the site. The globe is flat colour, as everything else on the roof. */
+  setLight(l: Light): void
   /** Where a Site's marker is right now (Site-PT1 has two places). */
   where(siteId: string): [number, number]
   /** Where the camera is, for overlays drawn outside cobe. */
@@ -49,9 +52,7 @@ export interface GlobeCtl {
 }
 
 export const SIGNAL = 'signal'
-const AMBER: [number, number, number] = [1, 0.71, 0.28]
-const RED: [number, number, number] = [1, 0.29, 0.2]
-const GREEN: [number, number, number] = [0.52, 0.86, 0.46] // S23: the Lusophone facilities, when they are the list on show
+const RED: [number, number, number] = [0.86, 0.2, 0.12]
 const TAU = Math.PI * 2
 
 /** cobe's frame: phi turns longitude to the viewer, theta tilts latitude. */
@@ -59,8 +60,13 @@ function anglesFor(lat: number, lon: number): [number, number] {
   return [Math.PI - ((lon * Math.PI) / 180 - Math.PI / 2), (lat * Math.PI) / 180]
 }
 
-const BASE: [number, number, number] = [0.16, 0.13, 0.09]
-const WALL: [number, number, number] = [0.043, 0.039, 0.031]
+type RGB = [number, number, number]
+const rgb = (h: string): RGB => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255) as RGB
+/** Sea, land, the lights of the Sites, the Lusophone ones, the ground of the flat map. */
+const LOOK: Record<Light, { sea: RGB; land: RGB; site: RGB; lus: RGB; wall: RGB }> = {
+  light: { sea: rgb('#ffe6c4'), land: rgb('#7d2f22'), site: rgb('#c93a22'), lus: rgb('#12665a'), wall: rgb('#ffe6c4') },
+  dark: { sea: rgb('#0e1430'), land: rgb('#ffd68a'), site: rgb('#e8492f'), lus: rgb('#58c7a6'), wall: rgb('#0e1430') },
+}
 
 export function mountGlobe(stage: HTMLElement, reducedMotion: boolean): GlobeCtl {
   const canvas = document.createElement('canvas')
@@ -72,7 +78,7 @@ export function mountGlobe(stage: HTMLElement, reducedMotion: boolean): GlobeCtl
     phi: anglesFor(30, -40)[0],
     theta: 0.32,
     flatten: 0,
-    shading: 1,
+    shading: 0,
     scale: 1,
     base: 0,
     flat: false,
@@ -90,6 +96,7 @@ export function mountGlobe(stage: HTMLElement, reducedMotion: boolean): GlobeCtl
   let dragDist = 0
   let lusOn = false
   let W: World['globe']
+  let look = LOOK.light
   let spots: [number, number][] = []
   // S23: Site-PT1 is in two cities at once. Its one marker goes out, then lights in the other city.
   // With reduced motion it stays in the first and a plain dot marks the second.
@@ -104,16 +111,18 @@ export function mountGlobe(stage: HTMLElement, reducedMotion: boolean): GlobeCtl
     return [
     ...(W && !W.relays ? [] : relays.map((r) => ({ location: r, size: 0.012 * k }))),
     ...spots.map((at) => ({ location: at, size: 0.045 * k })),
-    ...(reducedMotion ? sites.filter((s) => s.alt).map((s) => ({ location: s.alt!, size: 0.022 * k, color: lusOn ? GREEN : AMBER })) : []),
+    ...(reducedMotion ? sites.filter((s) => s.alt).map((s) => ({ location: s.alt!, size: 0.022 * k, color: lusOn ? look.lus : look.site })) : []),
     ...sites.map((s) => ({
       location: locOf(s),
       size: (s.id === darkId ? 0.001 : s.id === alertId ? 0.06 : s.id === hoverId ? 0.052 : s.alt && altDark ? 0.001 : s.group === 'main' ? 0.035 : lusOn ? 0.03 : 0.022) * k * (W && s.id !== alertId && s.id !== hoverId ? W.siteK || 0.02 : 1),
-      color: s.id === alertId ? alertColor : s.group === 'lus' && lusOn && !W ? GREEN : (W?.marker ?? AMBER),
+      color: s.id === alertId ? alertColor : s.group === 'lus' && lusOn && !W ? look.lus : (W?.marker ?? look.site),
     })),
     ...(signalAt ? [{ location: signalAt, size: 0.06 * k, color: alertColor }] : []),
     ]
   }
 
+  /** Flat land needs more points to read as land; a phone has fewer pixels to put them in. */
+  const dense = () => (stage.clientWidth > 600 ? 32000 : 20000)
   const size = () => ({ width: Math.max(1, stage.clientWidth), height: Math.max(1, stage.clientHeight) })
   /** The stage as last measured, so that no frame has to ask the page for its layout. */
   let box = size()
@@ -123,25 +132,25 @@ export function mountGlobe(stage: HTMLElement, reducedMotion: boolean): GlobeCtl
     ...box,
     phi: state.phi,
     theta: state.theta,
-    dark: 1,
-    diffuse: 1.4,
+    dark: 0,
+    diffuse: 1,
     scale: 1,
-    mapSamples: 22000,
-    mapBrightness: 5.5,
-    mapBaseBrightness: 0.13,
-    baseColor: BASE,
-    markerColor: AMBER,
-    glowColor: WALL,
-    mapColor: [0.78, 0.55, 0.24],
+    mapSamples: dense(),
+    mapBrightness: 6,
+    mapBaseBrightness: 0,
+    baseColor: look.sea,
+    markerColor: look.site,
+    glowColor: look.sea,
+    mapColor: look.land,
     markers: baseMarkers(),
-    markerElevation: 0.015,
+    markerElevation: 0,
     arcs: [],
-    arcColor: [1, 0.71, 0.28],
+    arcColor: look.site,
     arcWidth: 0.55,
     arcHeight: 0.22,
-    shading: 1,
+    shading: 0,
     flatten: 0,
-    opacity: 0.95,
+    opacity: 1,
   })
 
   // cobe wraps the canvas
@@ -287,7 +296,7 @@ export function mountGlobe(stage: HTMLElement, reducedMotion: boolean): GlobeCtl
       shading: state.shading,
       scale: state.scale,
       // the sphere colour fades to the wall on the flat map, so the ocean leaves no plate
-      baseColor: (W?.base ?? BASE).map((v, i) => v + ((W?.wall ?? WALL)[i] - v) * state.base) as [number, number, number],
+      baseColor: (W?.base ?? look.sea).map((v, i) => v + ((W?.wall ?? look.wall)[i] - v) * state.base) as [number, number, number],
     })
     frameFns.forEach((fn) => fn())
   }
@@ -329,11 +338,31 @@ export function mountGlobe(stage: HTMLElement, reducedMotion: boolean): GlobeCtl
     return { x: ((h / asp) * E + 1) / 2, y: (-g * E + 1) / 2, visible: c * A + f * B >= 0 || Math.hypot(h, g - c * (o - 0.8)) >= o }
   }
 
+  /** Paints the Earth again: another world, or the light of this one. */
+  const paint = () => {
+    state.shading = W && !state.flat ? 1 : 0
+    globe.update({
+      dark: W?.dark ?? 0,
+      diffuse: W?.diffuse ?? 1,
+      mapBrightness: W?.bright ?? 6,
+      mapColor: W?.map ?? look.land,
+      glowColor: W?.glow ?? look.sea,
+      markerColor: W?.marker ?? look.site,
+      arcColor: W?.marker ?? look.site,
+      markers: baseMarkers(),
+      arcs: [],
+    })
+  }
   return {
+    setLight(l) {
+      look = LOOK[l]
+      arcsDirty = true
+      paint()
+    },
     setFlat(flat) {
       state.flat = flat
       // cobe's shader decodes sample indices only up to 32767.
-      globe.update({ mapSamples: flat ? 30000 : 22000, markers: baseMarkers() })
+      globe.update({ mapSamples: flat ? 30000 : dense(), markers: baseMarkers() })
       gsap.to(state, {
         flatten: flat ? 1 : 0,
         theta: flat ? 0 : 0.32,
@@ -341,7 +370,7 @@ export function mountGlobe(stage: HTMLElement, reducedMotion: boolean): GlobeCtl
         // the flat map is about 0.82 x height wide at scale 1; fit it to the stage width
         scale: flat ? Math.min(1.24, (box.width * 0.97) / (0.82 * box.height)) : (W?.scale ?? 1),
         base: flat ? 1 : 0,
-        shading: flat ? 0 : 1,
+        shading: flat || !W ? 0 : 1,
         duration: reducedMotion ? 0 : 1.4,
         ease: 'expo.inOut',
       })
@@ -407,19 +436,7 @@ export function mountGlobe(stage: HTMLElement, reducedMotion: boolean): GlobeCtl
       spots = (w.places ?? []).flatMap((p) => (p.at ? [p.at] : []))
       packets.length = 0
       arcsDirty = true
-      globe.update({
-        dark: W?.dark ?? 1,
-        diffuse: W?.diffuse ?? 1.4,
-        mapBrightness: W?.bright ?? 5.5,
-        // U20: at night the land keeps a floor of light
-        mapBaseBrightness: W ? 0 : 0.13,
-        mapColor: W?.map ?? [0.78, 0.55, 0.24],
-        glowColor: W?.glow ?? WALL,
-        markerColor: W?.marker ?? AMBER,
-        arcColor: W?.marker ?? [1, 0.71, 0.28],
-        markers: baseMarkers(),
-        arcs: [],
-      })
+      paint()
       if (!state.flat) gsap.to(state, { scale: W?.scale ?? 1, duration: reducedMotion ? 0 : 1.6, ease: 'expo.out' })
     },
     where(id) {

@@ -16,6 +16,7 @@ import { mountCell } from './scp173/cell'
 import { HERE, X, type Mode } from './scp173/modes'
 import { boardSvg } from './scp173/art'
 import { setHere } from '../ui/here'
+import { mountVigil } from './scp173/vigil'
 import { mountStalker } from './scp173/stalker'
 import { dossierBits, mountDossier } from './scp173/dossier'
 import { mountWebcam, webcamMarkup } from './scp173/webcam'
@@ -217,6 +218,7 @@ export function scp173View(): View {
   let dossier: ReturnType<typeof mountDossier> | null = null
   let cam: ReturnType<typeof mountWebcam> | null = null
   let offAcs = () => {}
+  let offVigil = () => {}
   let drill: ReturnType<typeof mountDrill> | null = null
   let lenis: Lenis | null = null
   let offStalk: () => void = () => {}
@@ -391,6 +393,7 @@ export function scp173View(): View {
       offStalk = mountStalker(root)
       if (cell) cam = mountWebcam(root, cell)
       offAcs = mountAcs(root)
+      offVigil = mountVigil(root)
       drill = mountDrill(root)
 
       // Smooth scroll for this page only.
@@ -466,6 +469,7 @@ export function scp173View(): View {
       dossier?.destroy()
       cam?.destroy()
       offAcs()
+      offVigil()
       drill?.destroy()
       offStalk()
       triggers.forEach((tr) => tr.kill())

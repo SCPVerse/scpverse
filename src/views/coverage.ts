@@ -1,6 +1,7 @@
 // #/coverage: how much of the SCP Wiki is already here. One square is one thing that exists out there, always at the
 // same size: the wall has 100 drawers across and 100 down, and the place of a drawer is its number. What exists comes
 // from src/data/coverage.ts; what the site has is counted here, from the same data the rooms use.
+import { lightNow } from '../ui/light'
 import './coverage.css'
 import { BRANCHES, CANONS, GONE, GROUPS, PLACES, READ_ON, TEAMS, WORKS } from '../data/coverage'
 import { FACTIONS } from '../data/factions'
@@ -99,8 +100,11 @@ const T = {
     src: 'Totais lidos em {d} nas listas da SCP Wiki e da filial lusófona, e no índice de scp-data.tedivm.com. A wiki cresce todo dia, e as próprias listas avisam que não estão completas. O que o site tem é contado na hora em que a página abre.',
   },
 }
-const INK = ['#bfcbc2', '#ef9a72', '#b8330f'] as const
-const PAPER = '#e7ece6'
+const PALE = ['#bfcbc2', '#ef9a72', '#b8330f']
+const DARK = ['#3f5249', '#c98560', '#ea5426']
+let INK = lightNow() === 'dark' ? DARK : PALE
+let PAPER = lightNow() === 'dark' ? '#1d2420' : '#e7ece6'
+const dim = () => lightNow() === 'dark'
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`)
 const num = (n: number, L: Lang) => n.toLocaleString(L === 'en' ? 'en-US' : 'pt-BR')
 const share = (a: number, b: number, L: Lang) => {
@@ -200,9 +204,9 @@ export function coverageView(): View {
         // the paint goes on from left to right, a little later on each shelf
         const wet = shown >= 1 || (n % 100) / 100 + Math.floor(n / 1000) * 0.06 + ((n * 7919) % 97) / 700 < shown * 1.75
         if (l === -2) { g.strokeStyle = '#48615a'; g.lineWidth = Math.max(1, cell * 0.16); const o = g.lineWidth / 2; g.strokeRect(x + o, y + o, cell - gap - o * 2, cell - gap - o * 2); continue }
-        if (l < 0) { g.fillStyle = '#d6ddd5'; g.fillRect(x + cell * 0.38, y + cell * 0.38, cell * 0.24, cell * 0.24); continue }
+        if (l < 0) { g.fillStyle = dim() ? '#2b352f' : '#d6ddd5'; g.fillRect(x + cell * 0.38, y + cell * 0.38, cell * 0.24, cell * 0.24); continue }
         g.globalAlpha = only >= 0 && only !== l ? 0.28 : 1
-        g.fillStyle = wet ? INK[l] : '#d3dbd3'
+        g.fillStyle = wet ? INK[l] : dim() ? '#2d3932' : '#d3dbd3'
         g.fillRect(x, y, cell - gap, cell - gap)
       }
       g.globalAlpha = 1
@@ -218,7 +222,7 @@ export function coverageView(): View {
         g.fillRect(cx - s / 2 - 2, cy - s / 2 - 2, s + 4, s + 4)
         g.fillStyle = lv[at] < 0 ? PAPER : INK[lv[at]]
         g.fillRect(cx - s / 2, cy - s / 2, s, s)
-        g.fillStyle = lv[at] === 2 ? '#fff' : '#14302a'
+        g.fillStyle = lv[at] === 2 || dim() ? '#fff' : '#14302a'
         g.fillRect(cx - s * 0.2, cy + s * 0.16, s * 0.4, Math.max(1.5, s * 0.1))
       }
     }

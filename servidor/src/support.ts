@@ -5,6 +5,7 @@ import { hmac, same } from './crypto.ts'
 import { Fail, json, readText } from './http.ts'
 import { secretOk } from './limits.ts'
 import { codesIn } from './names.ts'
+import { SLIP_LIFE } from './slips.ts'
 import { DAY, HOUR, MIN, type Ctx, type Statement } from './types.ts'
 
 export const MEDALS = ['lamp', 'door', 'watch', 'year']
@@ -128,11 +129,13 @@ export async function board(c: Ctx): Promise<Response> {
 export const purge = async (c: Ctx): Promise<void> => {
   const now = c.now()
   await c.db.batch([
-    c.db.prepare('DELETE FROM limits WHERE until <= ?').bind(now),
+    // two minutes of grace: the vigil counts by these rows who was watching a moment ago (vigil.ts)
+    c.db.prepare('DELETE FROM limits WHERE until <= ?').bind(now - 2 * MIN),
     c.db.prepare('DELETE FROM presence WHERE until <= ?').bind(now),
     c.db.prepare('DELETE FROM sessions WHERE until <= ?').bind(now),
     c.db.prepare('DELETE FROM day_keys WHERE day < ?').bind(new Date(now).toISOString().slice(0, 10)),
     // a report lives for a year (the privacy page says so)
     c.db.prepare('DELETE FROM reports WHERE at <= ?').bind(now - 365 * 24 * HOUR),
+    c.db.prepare('DELETE FROM slips WHERE at <= ?').bind(now - SLIP_LIFE),
   ])
 }

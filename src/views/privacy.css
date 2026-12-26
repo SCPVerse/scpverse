@@ -21,3 +21,4 @@
   .prv thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
   .prv tr, .prv td { display: block; width: auto; } .prv tr { padding: 12px 0; border-bottom: 1px solid #cfd3bf; } .prv td, .prv td:first-child { width: auto; padding: 4px 0; border: 0; } .prv td::before { content: attr(data-h) ': '; font-weight: 700; }
 }
+html[data-light='dark'] .prv aside { color: #1c2a24; }

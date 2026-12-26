@@ -5,7 +5,7 @@ import { Fail, json, ownPage, readJson } from './http.ts'
 import { spent, take } from './limits.ts'
 import { page } from './admin-page.ts'
 import { follow, MEDALS, monthsOf } from './support.ts'
-import { HOUR, type Ctx } from './types.ts'
+import { DAY, HOUR, type Ctx } from './types.ts'
 
 async function owner(c: Ctx): Promise<void> {
   const key = c.env.ADMIN_KEY
@@ -24,6 +24,20 @@ export async function desk(): Promise<Response> {
       'Content-Security-Policy': `default-src 'none'; script-src 'nonce-${nonce}'; style-src 'nonce-${nonce}'; connect-src 'self'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'`,
     },
   })
+}
+
+/** How the site is doing, in numbers only: nobody can be told from them. */
+export async function numbers(c: Ctx): Promise<Response> {
+  await owner(c)
+  const n = (await c.db
+    .prepare(
+      `SELECT (SELECT COUNT(*) FROM accounts) AS accounts, (SELECT COUNT(*) FROM accounts WHERE created > ?1) AS new_accounts,
+       (SELECT COALESCE(SUM(n), 0) FROM vote_totals) AS votes,
+       (SELECT COUNT(*) FROM reports WHERE seen = 0) AS reports, (SELECT COUNT(*) FROM slips) AS slips`,
+    )
+    .bind(c.now() - 7 * DAY)
+    .first<Record<string, number>>())!
+  return json({ accounts: n.accounts, newAccounts: n.new_accounts, votes: n.votes, reports: n.reports, slips: n.slips })
 }
 
 const number = (v: unknown) => {

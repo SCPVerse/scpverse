@@ -13,20 +13,22 @@
   position: relative;
   display: flex; align-items: center; gap: 24px;
   height: 56px; padding: 0 20px;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--bar-line, var(--line));
+  background: var(--bar, transparent); color: var(--bar-ink, #f3e9d3);
 }
-.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font: 800 24px/1 var(--f-cond); letter-spacing: 0.05em; text-transform: uppercase; color: var(--amber); }
+.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font: 800 24px/1 var(--f-cond); letter-spacing: 0.05em; text-transform: uppercase; color: var(--bar-on, #ffb547); }
 /* I3: the Foundation logo is the brand mark; it pulses red once when an alert lands */
-.brand-mark { width: 20px; height: 20px; display: block; --ins-d: var(--amber); transition: --ins-d 300ms; }
+.brand-mark { width: 20px; height: 20px; display: block; --ins-d: var(--bar-on, #ffb547); transition: --ins-d 300ms; }
 .brand-mark.is-alert { --ins-d: var(--red); }
 .brand-mark.is-pulse .ins { animation: brand-pulse 1.1s var(--ease-out) 1; }
 @keyframes brand-pulse { 0% { scale: 1; filter: none; } 18% { scale: 1.45; filter: drop-shadow(0 0 8px rgb(255 74 51 / 0.9)); } 100% { scale: 1; filter: none; } }
 html.calm .brand-mark.is-pulse .ins { animation: none; }
-.top-clock { font: 400 12px/1 var(--f-mono); color: var(--text-2); font-variant-numeric: tabular-nums; }
-.top-clock .clock { color: var(--text); }
+.top-clock { font: 400 12px/1 var(--f-mono); color: inherit; font-variant-numeric: tabular-nums; }
+.top-clock .clock { color: inherit; }
 .top-nav { display: flex; align-items: center; gap: 10px; }
-.top-link { font: 600 15px/1 var(--f-ui); color: var(--text); text-decoration: none; padding: 10px 6px; }
-.top-link:hover, .top-link[aria-current] { color: var(--amber); }
+.top-link { font: 600 15px/1 var(--f-ui); color: inherit; text-decoration: none; padding: 10px 6px; }
+.top-link:hover, .top-link[aria-current] { color: var(--bar-on, #ffb547); }
+.top-badge { display: inline-flex; align-items: center; gap: 7px; } .top-badge .icon { flex: none; }
 
 /* Layout */
 .mon-main {

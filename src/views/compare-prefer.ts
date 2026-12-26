@@ -20,13 +20,13 @@ import { MARKS, portrait, SCENES } from './compare-art'
 
 const T = {
   en: {
-    h: 'Would you rather', or: 'or', table: 'Compare two files', go: 'Next one', end: 'See who I became', other: 'And on the other side?', back: 'Back to my side', if: 'If it had been this side', file: 'Open file {n}', same: '{p}% of the people who answered went the same way.', less: '{p}% of the people who answered went this way.', few: 'Your answer is counted. The total shows from twenty answers on.',
+    h: 'Would you rather', or: 'or', table: 'Compare two files', go: 'Next one', end: 'See who I became', other: 'And on the other side?', back: 'Back to my side', if: 'If it had been this side', file: 'Open file {n}', same: '{p}% of the people who answered went the same way.', less: '{p}% of the people who answered went this way.', few: 'Your answer is counted. The total shows from twenty answers on.', need: 'Your answer stays here only. With a badge it counts with everybody else’s.', get: 'Get a badge',
     hint: 'That is you, in the middle. Pull yourself to one side, or press the scene you would choose.', drag: 'You, between the two. Pull to one side.',
     port: 'This is what stuck to you', avoid: 'What you walked away from most often: {x}.', rather: 'You would rather {a} than {b}.', job: 'If you worked here, they would send you to {x}.', read: 'Read next', save: 'Take the portrait', again: 'Ask me more',
     why: ['You chose it, and this is where it is told', 'You left it behind', 'For someone like you'], ours: 'The situations, the portrait and the jobs are ours. The facts about each SCP come from its article on the SCP Wiki, by {x}. CC BY-SA 3.0.', by: 'SCPVerse · Would you rather', one: 'one', and: ' and ',
   },
   'pt-BR': {
-    h: 'Você prefere', or: 'ou', table: 'Comparar duas fichas', go: 'Próxima', end: 'Ver quem eu virei', other: 'E do outro lado?', back: 'Voltar para o meu lado', if: 'Se fosse este lado', file: 'Abrir a ficha {n}', same: '{p}% de quem respondeu foi para o mesmo lado.', less: '{p}% de quem respondeu foi para este lado.', few: 'Sua resposta entrou na conta. O total aparece a partir de vinte.',
+    h: 'Você prefere', or: 'ou', table: 'Comparar duas fichas', go: 'Próxima', end: 'Ver quem eu virei', other: 'E do outro lado?', back: 'Voltar para o meu lado', if: 'Se fosse este lado', file: 'Abrir a ficha {n}', same: '{p}% de quem respondeu foi para o mesmo lado.', less: '{p}% de quem respondeu foi para este lado.', few: 'Sua resposta entrou na conta. O total aparece a partir de vinte.', need: 'Sua resposta fica só aqui. Com um crachá, ela entra na conta de todo mundo.', get: 'Criar um crachá',
     hint: 'Essa figura no meio é você. Puxe para um dos lados ou aperte a cena que você escolheria.', drag: 'Você, entre os dois. Puxe para um lado.',
     port: 'Foi isto que grudou em você', avoid: 'Do que você mais se afastou: {x}.', rather: 'Você prefere {a} a {b}.', job: 'Se trabalhasse aqui, iriam mandar você para {x}.', read: 'Para ler agora', save: 'Levar o retrato', again: 'Me pergunte mais',
     why: ['Você escolheu, e é aqui que está contado', 'Você deixou para trás', 'Para alguém como você'], ours: 'As situações, o retrato e os cargos são nossos. Os fatos de cada SCP vêm do artigo dele na SCP Wiki, de {x}. CC BY-SA 3.0.', by: 'SCPVerse · Você prefere?', one: 'um', and: ' e ',
@@ -166,11 +166,12 @@ export function preferView(first?: string): View {
         if (!p) return
         const n = poll?.counts?.[now ? 'b' : 'a']
         p.textContent = poll?.total && n !== undefined ? fill(peek ? s.less : s.same, { p: String(Math.round((n / poll.total) * 100)) }) : poll?.mine ? s.few : ''
+        if (online() && !session().account && session().open?.login) p.innerHTML = `${esc(p.textContent)} ${s.need} <button type="button" class="wr-get" data-sign>${s.get}</button>`
       }
       const count = async (side: 0 | 1, isNew: boolean) => {
         if (!online()) return
         const key = `prefer.${d.key}`
-        if (getNote<string | null>('sync.who', null)) await load()
+        await load()
         if (isNew && session().account) {
           const a = await vote(key, side ? 'b' : 'a')
           poll = a.ok ? a.data : null

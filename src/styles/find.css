@@ -80,3 +80,4 @@
 .wiki-stamp small { display: block; margin-top: 3px; font: 500 11px/1 var(--f-mono); letter-spacing: 0; }
 .alert.is-wiki .btn-alert { background: #f1e7d0; color: #1d1a16; }
 .alert.is-wiki .btn-alert:hover { background: #fff8e8; }
+html[data-light='dark'] .yr .yr-s { color: #1b1d1c; }

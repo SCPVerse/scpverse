@@ -49,7 +49,7 @@ test('an account erased while its payment arrives leaves the payment with nobody
 
 test('a short SITE_SECRET opens no door, and the status says so', async () => {
   const v = world({ SITE_SECRET: 'curta' }).visitor()
-  assert.deepEqual((await v.ask('GET', '/api/status')).body, { contact: false, turnstile: null, login: false, support: null })
+  assert.deepEqual((await v.ask('GET', '/api/status')).body, { contact: false, turnstile: null, login: false, support: null, beta: true, pair: false })
   assert.equal((await v.ask('GET', '/api/auth/google?age=ok')).status, 503)
 })
 

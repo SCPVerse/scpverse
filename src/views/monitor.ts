@@ -13,6 +13,8 @@ import type { Pick } from '../data/profile'
 import { galleryUrl, insignias } from '../data/insignias'
 import { mountGlobe, SIGNAL, type GlobeCtl } from './globe'
 import { mountGlobeFx } from './globe-fx'
+import { lightNow, onLight } from '../ui/light'
+import { rooms } from '../data/rooms'
 import { apart, mountGlobeLive, type Live, type Mark } from './globe-live'
 import type { Running, Sig } from './monitor-kinds'
 import { icons } from '../ui/icons'
@@ -123,16 +125,22 @@ function ringSvg(): string {
   </svg>`
 }
 
+/** H1: the sky over the Site and its hills. The colours are in roof.css. */
+const SKY = `<div class="mon-sky" aria-hidden="true"><svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice"><g class="es"><path d="M0 441h.01M1050 255h.01M474 360h.01M1087 260h.01M985 305h.01M538 339h.01M1005 25h.01M984 224h.01M1328 387h.01M1329 330h.01M927 277h.01M1313 436h.01M1050 421h.01M807 244h.01M956 443h.01M1242 304h.01M913 247h.01M727 330h.01M1019 120h.01M1144 421h.01M159 393h.01M221 37h.01M658 284h.01M198 442h.01M1273 427h.01M1274 435h.01M1096 132h.01M109 0h.01M1067 234h.01M990 114h.01M538 429h.01M4 438h.01M917 442h.01M30 432h.01M270 464h.01M814 326h.01M75 369h.01M1009 342h.01M158 441h.01M188 330h.01M1271 413h.01M1429 458h.01M1101 201h.01M357 349h.01M506 298h.01" stroke="#fff1dc" stroke-width="2.6" stroke-linecap="round" fill="none"/><path d="M1262 330a46 46 0 1 0 40 72 38 38 0 0 1-40-72z" fill="#ffe3b0"/></g><g class="cl"><path d="M330 470q14-38 58-30 26-34 70-8 50-4 52 38zM1130 330q14-38 58-30 26-34 70-8 50-4 52 38zM1010 120q10-26 40-20 18-22 48-4 34-2 36 24z"/></g><path class="m1" d="M0 640L210 440 330 540 470 400 700 640V900H0zM860 660L1100 430 1230 540 1330 450 1440 540V900H860z"/><path class="m2" d="M0 700Q260 590 560 690T1100 680 1440 650V900H0z"/></svg></div>`
+const PED = '<div class="roof-ped" aria-hidden="true"><svg viewBox="0 0 600 80" preserveAspectRatio="none"><path d="M150 80Q170 18 300 18T450 80z" fill="var(--frame)"/><path d="M190 60h220v20H190z" fill="var(--wall)"/></svg></div>'
+/** The rooms right under the roof. Their drawings are the ones of O Sítio and arrive after the globe. */
+const UNDER = ['dispatch', 'cameras', 'shift', 'daily', 'bench']
+
 export function monitorView(opts: { alertNow: boolean }): View {
   const reduced = reducedMotion()
   const root = document.createElement('div')
   root.className = 'mon'
   root.innerHTML = `
-    ${topbar('monitor')}
+    ${SKY}${topbar('monitor')}
     <main class="mon-main" id="main" tabindex="-1">
-      <h1 class="sr-only" data-i18n="monitor.heading"></h1>
       <section class="mon-stage" aria-labelledby="stage-h">
-        <h2 id="stage-h" class="sr-only" data-i18n="monitor.heading"></h2>
+        <div class="mon-t"><h1 id="stage-h" data-i18n="monitor.heading"></h1><p data-i18n="monitor.roof"></p></div>
+        ${PED}
         <div class="stage" role="img" data-i18n-aria="monitor.globeLabel">
           <div class="ring-wrap" aria-hidden="true">${ringSvg()}</div>
           <i class="blip" aria-hidden="true" hidden>096</i>
@@ -160,6 +168,7 @@ export function monitorView(opts: { alertNow: boolean }): View {
         <div class="alert${TELEX === 'b' ? ' is-paper' : ''}" hidden>
           <div class="alert-h"><span class="alert-dot" aria-hidden="true"></span><span class="alert-found"></span><span class="alert-time"></span></div>
           <div class="alert-body">
+            <img class="alert-pic" alt="" width="640" height="400" hidden />
             <span class="alert-seal" aria-hidden="true"></span>
             <p class="wiki-stamp"><span data-i18n="alert.wikiStamp"></span><small class="wiki-day"></small></p>
             ${HOOK === 'a' ? '<p class="alert-teaser is-lead"></p>' : ''}
@@ -181,6 +190,9 @@ export function monitorView(opts: { alertNow: boolean }): View {
         <button type="button" class="marker-hit" hidden><span class="marker-seal" aria-hidden="true"></span></button>
       </section>
 
+      <div class="roof"><a class="roof-d" href="#/rooms"><span data-i18n="monitor.down"></span>${icons.arrow}</a>
+      <nav class="roof-r" data-i18n-aria="nav.rooms">${UNDER.map((k) => `<a href="#/${k}" data-under="${k}"><span></span></a>`).join('')}</nav>
+      <div class="roof-f">
       <section class="panel mon-log" aria-labelledby="log-h">
         <header class="panel-h"><h2 id="log-h" data-i18n="monitor.log"></h2><span class="panel-code" aria-hidden="true">LOG·01</span></header>
         <ol class="log" role="log" aria-live="off"></ol>
@@ -208,6 +220,7 @@ export function monitorView(opts: { alertNow: boolean }): View {
           </dl>
         </section>
       </aside>
+      </div></div>
     </main>
     ${FRAME === "a" ? "<div class=\"alarm-frame frame-a\" aria-hidden=\"true\"></div>" : ""}
     <footer class="mon-foot">
@@ -288,6 +301,12 @@ export function monitorView(opts: { alertNow: boolean }): View {
     const m = root.querySelector('.marker-hit')!
     m.className = `marker-hit seal-${SEAL_ID}`
     m.querySelector('.marker-seal')!.innerHTML = sealSvg(SEAL_ID)
+    // the picture clipped to the paper: only a place of ours has one
+    const pic = root.querySelector<HTMLImageElement>('.alert-pic')!
+    const thumb = /^#\/scp\/[\w-]+$/.test(alertScp.route ?? '') ? `${import.meta.env.BASE_URL}thumbs/scp-${alertScp.route!.split('/').pop()}.webp` : ''
+    pic.hidden = !thumb
+    if (thumb) pic.src = thumb
+    pic.onerror = () => (pic.hidden = true)
     const f = root.querySelector<HTMLElement>('.alert-found')!
     f.dataset.i18n = n ? 'alert.wikiFound' : FOUND[ALERT_CLASS]
     root.querySelector<HTMLElement>('.alert-open span')!.dataset.i18n = n && !alertScp.route!.startsWith('#') ? 'alert.wikiOpen' : 'alert.open'
@@ -444,6 +463,7 @@ export function monitorView(opts: { alertNow: boolean }): View {
 
   // ---------------------------------------------------------------- alert
   const wideMq = matchMedia('(min-width: 721px)')
+  let floorT = 110
   const placeAlertUi = () => {
     if (!globe) return
     if (!alertOn) {
@@ -475,7 +495,8 @@ export function monitorView(opts: { alertNow: boolean }): View {
       if (wideMq.matches) {
         const markerTop = sr.top - host.top + my
         const h = alertBox.offsetHeight
-        const top = Math.max(12, Math.min(host.height - h - 12, markerTop - 64))
+        // the name of the place stays readable above it
+        const top = Math.max(12, Math.min(host.height - h - 12, Math.max(floorT, markerTop - 64)))
         alertBox.style.top = top.toFixed(0) + "px"
       } else {
         alertBox.style.top = ""
@@ -1192,9 +1213,20 @@ export function monitorView(opts: { alertNow: boolean }): View {
     }
   })
 
+  /** The signs of the rooms under the roof; the drawings come once, when the globe is already turning. */
+  const signs = () => root.querySelectorAll<HTMLElement>('[data-under]').forEach((a) => (a.querySelector('span')!.textContent = rooms.find((r) => r.href === a.getAttribute('href'))?.name[getLang()] ?? ''))
+  const furnish = () => void import('./site-art-ops').then(({ OPS }) => {
+    if (!gone) root.querySelectorAll<HTMLElement>('[data-under]').forEach((a) => {
+      if (!a.clientHeight) return
+      const [w, h] = [Math.max(180, a.clientWidth), a.clientHeight - 32]
+      a.insertAdjacentHTML('afterbegin', `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${OPS[a.dataset.under!](w, h, getLang())}</svg>`)
+    })
+  }, () => {})
+
   const refreshText = () => {
     stopTyping?.()
     applyI18n(root)
+    signs()
     drawWorlds()
     stWord()
     requestAnimationFrame(() => root.querySelectorAll<HTMLElement>('.seg').forEach((s) => syncSeg(s)))
@@ -1223,6 +1255,7 @@ export function monitorView(opts: { alertNow: boolean }): View {
     title: () => t().meta.titleMonitor,
     mount() {
       refreshText()
+      later(500, furnish)
       offLang = onLang(() => {
         // the list follows the language: the Lusophone facilities lead in Portuguese
         group = getLang() === 'pt-BR' ? 'lus' : 'main'
@@ -1234,6 +1267,14 @@ export function monitorView(opts: { alertNow: boolean }): View {
       globe.setLus(FAC === 'a' ? group === 'lus' : getLang() === 'pt-BR')
       fx = mountGlobeFx(stage, globe, reduced)
       lit = mountGlobeLive(stage, globe, reduced)
+      const lights = () => {
+        globe?.setLight(lightNow())
+        fx?.setLight()
+        // the sky and the bar change with it; the list of marks is painted at every frame
+        showMarks()
+      }
+      lights()
+      unmountHooks.push(onLight(lights))
       dressWorld()
       syncRot()
       const latEl = $('.c-lat')

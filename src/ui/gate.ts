@@ -7,6 +7,7 @@ import { getNote, setNote } from '../store'
 import { isStarted, playUi, startAudio } from '../audio/sound'
 import { bindTopbar, calmToggle, langSwitch } from './topbar'
 import { icons } from './icons'
+import { beta as BETA } from '../data/beta'
 import { rating } from './rating'
 import { BOOT, runBoot } from './boot'
 
@@ -74,6 +75,7 @@ export function showGate(skip: boolean): void {
         <button type="button" class="btn btn-quiet gate-silent">${icons.soundOff}<span data-i18n="gate.enterSilent"></span></button>
       </div>
       <p class="gate-hint" data-i18n="gate.soundHint"></p>
+      ${BETA ? '<p class="gate-hint" data-i18n="gate.beta"></p>' : ''}
       <p class="gate-first"><a href="#/first" data-i18n="gate.first"></a></p>
     </div>
     <div class="gate-foot"><span class="gate-age"></span><p><span data-i18n="gate.horror"></span> <a href="#/notice" data-i18n="gate.notice"></a> · <a href="#/privacy" data-i18n="nav.privacy"></a> · <a href="#/terms" data-i18n="nav.terms"></a><br /><span data-i18n="common.fanNote"></span></p></div>

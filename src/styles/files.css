@@ -91,3 +91,19 @@
 .fi-hv summary span { text-decoration: underline; text-underline-offset: 4px; } .fi-hv details[open] summary span { visibility: hidden; }
 .fi-hv details p { padding-bottom: 8px; }
 .fi-dr { display: block; width: min(300px, 100%); height: auto; margin-top: 14px; }
+/* My folder: what the Site writes about whoever visits */
+.mi-sum { margin-top: 26px; max-width: 34ch; font: 700 clamp(1.4rem, 3vw, 2.1rem)/1.2 'Archivo', sans-serif; font-stretch: 86%; text-wrap: pretty; } .mi-sum b { font-weight: 850; }
+.fl .ds { position: relative; max-width: 780px; padding: clamp(24px, 4vw, 46px) clamp(20px, 5vw, 58px); background: #fffaf0; color: #1d1a16; box-shadow: 0 10px 0 -4px #e8d9b4, 0 14px 26px rgb(60 40 10 / 0.18); font-family: 'Courier Prime', monospace; }
+.ds h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); } .ds p { margin-top: 14px; font-size: 1.16rem; line-height: 1.5; max-width: 62ch; } .ds summary { min-height: 44px; display: flex; align-items: center; margin-top: 8px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.ds-r { padding-top: 16px; border-top: 2px solid #1d1a16; } .ds .ds-m { font: 500 1rem/1.4 'Archivo', sans-serif; }
+.pcs ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 26px 20px; margin-top: 18px; } .pcs li { display: grid; gap: 4px; align-content: start; } .pcs svg { width: 112px; height: 112px; } .pcs b { font-size: 1.12rem; } .pcs span { font-size: 1.02rem; line-height: 1.4; }
+.ml article { max-width: 720px; margin-top: 14px; padding: clamp(18px, 3vw, 30px); background: #cfe3ea; color: #12262e; transform: rotate(0.5deg); } .ml dl div { display: flex; gap: 10px; font-size: 1.05rem; } .ml dt { min-width: 5.2em; font-weight: 800; } .ml article > p { margin-top: 16px; font-size: 1.16rem; line-height: 1.5; max-width: 60ch; }
+.ml.is-odd article { background: #e6dbef; color: #22162e; transform: rotate(-1.4deg); }
+.fl .cs { padding: clamp(22px, 4vw, 42px); background: var(--s); color: var(--on); } .cs h2 { font-size: clamp(1.7rem, 4vw, 2.7rem); } .cs p { margin-top: 12px; font-size: 1.16rem; line-height: 1.5; max-width: 64ch; } .cs .cs-s { margin: 0; font-weight: 800; } .cs .cs-n { font-size: 1.04rem; font-weight: 650; }
+.mi-two { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 34px clamp(24px, 4vw, 56px); align-items: start; margin-top: 34px; } .mi-two > div { display: grid; gap: 34px; min-width: 0; } .fl .mi-two section { margin-top: 0; }
+@media (max-width: 1020px) { .mi-two { grid-template-columns: minmax(0, 1fr); } }
+.fl .mi-t .b { color: #fff3e2; box-shadow: inset 0 0 0 2px #fff3e2; } .fl .mi-t .b:hover { background: #fff3e2; color: #7a3b12; }
+/* I4: pencil and stamps in the margin of a file */
+.fi-n { margin: 26px 0; padding: 20px clamp(16px, 3vw, 26px); background: #fff3a8; color: #22200f; transform: rotate(-0.5deg); } .fi-n h2 { font-size: 1.2rem; } .fi-n p { margin-top: 12px; font-size: 1.12rem; line-height: 1.45; max-width: 60ch; } .fi-n p.is-2 { font-style: italic; } .fi-n p.is-3 { font-family: 'Courier Prime', monospace; } .fi-n p.is-4 { font-weight: 800; }
+.fi-n p span { display: block; margin-top: 2px; font: 700 0.96rem/1.3 'Archivo', sans-serif; } .fi-n .fi-nx { font-size: 1.02rem; } .fi-n a { color: inherit; font-weight: 700; }
+@media (max-width: 480px) { .pcs ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

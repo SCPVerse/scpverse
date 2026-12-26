@@ -3,6 +3,7 @@
 // starts sending orders: one easy, one that needs the same thing refined three times, and one the machine cannot do.
 // No totals anywhere (M12): a brass plate says what to do, every test is written on a clipboard, what came
 // out waits on a shelf, and a guard pencils in a suggestion when you are stuck, then collects the list.
+import { work } from '../../ui/together'
 import './scp914.css'
 import { gsap } from 'gsap'
 import { scpPage, tastePick, type PageCtx } from '../../ui/scp-page'
@@ -29,6 +30,7 @@ const HERE = [
 ]
 const T = {
   en: {
+    mine: 'The badge in your folder now looks like this one. There is a button there to undo it.',
     plate: 'Put it in the intake. Choose a setting. Wind the key.',
     intake: 'Intake', output: 'Output', sets: 'Setting', key: 'Wind the key', tray: 'The bench: what can go in', send: 'Send', cant: 'Write “it cannot be done”', sent: 'Sent: {x}.', gOrder: 'For the lab: {x}, {c}.', gSend: 'I think the lab would take that one.', gNo: 'Between us: that order has no answer. Write that down.', logDone: 'The orders are answered. There is one thing on the bench that was not there before: the list.',
     start: 'In the file, refining takes 5 to 10 minutes. Here, a few seconds.',
@@ -41,6 +43,7 @@ const T = {
     over: 'List collected. The tests approved for today are over.', by: 'Guard, cell 109-B', again: 'Clip on a new sheet', copy: 'Take a copy of the list', card: 'SCP-914, test list', signed: 'Collected and signed',
   },
   'pt-BR': {
+    mine: 'O crachá da sua pasta ficou igual a este. Lá tem um botão para desfazer.',
     plate: 'Ponha na entrada. Escolha o ajuste. Dê corda.',
     intake: 'Entrada (Intake)', output: 'Saída (Output)', sets: 'Ajuste', key: 'Dar corda', tray: 'A bancada: o que pode entrar', send: 'Mandar', cant: 'Escrever “não dá”', sent: 'Mandado: {x}.', gOrder: 'Para o laboratório: {x}, {c}.', gSend: 'Acho que esse aí o laboratório aceita.', gNo: 'Cá entre nós: esse pedido não tem resposta. Escreva isso.', logDone: 'Os pedidos foram respondidos. Na bancada tem uma coisa que não estava lá antes: a lista.',
     start: 'Na ficha, refinar leva de 5 a 10 minutos. Aqui, alguns segundos.',
@@ -911,6 +914,7 @@ export const view = () => {
         const again = from === 'watch' && k === 3 ? sheet().filter((t) => /^watch\.3(\+\d)?$/.test(t)).length % 3 : 0
         const id = `${from}.${k}${again ? `+${again}` : ''}`
         setNote('914.log', [...sheet(), id].slice(-160))
+        work('test')
         if (was === 'log') {
           outBox.innerHTML = `<div class="o-out"><div class="o-big">${k === 4 ? CHAIR : LOG}</div></div>`
           fit(outBox)
@@ -928,6 +932,11 @@ export const view = () => {
               const f = { ...getNote<Found>('914.found', {}) }
               if (!f[from]?.includes(k)) f[from] = [...(f[from] ?? []), k].sort()
               setNote('914.found', f)
+              // I3: the badge in the folder comes out of here as well; the folder can undo it
+              if (from === 'badge') {
+                setNote('me.finish', k)
+                ctx.later(ctx.reduced ? 400 : 3200, () => !busy && say(s.mine))
+              }
             } else if (!isFound(id)) setNote('914.chain', [...chainNote(), id])
             deliver(id)
           }

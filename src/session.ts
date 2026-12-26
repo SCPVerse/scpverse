@@ -12,7 +12,21 @@ export const onSession = (f: () => void): (() => void) => {
   hear.add(f)
   return () => hear.delete(f)
 }
+// C1: the name on the badge, for the bar. Pages are drawn before the server answers, so the last known name is kept here.
+const NAME = 'scpverse.badge'
+let name: string | null = (() => { try { return localStorage.getItem(NAME) } catch { return null } })()
+export const codenameHere = (): string | null => (name && /^[A-Z][a-z]+-\d{4}$/.test(name) ? name : null)
+function remember(): void {
+  const next = now.account?.codename ?? null
+  // nobody has answered yet: the last known name stays
+  if (!now.asked && !next) return
+  if (next === name) return
+  name = next
+  try { next ? localStorage.setItem(NAME, next) : localStorage.removeItem(NAME) } catch { /* storage blocked */ }
+  window.dispatchEvent(new Event('scpverse:badge'))
+}
 const tell = () => {
+  remember()
   nudge()
   hear.forEach((f) => f())
 }
@@ -94,7 +108,7 @@ const EVERY = 5 * 60_000
 /** Called once, when the site opens. */
 export function bindSession(entered: Promise<void>): void {
   if (!online()) return
-  if (getNote<string | null>('sync.who', null)) void load()
+  if (getNote<string | null>('sync.who', null) || codenameHere()) void load()
   window.addEventListener('hashchange', nudge)
   let last = 0
   const ping = async () => {

@@ -20,6 +20,7 @@ let n = 0
 export interface Browser {
   store: typeof import('../../site/src/store.ts')
   online: typeof import('../../site/src/online.ts')
+  more: typeof import('../../site/src/online-more.ts')
   transfer: typeof import('../../site/src/data/transfer.ts')
   disk: Map<string, string>
   /** What setTimeout was asked for, to be run by hand. */
@@ -46,6 +47,6 @@ export async function browse(v: Visitor | null, disk = new Map<string, string>()
   }
   enter()
   const load = (p: string) => import(new URL(p, SRC).href + tag)
-  const [store, online, transfer] = [await load('store.ts'), await load('online.ts'), await load('data/transfer.ts')]
-  return { store, online, transfer, disk, timers, use: (run) => { enter(); return run() } }
+  const [store, online, more, transfer] = [await load('store.ts'), await load('online.ts'), await load('online-more.ts'), await load('data/transfer.ts')]
+  return { store, online, more, transfer, disk, timers, use: (run) => { enter(); return run() } }
 }

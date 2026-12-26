@@ -1,0 +1,21 @@
+/* L4: with the light off, a room has one lamp on, over what you came to use. --lx --ly is where it hangs, --lw --lh how far it
+   reaches. The dark is laid over the whole screen and multiplied, so what is written keeps its contrast. */
+html[data-light='dark'] body:has(#app > :is(.dp, .cams-page, .day, .bn, .fio, .mk, .se, .ow, .sz, .tp, .s43, .sh, .fs))::after {
+  content: ''; position: fixed; inset: 0; z-index: 29; pointer-events: none; mix-blend-mode: multiply;
+  background: radial-gradient(var(--lw, 62vw) var(--lh, 74vh) at var(--lx, 50%) var(--ly, 46%), #fff4dc 0 34%, #b9a28c 62%, #6a5f74 100%);
+  animation: lamp-on 900ms ease-out;
+}
+@keyframes lamp-on { from { opacity: 0; } }
+html.calm body::after { animation: none; }
+body:has(> #app > .dp) { --lx: 56%; --ly: 48%; --lw: 66vw; --lh: 84vh; }
+body:has(> #app > .cams-page) { --lx: 34%; --ly: 38%; --lw: 70vw; --lh: 88vh; }
+body:has(> #app > .day) { --lx: 46%; --ly: 40%; --lw: 66vw; }
+body:has(> #app > .bn) { --lx: 42%; --ly: 46%; }
+body:has(> #app > .mk) { --lx: 34%; --ly: 62%; --lw: 60vw; }
+body:has(> #app > .se) { --lx: 56%; --ly: 42%; }
+body:has(> #app > .ow) { --lx: 50%; --ly: 48%; --lw: 58vw; }
+body:has(> #app > .tp) { --lx: 38%; --ly: 40%; --lw: 72vw; }
+body:has(> #app > .sh) { --lx: 60%; --ly: 72%; --lw: 80vw; --lh: 90vh; }
+body:has(> #app > .fs) { --lw: 74vw; --lh: 80vh; }
+@media (max-width: 720px) { body { --lx: 50%; --ly: 42%; --lw: 130vw; --lh: 66vh; } }
+@media print { body::after { display: none !important; } }
