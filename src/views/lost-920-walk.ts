@@ -1,9 +1,10 @@
 // SCP-920 away from the page that never was. goAlong(): the visitor asked to come with him, and following him means
-// getting lost too, so both end up in some room of the Site. strollBy920(): he comes round the corner of another page,
-// checks his paper and leaves. A corner is used only while there is nothing in it to read, press or look at.
+// getting lost too, so both end up in some room of the Site. His visits to other pages are in
+// visitors.ts. A corner is used only while there is nothing in it to read, press or look at.
 import { getLang } from '../i18n'
 import { voice, sfx } from '../audio/samples'
 import { getNote, setNote } from '../store'
+import { goingAlong } from '../data/visits'
 import { rooms } from '../data/rooms'
 import { reducedMotion } from '../ui/calm'
 import { channelTo } from '../ui/channel'
@@ -20,6 +21,7 @@ export async function goAlong(item: Item | null): Promise<void> {
   const list = common().filter((h) => h !== last)
   const to = list[Math.floor(Math.random() * list.length)]
   setNote('920.room', to)
+  goingAlong(to)
   channelTo(to)
   // he gets there half a step later
   await later(2300)
@@ -28,7 +30,6 @@ export async function goAlong(item: Item | null): Promise<void> {
   setNote('920.with', n + 1)
   await visit(item, (['there1', 'there2', 'there3'] as const)[n % 3])
 }
-export const strollBy920 = (): Promise<void> => visit(null, null)
 
 const USED = 'a[href],button,input,select,textarea,summary,label,iframe,[role=button],[role=slider],[role=link],[role=tab],[tabindex]:not([tabindex="-1"]),[draggable=true],[contenteditable=true]'
 /** Whether a box at the bottom of the window has nothing to read, press or drag, whatever the page is made of. Drawings

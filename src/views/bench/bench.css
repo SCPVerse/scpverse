@@ -4,7 +4,7 @@
 .bn-main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 400px); min-height: calc(100dvh - 58px); }
 .bn-main:focus { outline: none; }
 .bn-stage { position: relative; min-height: 480px; overflow: hidden; }
-.bn-stage > canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; touch-action: pan-y; cursor: grab; }
+.bn-stage > canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; touch-action: none; cursor: grab; }
 .bn-stage > canvas:active { cursor: grabbing; }
 .bn-stage.is-loupe > canvas { cursor: none; }
 .bn-stage > canvas:focus-visible { outline: 2px solid var(--amber); outline-offset: -4px; }
@@ -60,3 +60,12 @@
 @media (max-width: 900px) { .bn-h p:has(+ .bn-ask:not([hidden])) { display: none; } .bn-h .bn-ask:not([hidden]) { display: inline-block; margin-top: 10px; padding: 8px 14px; background: #f0ede5; color: #8c2219; font: 600 16px/1.4 var(--hand); rotate: -1deg; } }
 @media (max-width: 600px) { .bn-stage { min-height: max(520px, calc(100svh - 120px)); } }
 @media (max-width: 900px) { .r-end { scroll-margin-bottom: 76px; } }
+/* a phone: the fact is read over the table, and a button goes down to the sheet (a finger on the table turns the object) */
+.bn-now, .bn-sh { display: none; }
+@media (max-width: 900px) {
+  .bn-h:has(.bn-now:not([hidden])) > p:not(.bn-now, .bn-ask:not([hidden])) { display: none; }
+  .bn-now:not([hidden]) { display: block; max-width: 44ch; margin-top: 10px; padding: 9px 14px 10px; background: #f0ede5; color: #1d1b18; font: 400 16px/1.4 'Courier Prime', monospace; } .bn-h .bn-now b { display: block; }
+  .bn-h:has(.bn-ask:not([hidden])) .bn-now { display: none; }
+  .bn-sh { display: block; position: absolute; right: 12px; top: 18px; min-height: 44px; padding: 0 14px; background: #f0ede5; color: #1d1b18; font-weight: 700; font-size: 16px; } .bn-h h1 { max-width: calc(100% - 130px); }
+}
+@media (max-width: 600px) and (max-height: 720px) { .bn-h { top: 12px; } .bn-h h1 { font-size: 1.7rem; } .bn-h:has(.bn-now:not([hidden])) h1 { visibility: hidden; height: 34px; } .bn-tags, .bn-lines { display: none; } .bn-sh { top: 8px; } }

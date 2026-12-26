@@ -17,7 +17,7 @@ import { getNote, setNote } from '../store'
 import { bed, hush, note, scrape, scratchSound, tick } from '../audio/sound'
 import { hasSfx, sfx, voice, type Line } from '../audio/samples'
 import { eye, PERSON, PHONE, ROOM, ROOMS, type Room } from './shift-art'
-import { LINES, NOTES, REPORT, type Key } from './shift-lines'
+import { ALONE, LINES, NOTES, REPORT, type Key } from './shift-lines'
 
 type Body = 'bia' | 'nilo' | 'ines' | 'teo' | 'blob'
 type Thread = 'voice' | 'lamp' | 'hug' | 'box' | 'door'
@@ -231,7 +231,8 @@ export function shiftView(): View {
       /** Your turn to speak. After a while, whoever asked decides alone (the last answer). */
       const ask = async (keys: Key[], alone: Key) => {
         if (!alive) return 0
-        re.innerHTML = keys.map((k, i) => `<button type="button" data-a="${i}">${esc(LINES[k][1][L])}</button>`).join('')
+        // in any order: the careful answer is not always the same key
+        re.innerHTML = keys.map((k, i) => [Math.random(), `<button type="button" data-a="${i}">${esc(LINES[k][1][L])}</button>`] as const).sort((x, y) => x[0] - y[0]).map((x) => x[1]).join('')
         const i = await new Promise<number>((done) => {
           choose = done
           if (!calm) void wait(26).then(() => done(-1))
@@ -240,6 +241,7 @@ export function shiftView(): View {
         re.innerHTML = ''
         if (i < 0) {
           await say(alone, alone === 'wait.phone')
+          if (alone === 'wait.phone') mute = true
           return keys.length - 1
         }
         await say(keys[i])
@@ -249,6 +251,8 @@ export function shiftView(): View {
 
       // ---- the five stories: the first half asks, the second half answers for it
       const bad = new Set<Thread>()
+      /** Nobody at the desk answered the voice from the basement. */
+      let mute = false
       const first: Record<Thread, () => Promise<void>> = {
         voice: async () => {
           world('off')
@@ -295,12 +299,15 @@ export function shiftView(): View {
           await go('teo', 'pen', 24)
           await ring('hug.1')
           if ((await ask(['hug.yes', 'hug.no'], 'wait.teo')) === 0) {
-            void go('blob', 'lab', 58)
-            await go('teo', 'lab', 16)
+            await go('ines', 'pen', 72)
             await say('hug.2')
           } else {
             bad.add('hug')
+            void go('blob', 'hall', 40)
+            await go('teo', 'hall', 14)
             await say('hug.3')
+            void go('blob', 'pen', 48)
+            await go('teo', 'pen', 20)
           }
         },
         box: async () => {
@@ -310,6 +317,10 @@ export function shiftView(): View {
           if ((await ask(['box.no', 'box.yes'], 'wait.teo')) === 0) {
             world('box', false)
             await go('teo', 'lab', 16)
+            if (at.ines !== 'lab') {
+              world('sleep', false)
+              await go('ines', 'lab', 44)
+            }
             world('seal')
             await say('box.3')
           } else {
@@ -366,8 +377,9 @@ export function shiftView(): View {
         },
         hug: async () => {
           if (!bad.has('hug')) {
+            if (at.ines !== 'pen') await go('ines', 'pen', 72)
             world('sleep')
-            await go('teo', 'lab', 10)
+            await go('teo', 'pen', 6)
             return pause('hug.4')
           }
           await ring('hug.5')
@@ -516,10 +528,7 @@ export function shiftView(): View {
         part(9)
         const mineOf: Record<Thread, Body> = { voice: 'bia', lamp: 'nilo', hug: 'ines', box: 'teo', door: 'nilo' }
         world('dawn')
-        if (at.blob === 'lab') {
-          world('sleep', false)
-          put('blob', 'pen', 48)
-        }
+        world('sleep', false)
         for (const w of ['teo', 'bia', 'ines', 'nilo'] as const) if (at[w] === 'gate') el[w].style.left = '24%'
         for (const w of ['teo', 'bia', 'ines', 'nilo'] as const) {
           if (!alive) return
@@ -541,7 +550,7 @@ export function shiftView(): View {
       }
       const finish = (told: Thread[]) => {
         main.classList.add('is-end')
-        const lines = told.map((x) => REPORT[x][bad.has(x) ? 1 : 0][L])
+        const lines = told.map((x) => (bad.has(x) && mute && ALONE[x] ? ALONE[x]! : REPORT[x][bad.has(x) ? 1 : 0])[L])
         name.textContent = ''
         line.textContent = ''
         re.innerHTML = `<section class="pa" aria-labelledby="pa"><h2 id="pa">${t.report}</h2><p>${t.six}</p><ul>${lines.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><div class="wh"><p>${t.what}</p>${NOTES.map((x, i) => `<button type="button" data-n="${i}">${esc(x[L])}</button>`).join('')}</div></section>`
@@ -611,7 +620,8 @@ export function shiftView(): View {
       const onKey = (e: KeyboardEvent) => {
         if (e.ctrlKey || e.metaKey || e.altKey || document.querySelector('.mn-p:not([hidden]), dialog[open]')) return
         const n = Number(e.key)
-        if (choose && n >= 1 && n <= re.querySelectorAll('[data-a]').length) choose(n - 1)
+        const pick = choose && n >= 1 ? re.querySelectorAll<HTMLElement>('[data-a]')[n - 1] : null
+        if (pick) choose!(Number(pick.dataset.a))
         else if (e.code === 'Space' && answer && !(e.target as HTMLElement).closest?.('button, a, input')) {
           e.preventDefault()
           if (!e.repeat) answer()

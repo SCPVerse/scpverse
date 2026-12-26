@@ -8,7 +8,8 @@
 // Risk asks what happens to whoever is near: warning, usually nothing and sometimes serious; danger, serious harm is
 // the usual result; critical, death is.
 // A value that the file gives no ground for is left out (SCP-055 and SCP-2317 have no risk).
-// SCP-1867: its file says “Containment Class: Passive”, a word from another system. The bar writes it, with no icon.
+//   fields    SCP-1296, SCP-1867 and SCP-2602 use labels of their own. The page shows those and nothing of ours: Disruption and
+//             Risk belong to a system these files are not in.
 import type { AcsEntry, Text } from '../ui/acs-bar'
 
 const x = (en: string, pt: string): Text => ({ en, 'pt-BR': pt })
@@ -328,15 +329,13 @@ export const ACS: Record<string, AcsEntry> = {
     },
   },
   '1867': {
-    id: '1867', origin: 'ours', disrupt: 'dark', risk: 'notice',
-    contain: {
-      name: x('Passive', 'Passiva'),
-      say: x('This file uses another system. It calls him an anomalous organism, with Passive containment, and does not explain the word.', 'Esta ficha usa outro sistema. Ela o chama de organismo anômalo, com contenção Passiva, e não explica a palavra.'),
-    },
-    why: {
-      disrupt: x('He is a sea slug 11.7 cm long in a small tank, and he is only heard as far as a voice carries.', 'É uma lesma-do-mar de 11,7 cm num aquário pequeno, e só se ouve até onde uma voz alcança.'),
-      risk: x('The file rates its hazard Green, in a system of its own. All he does to whoever is near is talk, and very politely.', 'A ficha dá perigo Verde, num sistema só dela. Com quem está perto, só o que faz é conversar, e com muita educação.'),
-    },
+    id: '1867', origin: 'file',
+    contain: { name: x('Passive', 'Passiva'), say: x('These are the labels of this file, which uses a system of its own and does not explain it.', 'Estes são os campos desta ficha, que usa um sistema próprio e não o explica.') },
+    fields: [
+      { name: x('Object class', 'Classe do objeto'), value: x('Anomalous organism (sapient)', 'Organismo anômalo (sapiente)') },
+      { name: x('Containment class', 'Classe de contenção'), value: x('Passive', 'Passiva') },
+      { name: x('Hazard rating', 'Grau de perigo'), value: x('Green', 'Verde'), hue: 'green' },
+    ],
   },
   '3355': { id: '3355', clear: 2, contain: 'safe', disrupt: 'keneq', risk: 'notice', origin: 'file' },
   '168': {
@@ -373,15 +372,13 @@ export const ACS: Record<string, AcsEntry> = {
     why: { disrupt: x('It is stranded and broken, and all it does is answer the radio.', 'Está encalhada e quebrada, e só o que faz é responder ao rádio.'), risk: x('It never harmed anyone who came near.', 'Nunca fez mal a quem chegou perto.') },
   },
   '1296': {
-    id: '1296', origin: 'ours', disrupt: 'vlam', risk: 'notice',
-    contain: {
-      name: x('Active', 'Ativa'),
-      say: x('This file uses another system. It calls this an anomalous phenomenon, with Active containment and Green risk.', 'Esta ficha usa outro sistema. Ela chama isto de fenômeno anômalo, com contenção Ativa e risco Verde.'),
-    },
-    why: {
-      disrupt: x('It only reaches whoever orders a llama, but it reaches them anywhere.', 'Só alcança quem encomenda uma lhama, mas alcança em qualquer lugar.'),
-      risk: x('What it leaves behind is an ordinary llama.', 'O que ele deixa é uma lhama comum.'),
-    },
+    id: '1296', origin: 'file',
+    contain: { name: x('Active', 'Ativa'), say: x('These are the labels of this file, which uses a system of its own and does not explain it.', 'Estes são os campos desta ficha, que usa um sistema próprio e não o explica.') },
+    fields: [
+      { name: x('Object class', 'Classe do objeto'), value: x('Anomalous phenomenon', 'Fenômeno anômalo') },
+      { name: x('Containment class', 'Classe de contenção'), value: x('Active', 'Ativa') },
+      { name: x('Hazard rating', 'Grau de perigo'), value: x('Green', 'Verde'), hue: 'green' },
+    ],
   },
   '184': {
     id: '184', contain: 'euclid', disrupt: 'vlam', risk: 'warning', origin: 'ours',
@@ -436,7 +433,7 @@ export const ACS: Record<string, AcsEntry> = {
   '2256': { id: '2256', contain: 'euclid', disrupt: 'dark', risk: 'notice', origin: 'ours', why: { disrupt: x('The species is extinct. What is left only fades from the records about it.', 'A espécie está extinta. O que sobrou só apaga os registros sobre ela.'), risk: x('The file records no attack. The ones who got hurt were the animals.', 'A ficha não registra nenhum ataque. Quem se machucou foram os animais.') } },
   '038': { id: '038', contain: 'safe', disrupt: 'dark', risk: 'caution', origin: 'ours', why: { disrupt: x('It stays in one room, and only what touches the bark is copied.', 'Fica numa sala, e só copia o que encosta na casca.'), risk: x('It hurts nobody who touches it. The copy of a person is the one that lives about two weeks.', 'Não machuca quem encosta. A cópia de uma pessoa é que vive umas duas semanas.') } },
   '738': { id: '738', contain: 'keter', disrupt: 'vlam', risk: 'danger', origin: 'ours', why: { disrupt: x('It deals with one person at a time, whoever sits in the chair. Later it also began making offers to the researchers running the tests.', 'Ela negocia com uma pessoa por vez, quem senta na cadeira. Depois passou a fazer ofertas também aos pesquisadores dos testes.'), risk: x('The price is made to hurt as much as the thing is wanted, and people died in the tests. Whoever gets up without signing does not pay the price, but one offer alone was enough to put a researcher in hospital.', 'O preço é feito para doer tanto quanto a vontade, e houve mortes nos testes. Quem levanta sem assinar não paga o preço, mas uma oferta sozinha já bastou para internar um pesquisador.') } },
-  '2602': { id: '2602', origin: 'ours', disrupt: 'vlam', risk: 'warning', contain: { name: x('Former', 'Ex'), say: x('This file has no object class. Where the class should be it says “Library Class: Former”.', 'Esta ficha não tem classe de objeto. No lugar dela está escrito “Classe de biblioteca: ex”.') }, why: { disrupt: x('It spreads through anything written or said about the building, and a whole town was given amnestics.', 'Passa por tudo o que se escreve ou se diz sobre o prédio, e uma cidade inteira recebeu amnésticos.'), risk: x('Reading about it only spoils the text. Going in is another matter: the one survey the file sums up ended badly.', 'Ler sobre ele só atrapalha o texto. Entrar é outra conversa: a única vistoria que a ficha resume terminou mal.') } },
+  '2602': { id: '2602', origin: 'file', contain: { name: x('Former', 'Ex'), say: x('This file has no object class. In its place there is only this line.', 'Esta ficha não tem classe de objeto. No lugar dela há só esta linha.') }, fields: [{ name: x('Library class', 'Classe de biblioteca'), value: x('Former', 'Ex') }] },
   '1689': { id: '1689', clear: 3, contain: 'safe', disrupt: 'dark', risk: 'notice', origin: 'ours', why: { disrupt: x('It is one sack, and tied with its mouth up it stays one sack.', 'É um saco só, e amarrado com a boca para cima ele continua sendo um saco só.'), risk: x('The potatoes are ordinary food. The danger is only for whoever goes in: the way back closes.', 'As batatas são comida comum. O perigo é só para quem entra: o caminho de volta se fecha.') } },
   '015': { id: '015', contain: 'euclid', disrupt: 'keneq', risk: 'danger', origin: 'ours', why: { disrupt: x('It spreads through the sewers and had already joined itself to eleven buildings before it was cut back.', 'Espalha-se pelo esgoto e já tinha se ligado a onze prédios quando cortaram o excesso.'), risk: x('It leaves alone whoever brings no tools and does no violence. Even so, eleven people died and twenty went missing in there.', 'Deixa em paz quem não leva ferramenta nem agride. Mesmo assim, onze morreram e vinte sumiram lá dentro.') } },
   '2399': { id: '2399', clear: 5, contain: 'keter', disrupt: 'amida', risk: 'danger', origin: 'file' },

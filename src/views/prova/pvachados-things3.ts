@@ -170,8 +170,10 @@ export class Notebook extends Thing {
       const m = /^(\d{1,4})\s*([+\-*x×])\s*(\d{1,4})\s*=\s*(-?\d{1,8})$/.exec(t)
       if (m) { const a = +m[1], b = +m[3], r = m[2] === '+' ? a + b : m[2] === '-' ? a - b : a * b; return r === +m[4] ? this.one('sumok') : this.one('sum', { a: r }) }
       if (t.endsWith('?')) return this.one('ask')
-      const n = t.split(/\s+/).length
-      return n === 1 ? this.one('word') : this.one('words', { n, s: Math.max(1, Math.round(n / 3)) })
+      const all = t.split(/\s+/).map((k) => k.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '')).filter(Boolean)
+      // it quotes back the longest word, cut where the page would end
+      const w = (all.sort((a, b) => b.length - a.length)[0] ?? t).slice(0, 18)
+      return all.length < 2 ? this.one('word', { w }) : this.one('words', { n: all.length, w })
     }
     const S0 = this.ink.map((q) => q.s), len = S0.reduce((n, s) => n + s.reduce((m, p, i) => m + (i ? Math.hypot(p[0] - s[i - 1][0], p[1] - s[i - 1][1]) : 0), 0), 0)
     const xs = S0.flat().map((p) => p[0]), ys = S0.flat().map((p) => p[1]), w = Math.max(...xs) - Math.min(...xs), h = Math.max(...ys) - Math.min(...ys), sz = Math.max(w, h), n = S0.length, sec = Math.max(1, Math.round(this.e.t - this.idle - this.t0))

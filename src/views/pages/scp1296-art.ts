@@ -59,7 +59,8 @@ export function llama({ w = [], s = 0 }: Look): string {
   const tie = has('elegant') ? P('M37 -128l24 -3 1 8 -24 3z', RED, INK, 2.2) + P('M45 -121l9 -1 9 32 -8 12 -11 -10z', RED, INK, 2.2) + S('M48 -108l11 -3M49 -98l13 -3', '#fff6dc', 2.4) : ''
   const lens = has('lawyer') ? C(60, -152, 8, '#fffdf2', `stroke="${INK}" stroke-width="2.6"`) + C(77, -152, 6.5, '#fffdf2', `stroke="${INK}" stroke-width="2.6"`) + S('M52 -153L40 -157M68 -152h3', INK, 2.6) + C(62, -151, 2.6, INK) + C(78, -151, 2.2, INK) + (mad ? S('M50 -165l14 5', INK, 3.6) : '') : ''
   const bag = has('lawyer') ? S('M-26 -96Q-4 -112 22 -96', INK, 3.4) + P('M-26 -84H14V-54H-26z', '#8c4f2c', INK, 2.6) + S('M-14 -84v-7h16v7M-26 -71H14', INK, 2.6) + R(-9, -75, 6, 7, YEL) + P('M-20 -84l2 -9 12 2 0 7z', '#fffdf2', INK, 1.6) : ''
-  const rope = S('M64 -156Q58 -145 65 -136M65 -141Q76 -137 84 -141', RED, 3.2) + C(66, -138, 3.4, RED) + S('M66 -136Q78 -108 70 -84Q62 -62 78 -48', RED, 3)
+  // a halter: a band round the muzzle, a strap under the cheek and up behind the ears, and the rope from the ring at the jaw. The eye stays free
+  const rope = S('M72 -155Q68 -145 71 -136M70 -141Q55 -132 42 -141Q36 -151 41 -163', RED, 3.2) + C(70, -138, 3.4, RED) + S('M70 -136Q82 -108 74 -84Q66 -62 82 -48', RED, 3)
   if (has('invisible')) {
     return E(6, 0, 40, 5, INK, 'opacity=".13"') + bag + `<g class="lh-neck">${E(74, -147, 13, 11, 'none', `stroke="${RED}" stroke-width="3.6"`)}${rope}${P('M60 -142l10 -4 2 9 -9 3z', RED, INK, 1.6)}${tie}${lens}</g>`
   }

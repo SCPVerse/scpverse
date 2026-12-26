@@ -310,6 +310,7 @@ export function scp173View(): View {
     // Text only: keep the game state, swap strings.
     const s = d()
     applyI18n(root)
+    $('.p173-top .tpc').outerHTML = cassetteFor('173')
     $('.p173-bl').textContent = backTo('/scp/173')?.label ?? s.back
     root.querySelectorAll('.what-text > p:not(.src)').forEach((p, i) => (p.textContent = s.what[i]))
     root.querySelectorAll('.rules-steps li > span:last-child').forEach((p, i) => (p.textContent = s.rulesSteps[i]))

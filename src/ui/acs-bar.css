@@ -35,6 +35,13 @@
 .acx-1t { display: grid; align-content: center; justify-items: start; gap: 8px; padding: clamp(16px, 4cqi, 26px) clamp(16px, 4.6cqi, 30px); }
 .acx-1 .acx-n { font-size: clamp(34px, 10cqi, 62px); overflow-wrap: anywhere; } .acx-m { max-width: 46ch; }
 
+/* ---- a file with labels of its own: words on lines, as somebody typed them */
+.acx-w1 { margin: 0; border: 2px solid currentColor; }
+.acx-w1 > div { display: grid; grid-template-columns: minmax(0, 13em) minmax(0, 1fr); align-items: baseline; gap: 4px 20px; padding: 13px clamp(16px, 4cqi, 24px); }
+.acx-w1 > div + div { border-top: 2px solid currentColor; } .acx-w1 > [data-hue] { background: color-mix(in srgb, var(--c) 34%, transparent); }
+.acx-w1 dd { margin: 0; font-size: clamp(26px, 5cqi, 38px); overflow-wrap: anywhere; } .acx.is-own .acx-m { margin-top: 12px; }
+@container (max-width: 460px) { .acx-w1 > div { grid-template-columns: minmax(0, 1fr); } }
+
 /* ---- the whole bar */
 .acx-g { display: grid; grid-template-columns: 208px repeat(var(--n, 3), minmax(0, 1fr)); border: 2px solid currentColor; }
 .acx-g > * + * { border-left: 2px solid currentColor; }

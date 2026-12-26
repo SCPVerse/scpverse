@@ -25,9 +25,11 @@ const HERE: Record<Lang, string>[] = [
 const SIGN = '<svg class="r-sig" viewBox="0 0 190 54" aria-hidden="true"><path pathLength="1" d="M8 38C22 6 34 2 32 20 30 40 14 48 20 34 30 14 48 24 46 36 58 18 62 24 62 36 72 20 80 22 78 34 92 14 98 26 96 36 112 10 122 6 118 24 116 40 128 34 136 26 150 14 160 30 182 22M30 46C70 42 120 44 168 38"/></svg>'
 
 const T: Record<Lang, Record<string, string>> = {
-  en: { h: 'Examination bench', lead: 'Turn the object and hold the loupe over a part to find out what it is.', turn: 'Turn', loupe: 'Loupe', rule: 'Ruler', objs: 'Object', tools: 'Tool', who: 'Examined by', filed: 'Filed', next: 'Put this on the table: {n}', blank: 'Take a clean sheet and look again', wrote: 'Written on the sheet: {n}.', look: 'There is something else here: {n}. Turn it if you need to.', meas: 'Nobody has measured it yet. The ruler is beside the loupe.', signed: 'signed', allT: 'Six sheets in the drawer, all signed', allL: 'There is nothing else on the table. The bench asks for a cloth and a coffee.', all: 'Clear the table and start over', open: 'Open the file', orig: 'Read the original', by: 'Facts from “SCP-{id}” by {a}, CC BY-SA 3.0. The drawing, the measures and the report are SCPVerse creations.', cv: 'Object on the bench. Arrow keys turn it, Enter examines the part facing you.', size: 'Size', nothing: 'Nothing new on this side.' },
-  'pt-BR': { h: 'Bancada de exame', lead: 'Gire o objeto e segure a lupa sobre uma parte para descobrir o que ela é.', turn: 'Girar', loupe: 'Lupa', rule: 'Régua', objs: 'Objeto', tools: 'Ferramenta', who: 'Examinado por', filed: 'Arquivado', next: 'Pôr na mesa: {n}', blank: 'Pegar uma folha limpa e olhar de novo', wrote: 'Entrou na folha: {n}.', look: 'Tem mais uma coisa aí: {n}. Gire se precisar.', meas: 'Ninguém mediu ainda. A régua fica do lado da lupa.', signed: 'assinado', allT: 'Seis folhas na gaveta, todas assinadas', allL: 'Não sobrou nada na mesa. A bancada pede um pano e um café.', all: 'Limpar a mesa e começar de novo', open: 'Abrir a ficha', orig: 'Ler o original', by: 'Fatos de “SCP-{id}”, de {a}, CC BY-SA 3.0. O desenho, as medidas e o relatório são criação do SCPVerse.', cv: 'Objeto na bancada. As setas giram, Enter examina a parte virada para você.', size: 'Tamanho', nothing: 'Nada de novo deste lado.' },
+  en: { h: 'Examination bench', lead: 'Turn the object and hold the loupe over a part to find out what it is.', turn: 'Turn', loupe: 'Loupe', rule: 'Ruler', objs: 'Object', tools: 'Tool', who: 'Examined by', filed: 'Filed', next: 'Put this on the table: {n}', blank: 'Take a clean sheet and look again', wrote: 'Written on the sheet: {n}.', look: 'There is something else here: {n}. Turn it if you need to.', meas: 'Nobody has measured it yet. The ruler is beside the loupe.', signed: 'signed', allT: 'Six sheets in the drawer, all signed', allL: 'There is nothing else on the table. The bench asks for a cloth and a coffee.', all: 'Clear the table and start over', open: 'Open the file', orig: 'Read the original', by: 'Facts from “SCP-{id}” by {a}, CC BY-SA 3.0. The drawing, the measures and the report are SCPVerse creations.', cv: 'Object on the bench. Arrow keys turn it, Enter examines the part facing you.', size: 'Size', sheet: 'See the sheet', nothing: 'Nothing new on this side.' },
+  'pt-BR': { h: 'Bancada de exame', lead: 'Gire o objeto e segure a lupa sobre uma parte para descobrir o que ela é.', turn: 'Girar', loupe: 'Lupa', rule: 'Régua', objs: 'Objeto', tools: 'Ferramenta', who: 'Examinado por', filed: 'Arquivado', next: 'Pôr na mesa: {n}', blank: 'Pegar uma folha limpa e olhar de novo', wrote: 'Entrou na folha: {n}.', look: 'Tem mais uma coisa aí: {n}. Gire se precisar.', meas: 'Ninguém mediu ainda. A régua fica do lado da lupa.', signed: 'assinado', allT: 'Seis folhas na gaveta, todas assinadas', allL: 'Não sobrou nada na mesa. A bancada pede um pano e um café.', all: 'Limpar a mesa e começar de novo', open: 'Abrir a ficha', orig: 'Ler o original', by: 'Fatos de “SCP-{id}”, de {a}, CC BY-SA 3.0. O desenho, as medidas e o relatório são criação do SCPVerse.', cv: 'Objeto na bancada. As setas giram, Enter examina a parte virada para você.', size: 'Tamanho', sheet: 'Ver a folha', nothing: 'Nada de novo deste lado.' },
 }
+/** How much a part has to be turned to you to count as in sight: the same for the label and for the loupe. */
+const SEEN = 0.18
 type Tool = 'turn' | 'loupe' | 'rule'
 
 export function benchView(): View {
@@ -50,7 +52,8 @@ export function benchView(): View {
         <section class="bn-stage" aria-label="${s.h}">
           <svg class="bn-lines" aria-hidden="true"></svg>
           <div class="bn-tags" aria-hidden="true"></div>
-          <div class="bn-h"><h1>${s.h}</h1><p>${s.lead}</p><p class="bn-ask" hidden></p></div>
+          <div class="bn-h"><h1>${s.h}</h1><p>${s.lead}</p><p class="bn-ask" hidden></p><p class="bn-now" hidden></p></div>
+          <button type="button" class="bn-sh">${s.sheet}</button>
           <div class="bn-obj">
             <div class="bn-seg" role="group" aria-label="${s.objs}">${OBJECTS.map((o, i) => `<button type="button" data-obj="${i}">${o.name[L]} <i></i></button>`).join('')}</div>
             <div class="bn-seg" role="group" aria-label="${s.tools}">${(['loupe', 'turn', 'rule'] as const).map((k) => `<button type="button" data-tool="${k}">${s[k]}</button>`).join('')}</div>
@@ -205,6 +208,10 @@ export function benchView(): View {
       live(s.wrote.replace('{n}', i < 5 ? obj.spots[i].label[L] : s.size))
       help.ok()
       paint()
+      // on a phone the sheet is below the table: what was found is also said here
+      const now = $<HTMLElement>('.bn-now')
+      now.hidden = false
+      now.innerHTML = i < 5 ? `<b>${esc(obj.spots[i].label[L])}</b>${esc(obj.spots[i].fact[L])}` : `<b>${esc(s.size)}</b>${esc(obj.size[L])}`
       return true
     }
 
@@ -274,7 +281,7 @@ export function benchView(): View {
       }
       tagEls.forEach(([el, ln], i) => {
         const q = onScreen(obj.spots[i])
-        const vis = q.facing > 0.18
+        const vis = q.facing > SEEN
         const side = q.x > W / 2 ? 1 : -1
         const w = el.offsetWidth
         const tx = Math.max(8, Math.min(W - w - 8, q.x + side * 90 + (side < 0 ? -w : 0)))
@@ -321,7 +328,7 @@ export function benchView(): View {
       obj.spots.forEach((sp, i) => {
         const q = onScreen(sp)
         const d = Math.hypot(q.x - x, q.y - y)
-        if (q.facing > 0.3 && d < bd && !found(obj.id).includes(i)) {
+        if (q.facing > SEEN && d < bd && !found(obj.id).includes(i)) {
           bd = d
           best = i
         }
@@ -408,6 +415,7 @@ export function benchView(): View {
     const click = (e: Event) => {
       const b = (e.target as HTMLElement).closest<HTMLElement>('button')
       if (!b) return
+      if (b.classList.contains('bn-sh')) return void rep.scrollIntoView({ block: 'start', behavior: reduced ? 'instant' : 'smooth' })
       if (b.dataset.obj) {
         const sheet = !!b.closest('.bn-rep')
         cur = Number(b.dataset.obj)
@@ -416,6 +424,7 @@ export function benchView(): View {
         rot.x = rot.tx = 0.32
         rot.y = rot.ty = -0.5
         hush({ f: 240, type: 'lowpass', dur: 0.2, vol: 0.2 })
+        $<HTMLElement>('.bn-now').hidden = true
         show()
         report()
         paint()

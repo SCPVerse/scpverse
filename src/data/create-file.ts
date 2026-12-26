@@ -1,6 +1,6 @@
 // P28: from what the visitor drew and answered to the sentences of a file. Every sentence has an id, so that the
 // visitor can rewrite it, cut it or black out words in it, and find it changed when they come back.
-import type { Lang } from '../i18n'
+import { getLang, type Lang } from '../i18n'
 import type { Op } from '../views/create-ink'
 import { DOES, RISKS, THINGS, WHENS, WHERES } from './create'
 import { CLASSES } from './files'
@@ -175,13 +175,27 @@ export function read(x: unknown): Thing | null {
   return { ...fresh(o.n), name: old.name, cls: (RISKS.find((r) => r.id === old.d) ?? RISKS[0]).cls, ops: LOOK[old.a] ?? LOOK.star, got: DID[old.b] ? [DID[old.b]] : [], old }
 }
 
+/** "The fern grew": the verb belongs to what was put beside the thing, so the thing itself does nothing. */
+const OTHER = /\b(fern|plant|leaf|leaves|clock|mirror|guard|samambaia|planta|folhas?|rel[óo]gio|espelho|guarda|vaso)\b(?!-)/gi
+const ITSELF = /\b(it|ela|ele|objeto|object|coisa|thing|then|que|e|and)\b/i
+function notIt(s: string, verb: number): boolean {
+  const part = s.slice(0, verb).split(/[.,;:!?\n]/).pop()!
+  const last = [...part.matchAll(OTHER)].pop()
+  // only at the start of the clause ("the fern grew"), and with nobody else in between ("the fern and it grew")
+  return !!last && /^\s*((the|a|an|o|a|um|uma|my|every|all|as|os|todas|minha)\s+)*$/i.test(part.slice(0, last.index)) && !ITSELF.test(part.slice(last.index! + last[0].length))
+}
+
 /** What the table should do with a sentence: the first thing it says, unless it says that it did not. `about` is what the sentence says of the guard, not of the thing. */
-export function hear(s: string, about?: RegExp): string | null {
+export function hear(said: string, about?: RegExp): string | null {
+  // "some" and "come" are verbs of vanishing in Portuguese and nothing of the kind in English
+  const s = getLang() === 'en' ? said.replace(/\b(some|come)\b/gi, (w) => '_'.repeat(w.length)) : said
   let best: [number, string] | null = null
   for (const a of ACTS) {
     const m = a.re.exec(s)
     if (!m || (about && about.exec(s)?.index === m.index)) continue
     if (a.id !== 'none' && /(\bnot|n[’']t|\bnever|\bn[ãa]o|\bnunca|\bnem)(\s+(se|me|a|o))?\s*$/i.test(s.slice(0, m.index))) continue
+    // what vanished, or ran backwards, did so because of the thing
+    if (a.id !== 'none' && a.id !== 'rewind' && !/van|dis|gone|some|sum/i.test(m[0]) && notIt(s, m.index)) continue
     const at = a.id === 'none' ? m.index + 1000 : m.index
     if (!best || at < best[0]) best = [at, a.id]
   }

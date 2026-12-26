@@ -32,7 +32,7 @@ export const LABEL: Record<Id, Label> = {
     name: x('Pencil sharpener', 'Apontador de mesa'), the: x('a pencil sharpener', 'um apontador'), warn: x('TURN IT. PENCILS LIKE IT.', 'GIRE. O LÁPIS GOSTA.'),
     how: x('Take the handle and go round and round.', 'Pegue a manivela e dê voltas.'),
     what: x('It puts wood back. Any stub that goes in grows, turn by turn, until it looks the way it left the factory, with no point.', 'Põe madeira de volta. Qualquer toco que entra vai crescendo a cada volta, até ficar do jeito que saiu da fábrica, sem ponta.'),
-    from: x('A classroom in Africa, November 2015', 'Uma sala de aula na África, novembro de 2015'), fate: x('It used to rescue old pencils in the supply closet. After a few office pranks it was locked in a researcher’s room.', 'Salvava lápis velhos no armário do material. Depois de umas pegadinhas no escritório, foi trancado na sala de um pesquisador.'), by: 'deku_link', rev: 1016, keys: x('The arrows turn the handle.', 'As setas giram a manivela.'),
+    from: x('A classroom in Africa, November 2015', 'Uma sala de aula na África, novembro de 2015'), fate: x('It used to rescue old pencils in the supply closet. Now it is under lock and key in a researcher’s room.', 'Salvava lápis velhos no armário do material. Agora fica trancado na sala de um pesquisador.'), by: 'deku_link', rev: 1016, keys: x('The arrows turn the handle.', 'As setas giram a manivela.'),
   },
   letter: {
     name: x('Message paper', 'Papel de recado'), the: x('a sheet of message paper', 'uma folha de recado'), warn: x('DO NOT FOLD', 'NÃO DOBRAR'),
@@ -55,7 +55,7 @@ export const LABEL: Record<Id, Label> = {
   puck: {
     name: x('Hockey puck', 'Disco de hóquei'), the: x('a hockey puck', 'um disco de hóquei'), warn: x('DO NOT PUSH', 'NÃO EMPURRAR'),
     how: x('Drag it and let go halfway.', 'Arraste e solte no meio do caminho.'),
-    what: x('It slides over any surface with no friction that anybody could measure. Once pushed, it goes on until it hits something, and then it comes back.', 'Desliza em qualquer superfície sem atrito que desse para medir. Depois do empurrão, segue até bater em alguma coisa, e aí volta.'),
+    what: x('It slides over any surface with no friction that anybody could measure. Once pushed, it goes on until something stops it.', 'Desliza em qualquer superfície sem atrito que desse para medir. Depois do empurrão, segue até alguma coisa parar o disco.'),
     from: x('Handed in by the ice hockey club of Darwin, Australia, 2016', 'Entregue pelo clube de hóquei no gelo de Darwin, Austrália, 2016'), fate: x('In storage.', 'Guardado no depósito.'), by: 'Jack Ike', rev: 1167, keys: x('The arrows push it.', 'As setas empurram.'),
   },
   ball: {
@@ -126,8 +126,8 @@ export const CRIT: Crit = {
   sum: [x('Checked: that is {a}. I now doubt the rest.', 'Conta conferida: dá {a}. Agora duvido do resto.')],
   sumok: [x('The sum is right. The style is not.', 'A conta está certa. O estilo, não.')],
   ask: [x('Good question. Answer it by chapter two.', 'Boa pergunta. Responda até o capítulo dois.')],
-  words: [x('Words: {n}. I would keep {s}.', 'Palavras: {n}. Eu deixaria {s}.'), x('Clear and correct. Nobody will steal it.', 'Claro e correto. Pode deixar no ônibus.')],
-  word: [x('One word. The sequel could have two.', 'Uma palavra. A continuação pode ter duas.')],
+  words: [x('Words: {n}. I would keep “{w}”.', 'Palavras: {n}. Eu deixaria “{w}”.'), x('“{w}”. And you left it in?', '“{w}”. E você deixou?'), x('All of it leans on “{w}”. It will not hold.', 'O texto inteiro se apoia em “{w}”. Não aguenta.')],
+  word: [x('“{w}”. One word. The sequel could have two.', '“{w}”. Uma palavra. A continuação pode ter duas.'), x('“{w}”, and nothing else. At least it is short.', '“{w}”, e mais nada. Pelo menos é curto.')],
 }
 /** Words the notebook can read in a finger's handwriting. */
 export const READ: Record<Lang, Record<string, string>> = {

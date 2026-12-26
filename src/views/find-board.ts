@@ -1,4 +1,4 @@
-// P23: the red string (#/board). Somebody pinned a note: get from this file to that one. Every string says why its two files
+// P23: the first red string (#/prova/fio-antigo while developing; #/board is views/prova/pvfio2.ts since 26/12/2026). Somebody pinned a note: get from this file to that one. Every string says why its two files
 // belong together (data/links.ts, reasons checked by tools/build-links.py), and pulling one brings its card to your hand.
 // The wool itself lives in find-board-string.ts.
 import { work } from '../ui/together'
@@ -513,7 +513,7 @@ function board(main: HTMLElement, L: Lang, end: (f: () => void) => void, d: File
     stage.classList.add('is-end')
     stage.classList.remove('is-wide')
     stage.style.height = ''
-    inn.innerHTML = `<div class="fio-w"><i class="fio-pin"></i><h1>${won ? put(t.won[n === play.par ? 1 : 0], { n }) : t.lost}</h1><p>SCP-${play.b}, ${esc(name(play.b))}. ${esc(hookOf(play.b, L))}</p></div>
+    inn.innerHTML = `<div class="fio-w"><i class="fio-pin"></i><h1>${won ? put(t.won[n === play.par && !play.hints ? 1 : 0], { n }) : t.lost}</h1><p>SCP-${play.b}, ${esc(name(play.b))}. ${esc(hookOf(play.b, L))}</p></div>
       ${won ? `<section><h2>${t.mine}</h2>${row(play.path, 'is-red')}</section>` : ''}
       ${won && n === play.par ? '' : `<section><h2>${put(t.short, { n: play.par })}</h2>${row(best1, 'is-blue')}</section>`}
       <div class="fio-x">${won ? `<button type="button" data-take>${t.copy}</button>` : ''}<p role="status"></p><h2>${t.again}</h2>${notes()}</div>`

@@ -254,7 +254,7 @@ export const FACTS: Fact[] = [
   }),
   f('board', () => num('rec.board.best') > 0, () => {
     const n = num('rec.board.best')
-    return { en: `Joined two distant files with red string ${times(n)}. The archive is short of pins.`, pt: `Ligou duas fichas distantes com fio vermelho ${n === 1 ? 'uma vez' : `${pt(n, true)} vezes`}. O arquivo está ficando sem alfinetes.` }
+    return { en: `Followed the red string to a torn file ${times(n)}. The archive is short of pins.`, pt: `Seguiu o fio vermelho até uma ficha arrancada ${n === 1 ? 'uma vez' : `${pt(n, true)} vezes`}. O arquivo está ficando sem alfinetes.` }
   }),
   f('create', () => list('create.list').length > 0, () => {
     const n = list('create.list').length

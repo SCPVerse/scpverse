@@ -253,9 +253,19 @@ export function preferView(first?: string): View {
         const b = st.getBoundingClientRect()
         return down() ? ((e.clientY - b.top) / b.height) * 2 - 1 : ((e.clientX - b.left) / b.width) * 2 - 1
       }
+      // in the hand the figure stays under the finger; the two scenes make room for it
+      let grab = 0
+      const carry = (e: PointerEvent) => {
+        const b = st.getBoundingClientRect()
+        if (down()) me.style.top = `${e.clientY - b.top - grab}px`
+        else me.style.left = `${e.clientX - b.left - grab}px`
+      }
       st.addEventListener('pointermove', (e) => {
         if (took >= 0) return
-        if (dragging) lean(Math.max(-1, Math.min(1, where(e) * 1.6)))
+        if (dragging) {
+          carry(e)
+          lean(Math.max(-1, Math.min(1, where(e) * 1.6)))
+        }
         else if (e.pointerType === 'mouse') lean(Math.max(-0.62, Math.min(0.62, where(e) * 0.9)))
       })
       st.addEventListener('pointerleave', () => took < 0 && !dragging && lean(0))
@@ -268,6 +278,9 @@ export function preferView(first?: string): View {
         if (took >= 0) return
         dragging = true
         fig.setPointerCapture(e.pointerId)
+        const m = me.getBoundingClientRect()
+        // what is measured is where the CSS hangs it from: half its width, or 52% of its height
+        grab = down() ? e.clientY - (m.top + m.height * 0.52) : e.clientX - (m.left + m.width / 2)
         me.classList.add('is-held')
         bubble.hidden = true
       })
@@ -275,6 +288,7 @@ export function preferView(first?: string): View {
         if (!dragging) return
         dragging = false
         me.classList.remove('is-held')
+        me.style.top = me.style.left = ''
         if (Math.abs(want) > 0.55) choose(want > 0 ? 1 : 0)
         else lean(0)
       }

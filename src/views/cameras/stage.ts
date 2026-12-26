@@ -209,12 +209,20 @@ export function drawCam(base: Omit<FeedCtx, 't' | 'dt' | 'watched'>, cam: number
     }
     return
   }
+  // the cable was pulled out: nothing comes from there until the morning
+  if (cam === 1 && of('coffin')?.over === 'got' && (of('coffin')!.since > 0.4)) {
+    g.fillStyle = '#050807'
+    g.fillRect(0, 0, w, h)
+    g.fillStyle = ink(120, 0.5)
+    g.fillRect(w * 0.42, h * 0.5, w * 0.16, Math.max(1, h * 0.006))
+    return
+  }
   const also: Mod[] = []
   if (cam === 0 && statue && statue.ct >= 5) also.push({ kind: 'gone', lvl: 0 })
   if (cam === 2 && farm?.over) also.push({ kind: 'extra', lvl: 2 })
   if (cam === 4) {
     if (ball) also.push({ kind: 'gone', lvl: 1 })
-    if (slime) also.push({ kind: 'gone', lvl: 0 })
+    if (slime || statue?.over) also.push({ kind: 'gone', lvl: 0 })
   }
   if (cam < 6) feeds[cam].draw({ ...c, also, t: cam === 3 && ball && ball.ct > 31 && !ball.over ? k.t * 6 : k.t })
 

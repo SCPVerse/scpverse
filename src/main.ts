@@ -30,7 +30,12 @@ const params = new URLSearchParams(location.search)
 const outlet = document.getElementById('app')!
 
 // addresses that moved: old links still arrive
-const moved = () => location.hash === '#/games' && location.replace('#/rooms')
+const moved = () => {
+  if (location.hash === '#/games') return location.replace('#/rooms')
+  // a number without its zeros, or written as the wiki does, is the same file: #/scp/55, #/scp/SCP-055
+  const n = /^#\/scp\/(?:scp-?)?0*(\d{1,4})\/?$/i.exec(location.hash)?.[1].padStart(3, '0')
+  if (n && location.hash !== `#/scp/${n}`) location.replace(`#/scp/${n}`)
+}
 moved()
 window.addEventListener('hashchange', moved)
 
@@ -50,6 +55,16 @@ const trial = Object.fromEntries(
   }),
 )
 
+// the versions that gave way, kept beside the new ones for as long as the owner may want to compare them
+if (import.meta.env.DEV) {
+  trial['/prova/mesa-antiga'] = () => import('./views/daily').then((m) => m.dailyView())
+  trial['/prova/fio-antigo'] = () => import('./views/find-board').then((m) => m.boardView())
+  trial['/prova/fim-antigo-173'] = () => import('./views/scp173').then((m) => m.scp173View())
+  trial['/prova/fim-antigo-087'] = own['/scp/087']
+  trial['/prova/fim-antigo-2295'] = own['/scp/2295']
+  trial['/prova/prefere-antigo'] = () => import('./views/compare-prefer').then((m) => m.preferView())
+}
+
 const router = createRouter(
   outlet,
   {
@@ -59,7 +74,10 @@ const router = createRouter(
     '/': () => import('./views/monitor').then((m) => m.monitorView({ alertNow: params.has('alert') })),
     '/watch': () => import('./views/watch').then((m) => m.watchView('')),
     '/watch/*': (code: string) => import('./views/watch').then((m) => m.watchView(code)),
-    '/scp/173': () => import('./views/scp173').then((m) => m.scp173View()),
+    // these three have an end of their own, wrapped around the page: the owner's yes came on 26/12/2026
+    '/scp/173': () => import('./views/prova/pvfimestatua').then((m) => m.view()),
+    '/scp/087': () => import('./views/prova/pvfimescada').then((m) => m.view()),
+    '/scp/2295': () => import('./views/prova/pvfimurso').then((m) => m.view()),
     '/credits': () => import('./views/credits').then((m) => m.creditsView()),
     '/support': () => Promise.all([import('./views/support'), import('./data/support').then((m) => m.readWall())]).then(([m]) => m.supportView()),
     '/coverage': () => import('./views/coverage').then((m) => m.coverageView()),
@@ -81,7 +99,7 @@ const router = createRouter(
     '/tapes': () => import('./views/tapes').then((m) => m.shelfView()),
     '/tape/*': (id: string) => import('./views/tapes').then((m) => m.tapeView(id)),
     '/taste': () => import('./views/find').then((m) => m.tasteView()),
-    '/board': () => import('./views/find').then((m) => m.boardView()),
+    '/board': () => import('./views/prova/pvfio2').then((m) => m.view()),
     '/years': () => import('./views/find').then((m) => m.yearsView()),
     '/rooms': () => import('./views/rooms').then((m) => m.roomsView()),
     '/rooms/*': (f) => import('./views/walk').then((m) => m.walkView(f)),
@@ -92,13 +110,13 @@ const router = createRouter(
     '/seized': () => import('./views/seized').then((m) => m.seizedView()),
     '/second': () => import('./views/second').then((m) => m.secondView()),
     '/second/*': (n: string) => import('./views/second').then((m) => m.secondView(n)),
-    '/daily': () => import('./views/daily').then((m) => m.dailyView()),
+    '/daily': () => import('./views/prova/pvcaso').then((m) => m.view()),
     '/shift': () => import('./views/shift').then((m) => m.shiftView()),
     '/create': () => import('./views/create').then((m) => m.createView()),
     '/trails': () => import('./views/trails').then((m) => m.trailsView()),
     '/trails/*': (id) => import('./views/trails').then((m) => m.trailsView(id)),
     '/timeline': () => import('./views/timeline').then((m) => m.timelineView()),
-    '/compare': () => import('./views/compare').then((m) => m.compareView()),
+    '/compare': () => import('./views/prova/pvcasa').then((m) => m.view()),
     '/compare/*': (ab) => import('./views/compare').then((m) => m.compareView(ab)),
     '/mtf': () => import('./views/mtf').then((m) => m.mtfView()),
     '/mtf/*': (id) => import('./views/mtf').then((m) => m.mtfView(id)),
@@ -134,7 +152,6 @@ bindTouch()
 bindCursor()
 bindTrace()
 bindDelivery()
-if (getNote('871.cell', null)) void import('./views/pages/scp871-stray').then((m) => m.bindStray())
 router.start()
 setMeta()
 showGate(params.get('gate') === 'off')

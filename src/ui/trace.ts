@@ -1,8 +1,9 @@
 // M9: what SCP-106 leaves behind. For about six hours a crust of rust follows the visitor down the
 // left edge of every page: thirteen pixels, under nobody's words, fading as the hours go by.
-import { getNote } from '../store'
-import { loose, rusting, strolling, wandering } from '../data/traces'
-import { onCalm } from './calm'
+import { getNote, tab } from '../store'
+import { loose, rusting } from '../data/traces'
+import { came, caller, notToday } from '../data/visits'
+import { isCalm, onCalm } from './calm'
 
 const crust = () => {
   // an uneven edge, the same all day: a crumbled line with a few drips
@@ -32,17 +33,17 @@ function draw(): void {
   }
   el.style.opacity = String(Math.max(0.25, 1 - (Date.now() - getNote('trace.106', 0)) / (6 * 3_600_000)))
 }
-/** Josie (SCP-529) walks through one page in three, for a day after her nap. */
-let turns = 0
-let steps = 0
+/** Now and then somebody from a file turns up on another page and says why (data/visits.ts decides who and when). */
 const visit = (page: string) => {
   // whoever has already moved on gets the visit on the next page, once
   if (location.hash !== page || page.startsWith('#/scp/')) return
+  // the trial of #/prova/visitas, while developing: only the one chosen there comes
+  const who = import.meta.env.DEV ? tab.get('visitas') : null
+  if (who) return void (isCalm() || page.startsWith('#/prova/') || Promise.all([import('./visitor'), import('../views/visitors')]).then(([v, w]) => v.arrive(w.WHO[who]())))
   // SCP-1370 stands on every page that has an empty corner, until somebody takes him back
   if (loose()) return void import('../views/pages/scp1370-room').then((m) => m.standOff())
-  if (wandering() && steps++ % 4 === 1) return void import('../views/lost-920-walk').then((m) => m.strollBy920())
-  if (!strolling() || turns++ % 3) return
-  void import('../views/pages/scp529-room').then((m) => m.strollBy())
+  const k = caller(page)
+  if (k) void Promise.all([import('./visitor'), import('../views/visitors')]).then(([v, w]) => { if (location.hash === page) void v.arrive(w.WHO[k](), { met: () => came(k), sent: notToday }) })
 }
 export function bindTrace(): void {
   draw()

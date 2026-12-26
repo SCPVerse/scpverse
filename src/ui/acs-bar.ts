@@ -2,6 +2,8 @@
 //   the whole bar    clearance, containment, disruption and risk are in the file   (SCP-4999, SCP-3355)
 //   our reading      origin 'ours': disruption and risk are SCPVerse's, always dashed, signed and with the reason
 //   one class        the file gives only an object class, and nothing else can be told from it
+//   its own system   the file uses other labels (SCP-1296, SCP-1867, SCP-2602): they are shown as they are written, with no
+//                    icon and nothing of ours beside them
 // An axis nobody can tell is left out: the bar never says that something is missing.
 // The values are in src/data/acs.ts; src/ui/acs-of.ts hands them to the pages.
 // The icons are Woedenaz's (CC BY-SA 3.0, src/data/insignias.ts). The drawing around them is ours.
@@ -33,8 +35,10 @@ export interface AcsSpec {
   /** 'ours': disruption and risk are SCPVerse's reading. The containment class always comes from the file. */
   origin: 'file' | 'ours'
 }
+/** One labelled line of a file that does not use this system. */
+export interface Field { name: Text; value: Text; hue?: 'green' }
 /** A line of src/data/acs.ts: the classes, and why SCPVerse reads them so when the file does not say. */
-export type AcsEntry = AcsSpec & { why?: { disrupt?: Text; risk?: Text } }
+export type AcsEntry = AcsSpec & { why?: { disrupt?: Text; risk?: Text }; fields?: Field[] }
 type Axis = 'clear' | 'contain' | 'disrupt' | 'risk'
 
 const x = (en: string, pt: string): Text => ({ en, 'pt-BR': pt })
@@ -174,6 +178,8 @@ export function acsBar(s: AcsEntry, lang: Lang): string {
   const struck = s.struck ? t(L.struck).replace('{old}', name(s.struck)).replace('{now}', called(s.contain, lang)) : ''
 
   const means = typeof s.contain === 'object' ? s.contain.say : FIRST[s.id]?.contain ?? CONTAIN[s.contain]
+
+  if (s.fields) return box('is-own', `<dl class="acx-w1">${s.fields.map((f) => `<div${f.hue ? ` data-hue="${f.hue}"` : ''}><dt class="acx-l">${t(f.name)}</dt><dd class="acx-n">${t(f.value)}</dd></div>`).join('')}</dl><p class="acx-m">${t(means)}</p>`)
 
   if (!s.disrupt && !s.risk) {
     const hue = hueOf(s.contain)

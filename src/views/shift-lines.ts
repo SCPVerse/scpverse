@@ -40,14 +40,14 @@ export const LINES = {
 
   // SCP-999 and Dr. Ines
   'hug.1': L('teo', 'Front desk, SCP-999 will not stop looking towards the laboratory. Dr. Ines has not slept for two nights. Can I take it to her?', 'Portaria, o SCP-999 não para de olhar para o lado do laboratório. A Dra. Inês não dorme há duas noites. Posso levar ele lá?'),
-  'hug.yes': L('you', 'Take it. By the hand, and no sweets on the way.', 'Leve. De mão dada, e nada de doce no caminho.'),
-  'hug.no': L('you', 'It stays in the pen. Rules are rules.', 'Ele fica no cercado. Regra é regra.'),
+  'hug.yes': L('you', 'It does not leave the pen at night. Tell Dr. Ines to go to it.', 'De noite ele não sai do cercado. Diga para a Dra. Inês ir até ele.'),
+  'hug.no': L('you', 'Take it. By the hand, and no sweets on the way.', 'Leve. De mão dada, e nada de doce no caminho.'),
   'hug.2': L('ines', 'What is this? No, I have work to… oh. Oh, that tickles. Stop. Do not stop.', 'O que é isso? Não, eu tenho que trab… ai. Ai, que cócega. Para. Não para.'),
-  'hug.3': L('teo', 'It understood. It lay down facing the wall and it is making a very small sound.', 'Ele entendeu. Deitou virado para a parede e está fazendo um barulhinho bem baixo.'),
+  'hug.3': L('teo', 'It fell asleep in the middle of the corridor. It weighs 54 kilos, and there is nothing to hold on to.', 'Ele dormiu no meio do corredor. São 54 quilos, e não tem onde segurar.'),
   'hug.4': L('teo', 'She is asleep. It turned into a pillow. I put a blanket over both of them.', 'Ela dormiu. Ele virou um travesseiro. Pus uma manta em cima dos dois.'),
   'hug.5': L('ines', 'I finished the report. I have just read it. From page three on, it is about cheese.', 'Terminei o relatório. Acabei de ler. Da página três em diante, é sobre queijo.'),
   'hug.end': L('ines', 'I slept. I had forgotten what it was like. The report can wait, and I smell of oranges.', 'Eu dormi. Tinha esquecido como era. O relatório pode esperar, e eu estou com cheiro de laranja.'),
-  'hug.endb': L('ines', 'I am going home to sleep. I will visit SCP-999 first. I think I owe it an apology.', 'Vou para casa dormir. Antes, vou visitar o SCP-999. Acho que devo desculpas a ele.'),
+  'hug.endb': L('ines', 'I am going home to sleep. First I will stop by the pen of SCP-999. I am the one who should have gone there.', 'Vou para casa dormir. Antes, passo no cercado do SCP-999. Era eu que devia ter ido lá.'),
 
   // a parcel for the front desk
   'box.1': L('teo', 'A parcel came for the front desk. No sender. It is warm. Do you want me to open it?', 'Chegou um pacote para a portaria. Sem remetente. Está morno. Quer que eu abra?'),
@@ -62,12 +62,12 @@ export const LINES = {
 
   // a door with no sign
   'door.1': L('nilo', 'Front desk, I found a door with no sign. It must be the broom cupboard. The key turns the wrong way. Shall I open it?', 'Portaria, achei uma porta sem placa. Deve ser o armário de vassouras. A chave gira ao contrário. Abro?'),
-  'door.no': L('you', 'Do not open it. That staircase does not end.', 'Não abra. Aquela escada não acaba.'),
+  'door.no': L('you', 'Do not open it. That door is not on my floor plan.', 'Não abra. Essa porta não está na minha planta.'),
   'door.yes': L('you', 'Open it and tell me what is there.', 'Abra e me diga o que tem.'),
-  'door.2': L('nilo', 'Staircase? Then I will put a sign on it. “Not a cupboard.”', 'Escada? Então vou pôr uma placa. “Não é armário.”'),
+  'door.2': L('nilo', 'Not on the plan? Then I will put a sign on it. “Not a cupboard.”', 'Não está na planta? Então vou pôr uma placa. “Não é armário.”'),
   'door.3': L('nilo', 'It is a staircase. I am going down a little. Thirteen steps, a landing. Thirteen, a landing…', 'É uma escada. Vou descer um pouco. Treze degraus, um patamar. Treze, um patamar…'),
   'door.4': L('teo', 'Front desk, somebody is knocking on the door with the sign. From the inside. I will read the sign to them.', 'Portaria, estão batendo na porta da placa. Pelo lado de dentro. Vou ler a placa para eles.'),
-  'door.5': L('nilo', 'I am back. I heard crying, very far down, and I turned round. Going up took twice as many steps.', 'Voltei. Ouvi um choro, muito lá embaixo, e dei meia-volta. Para subir, eram o dobro de degraus.'),
+  'door.5': L('nilo', 'I am back. I heard crying, very far down, and I turned round. I ran all the way up, and it never got any further away.', 'Voltei. Ouvi um choro, muito lá embaixo, e dei meia-volta. Subi correndo, e ele não ficou mais longe.'),
   'door.6': L('nilo', 'Can I stay here with you until it gets light?', 'Posso ficar aqui com você até clarear?'),
   'door.end': L('nilo', 'I am off. The sign held. The brooms are in the canteen, if anybody asks.', 'Fui. A placa aguentou. As vassouras ficam no refeitório, se alguém perguntar.'),
   'door.endb': L('nilo', 'Thank you for the company. I am taking the lift from now on.', 'Obrigado pela companhia. De hoje em diante eu vou de elevador.'),
@@ -101,9 +101,13 @@ const tr = (en: string, pt: string): Text => ({ en, 'pt-BR': pt })
 export const REPORT: Record<string, [Text, Text]> = {
   voice: [tr('Somebody rang from the basement with Bia’s voice. I did not open.', 'Ligaram do porão com a voz da Bia. Eu não abri.'), tr('I opened the basement for Bia. Bia was in the canteen.', 'Abri o porão para a Bia. A Bia estava no refeitório.')],
   lamp: [tr('We changed the lamp in front of SCP-173 before it went out.', 'Trocamos a lâmpada da frente do SCP-173 antes de ela queimar.'), tr('The lamp in front of SCP-173 went out. Bia and I took turns blinking.', 'A lâmpada da frente do SCP-173 queimou. Bia e eu piscamos em turnos.')],
-  hug: [tr('SCP-999 left its pen for one hour, by the hand. Dr. Ines slept.', 'O SCP-999 saiu do cercado por uma hora, de mão dada. A Dra. Inês dormiu.'), tr('SCP-999 stayed in its pen. Dr. Ines wrote eleven pages about cheese.', 'O SCP-999 ficou no cercado. A Dra. Inês escreveu onze páginas sobre queijo.')],
+  hug: [tr('Dr. Ines went to the pen of SCP-999 and slept there.', 'A Dra. Inês foi até o cercado do SCP-999 e dormiu lá.'), tr('SCP-999 left its pen at night, which is not allowed, and fell asleep in the corridor. Dr. Ines wrote eleven pages about cheese.', 'O SCP-999 saiu do cercado de noite, o que não pode, e dormiu no corredor. A Dra. Inês escreveu onze páginas sobre queijo.')],
   box: [tr('A parcel came. It is sealed, in the laboratory, with a sign.', 'Chegou um pacote. Está lacrado, no laboratório, com uma placa.'), tr('A parcel came. I have two slots and I am in the canteen.', 'Chegou um pacote. Eu tenho dois buracos e estou no refeitório.')],
-  door: [tr('Nilo put a sign on the door of SCP-087. There was knocking. It has stopped.', 'O Nilo pôs uma placa na porta do SCP-087. Bateram nela. Já pararam.'), tr('Nilo went down a staircase and came back up. He says it was longer on the way up.', 'O Nilo desceu uma escada e voltou. Ele diz que para subir ela era maior.')],
+  door: [tr('Nilo put a sign on the door of SCP-087. There was knocking. It has stopped.', 'O Nilo pôs uma placa na porta do SCP-087. Bateram nela. Já pararam.'), tr('Nilo went down a staircase and came back up. He says the crying stayed just as close all the way.', 'O Nilo desceu uma escada e voltou. Ele diz que, na subida inteira, o choro continuou à mesma distância.')],
+}
+/** The same thread, when nobody at the front desk said a word. */
+export const ALONE: Partial<Record<string, Text>> = {
+  voice: tr('Somebody rang from the basement with Bia’s voice. I said nothing, and the door opened all the same.', 'Ligaram do porão com a voz da Bia. Eu não disse nada, e a porta abriu assim mesmo.'),
 }
 /** The note you leave: one of these goes at the bottom, and it is on the desk when you come back. */
 export const NOTES: Text[] = [

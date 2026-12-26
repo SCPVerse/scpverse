@@ -72,3 +72,4 @@
 html.calm .mtf * { transition: none; }
 @media (max-width: 720px) { .on-l { overflow: clip; } }
 @media (max-width: 720px) { .lk-h { top: 12px; bottom: auto; right: 7px; height: 32px; } }
+html[data-light='dark'] .on-f li b { color: color-mix(in oklab, var(--pg), #fff 48%); }

@@ -46,6 +46,8 @@ export interface Place {
   title?: HTMLElement | null
   /** While the stage is further down the page, he walks by along the bottom of this. */
   shelf?: HTMLElement | null
+  /** The address the visitor was probably after: somebody has corrected it on his paper. */
+  near?: Promise<{ href: string; name: string } | null>
 }
 /** Puts him at the end of `host`. Calling again (a page that draws itself twice) keeps the same man. Returns the way out. */
 export function meet(host: HTMLElement, place: Place = {}): () => void {
@@ -706,6 +708,7 @@ function stage(host: HTMLElement, place: Place): { el: HTMLElement; stop(): void
         else { pose({ ...hang, brow: 1 }); await say(hi) }
       }
       me920.hello = true
+      await corrected()
     }
     for (; ;) {
       const d = await ask()
@@ -741,6 +744,24 @@ function stage(host: HTMLElement, place: Place): { el: HTMLElement; stop(): void
     pose({ turn: 0, nod: 0, tilt: 0 })
     await s
     await until(0.5, () => want !== null)
+    card.classList.remove('is-on')
+    pose({ ...hang })
+  }
+
+  /** The address was almost right, and somebody has corrected it on his paper. He cannot tell, so he asks. */
+  async function corrected(): Promise<void> {
+    const near = await place.near
+    if (!near || dead) return
+    const paper = card.firstElementChild as HTMLElement
+    paper.replaceChildren(Object.assign(document.createElement('s'), { textContent: typed() }), Object.assign(document.createElement('i'), { textContent: near.href }))
+    paper.style.fontSize = ''
+    pose({ ...hang, h: 0, la: -0.95, lb: -1.65, sl: 0, paper: 0, brow: 1 })
+    await until(0.35)
+    card.style.transform = `translate(${Math.round(Math.max(10, me.x - 52 * size - 132))}px, ${Math.round(gy - 128 * size - 44)}px)`
+    card.classList.add('is-on', 'is-up', 'is-fixed')
+    sfx('caneta', { vol: 0.3 })
+    await say('fixed')
+    await until(1.2, () => want !== null)
     card.classList.remove('is-on')
     pose({ ...hang })
   }

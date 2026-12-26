@@ -1,6 +1,7 @@
 /* P28: a purple laboratory at night, a wooden table, and beside it a cream file in typewriter that fills itself in. */
-.mk { --w: #3a2a4d; --hi: #ffcf5a; --pa: #f6f1e2; --in: #1d1512; --bar: 58px; --tab: 0px; min-height: 100dvh; background: var(--w); color: #fff; font: 400 17px/1.45 'Archivo', system-ui, sans-serif; }
+.mk { --w: #3a2a4d; --hi: #ffcf5a; --pa: #f6f1e2; --in: #1d1512; --bar: 58px; --bar-off: #1d1512; --tab: 0px; min-height: 100dvh; background: var(--w); color: #fff; font: 400 17px/1.45 'Archivo', system-ui, sans-serif; }
 .mk .topbar { background: #231731; color: var(--pa); border-color: #4b3963; }
+.mk .topbar .lang-b.is-on { background: var(--hi); color: #1d1512; }
 .mk .ft { display: none; }
 .mk main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(420px, 36%); height: calc(100dvh - var(--bar)); min-height: 560px; }
 .mk main:focus { outline: none; }
@@ -47,7 +48,7 @@
 .mk-tr { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
 .mk-tr button { display: grid; grid-template-columns: 38px minmax(0, 1fr); align-content: center; column-gap: 10px; min-height: 84px; padding: 9px 10px; background: #54406e; color: #fff; text-align: left; transition: background-color 140ms, translate 140ms; }
 .mk-tr button:hover { background: #6a5389; translate: 0 -3px; } .mk-tr svg { grid-row: 1 / 3; align-self: center; width: 38px; height: 38px; transition: rotate 200ms; } .mk-tr button:hover svg { rotate: -8deg; }
-.mk-tr b { font: 800 17px/1.15 'Archivo', sans-serif; color: var(--hi); } .mk-tr span { overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-size: 15px; line-height: 1.25; }
+.mk-tr b { font: 800 17px/1.15 'Archivo', sans-serif; color: var(--hi); } .mk-tr span { overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; font-size: 15px; line-height: 1.25; }
 .mk-tr .is-did { background: #2c1f3d; } .mk-tr .is-did span { font-family: 'Courier Prime', monospace; }
 .mk-tr.is-hint button:first-child { animation: mk-nod 700ms ease-in-out 3; } @keyframes mk-nod { 50% { translate: 0 -8px; } }
 .mk-pk { display: flex; gap: 12px; margin-top: 12px; overflow-x: auto; padding: 4px 2px 10px; }

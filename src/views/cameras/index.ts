@@ -20,13 +20,13 @@ import { drawCam, NEI, type Look } from './stage'
 
 const T = {
   en: {
-    h: 'The camera room', cam: 'Camera', live: 'LIVE', tape: 'TAPE', wall: 'Cameras', lever: 'The night’s tape', leverOf: 'Tape at {t}', back: 'Back to live', send: 'Send Nei to camera {n}', call: 'Call the farm', way: 'Nei is on the way to camera {n}', ring: 'Calling the farm', nei: 'Nei, on the round',
+    h: 'The camera room', cam: 'Camera', live: 'LIVE', dead: 'NO SIGNAL', tape: 'TAPE', wall: 'Cameras', lever: 'The night’s tape', leverOf: 'Tape at {t}', back: 'Back to live', send: 'Send Nei to camera {n}', call: 'Call the farm', way: 'Nei is on the way to camera {n}', ring: 'Calling the farm', nei: 'Nei, on the round',
     free: 'Only watch the cells', night: 'Work a night here', file: 'Open file', orig: 'Read the original', by: 'Based on “SCP-{id}” by {a}, CC BY-SA 3.0.', ours: 'The pictures and the night are an SCPVerse creation, drawn from each file’s rules.',
     corridor: 'Corridor', canteen: 'Canteen', nobody: ['The corridor that joins the cells. Nobody in it right now.', 'The canteen. The cake is for tomorrow.'],
     sheet: 'Sheet of the night', dawn: 'Six in the morning. The sun came up and I finally sat down.', all: 'Nothing got past us. I am telling everybody it was me.', some: 'Some of it got away. It will still be there tomorrow night, I suppose.', none: 'It all got away. Well. Now we know which way it runs.', see: 'See it on the tape', again: 'Stay another night', keep: 'Take the sheet', sign: 'Nei',
   },
   'pt-BR': {
-    h: 'A sala das câmeras', cam: 'Câmera', live: 'AO VIVO', tape: 'FITA', wall: 'Câmeras', lever: 'A fita da noite', leverOf: 'Fita em {t}', back: 'Voltar ao vivo', send: 'Mandar Nei à câmera {n}', call: 'Ligar para a fazenda', way: 'Nei está indo para a câmera {n}', ring: 'Ligando para a fazenda', nei: 'Nei, na ronda',
+    h: 'A sala das câmeras', cam: 'Câmera', live: 'AO VIVO', dead: 'SEM SINAL', tape: 'FITA', wall: 'Câmeras', lever: 'A fita da noite', leverOf: 'Fita em {t}', back: 'Voltar ao vivo', send: 'Mandar Nei à câmera {n}', call: 'Ligar para a fazenda', way: 'Nei está indo para a câmera {n}', ring: 'Ligando para a fazenda', nei: 'Nei, na ronda',
     free: 'Só assistir às celas', night: 'Passar uma noite aqui', file: 'Abrir ficha', orig: 'Ler o original', by: 'Baseado em “SCP-{id}”, de {a}, CC BY-SA 3.0.', ours: 'As imagens e a noite são criação do SCPVerse, desenhadas a partir das regras de cada ficha.',
     corridor: 'Corredor', canteen: 'Refeitório', nobody: ['O corredor que liga as celas. Ninguém nele agora.', 'O refeitório. O bolo é para amanhã.'],
     sheet: 'Folha da noite', dawn: 'Seis da manhã. O sol nasceu e eu finalmente sentei.', all: 'Nada passou por nós. Vou contar para todo mundo que fui eu.', some: 'Uma parte escapou. Amanhã à noite deve continuar por aí.', none: 'Escapou tudo. Bom, agora a gente sabe para que lado as coisas correm.', see: 'Ver na fita', again: 'Ficar mais uma noite', keep: 'Levar a folha', sign: 'Nei',
@@ -189,6 +189,12 @@ export function camerasView(): View {
     const shotOf = (r: Run): [number, Look] => {
       const l = LOST[r.c.id]
       const lost = r.over === 'lost'
+      if (!lost && r.c.id !== 'coffin') {
+        // the moment before Nei got there, on the camera where it was
+        const k = r.log[Math.max(0, Math.min(r.log.length - 1, Math.floor(r.at * 4) - 4))]
+        const cam = k >= 0 ? r.c.where(k) : -1
+        if (cam >= 0) return [cam, { t: 3 + k, then: [{ id: r.c.id, ct: k, over: '', since: 0 }], trips: [] }]
+      }
       const [cam, ct] = lost ? l : r.c.shot
       return [cam, { t: 3 + ct, then: [{ id: r.c.id, ct, over: lost && l[2] ? 'lost' : '', since: 1.2 }], trips: [] }]
     }
@@ -296,7 +302,8 @@ export function camerasView(): View {
         into(small[slot].querySelector('canvas')!, slot, free && slot === cur ? 0 : dt * 4, false)
       }
       const at = past ?? n?.t ?? 0
-      const c = free ? '' : `${past === null ? t.live : t.tape} ${hour(at)}`
+      const cut = !free && cur === 1 && n?.at(at).some((x) => x.id === 'coffin' && x.over === 'got')
+      const c = free ? '' : `${cut ? t.dead : past === null ? t.live : t.tape} ${hour(at)}`
       if (clock.textContent !== c) clock.textContent = c
       if (n && !free && document.activeElement !== range) range.value = String(at)
       else if (n && !free && past === null) range.value = String(n.t)

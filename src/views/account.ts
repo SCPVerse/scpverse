@@ -23,7 +23,7 @@ const T = {
   en: {
     h: 'Your badge', desk: 'Account and data', pick: 'Which of these is you?', pickP: 'Three codenames were drawn for you. Choose one now; it stays for good.', pickGo: 'Use {n}', pickNo: 'Somebody took that one a moment ago. Here are three more.',
     kept: 'Saved in your account at {t}', keptD: 'Saved in your account on {d}, at {t}', wait: 'Waiting to be saved. It goes by itself in a few minutes.', first: 'Saving in your account…', friends: 'Show my friends', clean: 'Clean the badge', whole: 'Undo what SCP-914 did', next: 'Next', devs: 'Where you are signed in', dev: 'Signed in on {d}', here: 'this device', endOne: 'Sign out there', endHere: 'Sign out here', founder: 'You came while the Site was still being built.',
-    lead: 'With a badge, this folder opens on any device, and your answers in “Would you rather” are counted.',
+    lead: 'With a badge, this folder opens on any device, and your votes at the end of each SCP are counted.',
     what: 'You sign in with Google. We receive an account number and nothing else: no name, no e-mail, no picture. The site draws a codename for you.',
     age: 'I am {n} or older', ageNo: 'Tick the box above first. A badge is only for people aged {n} or over. Everything else on the site works without one.', go: 'Continue with Google', priv: 'What we keep and for how long', terms: 'Terms of use', none: 'You can go on without a badge: the folder stays in this browser, as always.',
     bad: { denied: 'You gave up halfway, and that is fine. No badge was made.', expired: 'That took more than ten minutes and the page closed. Try again.', failed: 'Google did not confirm the sign-in. Try again in a while.' } as Record<string, string>,
@@ -43,7 +43,7 @@ const T = {
   'pt-BR': {
     h: 'Seu crachá', desk: 'Conta e dados', pick: 'Qual destes é você?', pickP: 'Três codinomes foram sorteados para você. Escolha um agora; ele fica para sempre.', pickGo: 'Usar {n}', pickNo: 'Alguém pegou esse agora há pouco. Aqui estão outros três.',
     kept: 'Guardada na sua conta às {t}', keptD: 'Guardada na sua conta em {d}, às {t}', wait: 'Esperando para guardar. Vai sozinha em alguns minutos.', first: 'Guardando na sua conta…', friends: 'Mostrar aos amigos', clean: 'Limpar o crachá', whole: 'Desfazer o que o SCP-914 fez', next: 'Próximo', devs: 'Onde você está conectado', dev: 'Entrada de {d}', here: 'este aparelho', endOne: 'Encerrar esta', endHere: 'Sair daqui', founder: 'Você chegou com o Sítio ainda em obras.',
-    lead: 'Com um crachá, esta pasta abre em qualquer aparelho, e suas respostas no “Você prefere?” entram na conta.',
+    lead: 'Com um crachá, esta pasta abre em qualquer aparelho, e seus votos no fim de cada SCP entram na conta.',
     what: 'Você entra com o Google. Nós recebemos um número de conta e mais nada: nem nome, nem e-mail, nem foto. O site sorteia um codinome para você.',
     age: 'Tenho {n} anos ou mais', ageNo: 'Marque a caixa aí em cima primeiro. O crachá é só para quem tem {n} anos ou mais. O resto do site funciona sem ele.', go: 'Continuar com o Google', priv: 'O que guardamos e por quanto tempo', terms: 'Termos de uso', none: 'Dá para seguir sem crachá: a pasta fica neste navegador, como sempre.',
     bad: { denied: 'Você desistiu no meio do caminho, e tudo bem. Nenhum crachá foi feito.', expired: 'Demorou mais de dez minutos e a página fechou. Tente de novo.', failed: 'O Google não confirmou a entrada. Tente de novo daqui a pouco.' } as Record<string, string>,

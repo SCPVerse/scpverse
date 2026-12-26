@@ -9,7 +9,7 @@ export interface Team { id: string; code: string; nick: string; does: Text; miss
 const m = (id: string, code: string, nick: string, does: Text, miss: Text): Team => ({ id, code, nick, does, miss })
 /** `miss`: what this team reports when it is sent to the wrong place. */
 export const teams: Team[] = [
-  m('pi1', 'Pi-1', 'City Slickers', t('big cities', 'cidades grandes'), t('They asked where the underground station was. There is no underground. They are waiting for a taxi.', 'Perguntaram onde ficava o metrô. Não tem metrô. Estão esperando um táxi.')),
+  m('pi1', 'Pi-1', 'City Slickers', t('big cities', 'cidades grandes'), t('They went round the area as if it were a city block, stopped at three cafés and came back. The second one was very good.', 'Rodaram a região como se fosse um quarteirão, pararam em três padarias e voltaram. A segunda era muito boa.')),
   m('e6', 'Epsilon-6', 'Village Idiots', t('villages and countryside', 'vilarejos e zona rural'), t('They made friends with everyone and were invited to a barbecue. The anomaly was not at the barbecue.', 'Fizeram amizade com todo mundo e foram convidados para um churrasco. A anomalia não estava no churrasco.')),
   m('z9', 'Zeta-9', 'Mole Rats', t('tunnels and closed places', 'túneis e lugares fechados'), t('They found nowhere to go in, so they dug a hole. Now there is a problem and a hole.', 'Não acharam por onde entrar, então cavaram um buraco. Agora há um problema e um buraco.')),
   m('h10', 'Eta-10', 'See No Evil', t('things you must not look at', 'coisas que não se pode olhar'), t('They came in blindfolded, as the manual says. It was not that kind of case. Two sprained ankles.', 'Entraram vendados, como manda o manual. Não era esse tipo de caso. Dois tornozelos torcidos.')),

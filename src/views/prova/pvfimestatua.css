@@ -1,0 +1,66 @@
+/* The end of SCP-173: instructions painted on both faces of the cell door. Red in the corridor, bare steel on the inside. */
+@media screen { .pv-fimestatua .file { display: none; } }
+.pv-fimestatua .credit173 > .cr-h, .pv-fimestatua .credit173 > p { display: none; } .pv-fimestatua .credit173 { padding-top: 0; }
+.is-door .stalker { visibility: hidden; }
+.pv-fimestatua .pt { --red: #7a2618; --in: #33312c; --w: #fff6e8; --e: 92px; --a: #dfe9d3; --b: #f0c43c; padding: clamp(56px, 9vh, 104px) clamp(0px, 3vw, 40px) 0; color: var(--w); font: 400 18px/1.5 var(--f-body); }
+.pv-fimestatua .pt > * { max-width: 940px; margin-inline: auto; }
+.pv-fimestatua .pt p { font-size: 18px; line-height: 1.5; margin: 0; } .pv-fimestatua .pt h3 { margin: 0; font: 800 30px/1.05 var(--f-stencil); letter-spacing: 0.005em; text-wrap: balance; }
+
+.pv-fimestatua .pt-door { position: relative; box-shadow: 0 0 0 14px #1f1e1b, 0 0 0 16px #55524a, 0 40px 70px #000; }
+.pv-fimestatua .pt-red, .pv-fimestatua .pt ol > li { padding-inline: clamp(18px, 5vw, 54px); background-image: var(--noise); background-blend-mode: soft-light; background-color: var(--red); }
+.pv-fimestatua .pt-red { padding-block: 48px 26px; } .pv-fimestatua .pt h2 { margin: 0; font: 800 clamp(46px, 9.4vw, 104px)/0.88 var(--f-stencil); text-wrap: balance; text-shadow: 0 0 5px rgb(255 246 232 / 0.35); }
+.pv-fimestatua .pt .pt-by { margin-top: 14px; color: #ffd9c6; }
+.pv-fimestatua .pt-who { display: grid; grid-template-columns: minmax(0, 1fr) 190px; gap: 28px; margin-top: 34px; } .pv-fimestatua .pt-who p { margin-top: 12px; max-width: 56ch; }
+.pv-fimestatua .pt .pt-key { margin-top: 30px; padding-top: 22px; border-top: 5px solid var(--w); font-weight: 700; max-width: none; }
+
+/* the steps, with the two tapes running past them */
+.pv-fimestatua .pt ol { list-style: none; margin: 0; padding: 0; }
+.pv-fimestatua .pt ol > li:not(.pt-bolt) { position: relative; display: grid; grid-template-columns: var(--e) 74px minmax(0, 1fr) 120px; min-height: 176px; align-items: center; padding-block: 24px; }
+.pv-fimestatua .pt ol > .pt-bolt ~ li { background-color: var(--in); } .pv-fimestatua .pt ol > .pt-bolt ~ .is-last { background-color: var(--red); }
+.pv-fimestatua .pt-n { grid-column: 2; font: 800 84px/0.8 var(--f-stencil); } .pv-fimestatua .pt-t { grid-column: 3; } .pv-fimestatua .pt-t p { margin-top: 7px; max-width: 46ch; }
+.pv-fimestatua .pt .pt-bad { display: inline-block; margin-top: 12px; padding: 7px 14px 8px; background: #c8391f; color: #fff; font-weight: 700; }
+.pv-fimestatua .pt-e { position: absolute; inset: 0 auto 0 clamp(18px, 5vw, 54px); width: 74px; font-style: normal; }
+.pv-fimestatua .pt-e i, .pv-fimestatua .pt-e b { position: absolute; width: 32px; overflow: hidden; } .pv-fimestatua .pt-e .is-a { left: 0; } .pv-fimestatua .pt-e .is-b { left: 42px; }
+.pv-fimestatua .pt-e i { background: linear-gradient(90deg, rgb(0 0 0 / 0.16), transparent 18% 80%, rgb(0 0 0 / 0.14)), var(--a); color: #23221e; } .pv-fimestatua .pt-e i.is-b { background-color: var(--b); }
+.pv-fimestatua .pt-e i span { position: absolute; inset: 0; writing-mode: vertical-rl; text-align: center; white-space: pre; font: 800 19px/32px var(--f-stencil); letter-spacing: 0.06em; }
+.pv-fimestatua .pt-e i.is-top { clip-path: polygon(0 7px, 16% 0, 30% 9px, 48% 3px, 66% 11px, 82% 2px, 100% 8px, 100% 100%, 0 100%); }
+.pv-fimestatua .pt-e i.is-bot { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 3px), 84% calc(100% - 11px), 64% 100%, 46% calc(100% - 8px), 28% calc(100% - 1px), 14% calc(100% - 10px), 0 calc(100% - 2px)); }
+.pv-fimestatua .pt-e i.is-top.is-bot { clip-path: none; }
+.pv-fimestatua .pt-e b { display: grid; place-items: center; color: var(--a); } .pv-fimestatua .pt-e b.is-b { color: var(--b); } .pv-fimestatua .pt-shut { width: 30px; }
+
+/* the bolt, shut across the whole door */
+.pv-fimestatua .pt ol > .pt-bolt { position: relative; display: flex; align-items: center; justify-content: center; gap: 18px; min-height: 58px; padding-block: 0; background: linear-gradient(#8f8b80, #d7d3c6 22%, #a9a598 52%, #6d695f 86%, #45423b) !important; color: #1c1a16; font: 800 22px/1 var(--f-stencil); text-align: center; box-shadow: 0 6px 12px rgb(0 0 0 / 0.55), 0 -3px 0 #1f1e1b; z-index: 1; }
+.pv-fimestatua .pt-bolt .pt-e i { height: 100%; }
+.pv-fimestatua .pt-bolt > i { flex: none; width: 20px; height: 20px; border-radius: 50%; background: radial-gradient(circle at 38% 32%, #efece2, #8a867a 58%, #45423b); box-shadow: 0 1px 2px #000; }
+
+/* the figure in concrete grey, sprayed through a cut card */
+.pv-fimestatua .pt-s { position: relative; align-self: stretch; } .pv-fimestatua li .pt-s { grid-column: 4; }
+.pv-fimestatua .pt-f { position: absolute; right: 0; bottom: 0; width: 100%; height: 100%; max-height: 330px; } .pv-fimestatua li .pt-f { height: calc(100% + 20px); bottom: -20px; } .pv-fimestatua .pt-f svg { filter: drop-shadow(0 0 5px rgb(190 182 166 / 0.4)); }
+.pv-fimestatua .pt-f .stalk-body { fill: #b9b1a1; } .pv-fimestatua .pt-f .stalk-paint { stroke: #4d6f2c; stroke-width: 20; opacity: 1; } .pv-fimestatua .pt-f[data-at='2'], .pv-fimestatua .pt-f[data-at='4'] { transform: scaleX(-1) rotate(-3deg); } .pv-fimestatua .pt-f[data-at='3'] { transform: rotate(4deg); }
+
+.pv-fimestatua .pt-red.is-after { padding-block: 14px 46px; } .pv-fimestatua .is-after p { margin-top: 10px; max-width: 60ch; }
+
+/* the lid: a steel plate over what only level 2 reads, and white enamel under it */
+.pv-fimestatua .pt-lid { position: relative; margin-top: 34px; padding: 22px clamp(20px, 4vw, 34px) 26px; max-width: 640px; background: repeating-linear-gradient(90deg, rgb(255 255 255 / 0.05) 0 1px, transparent 1px 4px), linear-gradient(#b9b5a8, #928e82); color: #1b1a17; box-shadow: 0 0 0 3px #3a1109, 0 5px 14px rgb(0 0 0 / 0.5); }
+.pv-fimestatua .pt .pt-lid p { max-width: 50ch; } .pv-fimestatua .pt-lid h3:focus { outline: none; }
+.pv-fimestatua .pt-lid button { min-height: 48px; margin-top: 16px; padding: 8px 22px; border: 0; background: #1b1a17; color: #fff6e8; font: 700 18px/1.2 var(--f-body); cursor: pointer; } .pv-fimestatua .pt-lid button:hover { background: #3a3832; } .pv-fimestatua .pt-lid button:focus-visible { outline: 3px solid #fff6e8; outline-offset: 3px; }
+.pv-fimestatua .pt-lid.is-open { background: #f1ecdf; box-shadow: 0 0 0 3px #3a1109, inset 0 8px 12px rgb(0 0 0 / 0.35); padding-top: 34px; }
+.pv-fimestatua .pt-lid.is-open::before { content: ''; position: absolute; inset: -14px 0 auto; height: 24px; background: linear-gradient(#cfcbbe, #7b776c); box-shadow: 0 3px 6px rgb(0 0 0 / 0.5); transform-origin: top; animation: pt-lift 0.5s ease-out; }
+@keyframes pt-lift { from { height: 100%; } }
+@media (prefers-reduced-motion: reduce) { .pv-fimestatua .pt-lid.is-open::before { animation: none; } }
+
+/* below the door: the class, and the label with the licence */
+.pv-fimestatua .pt-bar { margin-top: 74px; padding-inline: 18px; color: var(--fl); } .pv-fimestatua .pt-bar h3 { margin-bottom: 18px; }
+.pv-fimestatua .pt-lab { box-sizing: border-box; margin-top: 44px; padding: 26px clamp(20px, 4vw, 38px) 18px; background: var(--paper-noise), #ded9cb; color: #23211c; display: grid; gap: 10px; }
+.pv-fimestatua .pt .pt-lab p { font-size: 16px; line-height: 1.45; color: inherit; } .pv-fimestatua .pt-lab .ext { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: #23211c; font-weight: 600; } .pv-fimestatua .pt-lab .icon { width: 15px; height: 15px; } .pv-fimestatua .pt-lab :focus-visible { outline-color: #23211c; }
+.pv-fimestatua .credit173 .cr-end { margin-top: 40px; }
+
+@media (max-width: 699px) {
+  .pv-fimestatua .pt { --e: 58px; } .pv-fimestatua .pt-door { box-shadow: 0 -10px 0 #1f1e1b, 0 10px 0 #1f1e1b; }
+  .pv-fimestatua .pt h3 { font-size: 27px; } .pv-fimestatua .pt-who { grid-template-columns: minmax(0, 1fr); position: relative; } .pv-fimestatua .pt-who h3 { padding-right: 110px; min-height: 118px; display: grid; align-content: end; } .pv-fimestatua .pt-who .pt-s { position: absolute; right: 0; top: -34px; width: 88px; height: 146px; }
+  .pv-fimestatua .pt ol > li:not(.pt-bolt) { grid-template-columns: var(--e) minmax(0, 1fr); align-items: start; padding-block: 22px 24px; min-height: 150px; } .pv-fimestatua .pt-n { grid-column: 2; font-size: 60px; margin-bottom: 12px; } .pv-fimestatua .pt-t { grid-column: 2; }
+  .pv-fimestatua .pt-e { width: 46px; } .pv-fimestatua .pt-e i, .pv-fimestatua .pt-e b { width: 20px; } .pv-fimestatua .pt-e .is-b { left: 25px; } .pv-fimestatua .pt-e i span { font-size: 15px; line-height: 20px; } .pv-fimestatua .pt-shut { width: 20px; }
+  .pv-fimestatua li .pt-s { position: absolute; right: 18px; top: 10px; width: 44px; height: 78px; } .pv-fimestatua li .pt-f { height: 100%; bottom: 0; } .pv-fimestatua .pt ol > .pt-bolt { font-size: 18px; gap: 10px; } .pv-fimestatua .pt-bolt > i { display: none; } .pv-fimestatua .pt ol > .pt-bolt { padding-left: calc(var(--e) + 18px); justify-content: start; }
+}
+/* where it stood when you first saw it */
+.pv-fimestatua .pt-g { position: absolute; inset: 0; max-height: 330px; margin-top: auto; } .pv-fimestatua .pt-g .stalk-shadow, .pv-fimestatua .pt-g .stalk-paint { opacity: 0; } .pv-fimestatua .pt-g .stalk-body { fill: #5d1a0f; }

@@ -1,6 +1,7 @@
 // P26. The rules of a night on the camera wall. Things wander from one camera to the next, on their own clock, and
 // every quarter of a second is written down: that is what the tape rewinds. No drawing here (stage.ts draws).
 // Everything that happens is an SCPVerse creation; what each thing is like comes from its file.
+import { yuleNight } from '../../data/yule'
 import type { Text } from '../../ui/scp-page'
 const tr = (en: string, pt: string): Text => ({ en, 'pt-BR': pt })
 
@@ -38,12 +39,12 @@ export const CHAINS: Chain[] = [
     got: tr('I told them in time. Door 6 is not a broom cupboard. The real one is next to the coffee.', 'Avisei a tempo. A porta 6 não é armário de vassoura. O de verdade fica do lado do café.'),
     lost: tr('The cleaner went down behind door 6 with the bucket. They came back at breakfast and would not say what they had heard.', 'A pessoa da limpeza desceu pela porta 6 com o balde. Voltou no café da manhã e não quis contar o que ouviu.') },
   { id: 'statue', len: 44, shy: true, where: legs([0, 0, 5], [6, 6, 27], [4, 28, 99]), shot: [6, 15],
-    hint: tr('Bad light on camera 1, and I heard stone. If you see it anywhere, keep it on your big screen until I arrive.', 'Luz ruim na câmera 1, e eu ouvi pedra. Se você achar ela em algum lugar, deixe na tela grande até eu chegar.'),
-    got: tr('You looked, I walked backwards, and SCP-173 is in its cell again.', 'Você olhou, eu andei de costas, e o SCP-173 está na cela de novo.'),
+    hint: tr('Bad light on camera 1, and I heard stone. If you see it anywhere, keep it on your big screen until we arrive. For this one I take two more people.', 'Luz ruim na câmera 1, e eu ouvi pedra. Se você achar ela em algum lugar, deixe na tela grande até a gente chegar. Para essa eu levo mais duas pessoas.'),
+    got: tr('Three of us went. Two kept their eyes on it and said it out loud before blinking. SCP-173 is behind its door.', 'Fomos em três. Dois não tiraram os olhos dela e avisaram antes de piscar. O SCP-173 está atrás da porta.'),
     lost: tr('SCP-173 reached SCP-999’s pen. SCP-999 has been hugging it since. Nobody knows what to do with this.', 'O SCP-173 chegou ao cercado do SCP-999. O SCP-999 está abraçado nele desde então. Ninguém sabe o que fazer com isso.') },
   { id: 'coffin', len: 46, fix: 1, where: () => 1, shot: [6, 24],
     hint: tr('Are you seeing a coffin on every screen? I am standing here and there is none. It comes in through the cable of camera 2.', 'Está aparecendo caixão nas suas telas? Eu estou aqui e não tem nenhum. Isso entra pelo cabo da câmera 2.'),
-    got: tr('Cable of camera 2 pulled out. I did not look at the lid. Your screens should agree with me now.', 'Puxei o cabo da câmera 2. Não olhei para a tampa. Agora as suas telas devem concordar comigo.'),
+    got: tr('Cable pulled out. Camera 2 stays dark until morning. Standing next to it I see only a coffin: it gets whoever looks through a screen.', 'Puxei o cabo. A câmera 2 fica apagada até de manhã. Do lado dele eu só vejo um caixão: isso pega quem olha pela tela.'),
     lost: tr('For a while, every screen in the building showed the coffin. Two people have asked for a holiday.', 'Por um tempo, todas as telas do prédio mostraram o caixão. Duas pessoas pediram férias.') },
   { id: 'slime', len: 46, where: legs([4, 0, 7], [6, 9, 23], [7, 24, 99]), shot: [7, 34],
     hint: tr('Camera 5 is very quiet. SCP-999 is never quiet. And there is a cake in the canteen.', 'A câmera 5 está muito quieta. O SCP-999 nunca fica quieto. E tem um bolo no refeitório.'),
@@ -51,12 +52,12 @@ export const CHAINS: Chain[] = [
     lost: tr('SCP-999 ate the cake and drank all the coffee. There are orange marks on the canteen ceiling.', 'O SCP-999 comeu o bolo e bebeu o café todo. Tem marcas laranja no teto do refeitório.') },
   { id: 'farm', len: 48, where: () => 2, shot: [2, 32],
     hint: tr('The people at the farm sleep early. If anything is closer to that fence than it should be, call them.', 'O pessoal da fazenda dorme cedo. Se tiver alguma coisa mais perto da cerca do que devia, ligue para lá.'),
-    got: tr('They put every light on. Whoever was by the fence is not there any more.', 'Acenderam todas as luzes. Quem estava perto da cerca não está mais.'),
+    got: tr('They got everybody into the inner room and shut the house. Whoever was by the fence is not there any more.', 'Juntaram todo mundo no quarto de dentro e fecharam a casa. Quem estava perto da cerca não está mais.'),
     lost: tr('Nobody warned the farm. In the morning there were footprints all around the house, and none leading away.', 'Ninguém avisou a fazenda. De manhã havia pegadas em volta da casa toda, e nenhuma indo embora.') },
 ]
 /** What the round finds when there is nothing to find, by camera. */
 export const QUIET: Text[] = [
-  tr('Camera 1. It is where it should be. I am not blinking.', 'Câmera 1. Está onde devia. Não estou piscando.'),
+  tr('Camera 1. The door is locked. I only go in with two more people.', 'Câmera 1. A porta está trancada. Lá dentro eu só entro com mais duas pessoas.'),
   tr('Camera 2. The lid is shut. From here, it is only a coffin.', 'Câmera 2. A tampa está fechada. Daqui, é só um caixão.'),
   tr('The farm says it is fine, and could we not ring at this hour.', 'A fazenda disse que está tudo bem, e que não é hora de ligar.'),
   tr('Camera 4. The machine is stopped and I am keeping my hands in my pockets.', 'Câmera 4. A máquina está parada e eu estou com as mãos no bolso.'),
@@ -66,6 +67,13 @@ export const QUIET: Text[] = [
   tr('Camera 8. Nobody in the canteen. The cake is whole. I checked.', 'Câmera 8. Ninguém no refeitório. O bolo está inteiro. Eu conferi.'),
 ]
 export const NOCOFFIN = tr('I am here and there is no coffin. Is there one on your screen? Then it is the picture that is wrong.', 'Estou aqui e não tem caixão nenhum. Tem um na sua tela? Então quem está errada é a imagem.')
+/** The same places while something that belongs there is on its way: what the picture shows and what is said agree. */
+const LATER: Record<string, [number, Text]> = {
+  ball: [4, tr('Camera 5. SCP-999 is all right, only sad. The ball is not here.', 'Câmera 5. O SCP-999 está bem, só triste. A bola não está aqui.')],
+  slime: [4, tr('Camera 5. The pen is empty. It smells of cake out in the corridor.', 'Câmera 5. O cercado está vazio. Do corredor vem cheiro de bolo.')],
+  broom: [5, tr('Camera 6. Nobody has come down this far. I will not stay to listen.', 'Câmera 6. Até aqui não desceu ninguém. Não vou ficar para ouvir.')],
+  statue: [0, tr('Camera 1. The cell is empty and the door is open. It is out there.', 'Câmera 1. A cela está vazia e a porta está aberta. Ela está solta por aí.')],
+}
 export const HELLO = tr('Good evening. I walk, you watch. If you see something out of place, send me there.', 'Boa noite. Eu ando, você olha. Se vir alguma coisa fora do lugar, me mande para lá.')
 export const HELD = tr('You never took your eyes off SCP-173. It is still waiting for you to do it.', 'Você não tirou os olhos do SCP-173. Ele ainda está esperando você tirar.')
 /** The screens the coffin takes over, and when. */
@@ -99,7 +107,8 @@ const mulberry = (a: number) => () => {
 export function makeNight(seed: number, not: string[] = [], only?: string[]): Night {
   const r = mulberry(seed)
   const mix = (a: Chain[]) => a.map((v) => [r(), v] as const).sort((p, q) => p[0] - q[0]).map((p) => p[1])
-  const rest = CHAINS.slice(1)
+  // the file keeps the twelve nights to those days: on the others the farm sleeps
+  const rest = CHAINS.slice(1).filter((c) => c.id !== 'farm' || yuleNight() > 0)
   const pick = only ? only.map((id) => CHAINS.find((c) => c.id === id)!) : [CHAINS[0], ...[...mix(rest.filter((c) => !not.includes(c.id))), ...mix(rest.filter((c) => not.includes(c.id)))].slice(0, 3)]
   // the shy one needs the wall to itself for a while: never last
   if (pick[3]?.shy) pick.splice(1, 0, pick.pop()!)
@@ -146,7 +155,8 @@ export function makeNight(seed: number, not: string[] = [], only?: string[]): Ni
         } else {
           trip.found = '-'
           const leak = runs.find((x) => x.c.id === 'coffin' && !x.over && LEAK.some(([cam, at]) => cam === trip.cam && x.ct >= at))
-          said = leak ? { key: 'nocoffin', text: NOCOFFIN } : { key: `quiet.${trip.cam + 1}`, text: QUIET[trip.cam] }
+          const on = runs.find((x) => !x.over && x.ct >= 0 && LATER[x.c.id]?.[0] === trip.cam)
+          said = leak ? { key: 'nocoffin', text: NOCOFFIN } : on ? { key: `later.${on.c.id}`, text: LATER[on.c.id][1] } : { key: `quiet.${trip.cam + 1}`, text: QUIET[trip.cam] }
         }
       }
       if (n.t >= LENGTH) {

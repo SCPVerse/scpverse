@@ -56,6 +56,9 @@
   .tb-p { flex: none; height: 27dvh; min-height: 150px; } .wt { height: 108%; } .tb-w { top: 10px; bottom: auto; max-width: 6em; font-size: 1rem; }
   .tb-t { padding-bottom: 14px; background: linear-gradient(var(--top) 0 30px, var(--table) 30px); } .tb-r { gap: 14px; margin-top: -20px; } .rc { width: 150px; } .key { flex: 1; min-width: 0; min-height: 66px; padding-inline: 12px; font-size: 1.15rem; }
   .cut { margin-top: 12px; } .say { font-size: 1.36rem; min-height: 4.9em; } .ask { font-size: 1.04rem; } .pg { margin: 16px 12px 24px; padding: 18px; font-size: 1rem; } .se-o { padding-inline: 12px; }
+  /* playing: the file is under the tape, so one can listen and read */
+  .tb[data-mode='play'] :is(header, .rc) { display: none; } .tb[data-mode='play'] .tb-p { height: 17dvh; min-height: 112px; } .tb[data-mode='play'] .tb-r { margin-top: 0; } .tb[data-mode='play'] .tb-t { padding-top: 10px; background: var(--table); } .tb[data-mode='play'] .cut { margin-top: 4px; } .tb[data-mode='play'] .say { font-size: 1.24rem; min-height: 3.7em; } .tb[data-mode='play'] .key { min-height: 56px; } .tb[data-mode='play'] .ask { display: none; }
+  .pg[data-mode='play'] { padding-top: 12px; } .pg[data-mode='play'] h2 { font-size: 1.25rem; } .pg[data-mode='play'] :is(h3, .pg-n) { display: none; } .pg[data-mode='play'] ol { margin-top: 4px; }
   /* stopped: the face makes room, so the sentence and the lines of the file are on the same screen */
   .is-stopped :is(.tb-p, header, .rc) { display: none; } .is-stopped .tb-t { padding-top: 10px; background: var(--table); } .is-stopped .tb-r { margin-top: 0; } .is-stopped .cut { margin-top: 4px; } .is-stopped .say { min-height: 0; } .is-stopped .key { min-height: 52px; } .is-stopped .nah { display: none; } .is-stopped .pg { margin-top: 10px; padding-block: 8px; } .is-stopped :is(.pg h2, .pg-n, .pg h3) { display: none; } .is-stopped .pg [data-f] { min-height: 44px; padding-block: 6px; line-height: 1.3; }
 }

@@ -1172,6 +1172,11 @@ export function mountCell(ui: CellUi, reduced: boolean, mode: Mode = 'mate') {
     },
     refreshText() {
       render()
+      // what was said in the other language is over
+      for (const e of [ui.message, ui.mateSay, ui.live]) {
+        e.classList.remove('is-on')
+        e.textContent = ''
+      }
       if (out) {
         fillOut()
         ui.scene.setAttribute('aria-label', x().outL)

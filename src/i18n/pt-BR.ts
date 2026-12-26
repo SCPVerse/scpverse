@@ -185,7 +185,7 @@ export const ptBR: Dict = {
     newBest: 'Novo recorde: {s} s sem piscar.',
     strain: 'Seus olhos ardem. Mantenha o cursor na cabeça dela para resistir.',
     strainTouch: 'Seus olhos ardem. Segure o dedo na cabeça dela para resistir.',
-    cleared: 'Você ganhou acesso nível 2: as tarjas da ficha agora abrem.',
+    cleared: 'Você ganhou acesso nível 2: a tampa na porta da cela agora abre.',
     repOrg: 'Fundação SCP · Site-19',
     repTitle: 'Relatório de incidente',
     repDate: 'Data (UTC)',

@@ -30,7 +30,7 @@ export const LEVELS: Record<Level, { name: T2; how: T2; opens: T2 }> = {
   },
   3: {
     name: x('Senior research', 'Pesquisa sênior'),
-    how: x('Besides the night shift, do one of these: solve five envelopes at the case desk, join three pairs of files with the red string, or send five calls to the right team in a single night at dispatch.', 'Além do plantão, faça uma destas coisas: resolva cinco envelopes na mesa do caso, ligue três pares de fichas com o fio vermelho ou acerte a equipe de cinco chamadas numa mesma noite no despacho.'),
+    how: x('Besides the night shift, do one of these: solve five envelopes at the case desk, follow three red strings to the torn file, or send five calls to the right team in a single night at dispatch.', 'Além do plantão, faça uma destas coisas: resolva cinco envelopes na mesa do caso, siga três fios vermelhos até a ficha arrancada ou acerte a equipe de cinco chamadas numa mesma noite no despacho.'),
     opens: x('A note on how the object was found, when anybody knows.', 'Uma nota sobre como o objeto foi achado, quando se sabe.'),
   },
   4: {

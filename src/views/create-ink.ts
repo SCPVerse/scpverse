@@ -302,7 +302,7 @@ export function describe(ops: Op[]): P[] {
   })
   const top = [...ink].filter(([c]) => c !== 0).sort((a, b) => b[1] - a[1])[0]
   if (top) out.push([`The colour people remember afterwards is ${COLORS[top[0]].name[0]}.`, `A cor de que as pessoas se lembram depois é ${COLORS[top[0]].name[1]}.`])
-  else if (ink.has(0) && !shapes.length) out.push(['It has no colour, in any light we tried.', 'Não tem cor, com nenhuma luz que testamos.'])
+  else if (ink.has(0) && !shapes.length) out.push(['It is black, and it stays black under every light we tried.', 'É preto, e continua preto com qualquer luz que testamos.'])
   return out
 }
 

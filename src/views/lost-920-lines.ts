@@ -13,6 +13,8 @@ export const LINES = {
   day: x('Good to see you. I left the other day and I think I am still leaving.', 'Que bom ver você. Eu fui embora outro dia e acho que ainda estou indo.'),
   wake: x('Huh? Is this it?', 'Hã? Já é aqui?'),
   site207: x('I know this one! They built it around me. Then the staff couldn’t find it.', 'Este eu conheço! Construíram em volta de mim. Depois a equipe não achou mais.'),
+  // the address was almost right
+  fixed: x('Somebody wrote on my paper. Does this one mean anything to you?', 'Escreveram no meu papel. Este aqui diz alguma coisa para você?'),
   // he asks
   ask1: x('Which way would you say it is?', 'Para que lado você acha que fica?'),
   ask2: x('And from here, which way?', 'E daqui, para que lado?'),

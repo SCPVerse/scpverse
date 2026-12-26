@@ -1,4 +1,4 @@
-// SCP-529 away from her page: the cover, the room of the building in section, and the visit she pays to other pages.
+// SCP-529 away from her page: the cover, and the room of the building in section.
 // Whoever keeps the shared lists imports from here.
 import { C as Dot, E as Oval, G, P as Fill, R as Box, S as Line, X, type Emblem } from '../../ui/cover-ink'
 import { at, box, C, E, K, lamp, P, R, S, shade, type Draw } from '../site-art'
@@ -24,51 +24,4 @@ export const room529: Draw = (w, h) => {
   return box(w, h, '#f2c95c', '#c9a96a', { dado: '#e2a93c' }) + lamp(x, h, { c: '#fff2cf', len: 6 }) + shade(x, f, 40) + R(w * 0.8, h * 0.24, 26, 32, '#fffdf3', 1) + S(`M${w * 0.8 + 5} ${h * 0.24 + 8}h15M${w * 0.8 + 5} ${h * 0.24 + 14}h12`, '#2d2a3c', 1.6) + S(`M${w * 0.8 + 5} ${h * 0.24 + 23}h16`, '#b3261a', 2.2) +
     R(w * 0.14, f - 20, 36, 20, '#2f7f80', 3) + R(w * 0.14 + 2, f - 38, 32, 18, '#1c5558', 3) + R(w * 0.14 + 18, f - 26, 13, 7, '#ffb52e') +
     at(x, f, `<g transform="scale(${k.toFixed(2)})">${small()}${at(-12, -58, face(), 'a-sway', '--r:5deg;--t:3.600s')}</g>`)
-}
-
-// ------------------------------------------------------------------ the visit
-let out: (() => void) | null = null
-/** She crosses the corner of the page the visitor is on, once: comes in, sits, looks, and goes the way she came. */
-export async function strollBy(): Promise<void> {
-  out?.()
-  const w = innerWidth < 820 ? 128 : 176
-  const h = Math.round(w * 0.86)
-  // never over words or buttons
-  const busy = [0.2, 0.5, 0.8].some((a) => [0.25, 0.7].some((b) => document.elementsFromPoint(innerWidth - w * a, innerHeight - h * b).some((e) => e.matches('a, button, input, select, textarea, p, li, h1, h2, h3, h4, label, img'))))
-  if (busy) return
-  const { drawCat, gait, PER, SIT, STAND } = await import('./scp529-cat')
-  const cv = document.createElement('canvas')
-  const dpr = Math.min(2, devicePixelRatio || 1)
-  cv.width = w * dpr
-  cv.height = h * dpr
-  cv.setAttribute('aria-hidden', 'true')
-  Object.assign(cv.style, { position: 'fixed', right: '0', bottom: '0', width: `${w}px`, height: `${h}px`, zIndex: '4', pointerEvents: 'none' })
-  document.body.append(cv)
-  const g = cv.getContext('2d')!
-  const u = h / 330
-  const [from, to] = [w + 160 * u, w * 0.46]
-  const T = (from - to) / u / 150 // seconds to walk in
-  const start = performance.now()
-  let raf = 0
-  const stop = () => { cancelAnimationFrame(raf); cv.remove(); out = null }
-  out = stop
-  const frame = (now: number) => {
-    const t = (now - start) / 1000
-    if (t > T * 2 + 6) return stop()
-    raf = requestAnimationFrame(frame)
-    const back = t > T + 5.6
-    const gone = back ? t - T - 5.6 : Math.min(t, T)
-    const walked = gone * 150
-    const sit = Math.max(0, Math.min(1, (t - T) / 0.5, (T + 5.4 - t) / 0.5))
-    const p = { ...STAND, ...(t < T || back ? gait({ ...STAND, yaw: -0.8, gx: -0.5 }, walked * PER) : {}) }
-    if (!back && t >= T) for (const k of Object.keys(p) as (keyof typeof p)[]) p[k] = STAND[k] + ({ ...SIT, yaw: 0, lid: (t * 0.37) % 1 < 0.05 ? 1 : 0.15 }[k] - STAND[k]) * sit * sit * (3 - 2 * sit)
-    g.setTransform(dpr, 0, 0, dpr, 0, 0)
-    g.clearRect(0, 0, w, h)
-    g.translate(back ? to + walked * u : from - walked * u, h - 5)
-    // she turns round on the spot
-    const turn = back ? Math.max(-1, 1 - gone * 9) : 1
-    g.scale(u * (Math.abs(turn) < 0.12 ? 0.12 * Math.sign(turn || 1) : turn), u)
-    drawCat(g, p, { calm: true })
-  }
-  raf = requestAnimationFrame(frame)
 }

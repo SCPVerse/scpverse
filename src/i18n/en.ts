@@ -184,7 +184,7 @@ export const en = {
     newBest: 'New record: {s} s without blinking.',
     strain: 'Your eyes are burning. Keep the pointer on its head to hold out.',
     strainTouch: 'Your eyes are burning. Hold a finger on its head to hold out.',
-    cleared: 'You now have level 2 clearance: the bars in the file open.',
+    cleared: 'You now have level 2 clearance: the lid in the cell door opens.',
     repOrg: 'SCP Foundation · Site-19',
     repTitle: 'Incident report',
     repDate: 'Date (UTC)',

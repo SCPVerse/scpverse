@@ -40,6 +40,39 @@ function toaster(): THREE.Group {
   const hot = new THREE.MeshStandardMaterial({ color: '#3a1408', emissive: '#ff5a1e', emissiveIntensity: 0.7, roughness: 0.8 })
   g.add(mesh(new RoundedBoxGeometry(2.8, 1.7, 1.5, 8, 0.34), chrome))
   g.add(mesh(new RoundedBoxGeometry(2.9, 0.26, 1.6, 4, 0.1), black, 0, -0.84))
+  // who is looking, in the metal: a person with a loupe, whose head is not quite a head
+  const mirror = new THREE.Mesh(new THREE.PlaneGeometry(1.7, 1.2), new THREE.MeshStandardMaterial({
+    transparent: true, opacity: 0.5, metalness: 0.6, roughness: 0.3, polygonOffset: true, polygonOffsetFactor: -2,
+    map: surface(680, 480, (c) => {
+      c.filter = 'blur(13px) saturate(0.45)'
+      const box = (x: number, y: number, w: number, h: number, r: number, f: string) => {
+        c.fillStyle = f
+        c.beginPath()
+        c.roundRect(x, y, w, h, r)
+        c.fill()
+      }
+      box(205, 268, 270, 260, 90, '#3f5a6e')
+      box(312, 220, 56, 80, 16, '#8b5a3c')
+      box(244, 88, 192, 142, 40, '#8b5a3c')
+      box(266, 80, 148, 16, 8, '#2a1a14')
+      box(268, 62, 58, 30, 9, '#c98a45')
+      box(352, 62, 58, 30, 9, '#c98a45')
+      box(434, 118, 24, 34, 8, '#2a1a14')
+      box(290, 146, 22, 24, 11, '#17110e')
+      box(366, 146, 22, 24, 11, '#17110e')
+      box(318, 194, 44, 9, 4, '#4d2c20')
+      box(452, 300, 44, 130, 20, '#3f5a6e')
+      c.lineWidth = 15
+      c.strokeStyle = '#2b3236'
+      c.fillStyle = 'rgb(225 240 245 / 0.75)'
+      c.beginPath()
+      c.arc(492, 256, 46, 0, 7)
+      c.fill()
+      c.stroke()
+    }),
+  }))
+  mirror.position.set(0, -0.02, 0.752)
+  g.add(mirror)
   for (const z of [-0.3, 0.3]) {
     g.add(mesh(new RoundedBoxGeometry(2.1, 0.05, 0.3, 3, 0.02), black, 0, 0.845, z))
     g.add(mesh(new THREE.BoxGeometry(1.95, 0.02, 0.05), hot, 0, 0.868, z))
@@ -401,7 +434,7 @@ export const OBJECTS: BenchObject[] = [
       { at: [0, 0.1, 0.52], n: [0, 0, 1], label: tr('Cover', 'Capa'), fact: tr('Thick cotton over a tin alloy. A United States Army canteen from about 1899.', 'Algodão grosso sobre uma liga de estanho. Um cantil do Exército dos Estados Unidos, de cerca de 1899.') },
       { at: [1.18, 0.2, 0], n: [1, 0, 0], label: tr('Strap', 'Alça'), fact: tr('Black leather. Hang it from a scale and it reads 3.16 kg, however much has been poured out.', 'Couro preto. Pendurado na balança, marca 3,16 kg, não importa quanto já tenha saído.') },
       { at: [0, 0, -0.52], n: [0, 0, -1], label: tr('Cold side', 'Lado frio'), fact: tr('The water is slightly blue-grey and carries some tin. It stays at 19 °C until it is in another container.', 'A água é meio azul-acinzentada e tem um pouco de estanho. Fica a 19 °C até passar para outro recipiente.') },
-      { at: [-0.55, -1.02, 0.62], n: [0, 0, 1], label: tr('Base', 'Base'), fact: tr('It is kept upright on a moulded stand. On Fridays, a doctor takes some of the water for an okra plant.', 'Fica em pé num suporte moldado. Às sextas, alguém da equipe médica leva um pouco da água para um pé de quiabo.') },
+      { at: [-0.55, -1.02, 0.62], n: [0, 0, 1], label: tr('Base', 'Base'), fact: tr('It is kept upright on a moulded stand. On Fridays, one of the researchers takes some of the water for an okra plant.', 'Fica em pé num suporte moldado. Às sextas, alguém da pesquisa leva um pouco da água para um pé de quiabo.') },
     ],
     end: tr('Upside down over the sink for forty minutes. The sink has been emptied six times. The canteen has not.', 'Quarenta minutos de cabeça para baixo na pia. A pia foi esvaziada seis vezes. O cantil, nenhuma.'),
   },
@@ -435,7 +468,7 @@ export const OBJECTS: BenchObject[] = [
       { at: [1.56, 0.48, 0.27], n: [0, 0.88, 0.48], label: tr('Bristles', 'Cerdas'), fact: tr('Whatever is dead or was never alive disappears where they pass: metal, stone, plaque. No dust, no trace.', 'O que está morto ou nunca foi vivo some por onde elas passam: metal, pedra, tártaro. Não sobra pó nem marca.') },
       { at: [-2.15, 0, 0], n: [-1, 0, 0], label: tr('Handle', 'Cabo'), fact: tr('Somebody has to use it every 24 hours. Otherwise, the things within 60 cm of it warp and turn to dust.', 'Alguém precisa usá-la a cada 24 horas. Se não, o que estiver a até 60 cm dela entorta e vira pó.') },
       { at: [-0.9, -0.1, -0.05], n: [0, -0.88, -0.48], label: tr('Underside', 'Verso'), fact: tr('Ordinary plastic. It was taken from a thief in St. Petersburg who used it to open safes.', 'Plástico comum. Foi tirada de um ladrão de São Petersburgo que abria cofres com ela.') },
-      { at: [0.65, 0.08, 0.04], n: [0, 0.88, 0.48], label: tr('Neck', 'Pescoço'), fact: tr('People who brushed with it say that their teeth have never felt so clean. It lives in a doctor’s bathroom, in Site-19.', 'Quem escovou com ela diz que nunca sentiu os dentes tão limpos. Fica no banheiro de alguém da equipe médica, no Sítio-19.') },
+      { at: [0.65, 0.08, 0.04], n: [0, 0.88, 0.48], label: tr('Neck', 'Pescoço'), fact: tr('People who brushed with it say that their teeth have never felt so clean. It lives in a researcher’s bathroom, in Site-19.', 'Quem escovou com ela diz que nunca sentiu os dentes tão limpos. Fica no banheiro de alguém da pesquisa, no Sítio-19.') },
     ],
     end: tr('Bristles kept facing up during the whole examination, except once. The bench has a new groove.', 'Cerdas para cima durante todo o exame, menos uma vez. A bancada tem um sulco novo.'),
   },

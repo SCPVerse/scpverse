@@ -2,7 +2,7 @@
 // pages (/privacidade/, /termos/, /privacy/, /terms/) for whoever reads without JavaScript, Google's reviewers included.
 // It says what the code in servidor/ does. Change one, change the other on the same day, and move the date.
 export const MAIL = 'contato@scpverse.com'
-export const SINCE = '2026-12-25'
+export const SINCE = '2026-12-26'
 /** Accounts are for adults: 18 keeps the data of teenagers out of here. */
 export const AGE = 18
 /** What the site rates itself, by the Brazilian criteria (Guia Prático de Classificação Indicativa, 5th edition). */
@@ -38,7 +38,7 @@ export const privacy: Record<Lang, Paper> = {
         ['Os outros dois codinomes oferecidos na primeira vez', 'Deixar você escolher um dos três', 'Até você escolher'],
         ['O seu setor, se você entrar em um', 'Mostrar o setor no seu crachá', 'Até você sair do setor ou apagar a conta'],
         ['Sua pasta: fichas abertas e guardadas, recordes e até onde você foi, com o que escreveu em algumas páginas. As que avisam “fica neste navegador” ficam de fora', 'Abrir a mesma pasta em outro aparelho', 'Até você esvaziar a pasta ou apagar a conta'],
-        ['Suas respostas no “Você prefere?”, nos votos sobre o fim de cada SCP e nas outras perguntas do site', 'Mostrar o total, só a partir de 20 respostas', 'Até você mudar a resposta ou apagar a conta'],
+        ['Suas respostas nos votos sobre o fim de cada SCP e nas outras perguntas do site', 'Mostrar o total, só a partir de 20 respostas', 'Até você mudar a resposta ou apagar a conta'],
         ['Um cookie de sessão', 'Manter você dentro. É o único que dura', '30 dias, ou até você sair'],
         ['O dia de cada entrada na conta. Não anotamos o aparelho, o navegador nem o lugar', 'Mostrar a você onde a conta está aberta, para encerrar a entrada que não reconhecer', '30 dias, ou até a entrada ser encerrada'],
       ] }, 'Tudo isso existe para entregar o serviço que você pediu ao criar a conta. Durante a entrada pelo Google há outro cookie, que dura até dez minutos. Não usamos cookies para mais nada.', 'Conta sem nenhuma entrada por dois anos é apagada sozinha.'] },
@@ -71,7 +71,7 @@ export const privacy: Record<Lang, Paper> = {
         ['The other two codenames offered the first time', 'Letting you choose one of the three', 'Until you choose'],
         ['Your sector, if you join one', 'Showing the sector on your badge', 'Until you leave the sector or erase the account'],
         ['Your folder: files opened and kept, records and how far you got, with what you wrote on some pages. The ones that say “it stays in this browser” are left out', 'Opening the same folder on another device', 'Until you empty the folder or erase the account'],
-        ['Your answers in “Would you rather”, in the votes on how each SCP ends and in the other questions of the site', 'Showing the total, only from 20 answers on', 'Until you change the answer or erase the account'],
+        ['Your answers in the votes on how each SCP ends and in the other questions of the site', 'Showing the total, only from 20 answers on', 'Until you change the answer or erase the account'],
         ['A session cookie', 'Keeping you signed in. It is the only lasting one', '30 days, or until you sign out'],
         ['The day of each sign-in. We do not note the device, the browser or the place', 'Showing you where the account is open, so you can end a sign-in you do not recognise', '30 days, or until that sign-in is ended'],
       ] }, 'All of this exists to provide the service you asked for by making the account. While you sign in with Google there is another cookie, which lasts up to ten minutes. We use cookies for nothing else.', 'An account with no sign-in for two years is erased by itself.'] },

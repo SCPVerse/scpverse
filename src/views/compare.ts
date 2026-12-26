@@ -13,11 +13,10 @@ import { cover, inksOf } from '../ui/cover'
 import { icons } from '../ui/icons'
 import { put, room, tr } from '../ui/room'
 import { esc } from '../ui/scp-page'
-import { preferView } from './compare-prefer'
 
 const T = {
   en: {
-    h: 'Which one is harder to contain?', lead: 'Put two files side by side. Search on each half, or let us pick.', rand: 'Surprise me', swap: 'Swap sides', play: 'Would you rather?',
+    h: 'Which one is harder to contain?', lead: 'Put two files side by side. Search on each half, or let us pick.', rand: 'Surprise me', swap: 'Swap sides', play: 'The house you filled',
     pick: ['File on the left', 'File on the right'], ph: 'Number or name', none: 'No file found. Try the number.', cls: 'Class {c}', noCls: 'No class',
     row: { cls: 'Class', rule: 'How to contain it', year: 'Year', votes: 'Votes', by: 'Written by', posted: 'Posted by' }, noRule: 'We have not summed up this one yet.', noRule2: 'See it in the article', tab: ' (opens in a new tab)',
     open: 'Open the file', none2: 'No summary of ours for this file yet.',
@@ -30,7 +29,7 @@ const T = {
     src: 'Class, votes, dates and themes from the SCP Wiki, collected on {d}. Dates are when the page was made on Wikidot. Articles by their authors, CC BY-SA 3.0. Summaries by SCPVerse.', and: ' and ', opts: '{n} files found',
   },
   'pt-BR': {
-    h: 'Qual é mais difícil de conter?', lead: 'Ponha duas fichas lado a lado. Procure em cada metade ou deixe a escolha com a gente.', rand: 'Me surpreenda', swap: 'Trocar os lados', play: 'Você prefere?',
+    h: 'Qual é mais difícil de conter?', lead: 'Ponha duas fichas lado a lado. Procure em cada metade ou deixe a escolha com a gente.', rand: 'Me surpreenda', swap: 'Trocar os lados', play: 'A casa que você montou',
     pick: ['Ficha da esquerda', 'Ficha da direita'], ph: 'Número ou nome', none: 'Nenhuma ficha encontrada. Tente o número.', cls: 'Classe {c}', noCls: 'Sem classe',
     row: { cls: 'Classe', rule: 'Como conter', year: 'Ano', votes: 'Votos', by: 'Quem escreveu', posted: 'Quem postou' }, noRule: 'Ainda não resumimos esta regra.', noRule2: 'Ver no artigo', tab: ' (abre em outra aba)',
     open: 'Abrir a ficha', none2: 'Ainda não temos um resumo desta ficha.',
@@ -47,9 +46,9 @@ const NOBODY = /^(unknown author|anonymous|staff|scp wiki staff)$/i
 const people = (f: FileRow) => f.authors.flatMap((a) => a.split(/\s*(?:,|&| and )\s*/)).filter((a) => a && !NOBODY.test(a))
 const fix = (x: string) => (/^\d+$/.test(x) ? x.replace(/^0+(?=\d{3})/, '').padStart(3, '0') : x)
 
-/** #/compare: would you rather (compare-prefer.ts). #/compare/fichas and #/compare/173-096: this table. */
+/** #/compare is the house you filled (prova/pvcasa.ts). #/compare/fichas and #/compare/173-096: this table. */
 export function compareView(ab = ''): View {
-  if (ab !== 'fichas' && !/^\d{1,4}-\d{1,4}$/.test(ab)) return preferView(ab)
+  if (!/^\d{1,4}-\d{1,4}$/.test(ab)) ab = 'fichas'
   const m = /^(\d{1,4})-(\d{1,4})$/.exec(ab)
   let ids: [string, string] = m ? [fix(m[1]), fix(m[2])] : ['173', '096']
   let bad = ''

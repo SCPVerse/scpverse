@@ -10,7 +10,8 @@ import { reducedMotion } from '../ui/calm'
 import { setHere } from '../ui/here'
 import { icons } from '../ui/icons'
 import { getNote, setNote } from '../store'
-import { session } from '../session'
+import { onSession, put as putAccount, session } from '../session'
+import { setWall } from '../online'
 import { loop, sfx } from '../audio/samples'
 import { hush, note } from '../audio/sound'
 import { books, dayText, MEDALS, medalSvg, reais, type Custo, type Doador, type MedalId } from '../data/support'
@@ -18,15 +19,17 @@ import { books, dayText, MEDALS, medalSvg, reais, type Custo, type Doador, type 
 const T = {
   en: {
     h: 'Site accounts', lead: 'SCPVerse is a free fan project. This is the open book of what it costs, and you can help pay for it.', demo: 'Example data, development only',
-    out: 'What goes out', what: 'Expense', val: 'Amount', since: 'Since {d}', later: 'No contract yet', todo: 'not entered yet', per: { mes: 'a month', ano: 'a year', 'uma vez': 'once' },
-    todoP: 'A line in pencil is an expense we know about, with no amount in the book yet.', sum: 'Total a month', once: 'Paid once', part: 'Only the lines that have an amount and a period are added up.', nosum: 'No sum yet: the amounts are missing.',
+    out: 'What goes out', what: 'Expense', val: 'Amount', since: 'Since {d}', later: 'Has not started yet', inUse: 'Already in use', todo: 'not entered yet', per: { mes: 'a month', ano: 'a year', 'uma vez': 'once' },
+    todoP: 'A line in pencil is an expense we know about, with no amount in the book yet.', sum: 'Total a month', once: 'Paid once', part: 'Only what has started and has an amount is added up. A yearly cost goes in divided by twelve.', nosum: 'No sum yet: the amounts are missing.',
     seen: 'Checked against the receipts on {d}', unseen: 'Nobody has signed the check yet.',
     inn: 'What comes in', n0: 'Nothing written down so far.', n1: 'One contribution written down so far.', nn: '{n} contributions written down so far.', pays: 'All of it pays for what is written under “What goes out”.',
     rule: 'Supporting opens nothing. Files, games and rooms are the same for those who give and those who do not.', thanks: 'What you get is a medal and a plate on the wall, with your codename or with no name.',
     give: 'Support once', month: 'Support every month', how: 'You choose the amount, from R$ 5 to R$ 1,000. Payment is made at Stripe, by card or by Pix.', notYet: 'Monthly support is not open yet, nor are its two medals.', badge: 'Your badge is open: the medal goes to it.', noBadge: 'To receive the medal, open your badge in <a href="#/mine">My folder</a> first.', soon: 'Support is not open yet.', soonP: 'It will take cards and Pix. When it is ready, the button appears right here.',
     open: 'Open the safe', shut: 'Close the safe', in0: 'Empty, except for a moth. It is not on the payroll.', in1: 'One envelope. Somebody helped.', inn2: '{n} envelopes, one for each time somebody helped.',
     wall: 'The wall of those who helped', wall0: 'The wall is empty. The first plate is yours.', wall1: 'One plate for each time somebody helped. The amount only appears when the person wanted it to.',
-    case: 'Four medals', caseP: 'Touch one to pin it to the plate below.', try: 'See how yours would look', name: 'Codename on the plate', ph: 'Vega-4172', anon: 'Leave it without a name', only: 'This is only a trial. Nothing is sent or saved.', none: 'YOUR CODENAME',
+    case: 'Four medals', caseP: 'Touch one to pin it to the plate below.', try: 'Your plate', none: 'Vega-4172', say: 'What goes on the plate', w: { codename: 'My codename', anon: 'No name' }, worth: 'Show the amount too', eg: '{v}, for example',
+    onM: 'Goes up when you support. Change it here whenever you like.', onH: 'Holds for the plates you already have and for the next ones.', kept: 'Saved.', bad: 'It was not saved. Try again.',
+    offP: 'The name comes from your badge. The site draws it and nobody types one, so no real name ends up on the wall. Vega-4172 is an example.', offL: 'Open my badge', offN: 'With no badge, your plate has no name.',
     gone: '[DATA EXPUNGED]', anonSay: 'Somebody with no name', order: 'Hang by', new: 'Most recent', big: 'Largest amount', free: 'Free place',
     fan: 'A fan project', fanP: 'SCPVerse has no connection with the SCP Wiki or with its authors. The SCP universe is published under', fanL: 'CC BY-SA 3.0', fanC: 'Who made what is in the', credits: 'credits',
     wiki: 'Whoever writes the files', wikiP: 'What comes in here pays for this site. Nothing goes to the wiki. To support the people who write, read them and leave a comment at home:', wikiL: 'SCP Wiki',
@@ -34,15 +37,17 @@ const T = {
   },
   'pt-BR': {
     h: 'Contabilidade do Sítio', lead: 'O SCPVerse é um projeto de fã, de graça. Este é o livro aberto do que ele custa, e dá para ajudar a pagar.', demo: 'Dados de exemplo, só no desenvolvimento',
-    out: 'O que sai', what: 'Gasto', val: 'Valor', since: 'Desde {d}', later: 'Ainda sem contrato', todo: 'a lançar', per: { mes: 'por mês', ano: 'por ano', 'uma vez': 'uma vez' },
-    todoP: 'Linha a lápis é gasto que já se conhece, mas ainda sem valor anotado no livro.', sum: 'Total por mês', once: 'Pago uma vez', part: 'Só entram na soma as linhas que já têm valor e período.', nosum: 'Ainda sem soma: faltam os valores.',
+    out: 'O que sai', what: 'Gasto', val: 'Valor', since: 'Desde {d}', later: 'Ainda não começou', inUse: 'Já em uso', todo: 'a lançar', per: { mes: 'por mês', ano: 'por ano', 'uma vez': 'uma vez' },
+    todoP: 'Linha a lápis é gasto que já se conhece, mas ainda sem valor anotado no livro.', sum: 'Total por mês', once: 'Pago uma vez', part: 'Só entra na soma o que já começou e tem valor. O gasto anual entra dividido por doze.', nosum: 'Ainda sem soma: faltam os valores.',
     seen: 'Conferido com os recibos em {d}', unseen: 'Ninguém assinou a conferência ainda.',
     inn: 'O que entra', n0: 'Nada anotado até agora.', n1: 'Um apoio anotado até agora.', nn: '{n} apoios anotados até agora.', pays: 'Tudo paga o que está anotado em “O que sai”.',
     rule: 'Apoiar não libera nada. As fichas, os jogos e as salas são iguais para todo mundo.', thanks: 'Você ganha uma medalha e uma placa na parede, com o seu codinome ou sem nome.',
     give: 'Apoiar uma vez', month: 'Apoiar todo mês', how: 'Você escolhe o valor, de R$ 5 a R$ 1.000. O pagamento é feito na Stripe, com cartão ou Pix.', notYet: 'O apoio de todo mês ainda não abriu, nem as duas medalhas dele.', badge: 'Seu crachá está aberto: a medalha vai para ele.', noBadge: 'Para receber a medalha, abra antes o seu crachá em <a href="#/mine">Minha pasta</a>.', soon: 'O apoio ainda não abriu.', soonP: 'Vai aceitar cartão e Pix. Quando estiver pronto, o botão aparece bem aqui.',
     open: 'Abrir o cofre', shut: 'Fechar o cofre', in0: 'Vazio, fora uma traça. Ela não está na folha de pagamento.', in1: 'Um envelope. Alguém ajudou.', inn2: '{n} envelopes, um para cada vez que alguém ajudou.',
     wall: 'A parede de quem ajudou', wall0: 'A parede está vazia. A primeira placa é sua.', wall1: 'Uma placa para cada vez que alguém ajudou. O valor só aparece quando a pessoa quis.',
-    case: 'Quatro medalhas', caseP: 'Toque numa delas para prender na placa aqui embaixo.', try: 'Veja como a sua ficaria', name: 'Codinome na placa', ph: 'Vega-4172', anon: 'Deixar sem nome', only: 'É só uma prova. Nada é enviado nem guardado.', none: 'SEU CODINOME',
+    case: 'Quatro medalhas', caseP: 'Toque numa delas para prender na placa aqui embaixo.', try: 'A sua placa', none: 'Vega-4172', say: 'O que vai na placa', w: { codename: 'Meu codinome', anon: 'Sem nome' }, worth: 'Mostrar também o valor', eg: '{v}, por exemplo',
+    onM: 'Ela vai para a parede quando você apoiar. Mude aqui quando quiser.', onH: 'Vale para as placas que você já tem e para as próximas.', kept: 'Guardado.', bad: 'Não deu para guardar. Tente de novo.',
+    offP: 'O nome vem do seu crachá. O site sorteia e ninguém digita, para nenhum nome de verdade parar na parede. Vega-4172 é um exemplo.', offL: 'Abrir meu crachá', offN: 'Sem crachá, a sua placa fica sem nome.',
     gone: '[DADOS EXPURGADOS]', anonSay: 'Alguém sem nome', order: 'Pendurar por', new: 'Mais recentes', big: 'Maior valor', free: 'Lugar vago',
     fan: 'Um projeto de fã', fanP: 'O SCPVerse não tem ligação com a SCP Wiki nem com os autores dela. O universo SCP é publicado sob a licença', fanL: 'CC BY-SA 3.0', fanC: 'Quem fez o quê está nos', credits: 'créditos',
     wiki: 'Quem escreve as fichas', wikiP: 'O que entra aqui paga este site. Nada vai para a wiki. Para apoiar quem escreve, leia e comente na casa deles:', wikiL: 'SCP Wiki',
@@ -77,24 +82,25 @@ const plate = (d: Doador, t: Words, L: Lang) => {
 /** Donations whose value was kept private never compete: they come after, by date. */
 const sorted = (l: Doador[], by: 'new' | 'big') => [...l].sort((a, b) => (by === 'big' ? (b.valor ?? -1) - (a.valor ?? -1) : 0) || b.data.localeCompare(a.data))
 
-const row = (k: Custo, t: Words, L: Lang) => `<tr class="${k.valor === null ? 'is-pencil' : ''}"><th scope="row">${esc(k.nome[L])}<small>${k.desde ? put(t.since, { d: dayText(k.desde, L) }) : t.later}</small></th><td>${k.valor === null ? t.todo : `${reais(k.valor, L)}${k.periodo ? `<small>${t.per[k.periodo]}</small>` : ''}`}</td></tr>`
+const row = (k: Custo, t: Words, L: Lang) => `<tr class="${k.valor === null ? 'is-pencil' : ''}"><th scope="row">${esc(k.nome[L])}<small>${k.desde ? put(t.since, { d: dayText(k.desde, L) }) : k.emUso ? t.inUse : t.later}</small></th><td>${k.valor === null ? t.todo : `${reais(k.valor, L, k.moeda)}${k.periodo ? `<small>${t.per[k.periodo]}</small>` : ''}`}</td></tr>`
 const sums = (list: Custo[], t: Words, L: Lang) => {
-  const known = list.filter((k) => k.valor)
+  const known = list.filter((k) => k.valor && (k.desde || k.emUso))
   const month = known.filter((k) => k.periodo === 'mes' || k.periodo === 'ano')
   const once = known.filter((k) => k.periodo === 'uma vez')
-  const add = (l: Custo[]) => l.reduce((s, k) => s + (k.periodo === 'ano' ? k.valor! / 12 : k.valor!), 0)
+  // each currency on its own: a rate of the day would be a made-up figure tomorrow
+  const add = (l: Custo[]) => ([undefined, 'USD'] as const).map((c) => [c, l.filter((k) => k.moeda === c).reduce((s, k) => s + (k.periodo === 'ano' ? k.valor! / 12 : k.valor!), 0)] as const).filter(([, v]) => v).map(([c, v]) => reais(v, L, c)).join(' + ')
   if (!month.length && !once.length) return `<p class="sup-sum is-none">${known.length ? t.part : t.nosum}</p>`
-  return `<dl class="sup-sum">${month.length ? `<div><dt>${t.sum}</dt><dd>${reais(add(month), L)}</dd></div>` : ''}${once.length ? `<div><dt>${t.once}</dt><dd>${reais(add(once), L)}</dd></div>` : ''}</dl>${month.length + once.length < list.length ? `<p class="sup-sm">${t.part}</p>` : ''}`
+  return `<dl class="sup-sum">${month.length ? `<div><dt>${t.sum}</dt><dd>${add(month)}</dd></div>` : ''}${once.length ? `<div><dt>${t.once}</dt><dd>${add(once)}</dd></div>` : ''}</dl>${month.length + once.length < list.length ? `<p class="sup-sm">${t.part}</p>` : ''}`
 }
 
 export function supportView(): View {
   setHere(
-    tr('See what the site costs, open the safe and, if you like, help pay for it. Below, try a codename on a plate.', 'Veja o que o site custa, abra o cofre e, se quiser, ajude a pagar. Mais embaixo, experimente um codinome numa placa.'),
+    tr('See what the site costs, open the safe and, if you like, help pay for it. Below is the plate you would get.', 'Veja o que o site custa, abra o cofre e, se quiser, ajude a pagar. Mais embaixo está a placa que seria sua.'),
     tr('Supporting unlocks nothing: everything here is the same for everybody.', 'Apoiar não libera nada: tudo aqui é igual para todo mundo.'),
   )
-  // the trial plate survives a change of language, and nothing else
-  let name = ''
-  let anon = false
+  // with a badge open the choice is the account's, saved at once; without one it only shows how a plate looks
+  let show: 'anon' | 'codename' = 'codename'
+  let worth = false
   let medal: MedalId = 'lamp'
   let open = false
   return room('sup', tr('Site accounts', 'Contabilidade do Sítio'), (main, L, end) => {
@@ -130,8 +136,7 @@ export function supportView(): View {
         <div class="sup-case"><h3>${t.case}</h3><p>${t.caseP}</p><div class="sup-ms" role="radiogroup" aria-label="${t.case}">${MEDALS.map((m) => `<label class="sup-m"><input type="radio" name="sup-m" class="sr-only" value="${m.id}" ${m.id === medal ? 'checked' : ''}/>${medalSvg(m.id)}<b>${m.name[L]}</b><span>${m.how[L]}</span></label>`).join('')}</div></div>
         <div class="sup-try">
           <div class="sup-big"></div>
-          <form class="sup-f"><h3>${t.try}</h3><label for="sup-name">${t.name}</label><input id="sup-name" type="text" maxlength="28" autocomplete="off" placeholder="${t.ph}" value="${esc(name)}" />
-            <label class="sup-c"><input type="checkbox" ${anon ? 'checked' : ''}/><span>${t.anon}</span></label><p>${t.only}</p></form>
+          <form class="sup-f"></form>
         </div>
         ${n > 1 ? `<div class="sup-ord" role="group" aria-label="${t.order}"><span>${t.order}</span>${(['new', 'big'] as const).map((k) => `<button type="button" data-by="${k}" aria-pressed="${by === k}">${t[k]}</button>`).join('')}</div>` : ''}
         <ul class="sup-pls">${n ? '' : Array.from({ length: 3 }, () => `<li class="sup-hole"><span class="sr-only">${t.free}</span></li>`).join('')}</ul>
@@ -170,26 +175,48 @@ export function supportView(): View {
 
     // ---------------------------------------------------------------- the trial plate
     const big = $('.sup-big')
-    const field = $<HTMLInputElement>('#sup-name')
+    const form = $<HTMLFormElement>('.sup-f')
     const draw = (pin = false) => {
       const m = MEDALS.find((k) => k.id === medal)!
-      const who = anon ? `<span class="sup-x"><span aria-hidden="true">${t.gone}</span><span class="sr-only">${t.anonSay}</span></span>` : `<b class="${name.trim() ? '' : 'is-ghost'}">${esc(name.trim() || t.none)}</b>`
-      big.innerHTML = `${medalSvg(medal)}<div>${who}<span>${m.name[L]}</span><q>${m.line[L]}</q></div>`
+      const who = show === 'anon' ? `<span class="sup-x"><span aria-hidden="true">${t.gone}</span><span class="sr-only">${t.anonSay}</span></span>` : `<b>${esc(session().account?.codename ?? t.none)}</b>`
+      big.innerHTML = `${medalSvg(medal)}<div>${who}<span>${m.name[L]}</span>${worth ? `<span>${put(t.eg, { v: reais(20, L) })}</span>` : ''}<q>${m.line[L]}</q></div>`
       big.classList.toggle('is-pin', pin)
-      field.disabled = anon
     }
-    draw()
-    field.addEventListener('input', () => {
-      name = field.value
+    let whose: string | null | undefined
+    const ask = () => {
+      const a = session().account
+      if (whose === (a?.codename ?? null)) return
+      whose = a?.codename ?? null
+      if (a) { show = a.wall.show; worth = a.wall.value }
+      form.innerHTML = `<h3>${t.try}</h3><fieldset><legend>${t.say}</legend>${(['codename', 'anon'] as const).map((k) => `<label class="sup-c"><input type="radio" name="sup-w" value="${k}" ${show === k ? 'checked' : ''}/><span>${t.w[k]}</span></label>`).join('')}</fieldset>
+        <label class="sup-c"><input type="checkbox" name="sup-v" ${worth ? 'checked' : ''}/><span>${t.worth}</span></label>
+        ${a ? `<p>${a.medals.length ? t.onH : t.onM}</p>` : `<p>${t.offP}</p>${session().open?.login ? `<p><a href="#/mine">${t.offL}</a></p><p>${t.offN}</p>` : ''}`}<p class="sup-k" role="status"></p>`
       draw()
-      hush({ f: 3200, to: 1800, dur: 0.05, vol: 0.05 })
-    })
-    $<HTMLInputElement>('.sup-c input').addEventListener('change', (e) => {
-      anon = (e.target as HTMLInputElement).checked
+    }
+    ask()
+    end(onSession(ask))
+    form.addEventListener('submit', (e) => e.preventDefault())
+    form.addEventListener('change', async (e) => {
+      const x = e.target as HTMLInputElement
+      if (x.type === 'radio') show = x.value as typeof show
+      else worth = x.checked
       draw()
-      sfx(anon ? 'caneta' : 'papel', { vol: 0.6 })
+      sfx(show === 'anon' ? 'caneta' : 'papel', { vol: 0.6 })
+      if (!session().account) return
+      // one at a time, so two quick changes never arrive swapped
+      form.querySelectorAll('input').forEach((i) => (i.disabled = true))
+      const was = session().account!.wall
+      const r = await setWall(show, worth)
+      const now = r.ok ? r.data.wall : was
+      if (r.ok) putAccount({ wall: now })
+      show = now.show
+      worth = now.value
+      if (!form.isConnected) return
+      form.querySelectorAll('input').forEach((i) => { i.disabled = false; i.checked = i.type === 'radio' ? i.value === show : worth })
+      x.focus()
+      draw()
+      form.querySelector('.sup-k')!.textContent = r.ok ? t.kept : t.bad
     })
-    $('.sup-f').addEventListener('submit', (e) => e.preventDefault())
     $('.sup-ms').addEventListener('change', (e) => {
       medal = (e.target as HTMLInputElement).value as MedalId
       draw(true)

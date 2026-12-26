@@ -1,4 +1,4 @@
-// Round 16. S30 taste test (#/taste) · S31 red string board (#/board) · S32 the year you stopped (#/years).
+// Round 16. S30 taste test (#/taste) · S31 the first red string board (#/prova/fio-antigo) · S32 the year you stopped (#/years).
 import '../styles/find.css'
 import { gsap } from 'gsap'
 import type { View } from '../router'
@@ -13,7 +13,6 @@ import { YEARS } from '../data/years'
 import { CARE, caresOf, hrefOf, loadFiles, nameOf, titleOf, type FileRow } from '../data/files'
 
 export { tasteView } from './find-taste'
-export { boardView } from './find-board'
 
 // ================================================================== S32
 const YR = {

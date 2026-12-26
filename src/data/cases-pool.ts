@@ -313,3 +313,24 @@ export const PT: Record<string, string> = {
   '711': 'Apólice de Seguro Paradoxal', '884': 'Um Espelho de Barbear', '1050': 'Obelisco de Obsidiana do Aviso', '1739': 'Notebook Obsoleto', '1893': 'O Conto do Minotauro', '2137': 'O Fantasma Perito de Tupac Shakur', '2206': 'Beisebol da Liga Máxima',
   '2598': 'O Caixeiro-viajante Mariposa', '2935': 'Ó, Morte', '2998': 'Transmissão Anômala, 2485 MHz', '3002': 'Tentativas de Assassinar o Pensamento', '3003': 'O Fim da História', '3333': 'Torre', '698': 'A Tartaruga que Julga',
 }
+/** The back of the slip for the files whose plainer sentence and rule both have a word of the title in them (25/12/2026). */
+export const BACK: Record<string, [string, string]> = {
+  '004': ['They only leave the site with two level 4 guards beside them.', 'Elas só saem do Sítio com dois guardas de nível 4 ao lado.'],
+  '017': ['Spotlights shine on it from every side, day and night.', 'Há holofotes acesos por todos os lados dele, o tempo todo.'],
+  '048': ['No new file may be kept there.', 'Nenhuma ficha nova pode ser guardada ali.'],
+  '054': ['It is better if women look after her: she no longer trusts men.', 'É melhor que mulheres cuidem dela: ela não confia mais em homens.'],
+  '1111': ['It stays under one tree and attacks whoever comes near. If it leaves the tree, everybody leaves too.', 'Fica debaixo de uma árvore e ataca quem chega perto. Se sair dali, todo mundo sai também.'],
+  '1171': ['A Foundation doctor lives in that house and pretends to be a technical writer.', 'Um doutor da Fundação mora naquela casa e finge que é redator técnico.'],
+  '144': ['Monks climb a stretch of it several times a year. Aircraft keep more than 70 kilometres away.', 'Monges sobem um trecho dela várias vezes por ano. Os aviões passam a mais de 70 quilômetros.'],
+  '1499': ['If you are in danger over there, take it off your face at once.', 'Se houver perigo do outro lado, tire do rosto na hora.'],
+  '1762': ['They never hurt anyone. What is left of the box is in a researcher’s office.', 'Eles nunca machucaram ninguém. O que restou da caixa está no escritório de um pesquisador.'],
+  '2317': ['Every day at noon a ritual is held there. According to the file, it must never go wrong.', 'Todo dia, ao meio-dia, faz-se um ritual ali. Segundo a ficha, ele não pode falhar.'],
+  '330': ['The count only starts again after 24 hours. Using a remote-controlled arm does not spare you.', 'A conta só zera depois de 24 horas. Usar um braço de controle remoto não livra ninguém.'],
+  '3300': ['When it starts, the team moves back to ten kilometres and lets nobody through.', 'Quando começa, a equipe recua para dez quilômetros e não deixa ninguém passar.'],
+  '4205': ['Lead glass seems to keep them away, so the windows are being replaced.', 'Vidro com chumbo parece mantê-los longe, por isso as janelas estão sendo trocadas.'],
+  '582': ['Each new author adds something to it, and it never comes off.', 'Cada novo autor acrescenta algo a ele, e isso não sai mais.'],
+  '592': ['Up to the mid-1950s it matches what you learned at school.', 'Até meados dos anos 1950, bate com o que você aprendeu na escola.'],
+  '871': ['Three people have one hour to finish each one. No other dessert is served on site.', 'Três pessoas têm uma hora para acabar com cada um. Nenhuma outra sobremesa é servida ali.'],
+  '895': ['Nothing that films or records sound may come within 10 metres.', 'Nada que filme ou grave som chega a menos de 10 metros.'],
+  '920': ['Watch him by satellite, and only by satellite.', 'Só por satélite se vigia esse homem.'],
+}

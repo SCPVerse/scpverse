@@ -1,0 +1,42 @@
+/* The end of SCP-2295: a letter written on patches. Each piece is a printed cloth with plain cotton sewn on top of it. */
+.pv-fimurso .ur { --ink: #2a2350; --cot: #f6edd9; max-width: 1140px; margin: 0 auto; padding: clamp(56px, 9vh, 104px) clamp(14px, 3vw, 40px) 0; }
+.pv-fimurso .ur-q { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); }
+.pv-fimurso .ur-q > * { position: relative; min-width: 0; }
+.pv-fimurso .ur p { font-size: 18px; line-height: 1.5; } .pv-fimurso .ur p + p { margin-top: 10px; }
+.pv-fimurso .ur h3 { margin: 0 0 6px; font: 600 23px/1.15 'Fredoka', sans-serif; }
+
+/* the top: letters sewn straight on the night-blue cloth */
+.pv-fimurso .ur-top { grid-column: 1 / 9; padding: 0 clamp(0px, 3vw, 40px) 34px 0; color: #fff6e6; } .pv-fimurso .ur-top h2 { max-width: 560px; } .pv-fimurso .ur-top canvas { display: block; width: 100%; } .pv-fimurso .ur-top p { max-width: 54ch; margin-top: 14px; }
+.pv-fimurso .ur-bear { grid-column: 9 / 13; align-self: end; } .pv-fimurso .ur-bear canvas { display: block; width: min(100%, 310px); margin: 0 auto -14px; position: relative; z-index: 2; }
+
+/* a patch: print around, plain weave inside, white running stitch where the two meet */
+.pv-fimurso .ur-p { display: grid; padding: 26px; background: var(--cloth) 0 0 / 54px; box-shadow: inset 0 0 0 1px rgb(20 12 50 / 0.35), 0 4px 9px rgb(14 14 54 / 0.42); }
+.pv-fimurso .ur-p::after { content: ''; position: absolute; inset: 6px; border: 2.5px dashed #fffdf4; pointer-events: none; }
+.pv-fimurso .ur-in { padding: 20px 24px 22px; color: var(--ink); background: repeating-linear-gradient(0deg, rgb(60 40 90 / 0.055) 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, rgb(60 40 90 / 0.055) 0 1px, transparent 1px 3px), var(--cot); box-shadow: 0 0 0 1px rgb(42 35 80 / 0.3), 0 2px 5px rgb(20 12 50 / 0.45); }
+.pv-fimurso .is-how { grid-column: 1 / 6; rotate: -0.5deg; } .pv-fimurso .is-does { grid-column: 6 / 13; margin-left: -8px; rotate: 0.4deg; }
+.pv-fimurso .is-out { grid-column: 1 / 8; margin-top: -6px; rotate: 0.35deg; z-index: 1; } .pv-fimurso .is-not { grid-column: 8 / 13; margin: -4px 0 0 -8px; rotate: -0.45deg; }
+.pv-fimurso .is-where { grid-column: 1 / 8; margin-top: -4px; rotate: -0.3deg; }
+.pv-fimurso .is-how .ur-in { --cot: #ffe9dd; } .pv-fimurso .is-does .ur-in { --cot: #eef6ea; } .pv-fimurso .is-not .ur-in { --cot: #fbe9f2; } .pv-fimurso .is-where .ur-in { --cot: #eef0fa; }
+
+/* the piece that is missing: cut with scissors out of the print, and now on the bear */
+.pv-fimurso .is-out { padding-right: 176px; --hole: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 170'><path d='M75 8 98 12 118 24 133 46 141 74 143 102 136 130 119 151 97 161 74 164 50 160 28 149 13 128 7 101 10 72 19 45 34 23 54 11z'/></svg>");
+  -webkit-mask: var(--hole) right 14px bottom 14px / 146px 165px no-repeat, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: var(--hole) right 14px bottom 14px / 146px 165px no-repeat, linear-gradient(#000 0 0); mask-composite: exclude; }
+
+/* the last words go on the night-blue cloth again */
+.pv-fimurso .ur-bye { grid-column: 8 / 13; align-self: center; padding: 26px 0 26px clamp(20px, 3vw, 44px); color: #fff6e6; } .pv-fimurso .ur-bye p { font: 500 23px/1.35 'Fredoka', sans-serif; text-wrap: balance; } .pv-fimurso .ur-bye .ur-sign { margin-top: 16px; font: 600 18px/1.4 'Sofia Sans', sans-serif; color: #ffb5a6; }
+.pv-fimurso .ur-bar { grid-column: 1 / -1; margin-top: 44px; padding: 28px 0 0; border-top: 3px dashed #ffb5a6; color: #fff6e6; } .pv-fimurso .ur-bar h3 { margin-bottom: 16px; }
+
+/* who wrote the file and under which licence: the woven label every stuffed bear has in a seam */
+.pv-fimurso .ur-tag { position: relative; display: grid; gap: 8px; max-width: 760px; margin: 46px auto 0; padding: 40px clamp(20px, 5vw, 48px) 26px; background: linear-gradient(100deg, transparent 20%, rgb(255 255 255 / 0.75) 34%, transparent 52%), repeating-linear-gradient(90deg, rgb(70 70 110 / 0.06) 0 1px, transparent 1px 4px), #e9e8f0; color: #2a2350; box-shadow: 0 5px 12px rgb(14 14 54 / 0.45); }
+.pv-fimurso .ur-tag::before { content: ''; position: absolute; left: 0; right: 0; top: 14px; border-top: 3px dashed #b0424b; }
+.pv-fimurso .ur .ur-tag p { margin: 0; max-width: none; font-size: 16px; line-height: 1.45; color: inherit; } .pv-fimurso .ur-tag .spf-a { font-size: 17px; color: #2a2350; } .pv-fimurso .ur-tag .spf-a:hover { color: #a02c3a; } .pv-fimurso .ur-tag :focus-visible { outline: 3px solid #2a2350; outline-offset: 2px; }
+
+@media (max-width: 899px) {
+  .pv-fimurso .ur-top { grid-column: 1 / -1; padding-right: 0; padding-bottom: 12px; } .pv-fimurso .ur-bear { grid-column: 1 / -1; } .pv-fimurso .ur-bear canvas { width: 230px; }
+  .pv-fimurso .ur-q > .ur-p { grid-column: 1 / -1; margin: 0 0 -5px; } .pv-fimurso .ur-p { padding: 20px 18px; } .pv-fimurso .ur-in { padding: 17px 17px 19px; } .pv-fimurso .ur-p::after { inset: 4px; }
+  .pv-fimurso .ur-q > .is-out { padding-right: 176px; min-height: 206px; }
+  .pv-fimurso .ur-bye { grid-column: 1 / -1; padding: 30px 4px 0; }
+}
+@media (max-width: 599px) {
+  .pv-fimurso .ur-q > .is-out { padding: 20px 18px 150px; -webkit-mask-size: 112px 126px, auto; mask-size: 112px 126px, auto; -webkit-mask-position: right 22px bottom 13px, 0 0; mask-position: right 22px bottom 13px, 0 0; }
+}

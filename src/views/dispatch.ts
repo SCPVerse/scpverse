@@ -373,6 +373,8 @@ export function dispatchView(): View {
       bell()
       if (two) ring = window.setTimeout(bell, 520)
       swap(0)
+      // the button that was pressed is gone: the keyboard goes on from the first question
+      line.querySelector<HTMLElement>('.qs button, .said')?.focus({ preventScroll: true })
       if (small.matches && main.classList.contains('is-play')) {
         scrollTo({ top: main.getBoundingClientRect().top + scrollY, behavior: calm ? 'instant' : 'smooth' })
       }

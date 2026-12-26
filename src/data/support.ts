@@ -18,12 +18,16 @@ type Text = Record<Lang, string>
 
 export interface Custo {
   nome: Text
-  /** Em reais. null = ainda sem valor anotado. */
+  /** Em reais, ou na moeda de `moeda`. null = ainda sem valor anotado. */
   valor: number | null
+  /** Só quando a conta não vem em reais. Fica na moeda da conta: o câmbio muda todo dia. */
+  moeda?: 'USD'
   /** null = ainda não se sabe. */
   periodo: 'mes' | 'ano' | 'uma vez' | null
-  /** Quando começou. null = ainda não contratado. */
+  /** Quando começou. null = ainda não contratado: aparece no livro e fica fora da soma. */
   desde: string | null
+  /** Já se paga, mas falta anotar desde que dia. Entra na soma. */
+  emUso?: true
 }
 export interface Doador {
   /** null = apoio sem nome: a placa mostra [DADOS EXPURGADOS]. */
@@ -48,8 +52,10 @@ export interface Links {
 
 // --------------------------------------------------------------------------- o dono preenche daqui
 export const custos: Custo[] = [
-  { nome: { en: 'Voices, made by a paid service', 'pt-BR': 'Vozes, geradas por um serviço pago' }, valor: null, periodo: null, desde: '2026-12-24' },
-  { nome: { en: 'The address, scpverse.com', 'pt-BR': 'O endereço, scpverse.com' }, valor: null, periodo: null, desde: '2026-12-04' },
+  { nome: { en: 'Voices, on the ElevenLabs Creator plan', 'pt-BR': 'Vozes, no plano Creator da ElevenLabs' }, valor: 22, moeda: 'USD', periodo: 'mes', desde: '2026-12-24' },
+  // preço do plano em claude.com/pricing, visto em 25/12/2026. Falta o dia em que começou: troque null pela data e tire o emUso
+  { nome: { en: 'Claude Code, on the Ultra plan, the tool the site is built with', 'pt-BR': 'Claude Code, no plano Ultra, a ferramenta que ajuda a construir o site' }, valor: 200, moeda: 'USD', periodo: 'mes', desde: null, emUso: true },
+  { nome: { en: 'The address, scpverse.com', 'pt-BR': 'O endereço, scpverse.com' }, valor: 94.99, periodo: 'ano', desde: '2026-12-04' },
   // plano grátis da Cloudflare (ONLINE.md)
   { nome: { en: 'Hosting, the place where the site lives, on a free plan', 'pt-BR': 'Hospedagem, o lugar onde o site mora, num plano grátis' }, valor: 0, periodo: 'mes', desde: '2026-12-25' },
 ]
@@ -112,4 +118,4 @@ export function books(): Books {
 
 /** '2026-12-24' in words. Read as a plain calendar day: no time zone may move it. */
 export const dayText = (iso: string, L: Lang) => new Date(`${iso}T00:00:00Z`).toLocaleDateString(L, { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
-export const reais = (n: number, L: Lang) => n.toLocaleString(L, { style: 'currency', currency: 'BRL' })
+export const reais = (n: number, L: Lang, currency: 'BRL' | 'USD' = 'BRL') => `${currency === 'USD' && L === 'en' ? 'US' : ''}${n.toLocaleString(L, { style: 'currency', currency })}`

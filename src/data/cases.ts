@@ -1,9 +1,9 @@
 // P24: the rules of the case desk, apart from the drawing. One comparison serves the strips and the shelf, so the shelf can
 // never cross out the file that is in the envelope.
 import type { Lang } from '../i18n'
-import { FIRST, POOL, PT, type Kind } from './cases-pool'
+import { BACK, FIRST, POOL, PT, type Kind } from './cases-pool'
 import { dayNumber, hash } from './cases-day'
-import { hookOf, TAG, titleOf, type FileRow, type Files } from './files'
+import { hookOf, ruleOf, TAG, titleOf, type FileRow, type Files } from './files'
 import { plain } from './search'
 
 export const STRIPS = 6
@@ -54,10 +54,11 @@ export const tells = (f: FileRow, s: string) => {
   const t = ` ${plain(s).replace(/[^a-z0-9]+/g, ' ')}`
   return plain(`${f.title} ${f.pt} ${PT[f.id] ?? ''}`).split(/[^a-z]+/).some((w) => w.length > 3 && !SMALL.includes(w) && t.includes(` ${w.replace(/s$/, '')}`))
 }
-/** The back of it: plainer, never the same sentence twice and never a word of the title. It may be blank. */
+/** The back of it: plainer, never the same sentence twice and never a word of the title. When the plain sentence gives the
+ *  title away, the back says how the thing is kept. It may still be blank. */
 export const backOf = (f: FileRow, L: Lang) => {
   const b = (FIRST[f.id] && own(f, L)) || hookOf(f.id, L)
-  return b === hintOf(f, L) || tells(f, b) ? '' : b
+  return [b, ruleOf(f.id, L), BACK[f.id]?.[L === 'en' ? 0 : 1]].find((s) => s && s !== hintOf(f, L) && !tells(f, s)) ?? ''
 }
 /** One line about a file, for the draft on the strip and for the end. Some have no hook. */
 export const lineOf = (f: FileRow, L: Lang) => hookOf(f.id, L) || own(f, L) || ''
@@ -78,5 +79,5 @@ export function result(tried: FileRow[], a: FileRow, L: Lang, head: string): str
   const arrow = (n: number) => (n > 0 ? '↑' : n < 0 ? '↓' : '●')
   const dot = (b: boolean) => (b ? '●' : '○')
   const col = L === 'en' ? 'class, number, kind, year' : 'classe, número, tipo, ano'
-  return [head, ...tried.map((g) => { const c = compare(g, a); return [dot(c.cls), arrow(c.num), dot(c.kind), arrow(c.year)].join(' ') }), `(${col})`].join('\n')
+  return [head, ...tried.map((g) => { const c = compare(g, a); return [dot(c.cls), arrow(c.num), dot(c.kind), arrow(c.year)].join(' ') }), `(${col})`, 'https://scpverse.com/daily/'].join('\n')
 }
