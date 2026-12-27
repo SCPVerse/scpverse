@@ -9,7 +9,7 @@ import { reducedMotion } from '../ui/calm'
 import { cap } from '../ui/captions'
 import { sfx, voice } from '../audio/samples'
 import { getNote, setNote } from '../store'
-import { CREDIT, LINES, UI, type Dir, type LineId } from './lost-920-lines'
+import { CREDIT, isNear, LINES, UI, type Dir, type LineId } from './lost-920-lines'
 import { drawMan, STAND, STRIDE, type Item, type Pose } from './lost-920-man'
 
 const DIRS: Dir[] = ['left', 'right', 'up', 'down']
@@ -37,7 +37,8 @@ function begin(): Now {
   const last = getNote('920.at', 0)
   const gap = last ? Date.now() - last : 0
   const paths = getNote<string[]>('920.paths', []).filter((p) => typeof p === 'string' && p !== typed())
-  setNote('920.paths', [...paths, typed()].slice(-3))
+  // the address on his own paper is not one the visitor got wrong
+  if (!isNear(pageAt())) setNote('920.paths', [...paths, typed()].slice(-3))
   const side = getNote<Dir>('920.side', 'right')
   return { hash: pageAt(), n, item: n > 1 ? ITEMS[(n - 2) % 4] : null, day: gap > 0.75 * DAY, asleep: gap > 7 * DAY, from: OTHER[DIRS.includes(side) ? side : 'right'], trip: 1, dirs: [], gone: false, at: 0.5, chat: 0, hello: false }
 }
@@ -49,6 +50,32 @@ export interface Place {
   shelf?: HTMLElement | null
   /** The address the visitor was probably after: somebody has corrected it on his paper. */
   near?: Promise<{ href: string; name: string } | null>
+  /** The same man somewhere else, with other things to do (lost-near.ts). */
+  scene?: Scene
+}
+/** What a scene can ask of him. */
+export interface Act {
+  still: boolean
+  say(id: LineId, o?: { stay?: boolean; cut?: boolean }): Promise<void>
+  until(sec: number, ok?: () => boolean): Promise<void>
+  pose(o: Partial<Pose>): void
+  walkTo(x: number): Promise<void>
+  leaveBy(d: Dir): Promise<void>
+  enterBy(d: Dir, x: number): Promise<void>
+  /** There at once, without coming from anywhere. */
+  stand(x: number, o?: Partial<Pose>): void
+  /** What he brings from the way, and what he walks on. */
+  item(i: Item | null, floor?: string): void
+  /** He is waiting: he can be pressed, and he looks at whoever points. */
+  open(on: boolean): void
+  taps(): number
+  quiet(): void
+}
+export interface Scene {
+  size(W: number, H: number): { gy: number; size: number; speed: number }
+  /** Where his words go: the corner of the box, from its size and his place. */
+  words(wide: number, tall: number, me: { x: number; sit: boolean }): [number, number]
+  run(a: Act): Promise<void>
 }
 /** Puts him at the end of `host`. Calling again (a page that draws itself twice) keeps the same man. Returns the way out. */
 export function meet(host: HTMLElement, place: Place = {}): () => void {
@@ -95,6 +122,7 @@ function stage(host: HTMLElement, place: Place): { el: HTMLElement; stop(): void
   let gy = 0
   let size = 1
   let beside = false
+  let speed = 1
   const measure = () => {
     if (!box.clientWidth) return
     const was = W
@@ -108,6 +136,7 @@ function stage(host: HTMLElement, place: Place): { el: HTMLElement; stop(): void
     beside = W >= 560
     gy = H - (beside ? 56 : 60)
     size = Math.max(0.78, Math.min(1.2, (gy - (beside ? 58 : 148)) / 200))
+    if (place.scene) ({ gy, size, speed } = place.scene.size(W, H))
     if (was) me.x *= W / was
     if (me.home) me.y = gy
     hands()
@@ -233,7 +262,7 @@ function stage(host: HTMLElement, place: Place): { el: HTMLElement; stop(): void
     pose({ ...hang, ...o, h: 62 * dir, go: 1 })
     await move((dt) => {
       const facing = Math.max(0, 1 - Math.abs(P.h - 62 * dir) / 60)
-      const d = Math.min(Math.abs(x - me.x), 128 * size * me.q * facing * dt)
+      const d = Math.min(Math.abs(x - me.x), 128 * speed * size * me.q * facing * dt)
       me.x += dir * d
       ph += d / (STRIDE * size * me.q * 0.88)
       return Math.abs(x - me.x) < 0.5
@@ -294,14 +323,14 @@ function stage(host: HTMLElement, place: Place): { el: HTMLElement; stop(): void
     if (d === 'left' || d === 'right') { await walkTo(d === 'left' ? -edge() : W + edge()); me.in = false } else if (d === 'up') await climb(false)
     else await descend(true)
   }
-  const enterBy = async (d: Dir, o: Partial<Pose> = {}) => {
+  const enterBy = async (d: Dir, o: Partial<Pose> = {}, x = W * 0.5) => {
     Object.assign(me, { q: 1, sink: 0, y: gy, home: true })
     if (d === 'left' || d === 'right') {
-      if (still) return fade(() => { me.x = W * 0.5; me.in = true })
+      if (still) return fade(() => { me.x = x; me.in = true })
       me.x = d === 'left' ? -edge() : W + edge()
       P.h = d === 'left' ? 62 : -62
       me.in = true
-      await walkTo(W * 0.5, o)
+      await walkTo(x, o)
     } else {
       me.x = W * 0.5
       await (d === 'up' ? climb(true) : descend(false))
@@ -317,6 +346,11 @@ function stage(host: HTMLElement, place: Place): { el: HTMLElement; stop(): void
   const sayAt = () => {
     if (!wide) return
     const k = size * me.q
+    if (place.scene) {
+      const [x, y] = place.scene.words(wide, tall, { x: me.x, sit: P.sit > 0.5 || T.sit > 0 })
+      words.style.transform = `translate(${Math.round(Math.max(8, Math.min(W - wide - 8, x)))}px, ${Math.round(y)}px)`
+      return
+    }
     if (beside) {
       const x = Math.min(W - wide - 14, me.x + 44 * k + 34)
       const y = me.y - (P.sit > 0.5 ? 86 : 165) * k - tall
@@ -381,6 +415,7 @@ function stage(host: HTMLElement, place: Place): { el: HTMLElement; stop(): void
     const b = (e.target as HTMLElement).closest<HTMLElement>('button, a, .l920-b')
     if (b?.matches('.l920-h')) { e.stopPropagation(); return point(b.dataset.d as Dir) }
     if (b === man) return void taps++
+    if (place.scene) return
     if (b || me920.gone) return
     const r = box.getBoundingClientRect()
     const dx = e.clientX - r.left - me.x
@@ -394,7 +429,7 @@ function stage(host: HTMLElement, place: Place): { el: HTMLElement; stop(): void
   box.addEventListener('keydown', (e) => {
     const d = ({ ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down' } as Record<string, Dir>)[e.key]
     if (e.key === 'Escape') return void shut?.()
-    if (!d || me920.gone || e.altKey || e.ctrlKey || e.metaKey) return
+    if (!d || place.scene || me920.gone || e.altKey || e.ctrlKey || e.metaKey) return
     e.preventDefault()
     if (asleep) taps++
     else point(d)
@@ -672,6 +707,14 @@ function stage(host: HTMLElement, place: Place): { el: HTMLElement; stop(): void
   let passing: HTMLElement | null = null
 
   async function run(): Promise<void> {
+    if (place.scene) {
+      return place.scene.run({
+        still, say, until, pose, walkTo, leaveBy, quiet, open: setOpen, taps: () => taps,
+        enterBy: (d, x) => enterBy(d, {}, x),
+        stand(x, o = {}) { Object.assign(me, { x, q: 1, sink: 0, y: gy, home: true, in: true }); pose({ ...hang, h: 0, ...o }); Object.assign(P, T) },
+        item(i, on = 'passo-concreto') { me920.item = i; floor = on },
+      })
+    }
     if (me920.gone) { rest = true; man.hidden = true; return drop(true) }
     await until(still ? 0.2 : 0.7)
     // on a phone the stage is under the fold: he crosses the cover first, and starts when somebody gets down here

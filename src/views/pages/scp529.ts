@@ -470,7 +470,7 @@ function mount(ctx: PageCtx, keep: { v: Kept | null }) {
     const base = mode === 'sit' || mode === 'itch' || mode === 'beg' || mode === 'sad' ? (reduced && mode === 'itch' ? LOAF : SIT) : mode === 'loaf' ? LOAF : mode === 'sleep' ? SLEEP : mode === 'wake' ? (since < 0.7 ? { ...SLEEP, lid: 0.5, earL: 0.4, earR: 0.1 } : since < 2.2 ? STRETCH : STAND) : STAND
     const w: Pose = { ...base }
     const breath = mode === 'sleep' ? 0.24 : 0.36
-    const inhale = frac(clock * breath) < 0.44
+    const inhale = purr?.air() ?? frac(clock * breath) < 0.44
     w.air = inhale ? 1 : 0
     const look = (a: number, b: number, k = 1) => {
       const dx = a - hx, dy = b - hy
@@ -583,7 +583,7 @@ function mount(ctx: PageCtx, keep: { v: Kept | null }) {
     const want = glad && !edge ? (mode === 'sleep' ? 0.42 : joy < 0.25 ? 0 : joy * (touching ? 1 : 0.68)) : cross?.like ? 1 : 0
     level += (want - level) * Math.min(1, dt * (want < level ? 5 : 1.6))
     if (level > 0.02 && !purr) purr = makePurr()
-    purr?.set(level < 0.02 ? 0 : level, inhale, mode === 'sleep' ? 1 : 0)
+    purr?.set(level < 0.02 ? 0 : level, mode === 'sleep' ? 1 : 0)
     if (level > 0.3 && since > 1) onceCap()
     lb.lid += ((st.shut ? 0 : 1) - lb.lid) * Math.min(1, dt * 9)
   }
@@ -650,7 +650,7 @@ function mount(ctx: PageCtx, keep: { v: Kept | null }) {
     raf = requestAnimationFrame(frame)
     const dt = Math.min(0.05, (now - last) / 1000)
     last = now
-    if (!seen || dt <= 0) return void purr?.set(0, true, 0)
+    if (!seen || dt <= 0) return void purr?.set(0)
     // small steps keep the springs steady when the machine is busy
     const n = Math.ceil(dt / 0.012)
     for (let i = 0; i < n; i++) tick(dt / n)
@@ -658,7 +658,7 @@ function mount(ctx: PageCtx, keep: { v: Kept | null }) {
   }
   raf = requestAnimationFrame(frame)
   // with the tab hidden nothing moves, and she should not be heard either
-  const unseen = () => document.hidden && purr?.set(0, true, 0)
+  const unseen = () => document.hidden && purr?.set(0)
   document.addEventListener('visibilitychange', unseen)
   ctx.onEnd(() => {
     document.removeEventListener('visibilitychange', unseen)

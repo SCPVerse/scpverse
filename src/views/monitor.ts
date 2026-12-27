@@ -20,6 +20,7 @@ import { apart, mountGlobeLive, type Live, type Mark } from './globe-live'
 import type { Running, Sig } from './monitor-kinds'
 import { icons } from '../ui/icons'
 import { chime, diveSound, hush, note, playUi, setScene, siren, telexTick, tick } from '../audio/sound'
+import { purrFor } from './pages/scp529-sound'
 import { topbar, bindTopbar } from '../ui/topbar'
 import { blinkTo } from '../ui/transition'
 import { channelTo } from '../ui/channel'
@@ -1115,7 +1116,7 @@ export function monitorView(opts: { alertNow: boolean }): View {
       el.classList.add('is-up')
       later(2600, () => el.classList.remove('is-up'))
       cap(T.purr)
-      for (let i = 0; i < 26; i++) note({ f: 58 + (i % 2) * 5, type: 'triangle', dur: 0.05, vol: 0.05, at: i * 0.075 + (i > 12 ? 0.25 : 0) })
+      purrFor(2.6, 0.5)
     } else if (el.matches('.alert-send')) {
       sendTeam()
     } else if (el.matches('.rot-b')) {

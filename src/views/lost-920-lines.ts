@@ -32,6 +32,18 @@ export const LINES = {
   low: x('I went all the way up. The top comes out down here.', 'Subi até o fim. O fim sai aqui embaixo.'),
   high: x('I kept going down and came out up here.', 'Fui descendo e saí aqui em cima.'),
   peek: x('I can see you from here! Where are the stairs?', 'Daqui eu vejo você! Onde fica a escada?'),
+  // on another page, the first time
+  name: x('Hi, I’m Mr. Lost. It’s written on my leg. Do you know which way it is?', 'Oi, sou o Sr. Perdido. Está escrito na minha perna. Sabe para que lado é?'),
+  // at the address on his paper (lost-near.ts)
+  near1: x('You found it! This is the address on my paper.', 'Você achou! É o endereço do meu papel.'),
+  near2: x('But every sign says the same. Turn one for me?', 'Só que todas as placas dizem o mesmo. Vira uma para mim?'),
+  nearGo1: x('That way. It’s just round the corner!', 'Por ali. É logo ali!'),
+  nearGo2: x('This one looks more sure of itself.', 'Esta parece ter mais certeza.'),
+  nearGo3: x('This time I can feel it.', 'Desta vez eu estou sentindo.'),
+  nearAsk: x('It wasn’t there. Turn another?', 'Lá não era. Vira outra?'),
+  nearDown: x('Now it points down. Then it’s here!', 'Agora ela aponta para baixo. Então é aqui!'),
+  nearSit: x('I’ll wait for the staff. They must be nearly here.', 'Vou esperar a equipe. Eles já devem estar chegando.'),
+  nearUp: x('Oh. It changed again.', 'Ué. Mudou de novo.'),
   // the visitor says nothing
   point: x('You can just point. That way, or that way.', 'Pode só apontar. Para lá, ou para lá.'),
   stroll: x('No hurry. I’ll have a look around.', 'Sem pressa. Vou dar uma volta.'),
@@ -49,6 +61,9 @@ export const LINES = {
   there3: x('Were you looking for this? I wasn’t.', 'Era isto que você procurava? Eu, não.'),
 } satisfies Record<string, Text>
 export type LineId = keyof typeof LINES
+/** What is written on his paper. The two addresses made of these words have a page of their own (lost-near.ts). */
+export const PAPER = x('It’s just round the corner. You can’t miss it.', 'É logo ali. Não tem erro.')
+export const isNear = (page: string) => /^\/(logo-ali|(just-)?round-the-corner)$/i.test(page)
 
 export const UI = {
   who: x('A man in a green hoodie', 'Um homem de moletom verde'),

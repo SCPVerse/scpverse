@@ -8,6 +8,7 @@ import { getNote, setNote } from '../../store'
 import { bed, hush, note } from '../../audio/sound'
 import { sfx, voice } from '../../audio/samples'
 import { cap } from '../../ui/captions'
+import { purrFor } from './scp529-sound'
 import { record } from '../../ui/game'
 import { focusEnd, setHere, stuck } from '../../ui/here'
 import { FLOOR, Theatre, type Pose, type Prop } from './scp5031-shadow'
@@ -663,7 +664,7 @@ function mount(ctx: PageCtx) {
           c.vx = 0
           await wait(900)
           th.pose = (t) => ({ hands: [null, null, null, { x: c.x - 4 + Math.sin(t * 1.7) * 24, y: FLOOR - 46 }, null, null], look: { x: c.x, y: FLOOR }, lean: 0.5, tail: -1.1 })
-          for (let i = 0; i < 8; i++) note({ f: 58, dur: 0.12, vol: 0.05, at: i * 0.18 })
+          purrFor(3.4, 0.5)
           cap(x('purring', 'ronronar'))
           await wait(2600)
           c.tag = 'cat'

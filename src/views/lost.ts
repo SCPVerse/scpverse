@@ -7,6 +7,7 @@ import { cover } from '../ui/cover'
 import { setHere } from '../ui/here'
 import type { FileRow } from '../data/files'
 import { nearest, type Near } from '../data/near'
+import { isNear } from './lost-920-lines'
 
 const T = {
   en: ['This page was never here', 'You are holding an address that leads nowhere. If you remember a page here, tell your supervisor. If you do not, everything is working.', 'Find a file', 'All rooms', 'Operations room', 'Did you mean'],
@@ -22,7 +23,7 @@ export function guessWay(go: HTMLElement, near: Near | null, L: keyof typeof T):
   go.querySelectorAll('.b').forEach((b) => b.classList.add('is-l'))
   go.prepend(a)
 }
-export const lostView = () =>
+const wrong = () =>
   room('fl is-lost', tr('Page not found', 'Página não encontrada'), (main, L, end) => {
     const [h, p, a, b, c] = T[L]
     const blank: FileRow = { id: '404', title: '', pt: '', cls: -1, authors: [], sure: false, date: '2008-01-01', rating: 0, tags: ['memory-affecting'], refs: [] }
@@ -41,3 +42,5 @@ export const lostView = () =>
       if (!left) leave = m.meet(main.querySelector<HTMLElement>('.l920-col')!, { title: main.querySelector('h1'), shelf: innerWidth > 860 ? main.querySelector<HTMLElement>('.fi-c') : null, near })
     }, () => {})
   })
+/** Two wrong addresses are somebody's right one: the ones on Mr. Lost's paper. */
+export const lostView = async () => (isNear(pageAt()) ? (await import('./lost-near')).nearView() : wrong())

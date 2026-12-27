@@ -19,7 +19,7 @@ const later = (ms: number) => new Promise<void>((r) => window.setTimeout(r, ms))
 
 export async function goAlong(item: Item | null): Promise<void> {
   const last = getNote('920.room', '')
-  const list = common().filter((h) => h !== last)
+  const list = common().filter((h) => h !== last && h !== pageAt())
   const to = list[Math.floor(Math.random() * list.length)]
   setNote('920.room', to)
   goingAlong(to)

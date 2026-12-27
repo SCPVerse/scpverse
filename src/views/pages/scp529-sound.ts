@@ -1,57 +1,96 @@
-// SCP-529: the purr and the voice of a cat, made here. Nobody recorded a cat for this.
+// SCP-529: the purr of a real cat, and a voice made here.
+import { recording } from '../../audio/samples'
 import { graph } from '../../audio/sound'
 
-export interface Purr { /** How loud (0 to 1), whether the air goes in, and how deep she sleeps. */ set(level: number, inhale: boolean, deep: number): void; stop(): void }
-/** A purr is a throat that opens and shuts some twenty-five times a second, on the way in and on the way out. */
-export function makePurr(): Purr | null {
+export interface Purr {
+  /** How loud (0 to 1), and how deep she sleeps (0 to 1: slower and lower). Once is enough: the breathing is in the sound. */
+  set(level: number, deep?: number): void
+  /** Is the air going in? null while nothing is heard: the drawing then breathes by its own clock. */
+  air(): boolean | null
+  stop(): void
+}
+/** ronronar-1 to 5: the moments the breath turns, and where the last one ends. In seconds. */
+const TURNS = [
+  [0.03, 0.63, 1.33, 2.01, 2.74, 3.44, 4.06],
+  [0.03, 0.65, 1.34, 2, 2.74, 3.25],
+  [0.03, 0.7, 1.39, 2.18, 2.89, 3.33, 3.88],
+  [0.03, 0.63, 1.33, 2.01, 2.74, 3.44, 4.21, 4.59, 4.93, 5.52],
+  [0.03, 0.63, 1.33, 1.98, 2.72, 3.23],
+]
+/**
+ * A real cat: Nikki, recorded by Minscer (CC0, see sound-credits.ts), chosen by ear among six. Three purrs made in code
+ * were thrown away before her: a helicopter, an engine, and one that was still no cat. She purrs a few breaths, rests,
+ * and starts again, never the same stretch twice in a row, and each rest is longer than the one before. No loop, ever.
+ * `size`: a kitten is above 1. `into`: the desk of a page that keeps one.
+ */
+export function makePurr(size = 1, into?: AudioNode): Purr | null {
   const a = graph()
   if (!a) return null
   const c = a.ctx
   const out = c.createGain()
   out.gain.value = 0
-  const soft = c.createBiquadFilter()
-  soft.type = 'lowpass'
-  soft.frequency.value = 700
-  out.connect(soft).connect(a.fx)
-  // air through the throat
-  const n = a.noise()
-  const band = c.createBiquadFilter()
-  band.type = 'bandpass'
-  band.frequency.value = 210
-  band.Q.value = 0.8
-  const gate = c.createGain()
-  gate.gain.value = 0.42
-  n.connect(band).connect(gate).connect(out)
-  const beat = c.createOscillator()
-  beat.type = 'sawtooth'
-  beat.frequency.value = 25
-  const depth = c.createGain()
-  depth.gain.value = -0.42
-  beat.connect(depth).connect(gate.gain)
-  // and the chest behind it
-  const low = c.createBiquadFilter()
-  low.type = 'lowpass'
-  low.frequency.value = 190
-  low.Q.value = 2
-  const body = c.createGain()
-  body.gain.value = 0.34
-  beat.connect(low).connect(body).connect(out)
-  n.start()
-  beat.start()
+  out.connect(into ?? a.fx)
+  let [want, deep, last, over, busy] = [0, 0, -1, false, false]
+  let now: { src: AudioBufferSourceNode; from: number; rate: number; n: number } | null = null
+  let [rest, tired] = [0, 0]
+  const start = async () => {
+    if (busy || over || want <= 0) return
+    busy = true
+    let n = Math.floor(Math.random() * (TURNS.length - 1))
+    if (n >= last && last >= 0) n++
+    const b = await recording(`ronronar-${n + 1}`)
+    if (!b || over || want <= 0) return void (busy = false)
+    last = n
+    const src = c.createBufferSource()
+    const g = c.createGain()
+    const rate = size * (1 - deep * 0.12) * (0.97 + Math.random() * 0.06)
+    src.buffer = b
+    src.playbackRate.value = rate
+    g.gain.value = 0.85 + Math.random() * 0.3
+    src.connect(g).connect(out)
+    src.onended = () => {
+      now = null
+      busy = false
+      // she breathes on her own for a while; asleep, for longer
+      if (!over) rest = window.setTimeout(() => void start(), (deep > 0.5 ? 3600 : 1900) * (0.9 + Math.random() * 0.8) * Math.min(3, 1 + 0.35 * tired++))
+    }
+    src.start()
+    now = { src, from: c.currentTime, rate, n }
+  }
   return {
-    set(level, inhale, deep) {
-      const t = c.currentTime
-      out.gain.setTargetAtTime(level * (inhale ? 0.34 : 0.5), t, 0.09)
-      beat.frequency.setTargetAtTime((inhale ? 27.5 : 24) - deep * 3 + level, t, 0.12)
-      band.frequency.setTargetAtTime((inhale ? 300 : 215) + level * 60 - deep * 50, t, 0.15)
-      soft.frequency.setTargetAtTime(420 + level * 620, t, 0.2)
+    set(level, d = 0) {
+      deep = d
+      const w = level * 0.42
+      if (Math.abs(w - want) < 0.004 && (w > 0 || want === 0)) return
+      const woke = want <= 0 && w > 0
+      want = w
+      out.gain.setTargetAtTime(w, c.currentTime, w ? 0.15 : 0.3)
+      if (woke && !busy) {
+        clearTimeout(rest)
+        tired = 0
+        void start()
+      }
+    },
+    air() {
+      if (!now || want < 0.01 || c.state !== 'running') return null
+      const p = (c.currentTime - now.from) * now.rate
+      const k = TURNS[now.n].findIndex((t) => p < t)
+      return k < 1 ? null : k % 2 === 1
     },
     stop() {
-      out.gain.setTargetAtTime(0, c.currentTime, 0.12)
-      n.stop(c.currentTime + 0.8)
-      beat.stop(c.currentTime + 0.8)
+      over = true
+      clearTimeout(rest)
+      out.gain.setTargetAtTime(0, c.currentTime, 0.25)
+      now?.src.stop(c.currentTime + 1.4)
     },
   }
+}
+
+/** A cat that is stroked once: it purrs for a while and stops, whatever happens to the page. */
+export function purrFor(seconds: number, level = 0.6): void {
+  const p = makePurr()
+  p?.set(level)
+  if (p) setTimeout(() => p.stop(), seconds * 1000)
 }
 
 /** Pitch, first formant and loudness along the call; then its length and a roll in the throat. */

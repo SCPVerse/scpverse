@@ -2,6 +2,7 @@
 // The licence was read on the page in `url`. The same table is in LICENCAS.md ("Sons").
 export interface SoundCredit { name: string; author: string; licence: string; url: string; use: { en: string; 'pt-BR': string } }
 export const SOUND_CREDITS: SoundCredit[] = [
+  { name: 'purring happy cat', author: 'Minscer', licence: 'CC0 1.0', url: 'https://freesound.org/people/Minscer/sounds/424355/', use: { en: 'Purring (cut and levelled)', 'pt-BR': 'Ronronar (cortado e nivelado)' } },
   { name: 'Air vent (Gravity Sound)', author: 'Gravity Sound', licence: 'CC BY 4.0', url: 'https://commons.wikimedia.org/wiki/File:Air_vent_(Gravity_Sound).wav', use: { en: 'Air vent (cut and levelled)', 'pt-BR': 'Ventilação (cortado e nivelado)' } },
   { name: 'Drag chair 2 (Gravity Sound)', author: 'Gravity Sound', licence: 'CC BY 4.0', url: 'https://commons.wikimedia.org/wiki/File:Drag_chair_2_(Gravity_Sound).wav', use: { en: 'Chair (cut and levelled)', 'pt-BR': 'Cadeira (cortado e nivelado)' } },
   { name: 'Drag chair 6 (Gravity Sound)', author: 'Gravity Sound', licence: 'CC BY 4.0', url: 'https://commons.wikimedia.org/wiki/File:Drag_chair_6_(Gravity_Sound).wav', use: { en: 'Chair (cut and levelled)', 'pt-BR': 'Cadeira (cortado e nivelado)' } },

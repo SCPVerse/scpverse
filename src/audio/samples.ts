@@ -19,6 +19,8 @@ function load(path: string): Promise<AudioBuffer | null> {
   }
   return p
 }
+/** A long recording for a page that plays it its own way (the purr of 529). null without sound or without the file. */
+export const recording = (name: string) => load(`sons/${name}.mp3`)
 const can = () => isStarted() && !isMuted()
 
 export interface SfxOpt { vol?: number; rate?: number; pan?: number; at?: number }

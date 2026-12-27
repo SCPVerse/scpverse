@@ -205,11 +205,14 @@ export function drawMan(g: G, p: Pose, ph: number, item: Item | null = null): vo
       line(g, dim ? C.dark : C.green, 12, sx, -55, ex, ey, wx, wy)
       line(g, dim ? C.deep : C.dark, 11.4, wx - Math.sin(b) * 1.5, wy - Math.cos(b) * 1.5, wx + Math.sin(b) * 0.5, wy + Math.cos(b) * 0.5)
     } else {
-      if (i === 0) drawPaper(g, hx, hy, p)
       const skin = dim ? C.skinD : C.skin
+      const holds = i === 0 && p.paper > 0.3
+      // the fist is behind the sheet and the thumb lies across its edge: a straight one going up reads as a rude finger
+      if (holds) oval(g, C.skinD, hx, hy + 1.5, 6.4, 5.4)
+      if (i === 0) drawPaper(g, hx, hy, p)
       if (i && p.point > 0.3) { line(g, skin, 3.8, hx, hy, hx + Math.sin(b) * 11 * p.point, hy + Math.cos(b) * 11 * p.point); line(g, skin, 3.4, hx, hy, hx + Math.cos(b) * 6, hy - Math.sin(b) * 6) }
-      oval(g, skin, hx, hy, 5.7, 5.7)
-      if (i === 0 && p.paper > 0.3) line(g, skin, 3.2, hx, hy - 2, hx + 1, hy - 7)
+      if (holds) line(g, skin, 5, hx + 4.5, hy + 4.5, hx - 2.5, hy + 1.2)
+      else oval(g, skin, hx, hy, 5.7, 5.7)
     }
   }
   const behind = as > 0.45 || away

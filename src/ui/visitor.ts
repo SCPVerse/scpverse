@@ -25,11 +25,13 @@ export interface Guest {
   size: [number, number]
   only?: 'left' | 'right'
   /** Something they hold for the visitor to read. */
-  card?: { head: Text; body: string }
+  card?: { head: Text; body: string; /** Written there before, and crossed out. */ was?: string }
   first(h: Host): void
   /** They are in front of the visitor: only now has the first line been heard. */
   seen?(): void
   act(id: string, h: Host): void
+  /** The visit is over and they are out of sight: only here may the page change. */
+  gone?(): void
   /** Pressing the drawing itself. */
   touch?: { label: Text; go(h: Host): void }
   /** Nobody answered. */
@@ -79,7 +81,7 @@ export async function arrive(guest: Guest, tell: { met?: () => void; sent?: () =
   el.className = 'vst'
   el.setAttribute('aria-label', guest.name[L])
   el.innerHTML = `${guest.draw ? '<canvas aria-hidden="true"></canvas>' : ''}<div class="vst-m" style="width:${guest.size[0]}px;height:${guest.size[1]}px">${guest.art ? guest.art() : ''}</div>
-    <div class="vst-b">${guest.card ? `<p class="vst-p"><small>${guest.card.head[L]}</small> <b>${esc(guest.card.body)}</b></p>` : ''}<p class="vst-s" role="status"></p><div class="vst-a"></div>
+    <div class="vst-b">${guest.card ? `<p class="vst-p"><small>${guest.card.head[L]}</small> ${guest.card.was ? `<s>${esc(guest.card.was)}</s> ` : ''}<b>${esc(guest.card.body)}</b></p>` : ''}<p class="vst-s" role="status"></p><div class="vst-a"></div>
     <p class="vst-n"><a href="/scp/${guest.id}">${guest.name[L]}</a><button type="button" class="vst-x">${L === 'en' ? 'Not now' : 'Agora não'}</button></p></div>`
   const $ = <E extends HTMLElement>(s: string) => el.querySelector<E>(s)!
   const says = $('.vst-s')
@@ -194,6 +196,7 @@ export async function arrive(guest: Guest, tell: { met?: () => void; sent?: () =
     if (mood === 'stay' && !leaving && !el.matches(':hover, :focus-within') && (quiet += dt) > WAIT) guest.idle(host)
   }
   const stop = () => {
+    const over = mood === 'out' && pageAt() === page && el.isConnected
     cancelAnimationFrame(raf)
     clearInterval(beat)
     clearTimeout(leaving)
@@ -207,6 +210,7 @@ export async function arrive(guest: Guest, tell: { met?: () => void; sent?: () =
     clearTimeout(idle)
     eye?.disconnect()
     if (out === stop) out = null
+    if (over) guest.gone?.()
   }
   // with nobody on it the strip closes; if it is above what is being read, the page does not move
   function close(): void {

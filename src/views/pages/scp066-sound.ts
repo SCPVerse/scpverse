@@ -1,6 +1,7 @@
 // SCP-066: seven strands, seven notes. Everything the page plays by itself goes through one small desk of its own, with a
 // ceiling and a limiter at the end, so that nothing here can be loud or sudden, however many fingers pull at once.
 import { graph, isMuted } from '../../audio/sound'
+import { makePurr } from './scp529-sound'
 
 /** The page never goes over this share of the site's own volume. */
 const CEILING = 0.35
@@ -135,35 +136,12 @@ export function air(f: number, to: number, dur: number, vol: number, at = 0, att
   s.start(t)
   s.stop(t + dur * 2 + 0.2)
 }
-/** The kitten, content: noise that comes and goes 24 times a second, felt more than heard. */
+/** The kitten, content: the purr of 529 from a smaller chest, through this desk. */
 export function purr(): () => void {
   const d = open()
-  if (!d) return () => {}
-  const { ctx } = d
-  const s = d.noise()
-  const lp = ctx.createBiquadFilter()
-  lp.type = 'lowpass'
-  lp.frequency.value = 260
-  const am = ctx.createGain()
-  am.gain.value = 0.5
-  const lfo = ctx.createOscillator()
-  lfo.frequency.value = 24
-  const deep = ctx.createGain()
-  deep.gain.value = 0.5
-  lfo.connect(deep).connect(am.gain)
-  const g = ctx.createGain()
-  g.gain.value = 0
-  g.gain.setTargetAtTime(0.55, ctx.currentTime, 0.25)
-  s.connect(lp).connect(am).connect(g).connect(d.way)
-  s.start()
-  lfo.start()
-  return () => {
-    const t = ctx.currentTime
-    g.gain.cancelScheduledValues(t)
-    g.gain.setTargetAtTime(0, t, 0.3)
-    s.stop(t + 2)
-    lfo.stop(t + 2)
-  }
+  const p = d && makePurr(1.18, d.way)
+  p?.set(1)
+  return () => p?.stop()
 }
 /** The squeak of 18 April: low, short, more wood than voice. */
 export const squeak = () => {

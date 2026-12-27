@@ -52,6 +52,7 @@ Baixadas em 2026-12-24. Todas foram cortadas, niveladas e convertidas para mp3 m
 | Air vent (Gravity Sound) | Gravity Sound | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Air_vent_(Gravity_Sound).wav | `ventilacao` |
 | Drag chair 2 (Gravity Sound) | Gravity Sound | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Drag_chair_2_(Gravity_Sound).wav | `cadeira` |
 | Drag chair 6 (Gravity Sound) | Gravity Sound | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Drag_chair_6_(Gravity_Sound).wav | `cadeira` |
+| purring happy cat | Minscer | CC0 1.0 | https://freesound.org/people/Minscer/sounds/424355/ | `ronronar` (baixado em 2026-12-26) |
 | VHS SFX | Gravy59 | CC0 1.0 | https://commons.wikimedia.org/wiki/File:VHS_SFX.flac | `fita-entra`, `fita-sai` |
 | Coffee machine making long coffee | Mathieu Kappler | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Coffee_machine_making_long_coffee.ogg | `cafe` |
 | Rubber seal dabbed on ink pad | Subhashish Panigrahi | CC BY 3.0 | https://commons.wikimedia.org/wiki/File:Rubber_seal_dabbed_on_ink_pad.ogg | `carimbo` |

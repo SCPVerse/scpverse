@@ -554,7 +554,7 @@ class Night extends Time {
     this.real!.pet = 3.4
     call('trill')
     this.purr ??= makePurr()
-    this.purr?.set(0.8, true, 0)
+    this.purr?.set(0.8)
     this.also(this.say('ours'))
   }
   private sign() {

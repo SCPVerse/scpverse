@@ -7,7 +7,7 @@ import type { Guest, Host } from '../ui/visitor'
 import { getNote, setNote } from '../store'
 import { hush, note } from '../audio/sound'
 import { sfx, voice } from '../audio/samples'
-import { LINES, type LineId } from './lost-920-lines'
+import { isNear, LINES, PAPER, type LineId } from './lost-920-lines'
 import { drawMan, STAND as MAN, STRIDE, type Pose } from './lost-920-man'
 import { drawCat, gait, PER, SIT, STAND as CAT } from './pages/scp529-cat'
 import { makePurr } from './pages/scp529-sound'
@@ -54,22 +54,30 @@ export function lost(): Guest {
   // he says the general line he has not said for the longest time
   const any = ANY.map(([k, t]) => [k, t, heard.lastIndexOf(k)] as const).sort((a, b) => a[2] - b[2])[0]
   const own = ROOM[here] && !heard.includes(here)
-  const line = own ? ROOM[here] : told ?? any[1]
-  const paths = getNote<string[]>('920.paths', [])
+  // the first time he only says who he is
+  const met = getNote('920.met', false)
+  const line = !met ? LINES.name : own ? ROOM[here] : told ?? any[1]
+  const wrong = getNote<string[]>('920.paths', []).filter((p) => typeof p === 'string' && !isNear(p)).at(-1)
   const P: Pose = { ...MAN }
   const K = 0.8
-  let [x, ph, foot, to, chat, thanked] = [NaN, 0, 0, 0, 0, false]
+  let [x, ph, foot, to, chat, thanked, together] = [NaN, 0, 0, 0, met ? 0 : 1, false, false]
   const speak = (h: Host, id: LineId, bye = false) => { void voice(`920.${id}`); bye ? h.leave(LINES[id][h.L]) : h.say(LINES[id][h.L]) }
   return {
     id: '920', name: tr('SCP-920, Mr. Lost', 'SCP-920, Sr. Perdido'), size: [112, 178],
-    // the address he is after is the wrong one the visitor typed; whoever never got lost sees one of his own
-    card: { head: tr('Looking for', 'Procuro'), body: paths.at(-1) ?? (getLang() === 'en' ? '/round-the-corner' : '/logo-ali') },
+    // the last wrong address the visitor typed is on his paper too, crossed out by somebody who knew no better
+    card: { head: tr('On his paper', 'No papel dele'), body: PAPER[getLang() === 'en' ? 'en' : 'pt-BR'], was: wrong },
     seen() {
+      if (!met) return setNote('920.met', true)
       if (!own && told) setNote('920.told', '')
       else setNote('920.heard', [...heard, own ? here : any[0]].slice(-10))
     },
-    first(h) { h.say(line[h.L]); h.acts([['left', `${FIST(true)}<span>${h.L === 'en' ? 'That way' : 'Por ali'}</span>`], ['right', `<span>${h.L === 'en' ? 'That way' : 'Por ali'}</span>${FIST(false)}`]]); h.el.querySelectorAll('[data-v]').forEach((b) => b.setAttribute('aria-label', (b as HTMLElement).dataset.v === 'left' ? tr('Point left', 'Apontar para a esquerda')[h.L] : tr('Point right', 'Apontar para a direita')[h.L])) },
-    act(id, h) { to = id === 'left' ? -1 : 1; thanked = true; setNote('920.told', id); setNote('920.side', id); speak(h, id as 'left' | 'right', true) },
+    first(h) { h.say(line[h.L]); h.acts([['left', `${FIST(true)}<span>${h.L === 'en' ? 'That way' : 'Por ali'}</span>`], ['right', `<span>${h.L === 'en' ? 'That way' : 'Por ali'}</span>${FIST(false)}`], ['join', h.L === 'en' ? 'Go with him' : 'Ir com ele']]); h.el.querySelectorAll('[data-v]:not([data-v="join"])').forEach((b) => b.setAttribute('aria-label', (b as HTMLElement).dataset.v === 'left' ? tr('Point left', 'Apontar para a esquerda')[h.L] : tr('Point right', 'Apontar para a direita')[h.L])) },
+    act(id, h) {
+      if (id === 'join') { together = true; to = Math.random() < 0.5 ? -1 : 1; return speak(h, 'join', true) }
+      to = id === 'left' ? -1 : 1; thanked = true; setNote('920.told', id); setNote('920.side', id); speak(h, id as 'left' | 'right', true)
+    },
+    // whoever goes with him gets lost with him
+    gone() { if (together) void import('./lost-920-walk').then((m) => m.goAlong(null)) },
     touch: { label: tr('Ask him who he is', 'Perguntar quem ele é'), go(h) { speak(h, (['chat1', 'chat5', 'chat2', 'chat3', 'chat4'] as const)[chat++ % 5]) } },
     idle(h) { h.leave(tr('It isn’t here either.', 'Também não é aqui.')[h.L]) },
     sent(h) { speak(h, 'going', true) },
@@ -126,12 +134,12 @@ export function josie(): Guest {
       if (id === 'pet') {
         pet = 1
         purr ??= makePurr()
-        purr?.set(0.7, true, 0)
+        purr?.set(0.7)
         h.say(tr('She purrs. After the ribs your hand goes through empty air.', 'Ela ronrona. Depois da costela, a sua mão passa no vazio.')[h.L])
       } else {
         cheese = 1
         pet = 0
-        purr?.set(0, false, 0)
+        purr?.set(0)
         h.say(tr('She ate it. Now she only looks at your hand.', 'Ela comeu. Agora só olha para a sua mão.')[h.L])
       }
       if (did.size > 1) h.leave(h.el.querySelector('.vst-s')!.textContent!, 5.5)

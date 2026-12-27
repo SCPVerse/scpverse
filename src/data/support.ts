@@ -53,6 +53,8 @@ export interface Links {
 // --------------------------------------------------------------------------- o dono preenche daqui
 export const custos: Custo[] = [
   { nome: { en: 'Voices, on the ElevenLabs Creator plan', 'pt-BR': 'Vozes, no plano Creator da ElevenLabs' }, valor: 22, moeda: 'USD', periodo: 'mes', desde: '2026-12-24' },
+  // preço do plano em one.google.com/about/google-ai-plans, visto em 26/12/2026. Falta o dia em que começou: troque null pela data e tire o emUso
+  { nome: { en: 'Google AI Pro, the plan whose credits pay for the voices recorded with Google', 'pt-BR': 'Google AI Pro, o plano que dá os créditos das vozes gravadas com o Google' }, valor: 96.99, periodo: 'mes', desde: null, emUso: true },
   // preço do plano em claude.com/pricing, visto em 25/12/2026. Falta o dia em que começou: troque null pela data e tire o emUso
   { nome: { en: 'Claude Code, on the Ultra plan, the tool the site is built with', 'pt-BR': 'Claude Code, no plano Ultra, a ferramenta que ajuda a construir o site' }, valor: 200, moeda: 'USD', periodo: 'mes', desde: null, emUso: true },
   { nome: { en: 'The address, scpverse.com', 'pt-BR': 'O endereço, scpverse.com' }, valor: 94.99, periodo: 'ano', desde: '2026-12-04' },
