@@ -92,7 +92,7 @@ const hand = (g: G, x: number, y: number, z: number, c: string, skin: string) =>
 export const reel005: Reel = {
   id: '005',
   cls: 'Safe',
-  route: '#/scp/005',
+  route: '/scp/005',
   ink: '#c8912f',
   say: [
     [TX('One key. Nearly every lock there is.', 'Uma chave. Quase todas as fechaduras que existem.')],

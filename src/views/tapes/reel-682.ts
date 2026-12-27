@@ -164,7 +164,7 @@ const valve = (s: Shot, a: number) => {
 export const reel682: Reel = {
   id: '682',
   cls: 'Keter',
-  route: '#/scp/682',
+  route: '/scp/682',
   ink: '#6f7f1c',
   say: [
     [TX('This tank is full of acid.', 'Este tanque está cheio de ácido.'), TX('What lives in it is looking at you.', 'O que vive nele está olhando para você.')],

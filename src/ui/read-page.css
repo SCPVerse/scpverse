@@ -1,0 +1,5 @@
+/* The links that src/ui/read-page.ts hands to a page to read. Global sheet: every name starts with rp-.
+   Only size and ink: where they sit and what they look like is each page's own (src/views/read/rNNN.css). */
+.rp-a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: inherit; font-weight: 600; text-underline-offset: 3px; }
+.rp-a .icon { flex: none; width: 16px; height: 16px; }
+.rp-next { min-height: 44px; color: inherit; }

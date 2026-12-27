@@ -52,7 +52,7 @@ const SKY = [[140, 207, 228], [240, 176, 140], [58, 66, 118], [240, 190, 150]]
 export const reel1230: Reel = {
   id: '1230',
   cls: 'Safe',
-  route: '#/scp/1230',
+  route: '/scp/1230',
   ink: '#2f8a4c',
   say: [
     [TX('There is one sentence in this book.', 'Este livro tem uma frase só.'), TX('Read it before you go to sleep.', 'Leia antes de dormir.')],

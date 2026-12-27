@@ -114,3 +114,14 @@
   .lj-say { font-size: 1.08rem; }
 }
 @media (max-height: 520px) { .lj-title { padding-top: 60px; } .lj-sg h1 { font-size: 3rem; } .lj-sg p { margin-top: 8px; font-size: 1.05rem; } .lj-b { margin-top: 12px; } .lj-b button { min-height: 48px; } }
+/* the evening of the second day (?cap=1): a longer sign, an instruction that stays, and the table at breakfast */
+.lj.is-cap .lj-sg { max-width: 600px; } .lj.is-cap .lj-sg p { max-width: 40ch; font-size: clamp(1.08rem, 1.35vw, 1.25rem); line-height: 1.4; }
+.lj-say small { display: block; margin-top: 5px; font-size: 1rem; font-weight: 500; line-height: 1.3; opacity: 0.92; }
+.lj.is-cap .pov-m.is-name span { top: var(--ty, 34px); margin-left: var(--dx, 0); font-size: 16px; font-weight: 600; white-space: nowrap; }
+.lj-over:has(.lj-table) { background: #f3dfc4; }
+.lj-table { width: min(600px, 100%); color: var(--ink); }
+.lj-table svg { display: block; width: 100%; height: auto; }
+.lj-table h2 { margin-top: 26px; font-size: clamp(1.6rem, 3.6vw, 2.3rem); font-weight: 800; line-height: 1.14; letter-spacing: -0.02em; text-wrap: balance; }
+.lj-table p { margin-top: 10px; font-size: 1.12rem; line-height: 1.4; }
+.lj-b2 { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; } .lj-b2 button + button { background: none; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+@media (max-width: 720px) { .lj.is-cap .lj-sg { padding: 16px 18px 18px; } .lj.is-cap .lj-sg h1 { font-size: 13vw; } .lj.is-cap .lj-sg p { margin-top: 10px; } .lj.is-cap .lj-b { margin-top: 16px; } .lj-b2 button { width: 100%; } }

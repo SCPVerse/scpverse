@@ -552,7 +552,7 @@ export const view = () => {
     body: (L) => `<section class="v" tabindex="-1" aria-label="${T.region[L]}"><div class="v-pic" aria-hidden="true"><svg preserveAspectRatio="none">${OUTSIDE}</svg><canvas class="v-rain"></canvas><svg preserveAspectRatio="none"><g class="v-sign is-off"></g></svg><svg preserveAspectRatio="none">${ROOM}</svg><canvas class="v-air"></canvas></div>
       <button type="button" class="v-o is-curt" aria-label="${T.curtainL[L]}"><span aria-hidden="true">${T.curtain[L]}</span></button><button type="button" class="v-o is-lamp" aria-label="${T.lampL[L]}"><span aria-hidden="true">${T.lamp[L]}</span></button><div class="v-near" aria-hidden="true"></div>
       <div class="v-say"><p class="v-cam" hidden></p><p class="v-line" role="status"></p><div class="v-do"></div></div>
-      <div class="v-door"><div><span class="v-no" aria-hidden="true">9</span><i class="v-glass" aria-hidden="true"></i><div class="v-note"><h1><span class="sr-only">SCP-4999. </span>${T.noteT[L]}</h1><p>${T.note1[L]}</p><p>${T.note2[L]}</p><p>${T.note3[L]}</p><div><button type="button" class="v-enter">${T.enter[L]}</button><a href="#/scp/999">${T.other[L]}</a></div><p class="is-s">${T.help[L]}</p></div></div></div></section>`,
+      <div class="v-door"><div><span class="v-no" aria-hidden="true">9</span><i class="v-glass" aria-hidden="true"></i><div class="v-note"><h1><span class="sr-only">SCP-4999. </span>${T.noteT[L]}</h1><p>${T.note1[L]}</p><p>${T.note2[L]}</p><p>${T.note3[L]}</p><div><button type="button" class="v-enter">${T.enter[L]}</button><a href="/scp/999">${T.other[L]}</a></div><p class="is-s">${T.help[L]}</p></div></div></div></section>`,
     mount: (ctx) => mount(ctx, k),
     file: {
       about: [

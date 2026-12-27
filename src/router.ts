@@ -1,4 +1,5 @@
-// Hash router: #/ monitor, #/scp/173, #/credits.
+// Router: / monitor, /scp/173, /credits.
+import { pageAt } from './address'
 import { tab } from './store'
 import { visited } from './ui/history'
 import { setHere } from './ui/here'
@@ -21,8 +22,7 @@ export function createRouter(outlet: HTMLElement, routes: Record<string, Factory
   let currentPath = ''
 
   const path = () => {
-    const h = location.hash.replace(/^#/, '') || '/'
-    return h.startsWith('/') ? h : '/'
+    return pageAt()
   }
 
   const render = (y = 0) => {
@@ -76,15 +76,7 @@ export function createRouter(outlet: HTMLElement, routes: Record<string, Factory
     else show(made)
   }
 
-  window.addEventListener('hashchange', () => {
-    // Skip-link targets are in-page anchors, not routes.
-    if (location.hash === '#main') {
-      document.getElementById('main')?.focus()
-      history.replaceState(history.state, '', `#${currentPath}`)
-      return
-    }
-    render()
-  })
+  window.addEventListener('scpverse:go', () => render())
 
   window.addEventListener('pagehide', () => onLeave(currentPath, window.scrollY))
 

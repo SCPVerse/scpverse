@@ -96,7 +96,7 @@ const page = (g: G, x: number, y: number, w: number, h: number) => {
 export const reel085: Reel = {
   id: '085',
   cls: 'Safe',
-  route: '#/scp/085',
+  route: '/scp/085',
   ink: '#b5402c',
   say: [
     [TX('Somebody drew a woman, fifteen centimetres tall.', 'Alguém desenhou uma mulher de quinze centímetros.'), TX('Then a machine woke her up.', 'Depois uma máquina a acordou.')],

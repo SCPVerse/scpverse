@@ -1,4 +1,5 @@
-// A5. A corridor with ten doors (#/factions) and the ten worlds behind them (#/factions/<id>).
+// A5. A corridor with ten doors (/factions) and the ten worlds behind them (/factions/<id>).
+import { goPage } from '../address'
 import '../styles/factions.css'
 import '../styles/factions-a.css'
 import '../styles/factions-b.css'
@@ -71,7 +72,7 @@ function hub(main: HTMLElement, l: L, end: End) {
   const open = new Set(getNote<string[]>('fac.open', []))
   main.innerHTML = `<div class="fac fh">
     <header class="fh-h"><h1>${t.h}</h1><div><p class="fh-lead">${t.lead}</p><p>${t.how}${open.size ? ` <span>${t.seen.replace('{n}', String(open.size))}</span>` : ''}</p></div></header>
-    <ul class="fh-w">${FACTIONS.map((g) => `<li><a class="fd${open.has(g.id) ? ' is-seen' : ''}" href="#/factions/${g.id}" data-id="${g.id}"><span class="fd-s"><b>${esc(g.name[l])}</b><span>${esc(g.sign[l])}</span></span>${door(g.id)}</a></li>`).join('')}</ul>
+    <ul class="fh-w">${FACTIONS.map((g) => `<li><a class="fd${open.has(g.id) ? ' is-seen' : ''}" href="/factions/${g.id}" data-id="${g.id}"><span class="fd-s"><b>${esc(g.name[l])}</b><span>${esc(g.sign[l])}</span></span>${door(g.id)}</a></li>`).join('')}</ul>
     <p class="fx-c">${t.src} ${out(GOI_PAGE, t.goi)}${t.src2.replace('escritas', 'escrita')}. <span class="nw">${t.lic}</span>. ${t.made}</p></div>`
   let go = false
   let gone = false
@@ -90,7 +91,7 @@ function hub(main: HTMLElement, l: L, end: End) {
     const box = a.querySelector<HTMLElement>('.dr')!
     const r = box.getBoundingClientRect()
     main.querySelector<HTMLElement>('.fh')!.style.transformOrigin = `${r.left + r.width / 2}px ${r.top + r.height * 0.6 - main.getBoundingClientRect().top}px`
-    swing(a, () => gsap.to(main.querySelector('.fh'), { scale: 3.4, opacity: 0, duration: 0.42, ease: 'power2.in', onComplete: () => { if (!gone) location.hash = a.getAttribute('href')! } }))
+    swing(a, () => gsap.to(main.querySelector('.fh'), { scale: 3.4, opacity: 0, duration: 0.42, ease: 'power2.in', onComplete: () => { if (!gone) goPage(a.getAttribute('href')!) } }))
   })
   if (!calm) gsap.from(wall.querySelectorAll('.fd'), { opacity: 0, y: 24, duration: 0.5, stagger: 0.05, ease: 'power2.out', clearProps: 'transform,opacity' })
   end(() => {
@@ -106,10 +107,10 @@ function world(main: HTMLElement, l: L, g: Faction, end: End) {
   const near = [FACTIONS[(at + 9) % 10], FACTIONS[(at + 1) % 10]]
   const seen = getNote<string[]>('fac.open', [])
   if (!seen.includes(g.id)) setNote('fac.open', [...seen, g.id])
-  main.innerHTML = `<div class="fac fw"><a class="fw-b" href="#/factions"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3"/></svg>${t.back}</a>
+  main.innerHTML = `<div class="fac fw"><a class="fw-b" href="/factions"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3"/></svg>${t.back}</a>
     <div class="fw-r"></div>
-    <nav class="fw-n" aria-label="${t.h}"><div class="fw-near">${near.map((x, i) => `<a class="fd fd-${i ? 'r' : 'l'}" href="#/factions/${x.id}">${door(x.id)}<span class="fd-s"><i>${i ? t.right : t.left}</i><b>${esc(x.name[l])}</b></span></a>`).join('')}</div>
-    <div class="fw-m">${g.more.length ? `<p>${t.hear} ${g.more.map((m) => `<a href="#/${m}">${t[m]}</a>`).join(', ')}.</p>` : ''}<a class="fw-all" href="#/factions">${t.back}</a></div></nav>
+    <nav class="fw-n" aria-label="${t.h}"><div class="fw-near">${near.map((x, i) => `<a class="fd fd-${i ? 'r' : 'l'}" href="/factions/${x.id}">${door(x.id)}<span class="fd-s"><i>${i ? t.right : t.left}</i><b>${esc(x.name[l])}</b></span></a>`).join('')}</div>
+    <div class="fw-m">${g.more.length ? `<p>${t.hear} ${g.more.map((m) => `<a href="/${m}">${t[m]}</a>`).join(', ')}.</p>` : ''}<a class="fw-all" href="/factions">${t.back}</a></div></nav>
     <p class="fx-c">${t.src} ${out(GOI_PAGE, t.goi)} ${t.and} ${out(`https://scp-wiki.wikidot.com/${g.hub}`, t.hub)}${g.hubBy ? t.hubBy.replace('{b}', esc(g.hubBy)) : ''}${t.src2}. <span class="nw">${t.lic}</span>. ${t.made}</p></div>`
   WORLDS[g.id](main.querySelector('.fw-r')!, g, l, end)
   if (!reducedMotion()) gsap.fromTo(main.querySelector('.fw-r'), { opacity: 0, scale: 0.965, transformOrigin: '50% 220px' }, { opacity: 1, scale: 1, duration: 0.6, ease: 'power3.out', clearProps: 'transform,opacity' })

@@ -95,7 +95,7 @@ const sackOf = (s: Shot, x: number, y: number, k: number, stir: number) => {
 export const reel1689: Reel = {
   id: '1689',
   cls: 'Safe',
-  route: '#/scp/1689',
+  route: '/scp/1689',
   ink: '#b98a4a',
   say: [
     [TX('The kitchen is allowed to use this sack.', 'A cozinha tem licença para usar este saco.'), TX('It weighs about 45 kilos, however many potatoes come out.', 'Pesa uns 45 quilos, por mais batata que saia.')],

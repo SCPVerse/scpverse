@@ -1,8 +1,10 @@
 // The classes of every SCP with a page (Anomaly Classification System), one line each. Read by src/ui/acs-of.ts.
 //   contain   what the file says, never changed. struck: the class the file crossed out.
 //   clear     only when the file says who may read it or know of it.
-//   origin    'file': all of it is in the file. 'ours': disruption and risk are SCPVerse’s reading of the wiki’s guide.
-//   why       the fact in the file that decided each of our values, in our own words. It must not tell the page’s ending.
+//   origin    'file': all of it is in the file. 'ours': the file has no disruption or risk. The page never draws ours (the owner's
+//             rule since 26/12/2026): it only shows "why". A new line may leave the two values out.
+//   why       in our own words, from the file: how far it reaches (disrupt) and what it does to whoever is near (risk). No class
+//             name in it, and it must not tell the page’s ending.
 // Disruption asks how far the effect goes: dark, one person or nothing; vlam, the few who are near; keneq, a city;
 // ekhi, a country or anywhere on Earth; amida, the end of the world, with no way left to stop it.
 // Risk asks what happens to whoever is near: warning, usually nothing and sometimes serious; danger, serious harm is
@@ -247,7 +249,7 @@ export const ACS: Record<string, AcsEntry> = {
   '348': {
     id: '348', contain: 'safe', disrupt: 'dark', risk: 'notice', origin: 'ours',
     why: {
-      disrupt: x('It is one bowl, and it serves one person at a time.', 'É uma tigela só, e serve uma pessoa por vez.'),
+      disrupt: x('It is one bowl, and it stays where it is put.', 'É uma tigela só, e fica onde foi posta.'),
       risk: x('It gives soup to whoever has a cold or a scrape.', 'Dá sopa a quem está resfriado ou se ralou.'),
     },
   },
@@ -448,7 +450,7 @@ export const ACS: Record<string, AcsEntry> = {
   '035': { id: '035', contain: 'keter', disrupt: 'vlam', risk: 'critical', origin: 'ours', why: { disrupt: x('It reaches whoever is near, sees it or talks to it. That was enough to win over several of the staff.', 'Alcança quem está perto, quem a vê ou quem conversa com ela. Isso bastou para convencer vários funcionários.'), risk: x('Being near it brings the wish to put it on, and whoever does loses their mind for good.', 'Ficar perto dá vontade de colocá-la, e quem coloca perde a mente para sempre.') } },
   '143': { id: '143', contain: 'euclid', disrupt: 'vlam', risk: 'danger', origin: 'ours', why: { disrupt: x('It fills one valley, and the petals only hurt whoever is among the trees.', 'Ocupa um vale só, e as pétalas só machucam quem está entre as árvores.'), risk: x('A gust shook the petals loose and killed the three people who were collecting them.', 'Uma rajada soltou as pétalas e matou as três pessoas que as recolhiam.') } },
   '343': { id: '343', contain: 'safe', disrupt: 'vlam', risk: 'notice', origin: 'ours', why: { disrupt: x('What he changes stays around his room: the people who visit him and the section they work in.', 'O que ele muda fica em volta do quarto: quem o visita e o setor onde essa gente trabalha.'), risk: x('The file records no harm to any visitor, and they say they leave feeling better.', 'A ficha não registra mal a nenhum visitante, e todos dizem que saem de lá melhor.') } },
-  '650': { id: '650', contain: 'euclid', disrupt: 'dark', risk: 'notice', origin: 'ours', why: { disrupt: x('It frightens one person at a time. The furthest it has ever gone is the other side of the Site.', 'Assusta uma pessoa por vez. O mais longe que já foi é o outro lado do Sítio.'), risk: x('It has never attacked. It gives people a fright and stays where it is.', 'Nunca atacou. Dá um susto na pessoa e fica onde está.') } },
+  '650': { id: '650', contain: 'euclid', origin: 'ours', why: { disrupt: x('It once crossed the Site and turned up right behind a doctor, in his own office.', 'Uma vez atravessou o Sítio e apareceu bem atrás de um doutor, no escritório dele.'), risk: x('So far it has never attacked. The tests suggest it only wants to startle.', 'Até agora, nunca atacou. Os testes indicam que ela só quer assustar.') } },
   '018': { id: '018', contain: 'euclid', disrupt: 'keneq', risk: 'warning', origin: 'ours', why: { disrupt: x('Loose, it crossed one city for several days, breaking things as it went.', 'Solta, passou vários dias por uma cidade, quebrando coisas pelo caminho.'), risk: x('At rest it is a rubber ball. At over 100 km/h it hurt five people.', 'Parada, é uma bola de borracha. A mais de 100 km/h, feriu cinco pessoas.') } },
   '109': { id: '109', contain: 'euclid', disrupt: 'dark', risk: 'notice', origin: 'ours', why: { disrupt: x('It only wets the place where somebody tips it.', 'Só molha o lugar onde alguém o vira.'), risk: x('People drank it, bathed in it and felt well, and nobody has to watch it.', 'Quem bebeu e tomou banho com ela ficou bem, e ninguém precisa vigiar o cantil.') } },
   '714': { id: '714', contain: 'safe', disrupt: 'dark', risk: 'warning', origin: 'ours', why: { disrupt: x('It only acts on the person wearing it, and only while it is on.', 'Só age em quem está com ele no dedo, e só enquanto está.'), risk: x('It leaves the wearer worn out, and that passes in a few hours. It only turns serious when a sleeper is left wearing it.', 'Deixa a pessoa exausta, e isso passa em poucas horas. Só fica grave quando deixam alguém dormindo com ele.') } },
@@ -461,6 +463,21 @@ export const ACS: Record<string, AcsEntry> = {
     why: {
       disrupt: x('It bites whoever is in the same water, and the panic around it killed five more.', 'Morde quem está na mesma água, e o pânico em volta matou mais cinco.'),
       risk: x('In one swimming pool it killed two people and mutilated a lifeguard.', 'Numa piscina, matou duas pessoas e mutilou um salva-vidas.'),
+    },
+  },
+  '003': {
+    id: '003', contain: 'euclid', origin: 'ours',
+    why: {
+      disrupt: x('Loose and cold, it does not stop growing, and it changes whatever it reaches. Heat still makes it go back.', 'Solta e no frio, ela não para de crescer e transforma o que alcança. O calor ainda a faz voltar.'),
+      risk: x('The nine people it wrapped itself around came out with no injury to the body, but badly shaken.', 'As nove pessoas que ela envolveu saíram sem ferimento no corpo, mas muito abaladas.'),
+    },
+  },
+  // The file writes this word where the class goes and never says which one was meant. The page swaps one word in each reason, on purpose.
+  '586': {
+    id: '586', contain: { name: x('Scarf', 'Scarf'), say: x('The thing you wear round your neck. It is the word written in the file where the class should be, and the file never says which one was meant.', 'Cachecol, em inglês. É a palavra que está na ficha no lugar da classe, e a ficha nunca diz qual era para ser.') }, origin: 'ours',
+    why: {
+      disrupt: x('Distance changes nothing. The sentence only has to be about it, even from another place.', 'A distância não muda nada. Basta a frase ser sobre ele, mesmo escrita em outro lugar.'),
+      risk: x('Nobody gets hurt. One word on the paper is not the one they meant.', 'Ninguém se machuca. Só sai no papel uma palavra que a pessoa não queria.'),
     },
   },
 }

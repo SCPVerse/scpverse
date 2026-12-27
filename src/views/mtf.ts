@@ -1,4 +1,5 @@
-// A4. The locker room of the Mobile Task Forces (#/mtf, #/mtf/<id>): twenty lockers, and what is inside each one.
+// A4. The locker room of the Mobile Task Forces (/mtf, /mtf/<id>): twenty lockers, and what is inside each one.
+import { goPage } from '../address'
 import '../styles/mtf.css'
 import { gsap } from 'gsap'
 import type { View } from '../router'
@@ -68,8 +69,8 @@ function hub(main: HTMLElement, l: L, end: (f: () => void) => void) {
   const open = new Set(getNote<string[]>('mtf.open', []))
   main.innerHTML = `<div class="mtf mt-hub">
     <header class="mt-h"><div><h1>${t.h}</h1><p class="mt-lead">${t.lead}</p></div><div class="mt-w"><p>${t.what}</p><p class="mt-how"><b>${t.how}</b> <span>${open.size ? t.seen.replace('{n}', String(open.size)) : t.none}</span></p></div></header>
-    <ul class="mt-wall">${FORCES.map((f, i) => `<li style="${css(f)}"><a class="lk${open.has(f.id) ? ' is-open' : ''}" href="#/mtf/${f.id}" data-i="${i}"><span class="lk-in" aria-hidden="true">${jacket(f.id, f.ink)}</span><span class="lk-d">${VENTS}<span class="lk-m">${emblem(f.id)}</span><span class="lk-n"><b lang="en">${esc(f.nick)}</b><span>${f.code}</span></span><i class="lk-h" aria-hidden="true"></i></span><span class="lk-t">${esc(WHERE[f.id][l])}</span></a></li>`).join('')}</ul>
-    <a class="mt-play" href="#/dispatch"><span><b>${t.play}</b><span>${t.playT}</span></span><i>${t.playGo}</i></a>
+    <ul class="mt-wall">${FORCES.map((f, i) => `<li style="${css(f)}"><a class="lk${open.has(f.id) ? ' is-open' : ''}" href="/mtf/${f.id}" data-i="${i}"><span class="lk-in" aria-hidden="true">${jacket(f.id, f.ink)}</span><span class="lk-d">${VENTS}<span class="lk-m">${emblem(f.id)}</span><span class="lk-n"><b lang="en">${esc(f.nick)}</b><span>${f.code}</span></span><i class="lk-h" aria-hidden="true"></i></span><span class="lk-t">${esc(WHERE[f.id][l])}</span></a></li>`).join('')}</ul>
+    <a class="mt-play" href="/dispatch"><span><b>${t.play}</b><span>${t.playT}</span></span><i>${t.playGo}</i></a>
     ${credits(l)}</div>`
   const wall = main.querySelector<HTMLElement>('.mt-wall')!
   let go = false
@@ -83,7 +84,7 @@ function hub(main: HTMLElement, l: L, end: (f: () => void) => void) {
     if (go) return
     go = true
     a.classList.add('is-go')
-    gsap.to(a.querySelector('.lk-d'), { rotationY: -112, duration: 0.55, ease: 'power2.in', onComplete: () => { location.hash = a.getAttribute('href')! } })
+    gsap.to(a.querySelector('.lk-d'), { rotationY: -112, duration: 0.55, ease: 'power2.in', onComplete: () => { goPage(a.getAttribute('href')!) } })
   })
   let last: Element | null = null
   wall.addEventListener('pointerover', (e) => {
@@ -117,7 +118,7 @@ function locker(main: HTMLElement, l: L, f: Force, end: (f: () => void) => void)
   const open = getNote<string[]>('mtf.open', [])
   if (!open.includes(f.id)) setNote('mtf.open', [...open, f.id])
   const from = f.lookFrom === 'list' ? t.list : f.lookFrom ? `${t.from} <a href="${hrefOf(f.lookFrom)}">SCP-${f.lookFrom}</a>.` : t.ours
-  const way = (x: Force, cls: string, label: string) => `<a class="${cls}" href="#/mtf/${x.id}" style="${css(x)}"><span class="wy-m">${emblem(x.id)}</span><span><i>${label}</i><b lang="en">${esc(x.nick)}</b></span></a>`
+  const way = (x: Force, cls: string, label: string) => `<a class="${cls}" href="/mtf/${x.id}" style="${css(x)}"><span class="wy-m">${emblem(x.id)}</span><span><i>${label}</i><b lang="en">${esc(x.nick)}</b></span></a>`
   main.innerHTML = `<div class="mtf mt-one" style="${css(f)}">
     <div class="on-l"><div class="big"><div class="bg-in">
         <div class="bg-shelf" role="group" aria-label="${t.shelf}">${f.items.map((x, i) => `<button type="button" data-i="${i}" aria-pressed="false" aria-label="${esc(x.name[l])}">${item(x.art)}</button>`).join('')}</div>
@@ -130,7 +131,7 @@ function locker(main: HTMLElement, l: L, f: Force, end: (f: () => void) => void)
       <div class="on-a"><button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 9h8v12H8zM9 9V2M10.5 12h3M10.5 15h3" fill="none" stroke="currentColor" stroke-width="2"/></svg>${t.radio}</button><p role="status"></p></div>
     </div>
     <section class="on-f"><h2>${t.files}</h2><ul>${f.files.map((x) => `<li><a href="${hrefOf(x.id)}"><b>${x.id}</b><span class="ft-t" lang="en">${esc(x.title)}</span><span class="ft-w">${esc(x.what[l])}</span></a><p>${x.posted ? t.posted : t.by} ${esc(x.by)}. <a href="https://scp-wiki.wikidot.com/scp-${x.id}" target="_blank" rel="noopener noreferrer">SCP Wiki${newTab()}</a></p></li>`).join('')}</ul></section>
-    <nav class="on-n" aria-label="${t.all}">${way(prev, 'wy-p', t.prev)}<a class="wy-all" href="#/mtf">${t.all}</a>${way(next, 'wy-n', t.next)}</nav>
+    <nav class="on-n" aria-label="${t.all}">${way(prev, 'wy-p', t.prev)}<a class="wy-all" href="/mtf">${t.all}</a>${way(next, 'wy-n', t.next)}</nav>
     <div class="on-e">${credits(l)}</div></div>`
   const say = main.querySelector<HTMLElement>('.bg-say')!
   const btns = [...main.querySelectorAll<HTMLButtonElement>('.bg-shelf button')]
@@ -203,8 +204,8 @@ function locker(main: HTMLElement, l: L, f: Force, end: (f: () => void) => void)
   }
   const key = (e: KeyboardEvent) => {
     if (e.ctrlKey || e.altKey || e.metaKey || (e.target as HTMLElement).closest('input, textarea, select, [role="dialog"]')) return
-    if (e.key === 'ArrowRight') location.hash = `#/mtf/${next.id}`
-    else if (e.key === 'ArrowLeft') location.hash = `#/mtf/${prev.id}`
+    if (e.key === 'ArrowRight') goPage(`/mtf/${next.id}`)
+    else if (e.key === 'ArrowLeft') goPage(`/mtf/${prev.id}`)
   }
   document.addEventListener('keydown', key)
   end(() => {

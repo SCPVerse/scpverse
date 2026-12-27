@@ -3,6 +3,7 @@
 import type { Lang } from '../../i18n'
 import type { Text } from '../../ui/scp-page'
 import type { Kind } from './pv3008-kit'
+import { DINNER } from './pv3008-dinner-words'
 
 const x = (en: string, pt: string): Text => ({ en, 'pt-BR': pt })
 export type Who = 'me' | 'pa' | 'staff' | 'phone' | 'nair' | 'rui' | 'yara' | 'caio' | 'novo'
@@ -71,6 +72,7 @@ export const SAY = {
   hArrow: ['pa', 'Customer: the arrows on the floor know the way.', 'Cliente: as setas do chão sabem o caminho.'],
   hBlock: ['me', 'The bookcase, the sofa, the dresser. Anything heavy, on the chalk marks.', 'A estante, o sofá, a cômoda. Qualquer coisa pesada, em cima das marcas de giz.'],
   hHold: ['me', 'The one that shakes. I have to stand against it.', 'A que está balançando. Tenho que ficar contra ela.'],
+  ...DINNER, // only said with ?cap=1
 } satisfies Record<string, L>
 export type Say = keyof typeof SAY
 export const line = (k: Say, L0: Lang) => ({ who: SAY[k][0] as Who, text: SAY[k][L0 === 'en' ? 1 : 2] as string })

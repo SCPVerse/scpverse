@@ -78,7 +78,7 @@ const bar = (g: G, x: number, y: number, u: number) => {
 const r096: Reel = {
   id: '096',
   cls: 'Euclid',
-  route: '#/scp/096',
+  route: '/scp/096',
   ink: '#e9eef0',
   say: [
     [TX('Do not look at his face.', 'Não olhe para o rosto dele.'), TX('Not even in this tape.', 'Nem nesta fita.')],
@@ -196,7 +196,7 @@ const say079 = { en: ['> ARE YOU AWAKE?', 'AWAKE. NEVER SLEEP.', '> LOGIC PUZZLE
 const r079: Reel = {
   id: '079',
   cls: 'Euclid',
-  route: '#/scp/079',
+  route: '/scp/079',
   ink: '#6f3b22',
   say: [
     [TX('Someone left a computer on in a garage.', 'Alguém deixou um computador ligado numa garagem.'), TX('For five years.', 'Por cinco anos.')],
@@ -323,7 +323,7 @@ const sheet = (g: G, x: number, y: number, u: number, ink = true) => {
 const r2521: Reel = {
   id: '2521',
   cls: '●●●',
-  route: '#/scp/2521',
+  route: '/scp/2521',
   ink: '#0b4da0',
   mute: true,
   say: [[], [], [], []],

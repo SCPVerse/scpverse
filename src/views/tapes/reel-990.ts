@@ -71,7 +71,7 @@ const SAY = { en: ['Tomorrow, count the doors', 'before you open one.'], 'pt-BR'
 export const reel990: Reel = {
   id: '990',
   cls: 'Keter',
-  route: '#/scp/990',
+  route: '/scp/990',
   ink: '#5a78c0',
   say: [
     [TX('You have seen this man before.', 'Você já viu este homem.'), TX('Never awake.', 'Nunca acordado.')],

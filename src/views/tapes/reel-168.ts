@@ -112,7 +112,7 @@ const TIME = { en: 'DO YOU HAVE THE TIME?', 'pt-BR': 'QUE HORAS SÃO?' }
 export const reel168: Reel = {
   id: '168',
   cls: 'Safe',
-  route: '#/scp/168',
+  route: '/scp/168',
   ink: '#b3c23a',
   say: [
     [TX('Storage room 185-D, at night. There is nobody inside.', 'Depósito 185-D, de noite. Não tem ninguém lá dentro.'), TX('Listen.', 'Escute.')],

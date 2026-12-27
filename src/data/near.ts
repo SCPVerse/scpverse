@@ -1,4 +1,4 @@
-// The page somebody was probably after, from an address that leads nowhere: #/daly, #/scp/173a, #/173, #/mesa-do-caso.
+// The page somebody was probably after, from an address that leads nowhere: /daly, /scp/173a, /173, /mesa-do-caso.
 // Only one, and only when it is close: a wrong guess is worse than none.
 import type { Lang } from '../i18n'
 import { hrefOf, loadFiles, nameOf } from './files'
@@ -27,7 +27,7 @@ const ALSO: [string, string[]][] = [
 export async function nearest(hash: string, L: Lang): Promise<Near | null> {
   let raw = hash
   try { raw = decodeURIComponent(hash) } catch { /* a loose %: as it came */ }
-  raw = raw.replace(/^#?\/*/, '').replace(/[?&].*$/, '')
+  raw = raw.replace(/^\/*/, '').replace(/[?&].*$/, '')
   const s = flat(raw)
   if (!s || s.length > 60) return null
   // a number, alone or after "scp" or "file"
@@ -40,7 +40,7 @@ export async function nearest(hash: string, L: Lang): Promise<Near | null> {
     const f = n !== undefined ? d.byId.get(n.padStart(3, '0')) : (() => { const r = search(d.rows, rest).rows; return r.length && r.length < 6 ? r[0] : undefined })()
     return f ? { href: hrefOf(f.id), name: nameOf(f, L) } : null
   }
-  const doors: [string, string[]][] = [...rooms.filter((r) => !r.href.startsWith('#/scp/')).map((r): [string, string[]] => [r.href.slice(1), [flat(r.href.slice(2)), flat(r.name.en), flat(r.name['pt-BR'])]]), ...ALSO]
+  const doors: [string, string[]][] = [...rooms.filter((r) => !r.href.startsWith('/scp/')).map((r): [string, string[]] => [r.href, [flat(r.href.slice(1)), flat(r.name.en), flat(r.name['pt-BR'])]]), ...ALSO]
   let best = { href: '', far: 99 }
   for (const [href, names] of doors)
     for (const w of names) {
@@ -49,6 +49,6 @@ export async function nearest(hash: string, L: Lang): Promise<Near | null> {
       if (near < best.far) best = { href, far: near }
     }
   if (!best.href) return null
-  const name = best.href === '/' ? (L === 'en' ? 'Monitor' : 'Monitor') : best.href === '/files' ? (L === 'en' ? 'The files' : 'Fichário') : (rooms.find((r) => r.href === `#${best.href}`)?.name[L] ?? placeName(best.href, L) ?? best.href)
-  return { href: `#${best.href}`, name: name[0].toUpperCase() + name.slice(1) }
+  const name = best.href === '/' ? (L === 'en' ? 'Monitor' : 'Monitor') : best.href === '/files' ? (L === 'en' ? 'The files' : 'Fichário') : (rooms.find((r) => r.href === best.href)?.name[L] ?? placeName(best.href, L) ?? best.href)
+  return { href: best.href, name: name[0].toUpperCase() + name.slice(1) }
 }

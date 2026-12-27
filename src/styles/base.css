@@ -91,10 +91,10 @@ ol, ul { padding: 0; list-style: none; }
 
 /* Language and sound */
 .lang { display: inline-flex; border: 1px solid var(--line); }
-.lang-b { min-width: 40px; min-height: 34px; font: 500 11px/1 var(--f-mono); letter-spacing: 0.06em; color: var(--text-2); transition: color 160ms, background-color 160ms; }
+.lang-b { min-width: 40px; min-height: 34px; font: 500 14px/1 var(--f-mono); letter-spacing: 0; color: var(--text-2); transition: color 160ms, background-color 160ms; }
 .lang-b:hover { color: var(--amber); }
 .lang-b.is-on { background: var(--amber); color: #1a1208; }
-.sound-b { display: inline-flex; align-items: center; gap: 8px; min-height: 34px; padding: 0 10px; border: 1px solid var(--line); color: var(--text-2); font: 500 13px/1 var(--f-ui); transition: color 160ms, border-color 160ms; }
+.sound-b { display: inline-flex; align-items: center; gap: 8px; min-height: 34px; padding: 0 10px; border: 1px solid var(--line); color: var(--text-2); font: 500 14px/1 var(--f-ui); transition: color 160ms, border-color 160ms; }
 .sound-b:hover, .sound-b.is-on { color: var(--amber); border-color: var(--line-2); }
 
 /* Entry gate */

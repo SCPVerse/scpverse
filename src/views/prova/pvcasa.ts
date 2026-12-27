@@ -1,4 +1,4 @@
-// The house you filled (#/compare since 26/12/2026; #/prova/casa still opens it). Would you rather, with consequences: whoever is chosen moves into a room
+// The house you filled (/compare since 26/12/2026; /prova/casa still opens it). Would you rather, with consequences: whoever is chosen moves into a room
 // of a house that stays in sight, and the last choice is where your one pair of eyes spends the night. The morning shows what
 // each resident did because of it. Rules in pvcasa-rules.ts, what is said on the way in pvcasa-talk.ts, drawings in
 // pvcasa-folk*.ts and pvcasa-house.ts. ?casa=2006,426,066,650 puts these four in the garden (tests).
@@ -111,7 +111,7 @@ function play(main: HTMLElement, L: Lang, end: (f: () => void) => void, s: Hand)
     } else if (s.step === 'dawn') {
       st.dawn(s.ids, now())
       st.mark(told()[s.sel])
-      side.innerHTML = `<div class="cs-top"><h1 tabindex="-1">${now().dead ? t.dead : t.dawn}</h1></div><div class="cs-lawn">${tabs()}<div class="cs-tale">${tale()}</div><p class="cs-do"><button type="button" class="cs-b" data-again>${t.again}</button><button type="button" class="cs-b is-l" data-same>${t.same}</button></p><p class="cs-tb"><a href="#/compare/fichas">${t.table}</a></p><p class="cs-by">${credit()}</p></div>`
+      side.innerHTML = `<div class="cs-top"><h1 tabindex="-1">${now().dead ? t.dead : t.dawn}</h1></div><div class="cs-lawn">${tabs()}<div class="cs-tale">${tale()}</div><p class="cs-do"><button type="button" class="cs-b" data-again>${t.again}</button><button type="button" class="cs-b is-l" data-same>${t.same}</button></p><p class="cs-tb"><a href="/compare/fichas">${t.table}</a></p><p class="cs-by">${credit()}</p></div>`
     }
   }
 

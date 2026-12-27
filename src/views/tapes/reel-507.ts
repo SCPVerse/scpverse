@@ -131,7 +131,7 @@ const curled = (g: G, x: number, y: number, u: number, awake: number) => {
 export const reel507: Reel = {
   id: '507',
   cls: 'Safe',
-  route: '#/scp/507',
+  route: '/scp/507',
   ink: '#8a6fc4',
   say: [
     [TX('This camera is strapped to a man having lunch.', 'Esta câmera está presa no peito de um homem que almoça.'), TX('He is telling a story. Watch the pudding.', 'Ele está contando uma história. Fique de olho no pudim.')],

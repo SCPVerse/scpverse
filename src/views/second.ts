@@ -1,6 +1,7 @@
-// P27. The second account (#/second/173): a recorder on the table, a witness behind it, and the official file beside
+// P27. The second account (/second/173): a recorder on the table, a witness behind it, and the official file beside
 // them. The witness talks; you stop the tape at the moment that does not match, and point at the line of the file it
 // breaks. The witness answers for it. With the three found you say who you believe, and the file is typed again.
+import { goPage } from '../address'
 import './second.css'
 import { gsap } from 'gsap'
 import type { View } from '../router'
@@ -48,7 +49,7 @@ export function secondView(id = '173'): View {
       const v = told()
       return v && tape.fix[v][0] === i ? tape.fix[v][1][L] : acc.facts[i][L]
     }
-    const tabs = () => ACCOUNTS.map((a) => `<a href="#/second/${a.id}" ${a === acc ? 'aria-current="page"' : ''}>${a.id}${believed(a.id) ? `<i aria-hidden="true"></i><span class="sr-only">, ${t.done}</span>` : ''}</a>`).join('')
+    const tabs = () => ACCOUNTS.map((a) => `<a href="/second/${a.id}" ${a === acc ? 'aria-current="page"' : ''}>${a.id}${believed(a.id) ? `<i aria-hidden="true"></i><span class="sr-only">, ${t.done}</span>` : ''}</a>`).join('')
     main.innerHTML = `<section class="tb" aria-label="${t.h}"><header><h1>${t.h}</h1><nav aria-label="${t.pick}">${tabs()}</nav></header>
         <div class="tb-p">${WITNESS[acc.id]}<p class="tb-w">${esc(acc.who[L])}</p></div>
         <div class="tb-t"><div class="tb-r">${RECORDER}<button type="button" class="key"><b></b></button></div>
@@ -277,7 +278,7 @@ export function secondView(id = '173'): View {
       box.querySelector('.stp')?.remove()
       if (v === 'b') $('.tb-p').insertAdjacentHTML('beforeend', `<span class="stp">${t.st}</span>`)
       const go = ACCOUNTS.find((a) => !believed(a.id))
-      out.innerHTML = `<div class="se-r"><h2>${t.then}</h2><p>${esc(acc.after[v][L])}</p><p class="se-rw">${put(t.where, { id: acc.id })}</p><div>${go ? `<a href="#/second/${go.id}">${put(t.next, { id: go.id })}</a>` : ''}<a href="${scp.route}">${t.see}</a><button type="button" data-wipe>${t.wipe}</button></div></div>`
+      out.innerHTML = `<div class="se-r"><h2>${t.then}</h2><p>${esc(acc.after[v][L])}</p><p class="se-rw">${put(t.where, { id: acc.id })}</p><div>${go ? `<a href="/second/${go.id}">${put(t.next, { id: go.id })}</a>` : ''}<a href="${scp.route}">${t.see}</a><button type="button" data-wipe>${t.wipe}</button></div></div>`
       out.querySelector('[data-wipe]')!.addEventListener('click', () => {
         wipe([acc.id])
         redo()
@@ -287,7 +288,7 @@ export function secondView(id = '173'): View {
       out.querySelector('[data-all]')!.addEventListener('click', () => {
         wipe(ACCOUNTS.map((a) => a.id))
         if (acc === ACCOUNTS[0]) redo()
-        else location.hash = `#/second/${ACCOUNTS[0].id}`
+        else goPage(`/second/${ACCOUNTS[0].id}`)
       })
       out.querySelector('[data-save]')!.addEventListener('click', () => void shareCard({ file: 'scpverse-segundo-relato', title: t.h, big: t.all, colors: ['#2338c4', '#ffffff', '#ffe97a'], rows: ACCOUNTS.map((a) => [`SCP-${a.id}`, t.side[believed(a.id) === 'a' ? 0 : 1]]), art: folder }))
     }

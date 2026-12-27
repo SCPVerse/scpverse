@@ -49,7 +49,7 @@ const book = (s: Shot) => {
 export const reel2950: Reel = {
   id: '2950',
   cls: 'Safe',
-  route: '#/scp/2950',
+  route: '/scp/2950',
   ink: '#8a7a55',
   say: [
     [TX('It is a chair.', 'É uma cadeira.'), TX('As long as everybody agrees, it stays one.', 'Enquanto todo mundo concordar, continua sendo.')],

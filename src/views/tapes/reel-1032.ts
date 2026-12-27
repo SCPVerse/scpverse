@@ -64,7 +64,7 @@ const frame = (g: G, w: number, h: number) => {
 export const reel1032: Reel = {
   id: '1032',
   cls: 'Euclid',
-  route: '#/scp/1032',
+  route: '/scp/1032',
   ink: '#b9bec6',
   say: [
     [TX('A silver alarm clock with twenty-six hands.', 'Um despertador de prata com vinte e seis ponteiros.'), TX('None of them tells the time. A camera watches them all day.', 'Nenhum mostra as horas. Uma câmera olha para eles o dia todo.')],

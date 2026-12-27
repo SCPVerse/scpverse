@@ -139,7 +139,7 @@ const RUY = look({ skin: SKIN[3], hair: '#17131c', top: '#5d3f34', top2: '#e6dfc
 export const reel1733: Reel = {
   id: '1733',
   cls: 'Safe',
-  route: '#/scp/1733',
+  route: '/scp/1733',
   ink: '#3d5bff',
   say: [
     [TX('A basketball game, recorded from TV.', 'Um jogo de basquete, gravado da TV.'), TX('The Ferrymen score, and the crowd cheers.', 'Cesta dos Balseiros, e a torcida comemora.')],

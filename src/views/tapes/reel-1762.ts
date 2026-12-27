@@ -94,7 +94,7 @@ const sheet = (s: Shot, k: number) => {
 export const reel1762: Reel = {
   id: '1762',
   cls: 'Neutralized',
-  route: '#/scp/1762',
+  route: '/scp/1762',
   ink: '#6f5aa8',
   say: [
     [TX('This box used to open by itself.', 'Esta caixa se abria sozinha.'), TX('What came out was made of paper, and it flew.', 'O que saía dela era de papel, e voava.')],

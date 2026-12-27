@@ -90,7 +90,7 @@ const leaf = (g: CanvasRenderingContext2D, x: number, y: number, r: number, f: n
 export const reel109: Reel = {
   id: '109',
   cls: 'Euclid',
-  route: '#/scp/109',
+  route: '/scp/109',
   ink: '#7f9fb0',
   say: [
     [TX('The water comes up to here.', 'A água vem até aqui.'), TX('A whole bath later, it still does.', 'Depois de um banho inteiro, ainda vem.')],

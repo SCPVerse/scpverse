@@ -108,7 +108,7 @@ const who = (p: number) => MEN[Math.min(MEN.length - 1, Math.floor(p * MEN.lengt
 export const reel343: Reel = {
   id: '343',
   cls: 'Safe',
-  route: '#/scp/343',
+  route: '/scp/343',
   ink: '#7fa88f',
   say: [
     [TX('There is a wall there.', 'Ali tem uma parede.'), TX('He went to get lunch.', 'Ele foi buscar o almoço.')],

@@ -13,10 +13,13 @@
 .y-diary p { font: 400 clamp(17px, 1.6vw, 20px)/1.5 'Courier Prime', monospace; }
 .y-nights { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 4px; max-width: 720px; margin-top: 14px; }
 .y-nights button { min-height: 44px; border-top: 3px solid var(--pl); font-weight: 500; font-variant-numeric: tabular-nums; color: var(--pi); transition: border-color 200ms, color 200ms; }
-.y-nights button:hover:not(:disabled) { color: var(--pa); }
+.y-nights button:hover:not([aria-disabled]) { color: var(--pa); }
 .y-nights button[aria-pressed='true'] { border-color: var(--pa); color: var(--pa); }
-.y-nights button:disabled { color: #6f8095; cursor: default; }
-.y-note { margin-top: 10px; font-size: 14px; color: var(--pi2); }
+.y-nights button[aria-disabled] { color: #6f8095; cursor: default; }
+/* the instruction sits up by the window, where the hand is; the answer of a closed night keeps its line, so nothing jumps */
+.y-copy > .y-how { pointer-events: none; margin-bottom: 14px; font-size: 17px; font-weight: 600; text-shadow: 0 1px 6px #000, 0 0 14px #000; }
+.y-wait { min-height: 24px; margin-top: 6px; font-size: 16px; line-height: 24px; color: var(--pa); }
+.y-note { margin-top: 2px; font-size: 14px; color: var(--pi2); }
 .y-warn { position: absolute; inset: 0; z-index: 8; display: grid; align-content: center; gap: 18px; padding: 90px clamp(18px, 9vw, 140px) 40px; background: #0c121d; }
 .y-warn h2 { font-size: clamp(28px, 4vw, 46px); }
 .y-warn p { max-width: 58ch; }

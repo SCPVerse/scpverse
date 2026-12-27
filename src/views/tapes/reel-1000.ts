@@ -135,7 +135,7 @@ const outside = (s: Shot, back: boolean, z: number) => {
 export const reel1000: Reel = {
   id: '1000',
   cls: 'Keter',
-  route: '#/scp/1000',
+  route: '/scp/1000',
   ink: '#a8763c',
   say: [
     [TX('A cereal commercial, 1974.', 'Um comercial de cereal, 1974.'), TX('The suit was rented by the day.', 'A fantasia era alugada por dia.')],

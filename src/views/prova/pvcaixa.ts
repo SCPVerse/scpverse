@@ -1,4 +1,4 @@
-// The sealed box (#/prova/caixa, beside #/bench and #/prova/bancada). The owner found the second bench a good idea and no fun:
+// The sealed box (/prova/caixa, beside /bench and /prova/bancada). The owner found the second bench a good idea and no fun:
 // the strip at the top said what to do and the result came as text. Here the visitor chooses. Anything on the bench can be
 // tried on the box, whoever is inside answers with a crayon drawing, and what went through the slit is what SCP-1048 builds the
 // other bear with. A tool that does not open the box is never wasted. Nothing is written in the browser.

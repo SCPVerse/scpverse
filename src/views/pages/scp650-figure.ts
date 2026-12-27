@@ -3,19 +3,25 @@
 export type Pt = [number, number]
 type G = CanvasRenderingContext2D
 /** Angles in degrees, as seen: 0 points down, 90 to the right, 180 up. Each limb is [upper half, lower half]. */
-export interface Pose { lean: number; bend?: number; head: number; al: Pt; ar: Pt; ll: Pt; lr: Pt }
+/** `low`: 0 to 1, how far it bends towards whoever looks: the head comes down in front of the chest. */
+export interface Pose { lean: number; bend?: number; low?: number; head: number; al: Pt; ar: Pt; ll: Pt; lr: Pt }
 
 export const STAND: Pose = { lean: 0, head: 0, al: [-14, -5], ar: [14, 5], ll: [-13, -7], lr: [13, 7] }
 /** How it stands while somebody watches: reaching up, with its head tilted to the sky. */
 export const SKY: Pose = { lean: -4, bend: -8, head: -27, al: [-166, -179], ar: [160, 172], ll: [-3, -1], lr: [9, 12] }
 export const BOO: Pose = { lean: 6, bend: 6, head: 18, al: [-120, -172], ar: [114, 168], ll: [-22, -6], lr: [22, 5] }
+/** Right behind somebody: bent over them, head low between the shoulders, arms coming down on both sides. */
+export const LOOM: Pose = { lean: 3, bend: 4, low: 0.7, head: 12, al: [-138, -12], ar: [133, 16], ll: [-11, -3], lr: [13, 4] }
+/** The same for whoever takes long to turn: lower, and the arms nearly meet. */
+export const CLOSER: Pose = { lean: 5, bend: 7, low: 0.95, head: 20, al: [-131, 20], ar: [126, -15], ll: [-12, -2], lr: [14, 3] }
+/** On a narrow screen the arms come in, so that both are still there. */
+export const tight = (p: Pose): Pose => ({ ...p, al: [p.al[0] - 13, Math.min(p.al[1] + 13, 8)], ar: [p.ar[0] + 14, Math.max(p.ar[1] - 14, -5)] })
 export const PEEK: Pose = { lean: -30, bend: -14, head: -52, al: [-122, -172], ar: [16, -8], ll: [-8, 2], lr: [16, 34] }
 export const SUNDAY: Pose = { lean: -66, bend: 24, head: -14, al: [-24, -152], ar: [62, 100], ll: [84, 92], lr: [128, 44] }
 export const VISIT: Pose = { lean: 9, bend: -4, head: -12, al: [-28, -72], ar: [20, -58], ll: [-76, -4], lr: [-92, -40] }
 export const CURLED: Pose = { lean: 14, bend: 26, head: 66, al: [46, 70], ar: [34, 84], ll: [146, 10], lr: [136, 16] }
-/** Only the shadow does this one: it has been waiting for some time. */
-export const WAITING: Pose = { lean: -6, head: -16, al: [-52, 66], ar: [52, -66], ll: [-6, -2], lr: [24, 22] }
-export const RIDE: Pose = { lean: -4, head: 8, al: [-128, -168], ar: [128, 166], ll: [-66, -14], lr: [66, 14] }
+/** The doll on its head, bent over the visitor just the same. */
+export const RIDE: Pose = { lean: 4, bend: 7, low: 0.9, head: 18, al: [-131, 14], ar: [127, -10], ll: [-66, -14], lr: [66, 14] }
 
 const rad = Math.PI / 180
 const go = (p: Pt, a: number, d: number): Pt => [p[0] + Math.sin(a * rad) * d, p[1] + Math.cos(a * rad) * d]
@@ -28,8 +34,9 @@ export function solve(p: Pose, by: 'ground' | 'hip' = 'ground'): Body {
   const up = 180 - p.lean
   const chest = go(hip, up, 47)
   const up2 = up - (p.bend ?? 0)
-  const neck = go(chest, up2, 12)
-  const head = go(neck, 180 - p.head, 19)
+  const near = 1 - (p.low ?? 0)
+  const neck = go(chest, up2, 12 * near)
+  const head = go(neck, 180 - p.head, 19 * near)
   const limb = (from: Pt, side: number, wide: number, tilt: number, a: Pt, l: Pt): Pt[] => {
     const s: Pt = [from[0] + side * wide * Math.cos(tilt * rad), from[1] + side * wide * Math.sin(tilt * rad)]
     const m = go(s, a[0], l[0])
@@ -89,11 +96,14 @@ export function flat(p: Pose, by?: 'hip', big = 1): string {
 }
 
 const EDGE: [string, number][] = [['#ffdcc8', 0], ['#d3a3a6', 0.7], ['#8f647f', 1.15], ['#5e4260', 1.7], ['#3c2a42', 2.4], ['#261b2d', 3.3], ['#17121c', 4.3]]
-/** Polished black. The lamp of the room draws one soft edge round it, on the side it comes from. */
+/** Polished black. The lamp of the room draws one soft edge round it, on the side it comes from. No shine on the head: any
+    spot there reads as an eye, and it has none. */
 export function statue(g: G, p: Pose, by?: 'hip', big = 1) {
   const b = solve(p, by)
   const q = parts(b, big)
   const head = egg(b.head, 10.6, 13.6, b.tilt)
+  // bent over somebody it is seen from very near, and there the edge has to be finer
+  const rim = p.low ? 0.55 : 1
   /** The same outline again and again, each a little further from the lamp and darker. `from`, `r`: where a limb is still one piece with the body. */
   const skin = (d: string, from?: Pt, r = 0) => {
     const path = new Path2D(d)
@@ -107,7 +117,7 @@ export function statue(g: G, p: Pose, by?: 'hip', big = 1) {
     g.clip(path)
     for (const [c, o] of EDGE) {
       g.save()
-      g.translate(o * 0.68, o * 0.74)
+      g.translate(o * 0.68 * rim, o * 0.74 * rim)
       g.fillStyle = c
       g.fill(path)
       g.restore()
@@ -119,14 +129,6 @@ export function statue(g: G, p: Pose, by?: 'hip', big = 1) {
   for (const [l, from] of [[q.lr, b.lr[0]], [q.ll, b.ll[0]]] as const) skin(l.map((t) => taper(...t)).join(''), from, 24)
   skin(head)
   for (const [l, from] of [[q.ar, b.ar[0]], [q.al, b.al[0]]] as const) skin(l.map((t) => taper(...t)).join(''), from, 12)
-  g.save()
-  g.translate(...b.head)
-  g.rotate(b.tilt * rad)
-  g.fillStyle = 'rgb(255 228 212 / 0.8)'
-  g.beginPath()
-  g.ellipse(-4.2, -5.6, 1.7, 3.3, 0.55, 0, 7)
-  g.fill()
-  g.restore()
 }
 
 /** The jointed doll: turned wood, a ball at every joint. */

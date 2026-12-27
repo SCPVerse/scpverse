@@ -163,7 +163,7 @@ const worlds = (s: Shot, a: number) => {
 export const reel1437: Reel = {
   id: '1437',
   cls: 'Safe',
-  route: '#/scp/1437',
+  route: '/scp/1437',
   ink: '#2f8f86',
   say: [
     [TX('A hole in the desert. Things fall up out of it.', 'Um buraco no deserto. As coisas caem para cima.'), TX('The first was a quarter. It says three dollars.', 'A primeira foi uma moeda. Nela está escrito três dólares.')],

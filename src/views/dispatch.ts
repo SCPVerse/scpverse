@@ -1,4 +1,4 @@
-// S25/J5/J6/P26. Dispatch room (#/dispatch): the phone rings, you ask questions, you plug the line into one of the
+// S25/J5/J6/P26. Dispatch room (/dispatch): the phone rings, you ask questions, you plug the line into one of the
 // twelve task forces on duty and see the van arrive. Two calls of the night are long: each question opens others, you
 // tell the person what to do until the team gets there, and later the same person rings again. A wrong plug gets that team calling back, and a team that has
 // been sent is out for the next two calls. From the third call on, two lines ring at once. The lamp over the plates
@@ -16,7 +16,8 @@ import { focusEnd, setHere, stuck } from '../ui/here'
 import { shareCard } from '../ui/share'
 import { cap } from '../ui/captions'
 import { getNote, setNote } from '../store'
-import { calls, MTF_PAGE, PER, plan, teams, type Call, type Team } from '../data/dispatch'
+import { calls, MTF_PAGE, ON_DUTY, PER, plan, teams, type Call, type Team } from '../data/dispatch'
+import { WHY } from '../data/dispatch-why'
 import { ASK, deep, linesOf, placeOf, type Ask, type Deep, type Tell } from '../data/dispatch-asks'
 import { scene } from './dispatch-scene'
 import { hush, note, scratchSound, telexTick } from '../audio/sound'
@@ -26,11 +27,11 @@ import { hasSfx, sfx, voice, type Line } from '../audio/samples'
 const OUT = 2
 const WAIT = { easy: 55, hard: 30 }
 const T = {
-  en: { h: 'Dispatch room', start: 'Answer the phone', lamp: 'Work without the labels', lampOn: 'Light the labels', n: 'Call {n} of {m}', before: 'Before you hang up, tell them what to do until the team gets there.', told: 'I told them: “{x}.”', mean: 'Until the team gets there, tell them:', again2: 'The phone, again', bye: 'Say good night', asks: 'What do you ask?', all: 'That is all they said. Who goes?', plug: 'Drag the plug to a team, or press the team', board: 'Task forces on duty', sent: '{t} is on the way', rep: 'Report from the street', back2: 'They called back', was: 'It was a case for {t}: {d}.', wasOut: 'It was a case for {t}, who were still out on your last call.', next: 'Answer the next one', back: 'Back to the other line', fin: 'Close the logbook', made: 'The teams are from the wiki; the calls are SCPVerse creations.',
+  en: { h: 'Dispatch room', start: 'Answer the phone', lamp: 'Work without the labels', lampOn: 'Light the labels', n: 'Call {n} of {m}', before: 'Before you hang up, tell them what to do until the team gets there.', told: 'I told them: “{x}.”', mean: 'Until the team gets there, tell them:', again2: 'The phone, again', bye: 'Say good night', asks: 'What do you ask?', all: 'That is all they said. Who goes?', plug: 'Drag the plug to a team, or press the team', board: 'Task forces on duty', sent: '{t} is on the way', rep: 'Report from the street', clue: 'The clue:', back2: 'They called back', was: 'It was a case for {t}: {d}.', wasOut: 'It was a case for {t}, who were still out on your last call.', next: 'Answer the next one', back: 'Back to the other line', fin: 'Close the logbook', made: 'The teams are from the wiki; the calls are SCPVerse creations.', kept: 'I kept your chair and did not touch the board.', late: 'All six calls are done. Somebody is still going to ring back.',
     end: ['Not one right team. You have a talent, we just do not know for what.', 'One went to the right people. You sent that one very well.', 'Two worked out. The others make good stories.', 'Half the city is fine.', 'They are going to give you the night shift for good.', 'We do not talk about the other one.', 'The phone is going to be disappointed.'], again: 'Work one more night', src: 'Task force list, SCP Wiki', out: ['Out, back after 1 call', 'Out, back after {n} calls'], lines: 'Two lines are ringing', line: 'Line {n}', waits: ['on hold', 'tapping the receiver', 'about to hang up'], gone: 'The other line hung up.', card: 'My night in the dispatch room', rings: '[phone ringing]',
     book: 'Logbook, night of {d}', ok: 'I sent {a}. Sorted.', no: 'I sent {a}. It was one for {b}.', lost: 'They hung up before I got back to them.', dark: 'Worked all night with the label lamp off.', shut: 'Logbook closed', boss: 'Seen by the supervisor', keep: 'Tear out this page',
     tips: { read: 'The plate under each socket says what that team deals with.', dark: 'If you cannot tell them apart, light the lamp over the plates.', out: 'Whoever deals with this is still out. Answer the other line first.', more: 'If in doubt, ask something else.' } },
-  'pt-BR': { h: 'Sala de despacho', start: 'Atender o telefone', lamp: 'Trabalhar sem as etiquetas', lampOn: 'Acender as etiquetas', n: 'Chamada {n} de {m}', before: 'Antes de desligar, diga o que a pessoa deve fazer até a equipe chegar.', told: 'Pedi: “{x}.”', mean: 'Até a equipe chegar, você pede:', again2: 'O telefone, de novo', bye: 'Desejar boa noite', asks: 'O que você pergunta?', all: 'Foi tudo o que disseram. Quem vai?', plug: 'Arraste o plugue até uma equipe, ou aperte a equipe', board: 'Forças-tarefa de plantão', sent: '{t} a caminho', rep: 'Notícia da rua', back2: 'Ligaram de volta', was: 'Era caso para {t}: {d}.', wasOut: 'Era caso para {t}, que ainda estava na rua por causa de outra chamada.', next: 'Atender a próxima', back: 'Voltar para a outra linha', fin: 'Fechar o livro', made: 'As equipes são da wiki; as chamadas são criação do SCPVerse.',
+  'pt-BR': { h: 'Sala de despacho', start: 'Atender o telefone', lamp: 'Trabalhar sem as etiquetas', lampOn: 'Acender as etiquetas', n: 'Chamada {n} de {m}', before: 'Antes de desligar, diga o que a pessoa deve fazer até a equipe chegar.', told: 'Pedi: “{x}.”', mean: 'Até a equipe chegar, você pede:', again2: 'O telefone, de novo', bye: 'Desejar boa noite', asks: 'O que você pergunta?', all: 'Foi tudo o que disseram. Quem vai?', plug: 'Arraste o plugue até uma equipe, ou aperte a equipe', board: 'Forças-tarefa de plantão', sent: '{t} a caminho', rep: 'Notícia da rua', clue: 'A pista:', back2: 'Ligaram de volta', was: 'Era caso para {t}: {d}.', wasOut: 'Era caso para {t}, que ainda estava na rua por causa de outra chamada.', next: 'Atender a próxima', back: 'Voltar para a outra linha', fin: 'Fechar o livro', made: 'As equipes são da wiki; as chamadas são criação do SCPVerse.', kept: 'Guardei a sua cadeira e não mexi na mesa.', late: 'As seis chamadas acabaram. Ainda falta gente ligar de volta.',
     end: ['Nenhuma equipe certa. Você tem um dom, só não sabemos qual.', 'Uma foi para quem devia. Essa foi muito bem mandada.', 'Duas deram certo. As outras rendem boas histórias.', 'Metade da cidade passa bem.', 'Vão deixar você na madrugada para sempre.', 'Da outra a gente não fala.', 'O telefone vai ficar decepcionado.'], again: 'Atender mais uma noite', src: 'Lista de forças-tarefa, SCP Wiki', out: ['Na rua, volta depois de 1 chamada', 'Na rua, volta depois de {n} chamadas'], lines: 'Duas linhas tocando', line: 'Linha {n}', waits: ['na espera', 'batucando no fone', 'quase desligando'], gone: 'A outra linha desligou.', card: 'Minha noite na sala de despacho', rings: '[telefone tocando]',
     book: 'Livro do plantão, noite de {d}', ok: 'Mandei {a}. Resolvido.', no: 'Mandei {a}. Era para {b}.', lost: 'Desligou antes de eu voltar para a linha.', dark: 'Noite inteira com a lâmpada das etiquetas apagada.', shut: 'Livro fechado', boss: 'Visto da supervisão', keep: 'Arrancar esta página',
     tips: { read: 'A plaquinha embaixo de cada tomada diz do que aquela equipe cuida.', dark: 'Se não dá para saber quem é quem, acenda a lâmpada das etiquetas.', out: 'Quem cuida disso ainda está na rua. Atenda a outra linha antes.', more: 'Na dúvida, pergunte mais alguma coisa.' } },
@@ -55,16 +56,42 @@ const teamOf = (id: string) => teams.find((k) => k.id === id)!
 interface Said { q?: Text; a: Text; n: number }
 interface Slot { c: Call; said: Said[]; asks: number[]; pair: [Ask, Ask] | null; tells: boolean; tell: number; wait: string; heard: boolean; left: number; max: number; done: boolean }
 interface Log { c: Call; got: string; tell?: number; wasOut?: boolean }
-interface Back { from: Text; at: number; key: string; text: Text }
+interface Back { id: string; from: Text; at: number; key: string; text: Text }
 const isDeep = (c: Call): c is Deep => 'tell' in c
+/** The night under way, as the browser keeps it: ids and numbers only, the words come from the data. `hand`: the calls
+ *  on the lines, and whether each is dealt with. `shut`: when its book was opened, for a night that is over. */
+const NIGHT = 'dispatch.night'
+interface Night { hard: boolean; dark: boolean; duty: string[]; queue: string[]; hand: [string, boolean][]; log: { id: string; got: string; tell: number; wasOut: boolean }[]; out: [string, number][]; backs: string[]; shut?: number }
+/** For how long the book of a night that is over still waits on the table. */
+const BOOK = 12 * 3600e3
+const callOf = (id: string): Call => [...calls, ...deep].find((c) => c.id === id)!
+/** What was kept, if it still adds up to one night: six calls that exist, none twice, their teams on duty. */
+function recall(): Night | null {
+  try {
+    const n = getNote<Night | null>(NIGHT, null)
+    if (!n) return null
+    const on = (id: string) => n.duty.includes(id)
+    const ids = [...n.queue, ...n.hand.filter(([, done]) => !done).map(([id]) => id), ...n.log.map((x) => x.id)]
+    const whole = n.duty.length === ON_DUTY && new Set(n.duty).size === ON_DUTY && n.duty.every((id) => teams.some((x) => x.id === id))
+      && ids.length === PER && new Set(ids).size === PER && ids.every((id) => on(callOf(id).ok))
+      && n.hand.length <= 2 && n.hand.every(([id, done]) => !done || n.log.some((x) => x.id === id))
+      && n.log.every((x) => (x.got === '' || on(x.got)) && [-1, 0, 1].includes(x.tell))
+      && n.out.every(([id, left]) => on(id) && left >= 1 && left <= OUT)
+      && n.backs.every((id) => n.log.some((x) => x.id === id && x.got && x.tell >= 0 && isDeep(callOf(id))))
+    return whole && (!n.shut || (n.log.length === PER && !n.backs.length && Date.now() - n.shut < BOOK)) ? n : null
+  } catch {
+    return null // not a night, or one of an older shape: another one is dealt
+  }
+}
 
 export function dispatchView(): View {
   setHere(...HERE)
-  // ---- the night, kept here so that changing the language in the middle of it only changes the words
+  // ---- the night, kept here so that changing the language in the middle of it only changes the words, and in the
+  // browser so that leaving the room does not lose it
   let hard = false
   /** The lamp was off from the first call to the last. */
   let dark = false
-  let duty: Team[] = plan(getNote<string[]>('dispatch.heard', [])).duty
+  let duty: Team[] = []
   let queue: Call[] = []
   let slots: Slot[] = []
   let cur = 0
@@ -74,8 +101,56 @@ export function dispatchView(): View {
   let backs: Back[] = []
   /** What is on the table: nothing yet, a call, a plug on its way to a team, the report, somebody ringing back, the book. */
   let at_: 'hi' | 'call' | 'sent' | 'slip' | 'back' | 'book' = 'hi'
+  /** When the book was opened. */
+  let shut = 0
   let sent = ''
   let again: Back | null = null
+  /** Whoever was given advice after the call in this line of the log. */
+  const backOf = ({ c, got, tell }: Log, at: number): Back => {
+    const ok = got === c.ok
+    const d = c as Deep
+    return { id: c.id, from: c.from, at, key: `${c.id}.${ok ? 10 + tell! : 12}`, text: ok ? d.tell[tell!].back : d.cross }
+  }
+  const slotOf = (c: Call, done = false): Slot => ({ c, said: [], asks: [], pair: null, tells: false, tell: -1, wait: '', heard: false, left: hard ? WAIT.hard : WAIT.easy, max: hard ? WAIT.hard : WAIT.easy, done })
+  /** Six calls and the twelve teams of a night that has not started: the board seen before the phone is answered. */
+  const newNight = () => {
+    const only = import.meta.env.DEV ? new URLSearchParams(location.search).get('call') : null
+    const p = plan(getNote<string[]>('dispatch.heard', []), only ?? undefined)
+    queue = p.list
+    duty = p.duty
+    out.clear()
+    log = []
+    backs = []
+    slots = []
+  }
+  /** Written down at each step that counts, the book included: it is still on the table for whoever comes back. */
+  const keep = () => setNote(NIGHT, {
+    hard, dark, duty: duty.map((x) => x.id), queue: queue.map((c) => c.id), hand: slots.map((s) => [s.c.id, s.done]),
+    log: log.map((x) => ({ id: x.c.id, got: x.got, tell: x.tell ?? -1, wasOut: !!x.wasOut })), out: [...out],
+    backs: [...(at_ === 'back' && again ? [again] : []), ...backs].map((b) => b.id),
+    ...(at_ === 'book' ? { shut } : {}),
+  } satisfies Night)
+  const kept = recall()
+  if (kept) {
+    hard = !!kept.hard
+    dark = !!kept.dark
+    duty = kept.duty.map(teamOf)
+    queue = kept.queue.map(callOf)
+    slots = kept.hand.map(([id, done]) => slotOf(callOf(id), done))
+    log = kept.log.map((x) => ({ c: callOf(x.id), got: x.got, tell: x.tell, wasOut: x.wasOut }))
+    kept.out.forEach(([id, left]) => out.set(id, left))
+    backs = kept.backs.map((id) => {
+      const k = log.findIndex((x) => x.c.id === id)
+      return backOf(log[k], k + 1)
+    })
+    if (kept.shut) {
+      at_ = 'book'
+      shut = kept.shut
+    }
+  } else {
+    newNight()
+    keep()
+  }
   return room('dp', tr('Dispatch room', 'Sala de despacho'), (main, L, end) => {
     const t = T[L]
     const calm = reducedMotion()
@@ -201,6 +276,7 @@ export function dispatchView(): View {
         lamp()
         plates()
         relay()
+        keep()
       })
       lamp()
     }
@@ -216,6 +292,8 @@ export function dispatchView(): View {
         s.disabled = !open || n > 0
         s.classList.toggle('is-out', n > 0)
         s.classList.remove('is-ok', 'is-no', 'is-in')
+        // yellow only while it waits for what you tell the person
+        s.classList.toggle('is-near', open && slots[cur]?.wait === s.dataset.t)
         s.querySelector<HTMLElement>('.do')!.hidden = hard || n > 0
         const o = s.querySelector<HTMLElement>('.ou')!
         o.hidden = !n
@@ -260,13 +338,14 @@ export function dispatchView(): View {
       box.insertAdjacentHTML('beforeend', heading(x))
       const p = document.createElement('p')
       box.append(p)
-      line.querySelector('.qs')!.innerHTML = ''
-      line.querySelector('.ask')!.textContent = ''
       then()
+      // the next questions take their place at once, unseen: on a phone the board does not move again when they show
+      slips()
+      line.classList.add('is-talking')
       say(p, x.a[L], `${s.c.id}.${x.n}`, () => {
         if (slot() !== s || !open) return
         if (s.wait && s.tell >= 0) return send(sock(s.wait))
-        slips()
+        line.classList.remove('is-talking')
       })
       relay()
     }
@@ -291,7 +370,7 @@ export function dispatchView(): View {
     const show = (fresh: boolean) => {
       const s = slot()
       into = null
-      line.classList.remove('has-slip')
+      line.classList.remove('has-slip', 'is-talking')
       line.innerHTML = `<div class="lns" role="group" aria-label="${t.lines}"></div><p class="who"><b>${esc(s.c.from[L])}</b></p><div class="said" aria-live="polite" tabindex="-1"></div><p class="ask"></p><div class="qs" role="group" aria-label="${t.asks}"></div><div class="desk"><i class="jack"></i><i class="rest"></i><span>${t.plug}</span></div>`
       count.textContent = put(t.n, { n: Math.min(PER, log.length + 1), m: PER })
       lamps.forEach((l, j) => l.classList.toggle('is-on', j >= log.length && j < log.length + slots.filter((x) => !x.done).length))
@@ -353,8 +432,11 @@ export function dispatchView(): View {
       cap(tr(T.en.gone, T['pt-BR'].gone), 0.4)
       ;[0, 0.35, 0.7].forEach((a) => note({ f: 425, dur: 0.2, vol: 0.05, at: a }))
       tabs()
-      line.querySelector('.ask')!.textContent = t.gone
+      const ask = line.querySelector('.ask')!
+      ask.textContent = t.gone
+      ask.classList.add('is-now')
       count.textContent = put(t.n, { n: Math.min(PER, log.length + 1), m: PER })
+      keep()
     }, 200)
 
     const ringUp = () => {
@@ -367,17 +449,28 @@ export function dispatchView(): View {
       }
       // alone on the line, with nobody else to solve first: the team has just come back
       if (!two) out.delete(queue[0].ok)
-      slots = queue.splice(0, two ? 2 : 1).map((c) => ({ c, said: [], asks: [], pair: null, tells: false, tell: -1, wait: '', heard: false, left: hard ? WAIT.hard : WAIT.easy, max: hard ? WAIT.hard : WAIT.easy, done: false }))
+      slots = queue.splice(0, two ? 2 : 1).map((c) => slotOf(c))
       const heard = new Set([...getNote<string[]>('dispatch.heard', []), ...slots.map((s) => s.c.id)])
       setNote('dispatch.heard', heard.size >= calls.length + deep.length ? [] : [...heard])
+      answer()
+    }
+    /** The phone is picked up: the first line not yet dealt with is heard. */
+    const answer = () => {
       bell()
-      if (two) ring = window.setTimeout(bell, 520)
-      swap(0)
+      if (slots.filter((s) => !s.done).length > 1) ring = window.setTimeout(bell, 520)
+      swap(slots.findIndex((s) => !s.done))
       // the button that was pressed is gone: the keyboard goes on from the first question
       line.querySelector<HTMLElement>('.qs button, .said')?.focus({ preventScroll: true })
       if (small.matches && main.classList.contains('is-play')) {
         scrollTo({ top: main.getBoundingClientRect().top + scrollY, behavior: calm ? 'instant' : 'smooth' })
       }
+      keep()
+    }
+    /** The same night, picked up where it was left: a call that was half way is heard from its first words. */
+    const carryOn = () => {
+      main.classList.add('is-play')
+      if (slots.some((s) => !s.done)) answer()
+      else nextUp()
     }
 
     const nextUp = () => {
@@ -396,6 +489,7 @@ export function dispatchView(): View {
       line.classList.remove('has-slip')
       line.innerHTML = `<p class="who is-back"><b>${esc(b.from[L])}</b><span>${t.again2}</span></p><div class="said" aria-live="polite" tabindex="-1"><p></p></div><button type="button" class="go">${t.bye}</button><div class="rb">${PHONE}</div>`
       if (fresh) {
+        keep()
         bell()
         say(line.querySelector('.said p')!, b.text[L], b.key, () => {})
         line.querySelector<HTMLElement>('.said')!.focus({ preventScroll: true })
@@ -420,10 +514,10 @@ export function dispatchView(): View {
       log.push({ c, got, tell: slot().tell, wasOut })
       for (const [k, n] of out) n > 1 ? out.set(k, n - 1) : out.delete(k)
       out.set(got, OUT)
-      const told = isDeep(c) ? c.tell[slot().tell] : null
-      if (told) backs.push({ from: c.from, at: log.length, key: `${c.id}.${ok ? 10 + slot().tell : 12}`, text: ok ? told.back : (c as Deep).cross })
+      if (isDeep(c) && slot().tell >= 0) backs.push(backOf(log[log.length - 1], log.length))
       ok ? help.ok() : help.miss()
       at_ = 'slip'
+      keep()
       slipOf(slot(), log[log.length - 1], true)
     }
     /** The report on the call that has just ended, over the call itself. */
@@ -436,7 +530,7 @@ export function dispatchView(): View {
       const text = ok ? (told?.good ?? c.good) : (c.bad?.[got] ?? team.miss)
       const left = other()
       const go = left >= 0 ? t.back : queue.length ? t.next : t.fin
-      line.insertAdjacentHTML('beforeend', `<article class="slip" tabindex="-1">${scene(placeOf(c.id), team.code, ok)}<h2>${ok ? t.rep : t.back2}</h2><p class="sl-t">${plate(team)}</p><p>${esc(text[L])}</p>${ok ? '' : `<p class="sl-w">${put(wasOut ? t.wasOut : t.was, { t: plate(right), d: right.does[L] })}</p>`}<button type="button" class="go">${go}</button></article>`)
+      line.insertAdjacentHTML('beforeend', `<article class="slip" tabindex="-1">${scene(placeOf(c.id), team.code, ok)}<h2>${ok ? t.rep : t.back2}</h2><p class="sl-t">${plate(team)}</p><p>${esc(text[L])}</p>${ok ? '' : `<p class="sl-w">${put(wasOut ? t.wasOut : t.was, { t: plate(right), d: right.does[L] })}</p>`}<p class="sl-y"><b>${t.clue}</b> ${esc(WHY[c.id][L])}</p><button type="button" class="go">${go}</button></article>`)
       line.classList.add('has-slip')
       relay()
       const slip = line.querySelector<HTMLElement>('.slip')!
@@ -457,6 +551,7 @@ export function dispatchView(): View {
     }
     const send = (s: HTMLButtonElement) => {
       if (!open || s.disabled) return
+      line.classList.remove('is-talking')
       const now = slot()
       if (isDeep(now.c) && now.tell < 0) {
         // the person is still on the line, and nobody has told them what to do
@@ -563,6 +658,7 @@ export function dispatchView(): View {
     /** The night as it was written down: one line for each call. */
     const over = (fresh: boolean) => {
       at_ = 'book'
+      if (fresh) shut = Date.now()
       out.clear()
       arm(false)
       slots = []
@@ -575,26 +671,22 @@ export function dispatchView(): View {
       if (fresh) record('dispatch', n), n && work('case')
       if (fresh && dark) record('dispatch', n, 'hard')
       const says = (x: Log) => (!x.got ? t.lost : put(x.got === x.c.ok ? t.ok : t.no, { a: teamOf(x.got).nick, b: teamOf(x.c.ok).nick }))
-      const day = new Date().toLocaleDateString(L, { day: 'numeric', month: 'long' })
+      const day = new Date(shut).toLocaleDateString(L, { day: 'numeric', month: 'long' })
       line.innerHTML = `<section class="bk" aria-label="${put(t.book, { d: day })}"><h2>${put(t.book, { d: day })}</h2><ol>${log.map((x) => `<li><b>${esc(x.c.from[L])}.</b> ${esc(says(x))}${isDeep(x.c) && (x.tell ?? -1) >= 0 ? ` ${esc(put(t.told, { x: x.c.tell[x.tell!].q[L].replace(/\.$/, '') }))}` : ''}</li>`).join('')}${dark ? `<li>${t.dark}</li>` : ''}</ol><p class="bk-s">${t.end[n]}<span>${t.boss}</span></p></section>
         <div class="bk-a"><button type="button" class="go">${t.again}</button><button type="button" class="more" data-keep>${t.keep}</button></div>${SRC}`
       line.querySelector('.go')!.addEventListener('click', shift)
       line.querySelector('[data-keep]')!.addEventListener('click', () => void shareCard({ file: 'scpverse-dispatch', title: t.card, big: t.shut, text: t.end[n], colors: ['#f5eed3', '#242a14', '#b01d14'], art }))
       if (!fresh) return
+      keep()
       scratchSound()
       focusEnd(line.querySelector<HTMLElement>('.bk')!)
       scrollTo({ top: 0, behavior: calm ? 'instant' : 'smooth' })
     }
     const SRC = `<p class="src">${t.made} <a href="${MTF_PAGE}" target="_blank" rel="noopener noreferrer">${t.src}${newTab()}</a></p>`
     const shift = () => {
+      // after the book, another night; the first one was dealt when the room was opened
+      if (log.length) newNight()
       dark = hard
-      const only = import.meta.env.DEV ? new URLSearchParams(location.search).get('call') : null
-      const p = plan(getNote<string[]>('dispatch.heard', []), only ?? undefined)
-      queue = p.list
-      duty = p.duty
-      out.clear()
-      log = []
-      backs = []
       deal()
       lamps.forEach((l) => (l.className = ''))
       main.classList.add('is-play')
@@ -602,7 +694,6 @@ export function dispatchView(): View {
     }
     /** The same night, in the other language: everything where it was, nothing said again. */
     const resume = () => {
-      lamps.forEach((l, i) => (l.className = !log[i] ? '' : log[i].got === log[i].c.ok ? 'is-ok' : 'is-no'))
       if (at_ === 'book') return over(false)
       main.classList.add('is-play')
       if (at_ === 'back') return ringBack(again!, false)
@@ -622,10 +713,15 @@ export function dispatchView(): View {
     }
     deal()
     if (import.meta.env.DEV) (window as unknown as { __dp: unknown }).__dp = () => ({ ok: slot()?.c.ok, out: [...out.keys()], other: other(), slots })
+    lamps.forEach((l, i) => (l.className = !log[i] ? '' : log[i].got === log[i].c.ok ? 'is-ok' : 'is-no'))
     if (at_ !== 'hi') return resume()
-    line.innerHTML = `<div class="hi"><button type="button" class="ph">${PHONE}<b class="go">${t.start}</b></button>${SRC}</div>`
-    lamps[0].classList.add('is-on')
-    line.querySelector('.ph')!.addEventListener('click', shift)
+    /** Back in the chair with a night under way. With nothing left to hear, the book is opened. */
+    const begun = log.length > 0 || slots.length > 0
+    if (begun && !queue.length && !backs.length && slots.every((s) => s.done)) return over(true)
+    line.innerHTML = `<div class="hi">${begun ? `<p class="nt">${t.kept} ${log.length < PER ? put(t.n, { n: log.length + 1, m: PER }) + '.' : t.late}</p>` : ''}<button type="button" class="ph">${PHONE}<b class="go">${t.start}</b></button>${SRC}</div>`
+    lamps[log.length]?.classList.add('is-on')
+    if (begun) arm(false) // the teams still out show as out
+    line.querySelector('.ph')!.addEventListener('click', begun ? carryOn : shift)
     if (!calm) {
       const r = window.setInterval(() => { if (!line.querySelector('.hi')) clearInterval(r); else if (!reading() && !document.hidden) bell() }, 3200)
       end(() => clearInterval(r))

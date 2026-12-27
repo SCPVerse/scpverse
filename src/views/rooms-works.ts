@@ -43,7 +43,7 @@ export function openWorks(from: HTMLElement): void {
   const days = [...new Set(WORKS.map((w) => w.day))]
   box.innerHTML = `<i class="bt-r" aria-hidden="true"></i><form method="dialog"><h2 id="wks-h" tabindex="-1">${t.h}</h2><p>${t.p}</p>
     ${days.map((d) => `<h3>${new Date(`${d}T12:00:00`).toLocaleDateString(L, { day: 'numeric', month: 'long' })}</h3><ul>${WORKS.filter((w) => w.day === d).map((w) => `<li>${w[L]}</li>`).join('')}</ul>`).join('')}
-    <div class="bt-a"><button class="bt-b">${t.close}</button><a class="bt-b is-l" href="#/contact">${t.tell}</a></div></form><i class="bt-r" aria-hidden="true"></i>`
+    <div class="bt-a"><button class="bt-b">${t.close}</button><a class="bt-b is-l" href="/contact">${t.tell}</a></div></form><i class="bt-r" aria-hidden="true"></i>`
   document.body.append(box)
   box.addEventListener('close', () => { box.remove(); if (from.isConnected) from.focus({ preventScroll: true }) })
   box.addEventListener('click', (e) => { if (e.target === box || (e.target as HTMLElement).closest('a')) box.close() })

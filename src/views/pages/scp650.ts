@@ -1,6 +1,6 @@
 // SCP-650, the Startling Statue. Whoever sits here has to do what the rules forbid: turn their back on it. It never moves
 // while it is seen, so everything it does is done in between, and the wall in front of the visitor says it is there before
-// they turn. It goes from a big boo to lying about like a Sunday, takes up the poses of the wooden doll, and in the end
+// they turn. It goes from bending over them to lying about like a Sunday, takes up the poses of the wooden doll, and in the end
 // somebody turns up behind it for a change. Nothing here comes at anybody: the picture only moves when the visitor turns it.
 import './scp650.css'
 import { esc, scpPage, type PageCtx } from '../../ui/scp-page'
@@ -18,6 +18,10 @@ import { ABOUT, CONTAIN, GRIP, HERE, OURS, POSE, SAY, SHADOW, T, x, type Say } f
 type Look = 'sky' | 'boo' | 'peek' | 'table' | 'chair' | 'copy' | 'corner' | 'both'
 interface Seen { id: Look; pose: Pose }
 interface State {
+  /** 0 the first night, 1 any later one: it goes on from the pose it was taught */
+  night: 0 | 1
+  /** The visitor has already looked back too soon. */
+  early: boolean
   /** 0 the room, 1 the desk */
   side: 0 | 1
   /** What is in the room now, and what the visitor has already met there. */
@@ -31,13 +35,34 @@ interface State {
   log: Seen[]
   over: boolean
 }
-const FIXED: Record<Exclude<Look, 'copy'>, Pose> = { sky: F.SKY, boo: F.BOO, peek: F.PEEK, table: F.SUNDAY, chair: F.VISIT, corner: F.CURLED, both: F.BOO }
+const FIXED: Record<Exclude<Look, 'copy'>, Pose> = { sky: F.SKY, boo: F.LOOM, peek: F.PEEK, table: F.SUNDAY, chair: F.VISIT, corner: F.CURLED, both: F.CLOSER }
 /** The first night, in the order of the file: near first, further off for whoever is used to it. */
-const ORDER: Look[] = ['boo', 'peek', 'table', 'chair', 'copy', 'copy']
-const TOY = 4
-const FREE: Look[] = ['boo', 'copy', 'table', 'copy', 'peek', 'copy', 'chair', 'copy']
+const ORDER: Look[] = ['boo', 'peek', 'table', 'chair', 'copy', 'boo']
+/** Later nights are shorter, and it still comes close twice. */
+const AGAIN: Look[] = ['copy', 'peek', 'boo']
+/** After that the doll can be taken, but never while the statue is right behind: the shadow always means it is there. */
+const FREE: Look[] = ['copy', 'boo', 'table', 'peek']
+const plan = (s: State) => (s.night ? AGAIN : ORDER)
 const NEAR: Look[] = ['boo', 'peek', 'both']
-const fresh = (): State => ({ side: 0, cur: { id: 'sky', pose: F.SKY }, i: 0, doll: F.STAND, dollAt: 'desk', prank: 0, offer: false, log: [{ id: 'sky', pose: F.SKY }], over: false })
+const fresh = (): State => ({ night: 0, early: false, side: 0, cur: { id: 'sky', pose: F.SKY }, i: 0, doll: F.STAND, dollAt: 'desk', prank: 0, offer: false, log: [{ id: 'sky', pose: F.SKY }], over: false })
+const later = (doll: Pose): Partial<State> => ({ night: 1, cur: { id: 'copy', pose: doll }, doll, log: [{ id: 'copy', pose: doll }] })
+/** What was seen before the page was closed, so that nobody starts over. */
+const keep = (s: State) => setNote('650.seen', { night: s.night, i: s.i, log: s.log.map((q) => q.id).slice(-12) })
+const resume = (): State => {
+  const doll = F.sane(getNote<unknown>('650.pose', null))
+  const n = getNote<unknown>('650.seen', null) as { night?: unknown; i?: unknown; log?: unknown } | null
+  const s = fresh()
+  if (doll && (!n || n.night === 1)) Object.assign(s, later(doll))
+  if (!n || typeof n !== 'object' || !Number.isInteger(n.i) || (n.i as number) < 1 || (n.night === 1 && !doll)) return s
+  // the last of each night is always met again, so the doll is never the first thing after coming back
+  s.i = Math.min(n.i as number, plan(s).length - 1)
+  if (doll) s.doll = doll
+  const ids = Array.isArray(n.log) ? (n.log as Look[]) : []
+  s.log = ids.flatMap((id): Seen[] => (id === 'copy' ? (doll ? [{ id, pose: doll }] : []) : id in FIXED ? [{ id, pose: FIXED[id] }] : []))
+  if (!s.log.length) s.log = [{ id: 'sky', pose: F.SKY }]
+  if (doll && s.log.some((q) => q.id === 'copy')) s.cur = { id: 'copy', pose: doll }
+  return s
+}
 let left: { at: number; s: State } | null = null
 
 function mount(ctx: PageCtx) {
@@ -54,8 +79,8 @@ function mount(ctx: PageCtx) {
   const sr = $('.ss-sr')
   const grips = [...main.querySelectorAll<HTMLButtonElement>('.ss-grip')]
   const tm = new Time()
-  const kept = F.sane(getNote<unknown>('650.pose', null))
-  const S: State = left && performance.now() - left.at < 500 ? left.s : kept ? { ...fresh(), cur: { id: 'copy', pose: kept }, doll: kept, i: TOY, log: [{ id: 'copy', pose: kept }] } : fresh()
+  const again = !!left && performance.now() - left.at < 500
+  const S: State = again && left ? left.s : resume()
   left = null
 
   // ------------------------------------------------ the picture
@@ -65,7 +90,6 @@ function mount(ctx: PageCtx) {
   const tape = document.createElement('canvas')
   const dim = document.createElement('canvas')
   let shade = 0
-  let shadeOf: Pose | null = null
   let lift: Grip | null = null
   /** The doll as drawn: when a joint has to go over to its other side it swings there, it does not jump. */
   let shown = S.doll
@@ -84,13 +108,12 @@ function mount(ctx: PageCtx) {
     for (const o of [0, 2 * l.D, -2 * l.D]) g.setTransform(dpr, 0, 0, dpr, (l.D * 0.25 + o) * dpr, 0), strip(g, l, L, !!o)
     dim.width = Math.ceil(l.W / (l.tall ? 4 : 7))
     dim.height = Math.ceil(l.H / (l.tall ? 4 : 7))
-    shadeOf = null
     hand = null
     paint()
   }
   /** How far a side is from the middle of the picture, in pixels. */
   const off = (s: 0 | 1) => { const d = ((((s - u) % 2) + 3) % 2) - 1; return d * l.D }
-  const spotOf = (id: Look): Spot => (id === 'sky' || id === 'copy' ? l.stand : id === 'boo' ? l.near : l[id])
+  const spotOf = (id: Look): Spot => (id === 'sky' || id === 'copy' ? l.stand : id === 'boo' || id === 'both' ? l.near : l[id])
   const put = (g: CanvasRenderingContext2D, s: Spot, f: () => void) => { g.save(); g.translate(s.x, s.y); g.scale(s.k, s.k); f(); g.restore() }
   const under = (g: CanvasRenderingContext2D, s: Spot, b: F.Body, a = 0.36) => {
     g.fillStyle = `rgb(40 12 28 / ${a})`
@@ -101,22 +124,23 @@ function mount(ctx: PageCtx) {
   const shadow = (g: CanvasRenderingContext2D, dx: number) => {
     const c = S.cur
     if (shade <= 0.01 || !NEAR.includes(c.id)) return
-    const p = c.id === 'peek' ? F.PEEK : shadeOf ?? F.BOO
+    const p = c.pose
     const q = dim.getContext('2d')!
     q.setTransform(1, 0, 0, 1, 0, 0)
     q.clearRect(0, 0, dim.width, dim.height)
     const z = dim.width / l.W
-    const k = l.tall ? Math.min(l.W * 0.0094, l.H * 0.0062) : l.H * 0.0062
+    const over = c.id !== 'peek'
+    const k = l.tall ? Math.min(l.W * (over ? 0.0088 : 0.0094), l.H * 0.0062) : l.H * (over ? 0.0076 : 0.0062)
     const sx = l.W / 2 + (c.id === 'peek' ? l.W * (l.tall ? 0.3 : 0.27) : 0)
-    q.setTransform(z * k, 0, 0, z * k, sx * z, (l.H * (l.tall ? 0.18 : 0.13) + 190 * k) * z)
+    q.setTransform(z * k, 0, 0, z * k, sx * z, (l.H * (l.tall ? 0.18 : 0.13) + (over ? 162 : 190) * k) * z)
     q.fillStyle = '#6a1f45'
     // soft, where the browser knows how; plain elsewhere
     q.filter = `blur(${l.tall ? 1.2 : 1.8}px)`
     q.fill(new Path2D(F.flat(p)))
     if (c.id === 'both') {
       const b = F.solve(p)
-      q.translate(b.head[0] + 1, b.head[1] - 12)
-      q.scale(0.32, 0.32)
+      q.translate(b.head[0] + 1, b.head[1] - 5)
+      q.scale(0.23, 0.23)
       q.fill(new Path2D(F.flat(F.RIDE, 'hip')))
     }
     g.save()
@@ -157,10 +181,12 @@ function mount(ctx: PageCtx) {
       const b = F.solve(c.pose, c.id === 'chair' ? 'hip' : 'ground')
       if (c.id === 'chair') put(g, { ...s, y: s.y - 56 * s.k }, () => F.statue(g, c.pose, 'hip'))
       else {
-        if (!NEAR.includes(c.id) || c.id === 'both') under(g, s, b, c.id === 'table' ? 0.3 : 0.4)
+        if (!NEAR.includes(c.id)) under(g, s, b, c.id === 'table' ? 0.3 : 0.4)
         put(g, s, () => {
-          F.statue(g, c.pose, undefined, c.id === 'boo' ? 1.5 : 1)
-          if (S.dollAt === 'head') { g.translate(b.head[0] + 1, b.head[1] - 13); g.scale(0.32, 0.32); F.doll(g, F.RIDE, 'hip') }
+          const over = c.id === 'boo' || c.id === 'both'
+          // the doll holds on behind its head and looks over it
+          if (S.dollAt === 'head') { g.save(); g.translate(b.head[0] + 1, b.head[1] - 5); g.scale(0.23, 0.23); F.doll(g, F.RIDE, 'hip'); g.restore() }
+          F.statue(g, over && l.tall ? F.tight(c.pose) : c.pose, undefined, over ? 1.5 : 1)
         })
       }
       if (S.dollAt === 'hand') {
@@ -237,7 +263,7 @@ function mount(ctx: PageCtx) {
   const quiet = () => (turn++, sayP.classList.remove('is-on'))
   const speak = (k: Say) => tm.also(say(k))
   /** Said to whoever has been still for a while: what can be done from here. */
-  const hint = (): Say => (S.dollAt === 'hand' ? 'put' : S.side === 0 ? (S.i || S.prank ? 'turn' : 'start') : S.prank ? 'look' : !S.i ? (shade ? 'dark' : 'doll') : S.offer ? 'idea' : S.i >= TOY ? 'toy' : 'look')
+  const hint = (): Say => (S.dollAt === 'hand' ? 'put' : S.side === 0 ? (S.i || S.prank || S.night ? 'turn' : 'start') : S.prank ? 'look' : near(S.cur.id) ? (S.i || S.night ? 'look' : 'dark') : S.offer ? 'idea' : S.cur.id === 'copy' ? 'toy' : S.i ? 'look' : 'doll')
   const help = stuck(() => speak(hint()), { after: 24, times: 3, when: () => !S.over && !turning })
 
   // ------------------------------------------------ the one button always says what comes next
@@ -256,59 +282,66 @@ function mount(ctx: PageCtx) {
   let turning = false
   let grab: { id: number; x: number; y: number; u: number; on: boolean; t: number } | null = null
   const near = (id: Look) => NEAR.includes(id)
+  const first1 = () => !S.i && !S.night
   /** The room has just gone out of sight: whatever happens there happens now. */
   const gone = () => {
     if (S.dollAt === 'hand') S.dollAt = 'desk'
     // another night: it goes on from the pose it was taught
-    if (S.prank === 3) Object.assign(S, fresh(), { doll: S.doll, i: TOY, log: [{ id: 'copy', pose: S.doll }], side: S.side })
+    if (S.prank === 3) Object.assign(S, fresh(), later(S.doll), { side: S.side })
     if (S.prank === 1) S.cur = { id: 'corner', pose: F.CURLED }
-    else if (S.prank === 2) (S.cur = { id: 'both', pose: F.BOO }), (S.dollAt = 'head')
+    else if (S.prank === 2) (S.cur = { id: 'both', pose: F.CLOSER }), (S.dollAt = 'head')
     else {
-      const id = S.i < ORDER.length ? ORDER[S.i] : FREE[(S.i - ORDER.length) % FREE.length]
+      const n = plan(S).length
+      const id = S.i < n ? plan(S)[S.i] : FREE[(S.i - n) % FREE.length]
       // the very first time it waits until the visitor is busy
-      if (id === 'boo' && S.i === 0 && shade === 0) return
-      S.cur = { id, pose: id === 'copy' ? S.doll : FIXED[id] }
+      if (id === 'boo' && first1() && !S.early) return
+      // and once they know it, it bends lower
+      S.cur = { id, pose: id === 'copy' ? S.doll : id === 'boo' && !first1() ? F.CLOSER : FIXED[id] }
     }
   }
   /** The wall gets darker, slowly: this is the only way it ever announces itself. */
   let dusk = 0
+  /** The clock and the lamp of the room. They go quiet with the shadow, and come back once it has been seen. */
+  let bed: Layer[] = []
+  const BED = [0.1, 0.05]
+  const silent = (yes: boolean) => bed.forEach((b, i) => b.set(yes ? 0 : BED[i], yes ? 3 : 7))
   const spread = async () => {
     const me = ++dusk
-    shadeOf = F.BOO
-    if (S.cur.id === 'both') cap(x('no sound at all', 'nenhum barulho'))
-    sr.textContent = SHADOW[L]
+    silent(true)
+    cap(x('no sound at all', 'nenhum barulho'))
+    sr.textContent = SHADOW[S.cur.id][L]
     await tm.frames((dt) => {
       if (me !== dusk) return true
       shade = Math.min(1, shade + dt / (reduced ? 0.6 : 1.5))
       draw()
       return shade >= 1
     })
-    // whoever takes long finds it waiting, hands on hips. When they turn, of course, it is doing its best boo
+    // for whoever takes long the shadow fades, and comes back lower: that is how they find it when they turn
     await tm.wait(13000)
-    for (const p of S.cur.id === 'boo' ? [F.WAITING, F.BOO] : []) {
-      for (const up of [false, true]) {
-        await tm.frames((dt) => {
-          if (me !== dusk) return true
-          shade = Math.max(0.02, Math.min(1, shade + (up ? dt : -dt) / 0.7))
-          draw()
-          return up ? shade >= 1 : shade <= 0.02
-        })
-        if (me !== dusk) return
-        if (!up) shadeOf = p
-      }
-      await tm.wait(6000)
+    if (me !== dusk || S.cur.pose !== F.LOOM) return
+    for (const up of [false, true]) {
+      await tm.frames((dt) => {
+        if (me !== dusk) return true
+        shade = Math.max(0.02, Math.min(1, shade + (up ? dt : -dt) / 1.2))
+        draw()
+        return up ? shade >= 1 : shade <= 0.02
+      })
+      // never while any of the room is in the picture
+      while (me === dusk && (turning || grab?.on)) await tm.wait(200)
+      if (me !== dusk) return
+      if (!up) S.cur = { id: 'boo', pose: F.CLOSER }
     }
   }
   let first = false
   /** The visitor has touched the doll for the first time, so it can come. */
   const come = async () => {
-    if (first || S.i || S.side !== 1) return
+    if (first || !first1() || S.cur.id !== 'sky' || S.side !== 1) return
     first = true
     await tm.wait(900)
     // never while any of the room is in the picture
     while (S.side === 1 && (turning || grab?.on)) await tm.wait(200)
-    if (S.side !== 1) return void (first = false)
-    S.cur = { id: 'boo', pose: F.BOO }
+    if (S.side !== 1 || S.cur.id !== 'sky') return void (first = false)
+    S.cur = { id: 'boo', pose: F.LOOM }
     label()
     tm.also(spread())
     await tm.wait(1300)
@@ -321,39 +354,42 @@ function mount(ctx: PageCtx) {
     if (side === 1) {
       if (S.prank === 1) return speak('hush')
       if (S.prank === 2) { tm.also(spread()); await tm.wait(1200); return S.side === 1 && !turning ? speak('two') : undefined }
-      if (S.i === 0) {
+      S.offer = S.i >= plan(S).length && !near(S.cur.id)
+      label()
+      if (first1() && near(S.cur.id)) { tm.also(spread()); await tm.wait(1300); return S.side === 1 && !turning ? speak('dark') : undefined }
+      if (first1()) {
         speak('doll')
         tm.also(tm.wait(9000).then(come))
         return
       }
       if (near(S.cur.id)) tm.also(spread())
-      if (S.i === 1) speak('again')
-      else if (S.i === 2) speak('nothing')
-      else if (S.i === TOY) speak('toy')
-      else if (S.i >= ORDER.length) {
-        S.offer = true
-        label()
-        if (S.i % 2 === 0) speak('idea')
-        else speak('free')
-      } else quiet()
+      if (S.offer) speak(S.i === plan(S).length ? 'idea' : 'free')
+      else if (S.cur.id === 'peek' && S.i < plan(S).length) speak('again')
+      else if (S.cur.id === 'table' && S.i === 2) speak('nothing')
+      else if (S.cur.id === 'copy') speak('toy')
+      // when it comes back over them, Rui says nothing: there is the wall, and there is the button
+      else quiet()
       return
     }
     dusk++
     shade = 0
+    silent(false)
     const c = S.cur
     sr.textContent = POSE[c.id][1][L]
     if (S.dollAt === 'hand') return speak('put')
-    if (c.id === 'sky') return speak('still')
+    if (c.id === 'sky') return (S.early = true), speak('still')
     help.ok()
-    // three soft notes, the same for every pose: found you
-    ;[392, 523, 659].forEach((f, i) => note({ f, type: 'triangle', dur: 0.16, vol: 0.026, at: i * 0.09, attack: 0.02 }))
+    // three soft notes when it was found somewhere in the room. Right behind the visitor, nothing sounds
+    if (!near(c.id) && c.id !== 'corner') [392, 523, 659].forEach((f, i) => note({ f, type: 'triangle', dur: 0.16, vol: 0.026, at: i * 0.09, attack: 0.02 }))
     if (S.log.length < 40 && (S.log[S.log.length - 1]?.id !== c.id || c.id === 'copy')) S.log.push({ id: c.id, pose: c.pose })
     if (S.prank === 1) { S.prank = 2; label(); return speak('corner') }
     if (c.id === 'both') return tm.also(finish())
     S.i++
     if (c.id === 'copy') setNote('650.pose', S.doll)
-    const k: Partial<Record<number, Say>> = { 1: 'boo', 2: 'peek', 3: 'table', 4: 'chair', 5: 'copy1', 6: 'copy2' }
-    if (k[S.i]) speak(k[S.i]!)
+    keep(S)
+    const k: (Say | '')[] = S.night ? ['copy1', '', 'slow'] : ['boo', 'peek', 'table', 'chair', 'copy1', 'slow']
+    const w = k[S.i - 1]
+    if (w) speak(w)
     else quiet()
   }
   /** Goes on from wherever the finger let go to the side it was going to. */
@@ -392,6 +428,16 @@ function mount(ctx: PageCtx) {
     else label()
     draw()
   }
+  /** The shadow always comes first. Whoever turns the moment they arrive is held until it is on the wall, under a second. */
+  const warned = () => !(S.side === 1 && near(S.cur.id) && shade < 0.55)
+  let asked = false
+  const go = async (to: number) => {
+    if (asked || turning) return
+    asked = true
+    while (!warned()) await tm.wait(60)
+    asked = false
+    await swing(u + to)
+  }
   /** Is any of it still in the picture? */
   const inSight = () => {
     const s = spotOf(S.cur.id)
@@ -400,7 +446,7 @@ function mount(ctx: PageCtx) {
     return m + b.box[1] * s.k > -20 && m + b.box[0] * s.k < l.W + 20
   }
   const act1 = () => {
-    if (turning || grab || S.over) return
+    if (turning || asked || grab || S.over) return
     const k = act.dataset.do
     if (k === 'put') return tm.also(leave())
     if (k === 'take') {
@@ -412,7 +458,7 @@ function mount(ctx: PageCtx) {
       hand = null
       sfx('passo-madeira', { vol: 0.2, rate: 1.7 })
     }
-    tm.also(swing(u + 1))
+    tm.also(go(1))
   }
 
   // ------------------------------------------------ somebody turns up behind it
@@ -449,10 +495,11 @@ function mount(ctx: PageCtx) {
     S.prank = 3
     turning = true
     setNote('650.pose', S.doll)
+    keep({ ...S, night: 1, i: 0 })
     label()
     act.hidden = true
     // the eyes first; the door comes later, and softly
-    await tm.wait(1000)
+    await tm.wait(2200)
     sfx('porta-madeira', { vol: 0.07, pan: 0.4 })
     await tm.wait(500)
     await say('both')
@@ -469,10 +516,10 @@ function mount(ctx: PageCtx) {
     $('.ss-poses').innerHTML = pick.map((s) => {
       const b = F.solve(s.pose)
       const w = Math.max(b.box[1] - b.box[0], 60) + 10
-      const h = Math.max(-b.top, 100) + (s.id === 'both' ? 62 : 6)
+      const h = Math.max(-b.top, 100) + (s.id === 'both' ? 34 : 6)
       const m = (b.box[0] + b.box[1]) / 2
-      const rider = s.id === 'both' ? `<path transform="translate(${b.head[0] + 1} ${b.head[1] - 13}) scale(.34)" d="${F.flat(F.RIDE, 'hip')}" fill="#a7553a"/>` : ''
-      return `<li><svg viewBox="${(m - w / 2).toFixed(1)} ${(-h).toFixed(1)} ${w.toFixed(1)} ${(h + 3).toFixed(1)}" aria-hidden="true"><path d="${F.flat(s.pose)}"/>${rider}</svg><span>${esc(POSE[s.id][0][L])}</span></li>`
+      const rider = s.id === 'both' ? `<path transform="translate(${b.head[0] + 1} ${b.head[1] - 5}) scale(.26)" d="${F.flat(F.RIDE, 'hip')}" fill="#a7553a"/>` : ''
+      return `<li><svg viewBox="${(m - w / 2).toFixed(1)} ${(-h).toFixed(1)} ${w.toFixed(1)} ${(h + 3).toFixed(1)}" aria-hidden="true">${rider}<path d="${F.flat(s.pose)}"/></svg><span>${esc(POSE[s.id][0][L])}</span></li>`
     }).join('')
     sheet.hidden = false
     sfx('papel', { vol: 0.25 })
@@ -597,14 +644,14 @@ function mount(ctx: PageCtx) {
 
   // the room itself is what is dragged. It follows the finger one to one
   on(stage, 'pointerdown', (e) => {
-    if (e.button || turning || grab || S.over || busy || (e.target as HTMLElement).closest('button, .ss-sheet')) return
+    if (e.button || turning || asked || grab || S.over || busy || (e.target as HTMLElement).closest('button, .ss-sheet')) return
     grab = { id: e.pointerId, x: e.clientX, y: e.clientY, u, on: false, t: performance.now() }
   })
   on(stage, 'pointermove', (e) => {
     if (grab?.id !== e.pointerId) return
     const d = e.clientX - grab.x
     if (!grab.on) {
-      if (Math.abs(d) < 7) return
+      if (Math.abs(d) < 7 || !warned()) return
       grab.on = true
       grab.x = e.clientX
       stage.setPointerCapture(e.pointerId)
@@ -621,10 +668,12 @@ function mount(ctx: PageCtx) {
     const w = grab
     grab = null
     stage.classList.remove('is-turn')
-    if (!w.on) return draw()
-    const v = -(e.clientX - w.x) / l.D
-    const go = e.type === 'pointerup' && (Math.abs(v) > 0.2 || (Math.abs(v) > 0.05 && performance.now() - w.t < 350))
-    tm.also(swing(w.u + (go ? Math.sign(v) : 0)))
+    const d = e.clientX - w.x
+    // a flick made before the shadow was there still counts
+    if (!w.on) return e.type === 'pointerup' && Math.abs(d) > 40 ? tm.also(go(-Math.sign(d))) : draw()
+    const v = -d / l.D
+    const far = e.type === 'pointerup' && (Math.abs(v) > 0.2 || (Math.abs(v) > 0.05 && performance.now() - w.t < 350))
+    tm.also(swing(w.u + (far ? Math.sign(v) : 0)))
   }
   on(stage, 'pointerup', stopDrag)
   on(stage, 'pointercancel', stopDrag)
@@ -634,7 +683,7 @@ function mount(ctx: PageCtx) {
     if (document.querySelector('dialog[open], .mn-p:not([hidden]), .gate:not([hidden])') || /^(INPUT|TEXTAREA|SELECT)$/.test((e.target as HTMLElement).tagName)) return
     if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return
     e.preventDefault()
-    tm.also(swing(u + (e.key === 'ArrowRight' ? 1 : -1)))
+    tm.also(go(e.key === 'ArrowRight' ? 1 : -1))
   }
   addEventListener('keydown', onKey)
 
@@ -644,15 +693,16 @@ function mount(ctx: PageCtx) {
   size()
   void document.fonts?.load("800 20px 'Sofia Sans'").then(() => !tm.dead && size())
   label()
-  let bed: Layer[] = []
   void ctx.entered.then(async () => {
     if (tm.dead) return
-    bed = [loop('relogio', 0.1), loop('lampada', 0.05)]
+    // back halfway, with it still behind the visitor: the room is already quiet
+    const hushed = S.side === 1 && near(S.cur.id) && !S.over
+    bed = [loop('relogio', hushed ? 0 : BED[0]), loop('lampada', hushed ? 0 : BED[1])]
     if (S.over) return end()
     if (S.side === 1) { if (near(S.cur.id)) shade = 1, draw(); return }
     await tm.wait(500)
     if (S.dollAt === 'hand') speak('put')
-    else if (S.i <= TOY && S.log.length === 1) speak(S.cur.id === 'copy' ? 'back' : 'start')
+    else if (!again || first1()) speak(S.cur.id === 'copy' ? 'back' : S.i ? 'turn' : 'start')
   }).catch((e) => { if (e !== GONE) throw e })
   ctx.onEnd(() => {
     left = { at: performance.now(), s: { ...S, dollAt: S.dollAt } }

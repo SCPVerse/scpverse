@@ -174,7 +174,7 @@ const sitter = (g: G, x: number, y: number, u: number) => {
 export const reel5031: Reel = {
   id: '5031',
   cls: 'Keter',
-  route: '#/scp/5031',
+  route: '/scp/5031',
   ink: '#2f8f7a',
   say: [
     [TX('Look straight at it, and there is nothing there.', 'Olhe direto para ele, e não tem nada ali.'), TX('Look at its shadow, and it stays.', 'Olhe para a sombra, e ele fica.')],

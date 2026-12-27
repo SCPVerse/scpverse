@@ -1,5 +1,5 @@
-// The privacy policy and the terms, in one place: the pages #/privacy and #/terms show them, and the build writes them as plain
-// pages (/privacidade/, /termos/, /privacy/, /terms/) for whoever reads without JavaScript, Google's reviewers included.
+// The privacy policy and the terms, in one place: the pages /privacy and /terms show them, and the build writes them as
+// text (/privacidade/, /termos/, and inside /privacy and /terms) for whoever reads without JavaScript, Google's reviewers included.
 // It says what the code in servidor/ does. Change one, change the other on the same day, and move the date.
 export const MAIL = 'contato@scpverse.com'
 export const SINCE = '2026-12-26'
@@ -94,7 +94,7 @@ export const terms: Record<Lang, Paper> = {
       { id: 'conta', h: 'Conta', body: [`Só para quem tem ${AGE} anos ou mais, e opcional: tudo se lê e se joga sem ela. Cuide da sua conta Google, porque é ela que abre a sua pasta. Você apaga a conta quando quiser. Podemos fechar uma conta usada para atacar o site ou burlar votos.`, 'Votar é opcional.'] },
       { id: 'conteudo', h: 'De quem é o conteúdo', body: ['As histórias e os personagens vêm da <a href="https://scp-wiki.wikidot.com/" target="_blank" rel="noopener noreferrer">SCP Wiki</a> e dos autores citados em cada ficha. O que é da wiki, e o que fizemos a partir dela, está sob a licença <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.pt-br" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>: pode copiar, mudar e até vender, desde que dê o crédito, avise o que mudou e use a mesma licença. Nada nestes termos tira esse direito de você.'] },
       { id: 'apoio', h: 'Apoio em dinheiro', body: [`É voluntário e paga o custo do site. Não é compra nem doação para caridade, e não libera nada. A medalha é só um agradecimento. Para desistir de um apoio, escreva para ${mail} em até sete dias e devolvemos. O apoio mensal pode ser cancelado quando você quiser.`] },
-      { id: 'avisar', h: 'Avisar de um problema', body: [`Achou algo ilegal, que fere um direito seu ou que não deveria estar aqui? Use a <a href="/#/contact">portaria</a>, que funciona sem conta, ou escreva para ${mail}. Valem as leis do Brasil.`] },
+      { id: 'avisar', h: 'Avisar de um problema', body: [`Achou algo ilegal, que fere um direito seu ou que não deveria estar aqui? Use a <a href="/contact">portaria</a>, que funciona sem conta, ou escreva para ${mail}. Valem as leis do Brasil.`] },
     ],
   },
   en: {
@@ -106,7 +106,7 @@ export const terms: Record<Lang, Paper> = {
       { id: 'account', h: 'Accounts', body: [`Only for people aged ${AGE} or over, and optional: everything can be read and played without one. Look after your Google account, because it opens your folder. You can erase the account whenever you want. We may close an account used to attack the site or cheat in the votes.`, 'Voting is optional.'] },
       { id: 'content', h: 'Whose content it is', body: ['The stories and characters come from the <a href="https://scp-wiki.wikidot.com/" target="_blank" rel="noopener noreferrer">SCP Wiki</a> and the authors named in each file. What belongs to the wiki, and what we made from it, is under <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>: you may copy, change and even sell it, as long as you give credit, say what you changed and use the same licence. Nothing in these terms takes that right away.'] },
       { id: 'support', h: 'Supporting with money', body: [`It is voluntary and pays for the site. It is neither a purchase nor a gift to charity, and it unlocks nothing. The medal is only a thank you. To take a payment back, write to ${mail} within seven days and we return it. Monthly support can be cancelled at any time.`] },
-      { id: 'report', h: 'Reporting a problem', body: [`Found something illegal, something that hurts a right of yours or that should not be here? Use the <a href="/#/contact">gatehouse</a>, which works without an account, or write to ${mail}. The laws of Brazil apply.`] },
+      { id: 'report', h: 'Reporting a problem', body: [`Found something illegal, something that hurts a right of yours or that should not be here? Use the <a href="/contact">gatehouse</a>, which works without an account, or write to ${mail}. The laws of Brazil apply.`] },
     ],
   },
 }

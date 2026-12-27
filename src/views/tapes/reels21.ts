@@ -67,7 +67,7 @@ const staff = (g: G, x: number, y: number, u: number, m: number, sway = 0) => {
 const r3008: Reel = {
   id: '3008',
   cls: 'Euclid',
-  route: '#/scp/3008',
+  route: '/scp/3008',
   ink: '#3b2a55',
   say: [
     [TX('Someone went in to buy a shelf.', 'Alguém entrou para comprar uma estante.'), TX('The back wall never comes.', 'A parede do fundo não chega nunca.')],

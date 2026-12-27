@@ -1,6 +1,7 @@
 // G1 and the work of the sectors (G6), told apart from the pages: this file listens to the notes that the pages already
 // leave. How a visit ended becomes one answer among everybody's; a finished shift, a solved case or a test in SCP-914 counts
 // for the sector. Without a badge nothing is sent.
+import { pageAt } from '../address'
 import { getLang } from '../i18n'
 import { arriving, online, vote, votes } from '../online'
 import { addToSector, type SectorWork } from '../online-more'
@@ -31,7 +32,7 @@ const last = (k: string): string => {
 function show(words: string, since: number, here: string): void {
   let tries = 0
   const put = () => {
-    if (location.hash !== here) return
+    if (pageAt() !== here) return
     const end = lastEnd()
     if (!end || end.at < since - 1500) return void (++tries < 40 && window.setTimeout(put, 500))
     const box = /^H\d$/.test(end.el.tagName) || end.el.children.length === 0 ? end.el.parentElement! : end.el
@@ -50,14 +51,14 @@ async function ended(key: string, how: string): Promise<void> {
   const [poll, list] = ENDS[key]
   const i = list.indexOf(how)
   if (i < 0) return
-  const here = location.hash
+  const here = pageAt()
   const since = Date.now()
   await load()
   const choice = 'abcdefgh'[i]
   const name = `end.${poll}`
   const a = session().account ? await vote(name, choice) : null
   const p = a?.ok ? a.data : await votes(name)
-  if (!p || location.hash !== here) return
+  if (!p || pageAt() !== here) return
   const n = p.counts?.[choice as 'a']
   if (p.total && n !== undefined) show(T[getLang()].same.replace('{p}', String(Math.round((n / p.total) * 100))), since, here)
   else if (a?.ok) show(T[getLang()].few, since, here)
@@ -78,7 +79,7 @@ export function bindTogether(): void {
       if (now === was[k]) continue
       was[k] = now
       // a folder that arrives from another device also changes the notes: only the page that ends asks
-      if (now && !arriving() && location.hash.replace('/scp/', '/scp-').endsWith(`/${ENDS[k][0]}`)) void ended(k, now)
+      if (now && !arriving() && pageAt().replace('/scp/', '/scp-').endsWith(`/${ENDS[k][0]}`)) void ended(k, now)
     }
   })
 }

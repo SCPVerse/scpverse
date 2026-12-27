@@ -53,7 +53,7 @@ const FELT = ['rats', 'sea', 'insects'] as const
 export const reel015: Reel = {
   id: '015',
   cls: 'Euclid',
-  route: '#/scp/015',
+  route: '/scp/015',
   ink: '#4f8f7d',
   say: [
     [TX('Nothing moves on this tape.', 'Nada se mexe nesta fita.'), TX('The camera fails for a second, and there is one more pipe.', 'A câmera falha um segundo, e tem um cano a mais.')],

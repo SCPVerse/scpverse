@@ -105,6 +105,7 @@ function mount(ctx: PageCtx) {
   $('.to-c').addEventListener('click', () => {
     cure()
     life = 0
+    lines.replaceChildren() // the amnestic takes the slices that were talking; the next one talks again, as the file says
     $('.to-s').textContent = s.stopped
     me.read(['426.stopped'], mouth())
   })

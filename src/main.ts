@@ -1,3 +1,4 @@
+import { goPage, pageAt } from './address'
 import './styles/base.css'
 import './styles/monitor.css'
 import './styles/roof.css'
@@ -26,18 +27,19 @@ import { onCalm } from './ui/calm'
 import { setFavicon } from './ui/insignia'
 
 import { getNote, setNote, tab } from './store'
+import { READS } from './data/reads'
 const params = new URLSearchParams(location.search)
 const outlet = document.getElementById('app')!
 
 // addresses that moved: old links still arrive
 const moved = () => {
-  if (location.hash === '#/games') return location.replace('#/rooms')
-  // a number without its zeros, or written as the wiki does, is the same file: #/scp/55, #/scp/SCP-055
-  const n = /^#\/scp\/(?:scp-?)?0*(\d{1,4})\/?$/i.exec(location.hash)?.[1].padStart(3, '0')
-  if (n && location.hash !== `#/scp/${n}`) location.replace(`#/scp/${n}`)
+  if (pageAt() === '/games') return goPage('/rooms', true)
+  // a number without its zeros, or written as the wiki does, is the same file: /scp/55, /scp/SCP-055
+  const n = /^\/scp\/(?:scp-?)?0*(\d{1,4})\/?$/i.exec(pageAt())?.[1].padStart(3, '0')
+  if (n && pageAt() !== `/scp/${n}`) goPage(`/scp/${n}`, true)
 }
 moved()
-window.addEventListener('hashchange', moved)
+window.addEventListener('scpverse:go', moved)
 
 // every file src/views/pages/scpNNN.ts is the page of SCP-NNN; it loads on demand, with its own styles
 const own = Object.fromEntries(
@@ -47,7 +49,10 @@ const own = Object.fromEntries(
   }),
 )
 
-// #/prova/NNN: a page waiting for the owner's yes. Only while developing: the published site has no trials in it.
+// every file src/views/read/rNNN.ts is a page to read (src/ui/read-page.ts)
+const read = Object.fromEntries(Object.entries(READS).map(([n, get]) => [`/scp/${n}`, () => get().then((m) => m.view())]))
+
+// /prova/NNN: a page waiting for the owner's yes. Only while developing: the published site has no trials in it.
 const trial = Object.fromEntries(
   Object.entries(import.meta.env.DEV ? import.meta.glob<{ view: () => View }>('./views/prova/pv*.ts') : {}).flatMap(([f, get]) => {
     const n = /pv(\w+)\.ts$/.exec(f)?.[1]
@@ -68,6 +73,8 @@ if (import.meta.env.DEV) {
 const router = createRouter(
   outlet,
   {
+    // the pages to read come first, so a page with a game under the same number takes its place
+    ...read,
     ...own,
     ...trial,
     // the globe and its lists are heavy: whoever arrives by a direct link does not download them

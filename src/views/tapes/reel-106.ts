@@ -149,7 +149,7 @@ const SPOT: [number, number] = [0.63, 0.15]
 export const reel106: Reel = {
   id: '106',
   cls: 'Keter',
-  route: '#/scp/106',
+  route: '/scp/106',
   ink: '#4a3a2c',
   say: [
     [TX('This stain was not on the wall yesterday.', 'Ontem esta mancha não estava na parede.'), TX('It is coming from inside.', 'Ela vem de dentro.')],

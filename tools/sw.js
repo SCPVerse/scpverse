@@ -19,7 +19,7 @@ self.addEventListener('fetch', (e) => {
     return res
   }
   // the page itself: the network first, so a new version shows at once; the copy when offline
-  if (r.mode === 'navigate') return e.respondWith(fetch(r).then(keep).catch(async () => (await caches.match(r)) || caches.match('./')))
+  if (r.mode === 'navigate') return e.respondWith(fetch(r).then(keep).catch(async () => (await caches.match(r)) || caches.match('/')))
   // built files carry a hash in the name and never change
   if (/\/(assets|fonts)\//.test(u.pathname)) return e.respondWith(caches.match(r).then((c) => c || fetch(r).then(keep)))
   // data, pictures and sound: the copy now, a fresh one for next time

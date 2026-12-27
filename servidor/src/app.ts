@@ -61,8 +61,9 @@ async function answer(c: Ctx): Promise<Response> {
   }
   const path = c.url.pathname
   if (!path.startsWith('/api/')) {
-    // a file that does not exist: people go to the front door, machines get the truth
-    return c.req.method === 'GET' && (c.req.headers.get('Accept') ?? '').includes('text/html') ? redirect('/') : new Response('Not found', { status: 404 })
+    // an address with no file of its own is still a page of the site (/scp/5000): the front door opens it. A lost file gets the truth
+    if (c.req.method !== 'GET' || !(c.req.headers.get('Accept') ?? '').includes('text/html')) return new Response('Not found', { status: 404 })
+    return c.env.ASSETS ? c.env.ASSETS.fetch(new Request(`${c.url.origin}/`, { headers: { Accept: 'text/html' } })) : redirect('/')
   }
   // the only address with a name inside it: the way into a room for two
   const code = /^\/api\/pair\/([^/]+)$/.exec(path)?.[1]

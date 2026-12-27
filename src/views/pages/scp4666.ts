@@ -50,6 +50,7 @@ const T = {
     zero: 'It starts tonight.',
     canvas: 'View from a dark house. Move the lantern with the mouse, a finger or the arrow keys.',
     how: 'Move the light. He does not like it.',
+    wait: 'That night has not come yet.',
     warnT: 'Before you go in',
     warn: 'This file is about families being stalked, and about violence against children. This page keeps to footsteps, snow and a diary, with nothing graphic. The original article is graphic.',
     go: 'Continue',
@@ -79,6 +80,7 @@ const T = {
     zero: 'Começa hoje à noite.',
     canvas: 'Vista de dentro de uma casa escura. Mova a lanterna com o mouse, o dedo ou as setas.',
     how: 'Mova a luz. Ele não gosta dela.',
+    wait: 'Essa noite ainda não chegou.',
     warnT: 'Antes de entrar',
     warn: 'Esta ficha fala de famílias perseguidas e de violência contra crianças. Aqui ficam só passos, neve e um diário, sem nada explícito. O artigo original é explícito.',
     go: 'Continuar',
@@ -121,17 +123,9 @@ function scene(cv: HTMLCanvasElement, ctx: PageCtx, getNight: () => number, mont
   })
   ro.observe(cv)
 
-  const figure = (x: number, foot: number, h: number, a: number) => {
-    // a very tall, very thin man, only ever a shape
-    g.save()
-    g.translate(x, foot)
-    g.scale(h, h)
-    g.globalAlpha = a
-    g.fillStyle = '#060a12'
-    g.beginPath()
-    g.ellipse(0.004, -0.945, 0.034, 0.052, 0.12, 0, 7)
-    g.fill()
-    g.beginPath()
+  /** Where he was drawn in this frame: x, feet, height, how much of him there is. */
+  let drawn: [number, number, number, number] | null = null
+  const body = () => {
     g.moveTo(-0.02, -0.9)
     g.bezierCurveTo(-0.1, -0.86, -0.1, -0.8, -0.098, -0.7)
     g.lineTo(-0.12, -0.36)
@@ -149,9 +143,59 @@ function scene(cv: HTMLCanvasElement, ctx: PageCtx, getNight: () => number, mont
     g.lineTo(0.126, -0.34)
     g.lineTo(0.098, -0.72)
     g.bezierCurveTo(0.1, -0.82, 0.09, -0.86, 0.026, -0.9)
+  }
+
+  // a very tall, very thin man, only ever a shape
+  const figure = (x: number, foot: number, h: number, a: number) => {
+    drawn = [x, foot, h, a]
+    g.save()
+    g.translate(x, foot)
+    g.scale(h, h)
+    g.globalAlpha = a
+    g.fillStyle = '#060a12'
+    g.beginPath()
+    g.ellipse(0.004, -0.945, 0.034, 0.052, 0.12, 0, 7)
+    g.fill()
+    g.beginPath()
+    body()
     g.closePath()
     g.fill()
     g.restore()
+  }
+
+  /** A weak haze behind him, laid over the dark, and him in front of it: a shape, with no line drawn round it. */
+  const rim = ([x, foot, h, a]: [number, number, number, number]) => {
+    g.save()
+    g.translate(x, foot)
+    g.scale(h, h)
+    g.save()
+    g.translate(0, -0.66)
+    g.scale(0.52, 0.74)
+    const fog = g.createRadialGradient(0, 0, 0, 0, 0, 1)
+    fog.addColorStop(0, 'rgb(150 178 214 / 0.3)')
+    fog.addColorStop(0.4, 'rgb(150 178 214 / 0.17)')
+    fog.addColorStop(0.75, 'rgb(150 178 214 / 0.045)')
+    fog.addColorStop(1, 'rgb(150 178 214 / 0)')
+    g.globalAlpha = a
+    g.fillStyle = fog
+    g.fillRect(-1, -1, 2, 2)
+    g.restore()
+    g.globalAlpha = Math.min(1, a * 1.1)
+    g.fillStyle = '#04070d'
+    g.beginPath()
+    g.ellipse(0.004, -0.945, 0.034, 0.052, 0.12, 0, 7)
+    g.fill()
+    g.beginPath()
+    body()
+    g.fill()
+    g.restore()
+  }
+
+  /** The window's cross, in front of whatever is outside. */
+  const mullion = () => {
+    g.fillStyle = '#080c14'
+    g.fillRect(W * 0.46, 0, Math.max(10, W * 0.012), H)
+    g.fillRect(0, H * 0.24, W, Math.max(8, H * 0.014))
   }
 
   const field = (now: number, n: number) => {
@@ -265,9 +309,7 @@ function scene(cv: HTMLCanvasElement, ctx: PageCtx, getNight: () => number, mont
       g.fillStyle = fr
       g.fillRect(0, 0, W, H)
     }
-    g.fillStyle = '#080c14'
-    g.fillRect(W * 0.46, 0, Math.max(10, W * 0.012), H)
-    g.fillRect(0, H * 0.24, W, Math.max(8, H * 0.014))
+    mullion()
   }
 
   const ceiling = (now: number, n: number) => {
@@ -458,6 +500,7 @@ function scene(cv: HTMLCanvasElement, ctx: PageCtx, getNight: () => number, mont
     g.clearRect(0, 0, W, H)
     if (n === 0) return drawDay(g, W, H, now, month, ctx.reduced, cv.offsetTop ? 0 : 76)
     let open = 0
+    drawn = null
     if (n <= 7) field(now, n)
     else if (n <= 11) ceiling(now, n)
     else open = 0.55 + room(now) * 0.45
@@ -477,6 +520,10 @@ function scene(cv: HTMLCanvasElement, ctx: PageCtx, getNight: () => number, mont
     g.fillStyle = warm
     g.fillRect(0, 0, W, H)
     g.globalCompositeOperation = 'source-over'
+    if (drawn) {
+      rim(drawn)
+      mullion()
+    }
   }
   let raf = 0
   const loop = (now: number) => {
@@ -531,16 +578,18 @@ export const view = () => {
         <canvas tabindex="0" role="img" aria-label="${tonight ? s.canvas : s.day}"></canvas>
         ${tonight ? '' : `<div class="y-traces">${TRACES.map((t, i) => `<button type="button" data-t="${i}" style="left:${t.x * 100}%;top:${t.y * 100}%" aria-label="${s.look.replace('{t}', t.name[L])}"></button>`).join('')}</div>`}
         <div class="y-copy">
+          ${tonight ? `<p class="y-how">${s.how}</p>` : ''}
           <h1 id="y-h">SCP-4666<small>${s.title}</small></h1>
           <div class="y-diary" aria-live="polite"></div>
           ${tonight ? '' : `<p class="y-left"><b>${left}</b> <button type="button" class="y-b y-back" hidden>${s.back}</button></p>`}
-          <div class="y-nights" role="group" aria-label="${s.diary}">${NIGHTS.map((_, i) => `<button type="button" data-n="${i + 1}" ${isOpen(i + 1) ? '' : 'disabled'} aria-label="${(isOpen(i + 1) ? s.nightB : s.locked).replace('{n}', String(i + 1))}">${i + 1}</button>`).join('')}</div>
-          <p class="y-note">${tonight ? `${s.how} ${tonight === 12 ? s.last : s.tonight} ${s.keep}` : `${s.diary}. ${had >= 12 ? s.every : had ? s.some.replace('{n}', String(had)) : s.none}`}</p>
+          <div class="y-nights" role="group" aria-label="${s.diary}">${NIGHTS.map((_, i) => `<button type="button" data-n="${i + 1}" ${isOpen(i + 1) ? '' : 'aria-disabled="true"'} aria-label="${(isOpen(i + 1) ? s.nightB : s.locked).replace('{n}', String(i + 1))}">${i + 1}</button>`).join('')}</div>
+          <p class="y-wait" role="status"></p>
+          <p class="y-note">${tonight ? `${tonight === 12 ? s.last : s.tonight} ${s.keep}` : `${s.diary}. ${had >= 12 ? s.every : had ? s.some.replace('{n}', String(had)) : s.none}`}</p>
         </div>
         ${
           getNote('4666.ok', false)
             ? ''
-            : `<div class="y-warn"><h2>${s.warnT}</h2><p>${s.warn}</p><div><button type="button" class="y-b is-main y-go">${s.go}</button><a class="y-b" href="#/">${s.leave}</a></div></div>`
+            : `<div class="y-warn"><h2>${s.warnT}</h2><p>${s.warn}</p><div><button type="button" class="y-b is-main y-go">${s.go}</button><a class="y-b" href="/">${s.leave}</a></div></div>`
         }
       </section>`
     },
@@ -605,6 +654,12 @@ export const view = () => {
           paint()
           $('canvas')?.focus({ preventScroll: true })
         } else if (b?.dataset.n) {
+          const wait = $('.y-wait')!
+          wait.textContent = ''
+          if (b.getAttribute('aria-disabled')) {
+            wait.textContent = s.wait
+            return
+          }
           shown = Number(b.dataset.n)
           paint()
           hush({ f: 2400, to: 900, dur: 0.25, vol: 0.03 })

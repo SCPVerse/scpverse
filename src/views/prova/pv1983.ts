@@ -1,4 +1,4 @@
-// SCP-1983, "Apagar a luz": the chapter, on trial at #/prova/1983. A house where light gives the shadows their edges.
+// SCP-1983, "Apagar a luz": the chapter, on trial at /prova/1983. A house where light gives the shadows their edges.
 // This file is the order of the story and the hand (pesquisa/capitulos/1983.md). The house is pv1983-house.ts, its rooms
 // pv1983-rooms.ts, the paper pv1983-paint.ts and the words pv1983-words.ts.
 import './pv1983.css'

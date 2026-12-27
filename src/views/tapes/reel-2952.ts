@@ -209,7 +209,7 @@ const rear = (g: G, x: number, y: number, u: number, wag: number) => {
 export const reel2952: Reel = {
   id: '2952',
   cls: 'Safe',
-  route: '#/scp/2952',
+  route: '/scp/2952',
   ink: '#7ed0b0',
   say: [
     [TX('A guard called this dog to the door.', 'Um guarda chamou este cachorro até a porta.'), TX('The dog comes five metres and stops.', 'O cachorro vem cinco metros e para.')],

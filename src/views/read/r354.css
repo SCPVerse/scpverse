@@ -1,0 +1,98 @@
+/* SCP-354 to read: one stretch of ground under an overcast sky, from the spruces to the red, with written stakes in it. */
+.rd-354 { --pg: #d3d8d5; --pi: #1b2a25; --pi2: #44524c; --pa: #7a1a1a; --pl: rgb(27 42 37 / 0.42); --ph: 'Sofia Sans', sans-serif; --pb: 'Sofia Sans', sans-serif; --lead: #26282b;
+  --w: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='900'%3E%3Cfilter id='a' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.055 .0022' numOctaves='4' seed='8'/%3E%3CfeColorMatrix values='0 0 0 0 .36 0 0 0 0 .24 0 0 0 0 .13 1.9 0 0 0 -.72'/%3E%3C/filter%3E%3Cfilter id='b' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.5 .012' numOctaves='2' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .2 0 0 0 0 .1 0 .9 0 0 -.4'/%3E%3C/filter%3E%3Crect width='520' height='900' filter='url(%23a)'/%3E%3Crect width='520' height='900' filter='url(%23b)'/%3E%3C/svg%3E");
+  font-size: 19px; line-height: 1.45; background: #5a1013; }
+.rd-354 main { position: relative; isolation: isolate; }
+.rd-354 p { margin: 0; } .rd-354 .r-f { position: absolute; width: 0; height: 0; }
+
+.rd-354 .r-sky { position: relative; z-index: 1; height: 430px; background: linear-gradient(#c3cac8, #d9dcd7 45%, #e2e3dc 72%, #b9beb8); }
+.rd-354 .r-woods { position: absolute; z-index: 1; inset: auto 0 -14px; width: 100%; height: 408px; }
+.rd-354 .r-what { position: absolute; top: 104px; left: 50%; width: min(660px, 88vw); translate: -50% 0; font-size: 25px; line-height: 1.32; font-weight: 600; text-align: center; text-wrap: balance; color: #13201b; }
+
+.rd-354 .r-land { position: relative; padding: 24px 0 90px; }
+.rd-354 .r-ground { position: absolute; inset: 0; z-index: -2; background: linear-gradient(#8a7a68, #6a3a2f 30%, #6b1a18 62%, #5a1013 85%); overflow: hidden; }
+.rd-354 .r-ground canvas { display: block; width: 100%; }
+.rd-354 .r-rope { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
+.rd-354 .r-rope path { fill: none; stroke-linecap: round; }
+.rd-354 .r-r0 { stroke: rgb(24 8 6 / 0.55); stroke-width: 11; transform: translate(3px, 6px); } .rd-354 .r-r1 { stroke: #c9b184; stroke-width: 8; } .rd-354 .r-r2 { stroke: #7a6238; stroke-width: 8; stroke-dasharray: 2 6; stroke-linecap: butt !important; }
+
+/* the title is pressed into the mud by r354-ground.ts; these words give it its place, and stay for whoever has no WebGL */
+.rd-354 h1 { margin: 70px auto 0; width: min(1240px, 92vw); font: 600 clamp(76px, 16.5vw, 236px)/0.86 'Fredoka', sans-serif; letter-spacing: 0; color: #2c1512; }
+.rd-354 h1 span { display: block; width: max-content; padding: 0.02em 0; font-kerning: none; } .rd-354 h1 span:nth-child(2) { margin-left: 21%; } .rd-354 h1 span:nth-child(3) { margin-left: 41%; }
+.rd-354 h1.r-en { font-size: clamp(62px, 14.500vw, 208px); } .rd-354 h1.r-en span:nth-child(2) { margin-left: 13%; } .rd-354 h1.r-en span:nth-child(3) { margin-left: 52%; }
+.rd-354.has-ground h1 { color: transparent; }
+
+/* a stake: a thick board, beaten at the top, the foot in the mud */
+.rd-354 .r-s { --bw: 400px; --wet: 0.5; --b: 190px; position: relative; width: var(--bw); max-width: 88vw; }
+.rd-354 .r-s::before { content: ''; position: absolute; z-index: -1; left: -9%; right: -16%; bottom: -20px; height: 64px; border-radius: 50%; background: radial-gradient(closest-side, rgb(22 6 5 / 0.8), rgb(22 6 5 / 0.35) 60%, #0000); }
+.rd-354 .r-w { position: relative; padding: 112px 46px var(--b) 30px; color: var(--lead); background:
+    linear-gradient(#0000 calc(100% - var(--b) * var(--wet)), var(--st1, rgb(96 18 14 / 0.6)) calc(100% - 50px), var(--st2, rgb(66 14 12 / 0.96)) calc(100% - 8px)),
+    linear-gradient(125deg, #0000 47%, rgb(60 36 16 / 0.7) 47% 53%, #0000 53%) right 0 top 0 / 18px 24px no-repeat,
+    linear-gradient(90deg, #0000 calc(100% - 19px), rgb(255 240 205 / 0.5) calc(100% - 19px) calc(100% - 17px), rgb(58 34 16 / 0.8) calc(100% - 17px), rgb(58 34 16 / 0.62)) 0 24px / 100% 100% no-repeat,
+    repeating-radial-gradient(ellipse 150px 26px at 38% 60px, rgb(120 82 44 / 0.42) 0 2px, #0000 3px 8px) 0 0 / 100% 23px no-repeat, linear-gradient(#efdcb4 22px, rgb(90 58 28 / 0.55) 22px 24px, #0000 24px),
+    var(--w) center top / 520px 900px, #d8bd90;
+  clip-path: polygon(0 26px, 7px 13px, 17px 1px, 29% 0, 30% 3px, 36% 4px, 37% 0, 99% 0, 100% 5px, 100% 31%, calc(100% - 2px) 33%, 100% 36%, 100% calc(100% - 26px), 97% calc(100% - 15px), 93% calc(100% - 9px), 84% calc(100% - 11px), 74% calc(100% - 3px), 62% calc(100% - 7px), 50% 100%, 37% calc(100% - 4px), 24% calc(100% - 9px), 13% calc(100% - 5px), 4% calc(100% - 13px), 0 calc(100% - 20px), 0 58%, 3px 56%, 0 53%); }
+.rd-354 .r-tie { position: absolute; z-index: 1; left: -5px; right: -3px; top: 52px; height: 25px; border-radius: 6px; filter: drop-shadow(0 4px 3px rgb(50 26 8 / 0.55)); background: linear-gradient(rgb(255 244 214 / 0.4), #0000 30%, rgb(66 40 14 / 0.65) 46%, rgb(255 244 214 / 0.35) 56%, #0000 76%, rgb(66 40 14 / 0.6)), repeating-linear-gradient(116deg, #6f5830 0 2px, #cdb686 2px 9px, #b2985f 9px 11px); }
+.rd-354 .r-t { display: grid; gap: 14px; font: 560 27px/1.2 'Sofia Sans Extra Condensed', sans-serif; letter-spacing: 0.012em; filter: url(#g354); }
+
+.rd-354 .is-1 { --st1: rgb(88 58 42 / 0.55); --st2: rgb(62 38 28 / 0.96); margin: 40px 0 0 9%; rotate: -1.2deg; }
+.rd-354 .is-2 { --bw: 400px; --wet: 0.6; margin: -330px 0 0 57%; rotate: 1.4deg; }
+.rd-354 .r-out { display: grid; grid-template-columns: repeat(4, 236px); justify-content: center; gap: 46px; margin-top: 130px; align-items: end; }
+.rd-354 .is-o { --bw: 100%; --wet: 0.85; --b: 150px; } .rd-354 .is-o .r-w { padding: 98px 34px var(--b) 18px; } .rd-354 .is-o .r-t { font-size: 24px; line-height: 1.15; }
+.rd-354 .is-o1 { translate: 0 -26px; rotate: -2deg; } .rd-354 .is-o2 { translate: 0 34px; rotate: 0.8deg; } .rd-354 .is-o3 { translate: 0 -8px; rotate: -0.6deg; } .rd-354 .is-o4 { translate: 0 52px; rotate: 2.6deg; }
+.rd-354 .r-sk { width: 100%; display: block; }
+.rd-354 .is-4 { --bw: 430px; --wet: 0.85; margin: 170px 0 0 7%; rotate: 0.7deg; }
+
+/* the lid of the pool, dragged off to one side. Its class is written on it */
+.rd-354 .r-slab { position: relative; z-index: 1; width: min(1010px, 84vw); margin: 90px 0 0 auto; }
+.rd-354 .r-slab::before { content: ''; position: absolute; inset: 30px 0 -26px -34px; background: rgb(24 5 5 / 0.62); filter: blur(16px); }
+.rd-354 .r-top { position: relative; padding: 44px 60px 104px 66px; color: #1d2022; background: linear-gradient(#0000 calc(100% - 62px), #6b6d6a calc(100% - 62px), #565856), radial-gradient(circle at 26% 16%, rgb(90 92 88 / 0.35), #0000 30%), radial-gradient(circle at 78% 74%, rgb(120 60 48 / 0.35), #0000 34%), #b9bab4; clip-path: polygon(1.2% 0, 100% 0, 100% 100%, 0.6% 100%, 0 calc(100% - 20px), 0.7% calc(100% - 46px), 0 calc(100% - 62px)); }
+.rd-354 .r-top::before { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0.5; mix-blend-mode: multiply; background: var(--w) 0 0 / 2300px 900px; }
+.rd-354 .r-top > * { position: relative; } .rd-354 .r-top > p { max-width: 620px; margin-bottom: 26px; font: 560 28px/1.2 'Sofia Sans Extra Condensed', sans-serif; letter-spacing: 0.012em; filter: url(#g354); }
+
+.rd-354 .r-in { position: relative; width: 62%; margin-top: -30px; } .rd-354 .r-hose { display: block; width: 100%; overflow: visible; -webkit-mask: linear-gradient(#000 78%, #0000 96%); mask: linear-gradient(#000 78%, #0000 96%); }
+.rd-354 .r-in .r-ring { left: 91.500%; top: 90%; }
+.rd-354 .is-5 { --bw: 400px; --wet: 0.95; margin: 10px 0 0 13%; rotate: -5deg; }
+.rd-354 .is-5 p:nth-child(2) { rotate: 0.8deg; } .rd-354 .is-5 p:nth-child(3) { rotate: -1deg; }
+
+.rd-354 :is(.is-5, .is-6)::after { content: ''; position: absolute; z-index: -1; left: 1%; right: 3%; top: calc(100% - 14px); height: 120px; background: linear-gradient(rgb(150 74 52 / 0.85), #0000), repeating-linear-gradient(#0000 0 9px, rgb(80 6 10 / 0.8) 9px 13px, #0000 13px 21px); filter: blur(3px); -webkit-mask: linear-gradient(#000, #0000); mask: linear-gradient(#000, #0000); }
+
+/* alone, a long way in */
+.rd-354 .r-lone { position: relative; width: 430px; max-width: 88vw; margin: 330px 0 0 min(53%, 100% - 456px); } .rd-354 .is-6 { --bw: 100%; --wet: 0.95; --b: 230px; rotate: 1deg; } .rd-354 .is-6 .r-t { font-size: 30px; line-height: 1.18; }
+.rd-354 .r-ph { display: block; width: 86%; margin: 4px 0 8px; rotate: -2.5deg; box-shadow: 0 5px 8px rgb(40 20 8 / 0.45); }
+.rd-354 .r-lone .r-ring { left: 48%; top: calc(100% - 6px); z-index: -1; }
+
+/* rings on the surface */
+.rd-354 .r-ring { position: absolute; width: 0; height: 0; pointer-events: none; }
+.rd-354 .r-ring b { position: absolute; left: -300px; top: -92px; width: 600px; height: 184px; border-radius: 50%; border: 2px solid rgb(226 158 150 / 0.5); box-shadow: inset 0 6px 14px rgb(30 0 4 / 0.4), 0 -4px 10px rgb(30 0 4 / 0.3); opacity: 0.35; scale: 0.6; animation: r354-ring 9s linear infinite; }
+.rd-354 .r-ring b:nth-child(2) { scale: 0.85; animation-delay: -3s; } .rd-354 .r-ring b:nth-child(3) { opacity: 0.2; scale: 1; animation-delay: -6s; }
+.rd-354 .r-ring.is-poke b { width: 360px; height: 110px; left: -180px; top: -55px; animation: r354-ring 3.6s cubic-bezier(0.2, 0.7, 0.4, 1) both; } .rd-354 .r-ring.is-poke b + b { animation-delay: 0.5s; }
+@keyframes r354-ring { from { scale: 0.08; opacity: 0; } 14% { opacity: 0.6; } to { scale: 1.15; opacity: 0; } }
+
+/* the end of the rope: a bit of board that floats */
+.rd-354 .r-tag { position: relative; width: 390px; max-width: 82vw; margin: 230px 0 0 12%; }
+.rd-354 .r-tag .r-tie { left: 34px; right: auto; width: 25px; top: -4px; height: calc(100% + 6px); rotate: -3deg; background: linear-gradient(90deg, rgb(255 244 214 / 0.4), #0000 30%, rgb(66 40 14 / 0.65) 46%, rgb(255 244 214 / 0.35) 56%, #0000 76%, rgb(66 40 14 / 0.6)), repeating-linear-gradient(26deg, #6f5830 0 2px, #cdb686 2px 9px, #b2985f 9px 11px); }
+.rd-354 .rp-next { position: relative; display: grid; gap: 2px; padding: 20px 26px 26px 78px; color: #1e2023; text-decoration: none; background: linear-gradient(#0000 calc(100% - 12px), rgb(64 26 18 / 0.8) calc(100% - 11px)), var(--w) 40% 30% / 900px 520px, #cfb184; rotate: -3deg; clip-path: polygon(0 8px, 1% 60%, 0.4% 100%, 99% 100%, 100% 40%, 99.2% 0, 40% 3px); font: 560 26px/1.15 'Sofia Sans Extra Condensed', sans-serif; }
+.rd-354 .r-tag::before { content: ''; position: absolute; inset: 60% -5% -34px; border-radius: 50%; background: radial-gradient(closest-side, rgb(20 0 3 / 0.75), #0000); rotate: -3deg; }
+.rd-354 .rp-next b { font-size: 46px; line-height: 0.95; font-weight: 750; } .rd-354 .rp-nn { font-weight: 700; } .rd-354 .rp-next:hover b { text-decoration: underline; text-decoration-thickness: 3px; } .rd-354 .rp-next:focus-visible { outline: 3px solid #1e2023; outline-offset: -8px; }
+.rd-354 .r-tag .r-ring { left: 50%; top: 82%; z-index: -1; }
+
+.rd-354 .r-foot { width: min(640px, 88vw); margin: 170px auto 0; display: grid; gap: 14px; color: #f6e3dc; font-size: 17px; text-shadow: 0 1px 3px rgb(40 0 4 / 0.7); }
+.rd-354 .r-li { display: flex; flex-wrap: wrap; gap: 0 28px; } .rd-354 .r-foot a:focus-visible { outline: 2px solid #f6e3dc; }
+
+@media (max-width: 1100px) {
+  .rd-354 .is-1 { margin-left: 5%; } .rd-354 .is-2 { margin: 60px 0 0 auto; right: 5%; }
+  .rd-354 .r-out { grid-template-columns: repeat(2, minmax(0, 236px)); gap: 60px 40px; }
+}
+@media (max-width: 640px) {
+  .rd-354 .r-sky { height: 420px; } .rd-354 .r-what { top: 84px; font-size: 21px; } .rd-354 .r-woods { height: 250px; }
+  .rd-354 h1 { font-size: 23vw; } .rd-354 h1 span:nth-child(2) { margin-left: 8%; } .rd-354 h1 span:nth-child(3) { margin-left: 16%; } .rd-354 h1.r-en { font-size: 17.500vw; } .rd-354 h1.r-en span:nth-child(2) { margin-left: 3%; } .rd-354 h1.r-en span:nth-child(3) { margin-left: 32%; }
+  .rd-354 .r-s { --b: 150px; } .rd-354 .is-6 { --b: 190px; } .rd-354 .is-o { --b: 120px; } .rd-354 .r-w { padding: 104px 38px var(--b) 24px; } .rd-354 .r-t { font-size: 25px; }
+  .rd-354 .is-1 { margin-top: 50px; } .rd-354 .is-2 { right: 4%; margin-top: 90px; }
+  .rd-354 .r-out { gap: 56px 18px; padding: 0 14px; margin-top: 100px; } .rd-354 .is-o .r-w { padding: 92px 26px var(--b) 13px; } .rd-354 .is-o .r-t { font-size: 21px; }
+  .rd-354 .is-4 { margin: 140px 0 0 6%; } .rd-354 .r-slab { width: 95vw; margin-top: 80px; } .rd-354 .r-top { padding: 30px 14px 90px 22px; } .rd-354 .r-top > p { font-size: 25px; }
+  .rd-354 .r-in { width: 118%; margin-top: 10px; margin-left: -34%; } .rd-354 .is-5 { margin: 40px 0 0 7%; rotate: -3deg; }
+  .rd-354 .r-lone { margin: 260px 0 0 8%; } .rd-354 .is-6 .r-t { font-size: 27px; } .rd-354 .r-tag { margin: 190px 0 0 6%; } .rd-354 .r-foot { margin-top: 140px; }
+  .rd-354 .r-ring b { width: 380px; left: -190px; height: 116px; top: -58px; }
+}
+.rd-354 .r-tie { pointer-events: none; }

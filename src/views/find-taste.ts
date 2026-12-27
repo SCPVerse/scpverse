@@ -1,4 +1,4 @@
-// S30, J18: the taste test (#/taste). Twenty pairs, seven drawn each time; every taste shows up
+// S30, J18: the taste test (/taste). Twenty pairs, seven drawn each time; every taste shows up
 // three or four times in a draw, so the score is a share and not luck.
 import { gsap } from 'gsap'
 import { put, room, tr } from '../ui/room'
@@ -52,7 +52,7 @@ export const PAIRS: [Side, Side][] = [
   [['humour', '426', tr('I am a toaster. Give it two months and so are you.', 'Eu sou uma torradeira. Em dois meses, você também.')], ['space', '3001', tr('A man alone in the dark, with a voice recorder for company.', 'Um homem sozinho no escuro, com um gravador de voz por companhia.')]],
   // space or mystery
   [['space', '3008', tr('Sofas, lamps and shelves as far as you can walk.', 'Sofás, luminárias e estantes até onde dá para andar.')], ['mystery', '1981', tr('A president’s speech on tape. Every time you play it, it is another one.', 'O discurso de um presidente numa fita. A cada vez que toca, é outro.')]],
-  [['mystery', '055', tr('Something is in the cell. The guard cannot tell you what.', 'Há alguma coisa na cela. O guarda não sabe dizer o quê.')], ['space', '1730', tr('Corridors half full of sand, thousands of kilometres from where they were built.', 'Corredores cheios de areia, a milhares de quilômetros de onde foram construídos.')]],
+  [['mystery', '055', tr('Something is in the cell. The guard cannot tell you what.', 'Há alguma coisa na cela. O guarda não sabe dizer o quê.')], ['space', '1730', tr('Corridors that change places, inside a building that was never built here.', 'Corredores que mudam de lugar, num prédio que aqui nunca foi construído.')]],
   [['space', '093', tr('A stone disc in your hand, a mirror in front of you, and one step.', 'Um disco de pedra na mão, um espelho na frente e um passo.')], ['mystery', '079', tr('A computer from 1978 that remembers one name.', 'Um computador de 1978 que se lembra de um nome só.')]],
   // humour or mystery
   [['humour', '529', tr('A cat that ends in the middle and would like some cheese.', 'Uma gata que acaba no meio e aceitaria um queijo.')], ['mystery', '2521', tr('It takes whoever writes about it. Drawings are fine.', 'Leva quem escreve sobre ele. Desenho pode.')]],

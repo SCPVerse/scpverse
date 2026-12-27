@@ -75,7 +75,7 @@ const clock = (s: Shot, hours: number) => {
 export const reel131: Reel = {
   id: '131',
   cls: 'Safe',
-  route: '#/scp/131',
+  route: '/scp/131',
   ink: '#d8702a',
   say: [
     [TX('The camera is on them.', 'A câmera está neles.'), TX('They are on the camera.', 'Eles estão na câmera.')],

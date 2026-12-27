@@ -1,5 +1,6 @@
 // A11: the wiki from 2007 to now, as one long blue strip. Every file is a thin line at its date, as tall as its votes.
 // Scrolling the page, dragging, the arrow keys and the year slider all move the same strip.
+import { goPage } from '../address'
 import '../styles/timeline.css'
 import { CLASSES, hrefOf, loadFiles, titleOf, type FileRow, type Files } from '../data/files'
 import { FACTS, SPAN, type Kind } from '../data/timeline'
@@ -58,7 +59,7 @@ export function timelineView(): View {
           ${SPAN.map((y) => `<section class="tl-y" data-y="${y}" aria-labelledby="tl${y}"><h2 id="tl${y}">${y}</h2>
             <div class="tl-g">${FACTS[y].map((f) => `<div class="tl-f" data-k="${f.k}"><p class="tl-k"><svg viewBox="0 0 24 24" aria-hidden="true">${MARK[f.k]}</svg><b>${[when(y, f.m, f.d) || (y > 2026 ? s.next : ''), s.one[f.k]].filter(Boolean).join(', ')}</b></p><p>${f.t[L]}</p><a href="${f.src}" target="_blank" rel="noopener noreferrer">${s.src}<span class="sr-only">: ${esc(f.t[L])}${s.tab}</span></a></div>`).join('')}
               <p class="tl-no" hidden>${put(s.none, { y })}</p><div class="tl-lv" data-lv="${y}"></div></div></section>`).join('')}
-          <div class="tl-out"><h2>${s.end}</h2><p>${s.endP}</p><p class="tl-go"><a class="tl-b" href="#/years">${s.endA}${icons.arrow}</a><button type="button" class="tl-b is-l" data-y="2007">${s.top}</button></p></div>
+          <div class="tl-out"><h2>${s.end}</h2><p>${s.endP}</p><p class="tl-go"><a class="tl-b" href="/years">${s.endA}${icons.arrow}</a><button type="button" class="tl-b is-l" data-y="2007">${s.top}</button></p></div>
         </div></div>
         <div class="tl-cvb"><canvas aria-hidden="true"></canvas><a class="tl-tip" hidden></a></div>
         <div class="tl-nav"><div class="tl-mini" aria-hidden="true">${SPAN.map((_, i) => `<i style="left:${(i / (SPAN.length - 1)) * 100}%"></i>`).join('')}</div><input type="range" min="${SPAN[0]}" max="${SPAN[SPAN.length - 1]}" step="1" aria-label="${s.slide}" /><output aria-hidden="true"></output></div>
@@ -349,7 +350,7 @@ export function timelineView(): View {
       showTip(null)
       draw()
     })
-    cv.addEventListener('click', () => { if (hot && !ate && matchMedia('(hover: hover)').matches) location.hash = hrefOf(hot.f.id) })
+    cv.addEventListener('click', () => { if (hot && !ate && matchMedia('(hover: hover)').matches) goPage(hrefOf(hot.f.id)) })
     st.addEventListener('click', (e) => {
       if (ate) {
         e.preventDefault()

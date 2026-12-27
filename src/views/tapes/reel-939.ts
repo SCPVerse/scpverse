@@ -137,7 +137,7 @@ const monitor = (s: Shot, y: number, stop: number) => {
 export const reel939: Reel = {
   id: '939',
   cls: 'Keter',
-  route: '#/scp/939',
+  route: '/scp/939',
   ink: '#b8574a',
   say: [
     [TX('It is the voice of somebody you know.', 'É a voz de alguém que você conhece.'), TX('That person died in March.', 'Essa pessoa morreu em março.')],

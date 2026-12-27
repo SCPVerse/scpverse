@@ -99,7 +99,7 @@ const ingot = (g: G, to = 1) => {
 export const reel038: Reel = {
   id: '038',
   cls: 'Safe',
-  route: '#/scp/038',
+  route: '/scp/038',
   ink: '#e0526b',
   say: [
     [TX('An apple tree, on an abandoned farm.', 'Uma macieira, numa fazenda abandonada.'), TX('Somebody left an apple against the trunk.', 'Uma pessoa deixou uma maçã encostada no tronco.')],

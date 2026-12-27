@@ -80,7 +80,7 @@ const tower = (s: Shot, done: number, fillK: number, open: number, inside?: () =
 export const reel2264: Reel = {
   id: '2264',
   cls: 'Safe',
-  route: '#/scp/2264',
+  route: '/scp/2264',
   ink: '#f0bd1e',
   say: [
     [TX('An iron door, under a tower in London.', 'Uma porta de ferro, debaixo de uma torre em Londres.'), TX('No key will open it.', 'Nenhuma chave abre.')],

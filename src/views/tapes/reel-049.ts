@@ -401,7 +401,7 @@ const crowd = (s: Shot, reach: number) => {
 export const reel049: Reel = {
   id: '049',
   cls: 'Euclid',
-  route: '#/scp/049',
+  route: '/scp/049',
   ink: '#a08cc8',
   say: [
     [TX('“Are you feeling well?”', '“Você está se sentindo bem?”'), TX('If he thinks you are not, do not let him touch you.', 'Se ele achar que não, não deixe ele encostar em você.')],

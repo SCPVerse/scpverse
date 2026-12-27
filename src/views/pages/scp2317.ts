@@ -78,15 +78,15 @@ const LIE: Record<number, Text> = {
   4: x('They said that the world could end. They did not say that it had a face, or that six of the seven chains were gone.', 'Disseram que o mundo podia acabar. Não disseram que ele tinha rosto, nem que seis das sete correntes já se foram.'),
   5: x('All of it was a lie: the water, the knife, the noon. What the Council fears is panic. A team with a ritual sleeps at night.', 'Era tudo mentira: a água, a faca, o meio-dia. O que o Conselho teme é o pânico. Uma equipe com um ritual dorme à noite.'),
 }
-/** The class bar says what the file says at each level: erased, then Keter, then what the end of the ritual would reach,
+/** The class bar says what the file says at each level: erased, then Keter, then how far the end of the ritual would reach,
  *  and at the top the code that takes the place of the class. */
 const classesAt = (k: number): AcsEntry => {
   const all = acsOf('2317')!
   if (k === 0) return acsOpen('2317')!
   if (k === 1) return { id: '2317', contain: all.contain, origin: 'file' }
   if (k < 5) return all
-  // by now the ritual was a lie, so the reason is another
-  const why = { disrupt: x('What is chained below the door is the Devourer of Worlds.', 'Quem está acorrentado embaixo da porta é o Devorador de Mundos.') }
+  // by now the ritual was a lie, so what is said is something else
+  const why = { disrupt: x('The whole world. What is chained below the door is the Devourer of Worlds.', 'Ao mundo inteiro. Quem está acorrentado embaixo da porta é o Devorador de Mundos.') }
   return { ...all, why, contain: { name: ROWS[0].v[5]!, say: x('The last version has this code where the class used to be.', 'A última versão traz este código no lugar da classe.') } }
 }
 

@@ -50,7 +50,7 @@ const books = (g: G, x: number, y: number, w: number, h: number, seed: number, m
 export const reel1867: Reel = {
   id: '1867',
   cls: 'Anomalous Organism',
-  route: '#/scp/1867',
+  route: '/scp/1867',
   ink: '#1f7f86',
   say: [
     [TX('“It was dawn, it was raining, and I drew my sword.”', '“Amanhecia, chovia, e eu saquei a espada.”'), TX('“I advanced. He fell back. I advanced again.”', '“Avancei. Ele recuou. Avancei de novo.”')],

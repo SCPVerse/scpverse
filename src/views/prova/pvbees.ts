@@ -1,4 +1,4 @@
-// "Bees", a tale: the first one on the site, at #/tale/bees. A diary handed over in its modified version: every
+// "Bees", a tale: the first one on the site, at /tale/bees. A diary handed over in its modified version: every
 // leaf is covered in black marker except for one opening in the shape of a bee, and only what fits in it can be read.
 // This file is the leaf on the table, the opening and the order of the story. Words: pvbees-words.ts. Handwriting:
 // pvbees-hand.ts. Drawings and marker: pvbees-art.ts. Sound: pvbees-sound.ts.

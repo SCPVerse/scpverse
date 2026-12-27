@@ -1,4 +1,4 @@
-// What the three ends share (#/scp/2295, #/scp/173 and #/scp/087): the page is mounted as it is, and only then
+// What the three ends share (/scp/2295, /scp/173 and /scp/087): the page is mounted as it is, and only then
 // its last block gives way to one that belongs to that file. Nothing in src/ui/scp-page.ts changes.
 // ?fim=1 opens already scrolled to the end, for whoever is reviewing.
 import type { View } from '../../router'

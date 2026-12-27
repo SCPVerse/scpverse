@@ -40,7 +40,7 @@ const OURS: Item[] = [
       { name: tr('Paper and ink, apart', 'Papel e tinta, separados'), say: tr('A blank sheet, and beside it all the ink that was on it.', 'Uma folha em branco e, ao lado, toda a tinta que estava nela.'), html: () => bits([[4, 0, -4, '<span class="o-card" style="height:92px"></span>'], [66, 44, 0, '<svg width="42" height="50" viewBox="0 0 42 50" aria-hidden="true"><path d="M14 2h14v10l10 8v28H4V20l10-8z" fill="#d7e4df"/><path d="M4 26h34v22H4z" fill="#141210"/></svg>']]) },
       { name: tr('Another file, same size', 'Outra ficha do mesmo tamanho'), say: tr('It went in as SCP-173 and came out as SCP-999. Same paper, same weight, much better mood.', 'Entrou SCP-173 e saiu SCP-999. Mesmo papel, mesmo peso, humor bem melhor.'), html: () => card('999', false) },
       { name: tr('The file with nothing hidden', 'A ficha sem tarjas'), say: tr('The same file without one black bar. The hidden words were “the”, “of” and a lunch order.', 'A mesma ficha, sem nenhuma tarja. As palavras escondidas eram “de”, “que” e um pedido de almoço.'), html: () => card('173', false) },
-      { name: tr('The file you will read next', 'A ficha que você vai ler depois'), say: tr('It already knows what you are going to open. You can prove it wrong.', 'Ela já sabe o que você vai abrir. Você pode provar que ela errou.'), html: (L) => `<a class="o-link" data-next href="#/">${open(L)}</a>` },
+      { name: tr('The file you will read next', 'A ficha que você vai ler depois'), say: tr('It already knows what you are going to open. You can prove it wrong.', 'Ela já sabe o que você vai abrir. Você pode provar que ela errou.'), html: (L) => `<a class="o-link" data-next href="/">${open(L)}</a>` },
     ],
   },
   {

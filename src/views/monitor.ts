@@ -1,4 +1,5 @@
 // Home: the Earth monitor (Sala de Operações).
+import { goPage } from '../address'
 import { reducedMotion } from '../ui/calm'
 import { gsap } from 'gsap'
 import { fill, getLang, onLang, t, applyI18n, type Lang } from '../i18n'
@@ -190,13 +191,13 @@ export function monitorView(opts: { alertNow: boolean }): View {
         <button type="button" class="marker-hit" hidden><span class="marker-seal" aria-hidden="true"></span></button>
       </section>
 
-      <div class="roof"><a class="roof-d" href="#/rooms"><span data-i18n="monitor.down"></span>${icons.arrow}</a>
-      <nav class="roof-r" data-i18n-aria="nav.rooms">${UNDER.map((k) => `<a href="#/${k}" data-under="${k}"><span></span></a>`).join('')}</nav>
+      <div class="roof"><a class="roof-d" href="/rooms"><span data-i18n="monitor.down"></span>${icons.arrow}</a>
+      <nav class="roof-r" data-i18n-aria="nav.rooms">${UNDER.map((k) => `<a href="/${k}" data-under="${k}"><span></span></a>`).join('')}</nav>
       <div class="roof-f">
       <section class="panel mon-log" aria-labelledby="log-h">
         <header class="panel-h"><h2 id="log-h" data-i18n="monitor.log"></h2><span class="panel-code" aria-hidden="true">LOG·01</span></header>
         <ol class="log" role="log" aria-live="off"></ol>
-        ${isFirstDay() ? `<div class="day1"><b data-i18n="monitor.day1"></b><p data-i18n="monitor.day1P"></p><a href="#/first" data-i18n="monitor.day1Go"></a></div>` : ''}
+        ${isFirstDay() ? `<div class="day1"><b data-i18n="monitor.day1"></b><p data-i18n="monitor.day1P"></p><a href="/first" data-i18n="monitor.day1Go"></a></div>` : ''}
         <p class="panel-note" data-i18n="monitor.logNote"></p>
       </section>
 
@@ -228,9 +229,9 @@ export function monitorView(opts: { alertNow: boolean }): View {
       <span class="foot-coord"><span data-i18n="monitor.lon"></span> <b class="c-lon">000.00° E</b></span>
       <span class="foot-state"><span class="led" aria-hidden="true"></span><span class="st-word" data-i18n="monitor.waiting"></span></span>
       <span class="foot-note" data-i18n="common.fanNote"></span>
-      <a class="foot-link" href="#/cameras" data-i18n="common.cameras"></a>
-      <a class="foot-link" href="#/archive" data-i18n="common.archive"></a>
-      <a class="foot-link" href="#/credits" data-i18n="common.credits"></a>
+      <a class="foot-link" href="/cameras" data-i18n="common.cameras"></a>
+      <a class="foot-link" href="/archive" data-i18n="common.archive"></a>
+      <a class="foot-link" href="/credits" data-i18n="common.credits"></a>
     </footer>
     <div class="sr-only announce" aria-live="polite"></div>
   `
@@ -303,13 +304,13 @@ export function monitorView(opts: { alertNow: boolean }): View {
     m.querySelector('.marker-seal')!.innerHTML = sealSvg(SEAL_ID)
     // the picture clipped to the paper: only a place of ours has one
     const pic = root.querySelector<HTMLImageElement>('.alert-pic')!
-    const thumb = /^#\/scp\/[\w-]+$/.test(alertScp.route ?? '') ? `${import.meta.env.BASE_URL}thumbs/scp-${alertScp.route!.split('/').pop()}.webp` : ''
+    const thumb = /^\/scp\/[\w-]+$/.test(alertScp.route ?? '') ? `${import.meta.env.BASE_URL}thumbs/scp-${alertScp.route!.split('/').pop()}.webp` : ''
     pic.hidden = !thumb
     if (thumb) pic.src = thumb
     pic.onerror = () => (pic.hidden = true)
     const f = root.querySelector<HTMLElement>('.alert-found')!
     f.dataset.i18n = n ? 'alert.wikiFound' : FOUND[ALERT_CLASS]
-    root.querySelector<HTMLElement>('.alert-open span')!.dataset.i18n = n && !alertScp.route!.startsWith('#') ? 'alert.wikiOpen' : 'alert.open'
+    root.querySelector<HTMLElement>('.alert-open span')!.dataset.i18n = n && !alertScp.route!.startsWith('/') ? 'alert.wikiOpen' : 'alert.open'
     applyI18n(alertBox)
     applyI18n(f.parentElement!)
     if (W.found && !n) f.textContent = W.found[getLang()]
@@ -405,7 +406,7 @@ export function monitorView(opts: { alertNow: boolean }): View {
       span.addEventListener('click', () => goLook(o.at!, text))
     }
     // a case may come from a file somebody made: only an address of this site becomes a link
-    if (o.file && String(o.file.href).startsWith('#/')) {
+    if (o.file && String(o.file.href).startsWith('/')) {
       const a = document.createElement('a')
       a.className = 'ln-f'
       a.href = o.file.href
@@ -900,9 +901,9 @@ export function monitorView(opts: { alertNow: boolean }): View {
   const openFile = async () => {
     if (diving) return
     // the standard file opens with the signal that led to it
-    if (alertScp.route!.startsWith('#/file/')) tab.set('scpverse.sig', JSON.stringify({ id: alertScp.id, at: utc(), pos: targetPos(), why: (alertScp as Pick).why }))
+    if (alertScp.route!.startsWith('/file/')) tab.set('scpverse.sig', JSON.stringify({ id: alertScp.id, at: utc(), pos: targetPos(), why: (alertScp as Pick).why }))
     playUi('open')
-    if (!alertScp.route!.startsWith('#')) return void window.open(alertScp.route!, '_blank', 'noopener')
+    if (!alertScp.route!.startsWith('/')) return void window.open(alertScp.route!, '_blank', 'noopener')
     if (reduced || DIVE === 'c' || !globe) return blinkTo(alertScp.route!)
     diving = true
     stopTyping?.()
@@ -933,7 +934,7 @@ export function monitorView(opts: { alertNow: boolean }): View {
     land.className = 'landing'
     land.setAttribute('aria-hidden', 'true')
     document.body.append(land)
-    location.hash = alertScp.route!
+    goPage(alertScp.route!)
     gsap.to(land, { opacity: 0, duration: 0.7, delay: 0.05, ease: 'power2.out', onComplete: () => land.remove() })
   }
 

@@ -44,7 +44,7 @@ const SPOT: [number, number] = [0.72, 0.42]
 export const reel920: Reel = {
   id: '920',
   cls: 'Euclid',
-  route: '#/scp/920',
+  route: '/scp/920',
   ink: '#4f9b37',
   say: [
     [TX('This man is on his way.', 'Este homem está a caminho.'), TX('He is always on his way.', 'Ele está sempre a caminho.')],

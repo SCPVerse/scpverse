@@ -1,5 +1,5 @@
 // ============================================================================================
-// APOIO E CONTATO: tudo o que o dono preenche fica aqui em cima. As páginas #/support e #/contact leem daqui.
+// APOIO E CONTATO: tudo o que o dono preenche fica aqui em cima. As páginas /support e /contact leem daqui.
 //
 // 1. Só escreva o que é verdade. Valor que ainda não existe fica null: a página diz "a lançar" e não soma.
 // 2. Este arquivo vai para um repositório PÚBLICO e para o navegador de todo mundo. Quem doou sem nome entra

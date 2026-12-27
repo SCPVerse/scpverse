@@ -202,7 +202,7 @@ const cabin = (s: Shot) => {
 export const reel3000: Reel = {
   id: '3000',
   cls: 'Thaumiel',
-  route: '#/scp/3000',
+  route: '/scp/3000',
   ink: '#2b7f7a',
   say: [
     [TX('Three people went down this line.', 'Três pessoas desceram por este cabo.'), TX('They came up with each other’s names.', 'Subiram com os nomes trocados.')],

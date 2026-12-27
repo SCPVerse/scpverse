@@ -154,7 +154,7 @@ const SPOT: [number, number] = [0.74, 0.4]
 export const reel105: Reel = {
   id: '105',
   cls: 'Safe',
-  route: '#/scp/105',
+  route: '/scp/105',
   ink: '#2e6a86',
   say: [
     [TX('Nobody has gone into this room today.', 'Ninguém entrou nesta sala hoje.'), TX('Somebody is winding the clock.', 'Alguém está dando corda no relógio.')],

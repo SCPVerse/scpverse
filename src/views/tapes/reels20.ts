@@ -63,7 +63,7 @@ const steam = (s: Shot, x: number, y: number, u: number, c = [255, 255, 255]) =>
 const r294: Reel = {
   id: '294',
   cls: 'Euclid',
-  route: '#/scp/294',
+  route: '/scp/294',
   ink: '#8c1c2b',
   say: [
     [TX('It was put here to save money on coffee.', 'Botaram aqui para economizar no café.'), TX('It pours anything.', 'Ela serve qualquer coisa.')],
@@ -202,7 +202,7 @@ const pane = (s: Shot, text: string, k: number, clear = 0, big = 0.1) => {
 const r1171: Reel = {
   id: '1171',
   cls: 'Euclid',
-  route: '#/scp/1171',
+  route: '/scp/1171',
   ink: '#17302f',
   say: [
     [TX('Nobody breathed on this window.', 'Ninguém respirou nesta janela.'), TX('Someone is writing.', 'Alguém está escrevendo.')],

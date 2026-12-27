@@ -71,7 +71,7 @@ export function pieces(i: Item, L: Lang): string[] {
 }
 export const phrase = (i: Item, L: Lang) => pieces(i, L).join(' ')
 /** Where a line about something of this site leads. */
-export const WAY: Record<string, string> = { '106': '#/scp/106', '087': '#/scp/087', '529': '#/scp/529', '1370': '#/scp/1370', '871': '#/scp/871', '079': '#/scp/079', '294': '#/scp/294', night: '#/scp/4666', twelve: '#/scp/4666', wait: '#/scp/4666', case: '#/daily', walk: '#/rooms' }
+export const WAY: Record<string, string> = { '106': '/scp/106', '087': '/scp/087', '529': '/scp/529', '1370': '/scp/1370', '871': '/scp/871', '079': '/scp/079', '294': '/scp/294', night: '/scp/4666', twelve: '/scp/4666', wait: '/scp/4666', case: '/daily', walk: '/rooms' }
 export const MINE = new Set(['106', '087', '529', '1370', '871', '079', '294', 'walk'])
 /** Lines with an hour the guard can write down. */
 export const timed = (k: string) => !['spin', 'ad', 'jabber', 'tape', 'self'].includes(k)

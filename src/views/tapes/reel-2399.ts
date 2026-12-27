@@ -128,7 +128,7 @@ const near = (s: Shot, f: number, l: number) => {
 export const reel2399: Reel = {
   id: '2399',
   cls: 'Keter',
-  route: '#/scp/2399',
+  route: '/scp/2399',
   ink: '#c4552f',
   say: [
     [TX('October 1665. An astronomer sees a star cross the sky far too fast.', 'Outubro de 1665. Um astrônomo vê uma estrela cruzar o céu depressa demais.'), TX('It slows down, turns, and goes into Jupiter.', 'Ela freia, faz a curva e entra em Júpiter.')],

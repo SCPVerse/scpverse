@@ -16,7 +16,7 @@ test('signing in: PKCE, state, nonce and a closed cookie', async () => {
   assert.equal(to.searchParams.get('code_challenge_method'), 'S256')
   w.answers['POST https://oauth2.googleapis.com/token'] = () => Response.json({ id_token: `h.${Buffer.from(JSON.stringify({ iss: 'accounts.google.com', aud: 'client-of-test', sub: '42', email: 'pessoa@example.com', name: 'Nome Real', exp: w.time / 1000 + 60, nonce: to.searchParams.get('nonce') })).toString('base64url')}.s` })
   const back = await v.raw('GET', `/api/auth/google/callback?code=abc&state=${to.searchParams.get('state')}`)
-  assert.equal(back.headers.get('Location'), `${SITE}/#/scp/173`)
+  assert.equal(back.headers.get('Location'), `${SITE}/scp/173`)
   const sent = new URLSearchParams(w.calls[0].body)
   assert.equal(createHash('sha256').update(sent.get('code_verifier')!).digest('base64url'), to.searchParams.get('code_challenge'))
   assert.equal(sent.get('client_secret'), 'google-secret-of-test')
@@ -73,7 +73,7 @@ test('no answer about age, no trip; and the way back is only a page of ours', as
     const to = new URL((await v.raw('GET', `/api/auth/google?age=ok&back=${encodeURIComponent(back)}`)).headers.get('Location')!)
     const l = (await v.raw('GET', `/api/auth/google/callback?error=x&state=${to.searchParams.get('state')}`)).headers.get('Location')!
     assert.equal(new URL(l).origin, SITE)
-    assert.ok(!l.includes('evil') || new URL(l).hash === '#//evil.test')
+    assert.ok(!l.includes('evil'))
   }
 })
 

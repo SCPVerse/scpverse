@@ -151,7 +151,7 @@ const left = (s: Shot, k: number) => {
 export const reel860: Reel = {
   id: '860',
   cls: 'Safe',
-  route: '#/scp/860',
+  route: '/scp/860',
   ink: '#2b62c4',
   say: [
     [TX('An empty house, a blue key.', 'Uma casa vazia, uma chave azul.'), TX('Behind the door there should have been a hall.', 'Atrás da porta devia ter um saguão.')],

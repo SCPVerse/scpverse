@@ -99,5 +99,5 @@ export function bindGloss(): void {
   })
   document.addEventListener('keydown', (e) => e.key === 'Escape' && shut())
   window.addEventListener('scroll', shut, { passive: true })
-  window.addEventListener('hashchange', shut)
+  window.addEventListener('scpverse:go', shut)
 }

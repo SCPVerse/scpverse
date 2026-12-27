@@ -2,6 +2,7 @@ import type { Lang } from '../i18n'
 
 // heavy themes of the files that have a short summary (short.ts to short-37.ts), most important first, three at most.
 // Only what someone might want to know before opening: ordinary death, which is in nearly every file, stays out.
+// 'dying' is another thing, and the owner asked for it: the file is about being afraid to die, or about what dying is like.
 // Lots 6 to 37 come from reading the files. short.ts and lots 1 to 5 come from the wiki's own warnings and tags, the
 // reviewers' notes and a word search read in context, so a file missing from there means "not found", not "clean".
 // Nine very long ones in lots 14 to 16 (2062, 2117, 2498, 3069, 6200, 6217, 7043, 8166, 8190) were read only in part;
@@ -10,7 +11,7 @@ import type { Lang } from '../i18n'
 // Lots after 37 are not here yet.
 export type Heavy =
   | 'suicide' | 'selfharm' | 'abuse' | 'child' | 'sexual' | 'assault' | 'torture'
-  | 'gore' | 'racism' | 'homophobia' | 'genocide' | 'addiction' | 'animals' | 'coercion'
+  | 'dying' | 'gore' | 'racism' | 'homophobia' | 'genocide' | 'addiction' | 'animals' | 'coercion'
 
 // fits after "This file deals with" / "Esta ficha fala de". 'sexual' is sex, jokes and flirting; violence is 'assault'.
 export const HEAVY_NAME: Record<Heavy, Record<Lang, string>> = {
@@ -21,6 +22,7 @@ export const HEAVY_NAME: Record<Heavy, Record<Lang, string>> = {
   sexual: { en: 'sexual themes', 'pt-BR': 'temas sexuais' },
   assault: { en: 'sexual violence', 'pt-BR': 'violência sexual' },
   torture: { en: 'torture', 'pt-BR': 'tortura' },
+  dying: { en: 'fear of death', 'pt-BR': 'medo da morte' },
   gore: { en: 'mutilated bodies', 'pt-BR': 'corpos mutilados' },
   racism: { en: 'racism', 'pt-BR': 'racismo' },
   homophobia: { en: 'prejudice against LGBT people', 'pt-BR': 'preconceito contra pessoas LGBT' },
@@ -229,7 +231,6 @@ export const HEAVY: Record<string, Heavy[]> = {
   '973': ['gore', 'assault'],
   '978': ['gore', 'sexual'],
   '980': ['selfharm'],
-  '993': ['child', 'torture', 'gore'],
   '1000': ['genocide'],
   '1002': ['gore', 'torture'],
   '1003': ['gore'],
@@ -497,7 +498,7 @@ export const HEAVY: Record<string, Heavy[]> = {
   '2698': ['sexual'],
   '2699': ['racism', 'gore'],
   '2714': ['suicide'],
-  '2718': ['gore'],
+  '2718': ['dying', 'gore'],
   '2727': ['torture'],
   '2733': ['gore'],
   '2736': ['torture'],

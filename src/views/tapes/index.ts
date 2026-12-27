@@ -1,8 +1,9 @@
-// P17. The projection room (#/tapes, and #/tape/<id> with a tape already in the machine). Tapes stand on a shelf
+// P17. The projection room (/tapes, and /tape/<id> with a tape already in the machine). Tapes stand on a shelf
 // (shelf.ts); you pull one out (hand.ts), it goes into the machine under the screen, the room goes dark and the wall
 // lights up. The screen and the machine never leave the window: only the shelf may slide. The pictures
 // are pure functions of time (reels*.ts), so the machine's keys can really wind them. A recorded voice, when there is
 // one, sets how long each caption stays; without it the eyes get their reading time.
+import { addressOf, goPage } from '../../address'
 import { labelOf } from '../../data/label'
 import './tapes.css'
 import { gsap } from 'gsap'
@@ -18,7 +19,6 @@ import { tr } from '../../ui/room'
 import { getNote, setNote } from '../../store'
 import { bed, hush, note } from '../../audio/sound'
 import { hasSfx, loop as around, sfx, voice, type Layer, type Line } from '../../audio/samples'
-import { SHORT } from '../../data/short'
 import { scps } from '../../data/scps'
 import { reelOf, reels } from './reels'
 import { ease, fill, mix, rnd, type Beat, type Reel, type Shot } from './kit'
@@ -40,7 +40,7 @@ const HERE = [
   tr('When the picture stops, it is yours: do what the paper on the screen says, with the mouse, a finger or by holding Space.', 'Quando a imagem para, ela é sua: faça o que o papel na tela diz, com o mouse, o dedo ou segurando Espaço.'),
 ]
 const CUTS: [number, number, number, number] = [6, 13, 22, 30]
-const nameOf = (id: string, L: Lang) => scps.find((s) => s.id === id)?.name[L] ?? SHORT[id]?.[L === 'en' ? 0 : 1] ?? ''
+const nameOf = (id: string, L: Lang) => scps.find((s) => s.id === id)?.name[L] ?? ''
 /** The wide side of a tape. `at` is how far it has run, 0 to 1: the spools show it. */
 const face = (r: Reel, L: Lang, worn = false, at = 0) => `<span class="cs${worn ? ' cs-old' : ''}" style="--c:${r.ink}"><span class="cs-l"><b>${r.mute ? '●● ●●●●●' : r.id}</b><i>${r.mute ? '●● ●' : esc(nameOf(r.id, L))}</i></span><span class="cs-w"><u style="--r:${mix(1, 0.42, at)}"></u><u style="--r:${mix(0.42, 1, at)}"></u></span></span>`
 interface Seg { a: number; b: number; text: string }
@@ -407,10 +407,10 @@ function projection(first: string): View {
       if (p >= 1 && !done) {
         done = true
         hush({ f: 300, to: 3000, dur: 0.6, vol: 0.2 })
-        if (calm) location.hash = r.route
+        if (calm) goPage(r.route)
         else {
           const go = r.route
-          gsap.to($('.scr'), { scale: 1.6, opacity: 0, duration: 0.6, ease: 'power2.in', onComplete: () => void (location.hash = go) })
+          gsap.to($('.scr'), { scale: 1.6, opacity: 0, duration: 0.6, ease: 'power2.in', onComplete: () => goPage(go) })
         }
       }
     }
@@ -521,7 +521,7 @@ function projection(first: string): View {
       if (fresh) {
         T = midway(x)
         playing = true
-        history.replaceState(null, '', `${location.pathname}${location.search}#/tape/${id}`)
+        history.replaceState(null, '', addressOf(`/tape/${id}`))
         document.title = title()
       }
       if (x.id === half) {
@@ -581,7 +581,7 @@ function projection(first: string): View {
             id = ''
             playing = false
             T = 0
-            history.replaceState(null, '', `${location.pathname}${location.search}#/tapes`)
+            history.replaceState(null, '', addressOf('/tapes'))
             document.title = title()
             buttons()
             if (then) return then()

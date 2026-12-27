@@ -1,4 +1,4 @@
-// SCP-1440, "Best of three": the chapter, on trial at #/prova/1440. One night, one counter, one deck, and an old man who
+// SCP-1440, "Best of three": the chapter, on trial at /prova/1440. One night, one counter, one deck, and an old man who
 // cheats. This file is the order of the story (pesquisa/capitulos/1440.md). The counter and the hands are pv1440-table.ts,
 // the game pv1440-deal.ts, the gesture pv1440-hold.ts and the words pv1440-words.ts.
 import './pv1440.css'

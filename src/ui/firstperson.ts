@@ -1,5 +1,6 @@
 // SCP-426 (S16): the longer you stay with me, the more this site talks about itself as me.
 // It lives in memory only, so it ends with the visit. There is always a way to stop it.
+import { pageAt } from '../address'
 import { getLang } from '../i18n'
 
 /** [order in which it catches, plain, first person] */
@@ -39,7 +40,7 @@ function sweep() {
     nodes.push(new WeakRef(n))
     old426.set(n, old)
   }
-  const away = !location.hash.includes('/scp/426')
+  const away = !pageAt().includes('/scp/426')
   if (level && away && !pill) {
     pill = document.createElement('div')
     pill.className = 'fp-pill'

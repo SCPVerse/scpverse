@@ -108,7 +108,7 @@ const smile = (s: Shot, x: number, y: number, k: number, clean: number) => {
 export const reel063: Reel = {
   id: '063',
   cls: 'Safe',
-  route: '#/scp/063',
+  route: '/scp/063',
   ink: '#5f9fc9',
   say: [
     [TX('A bathroom shelf in Site-19.', 'A prateleira de um banheiro no Site-19.'), TX('One toothbrush, bristles up.', 'Uma escova de dentes, cerdas para cima.')],

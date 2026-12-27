@@ -22,7 +22,7 @@ import { dossierBits, mountDossier } from './scp173/dossier'
 import { mountWebcam, webcamMarkup } from './scp173/webcam'
 import { acsMarkup, mountAcs } from './scp173/acs'
 import { drillMarkup, mountDrill } from './scp173/drill'
-import { className, upcoming } from '../data/scps'
+import { authorIn, className, upcoming } from '../data/scps'
 import { variant } from '../variants'
 import { nextMarkup, typeNext, favButton } from '../ui/scp-page'
 import { markSeen, toggleFav } from '../store'
@@ -82,7 +82,7 @@ export function scp173View(): View {
     root.innerHTML = `
     <a class="skip" href="#main" data-i18n="common.skip"></a>
     <header class="p173-top">
-      <a class="p173-back" href="${backTo('/scp/173')?.href ?? '#/'}">${icons.back}<span class="p173-bl"></span></a>${backTo('/scp/173') ? homeLink('p173-back') : ''}${cassetteFor('173')}
+      <a class="p173-back" href="${backTo('/scp/173')?.href ?? '/'}">${icons.back}<span class="p173-bl"></span></a>${backTo('/scp/173') ? homeLink('p173-back') : ''}${cassetteFor('173')}
       <div class="p173-ctl"><span class="fav-slot"></span>${controls()}</div>
     </header>
     <main id="main" tabindex="-1">
@@ -180,12 +180,13 @@ export function scp173View(): View {
       <section class="credit173" aria-labelledby="cr-h">
         <h2 id="cr-h" class="h173 cr-h" data-i18n="scp173.creditHeading"></h2>
         <p data-i18n="scp173.credit"></p>
-        <p class="cr-links"><a class="ext" href="#/tape/173"><span data-i18n="scp173.tape"></span>${icons.arrow}</a>
+        <p class="cr-links"><a class="ext" href="/tape/173"><span data-i18n="scp173.tape"></span>${icons.arrow}</a>
           <a class="ext" href="https://scp-wiki.wikidot.com/scp-173" target="_blank" rel="noopener noreferrer"><span data-i18n="scp173.creditLink"></span><span class="sr-only" data-i18n="common.newTab"></span>${icons.external}</a>
-           <a class="ext" href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0<span class="sr-only" data-i18n="common.newTab"></span>${icons.external}</a></p>
+           <a class="ext" href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0<span class="sr-only" data-i18n="common.newTab"></span>${icons.external}</a>
+          <a class="ext" href="/support" data-i18n="nav.support"></a></p>
         <p class="cr-ours" data-i18n="scp173.creditOurs"></p>
         <div class="cr-end">
-          <a class="btn-173" href="#/">${icons.back}<span data-i18n="scp173.back"></span></a>
+          <a class="btn-173" href="/">${icons.back}<span data-i18n="scp173.back"></span></a>
         </div>
         <div class="next-open"></div>
         <div class="next173">
@@ -301,7 +302,7 @@ export function scp173View(): View {
     $('.next173').hidden = upcoming.length === 0
     $('.nx-list').innerHTML = upcoming
       .map(
-        (u) => `<li><a href="#/file/${u.id}"><span class="nx-h">${u.hook[L]}</span><b>SCP-${u.id}</b><span class="nx-c">${className(u)}</span><small>${fill(d().nextBy, { author: esc(u.author) })}</small></a></li>`,
+        (u) => `<li><a href="/file/${u.id}"><span class="nx-h">${u.hook[L]}</span><b>SCP-${u.id}</b><span class="nx-c">${className(u)}</span><small>${fill(d().nextBy, { author: esc(authorIn(u.author, L)) })}</small></a></li>`,
       )
       .join('')
   }

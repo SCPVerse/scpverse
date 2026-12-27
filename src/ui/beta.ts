@@ -17,7 +17,7 @@ function open(from: HTMLElement): void {
   const has = !!session().account
   box.innerHTML = `<i class="bt-r" aria-hidden="true"></i><form method="dialog"><h2 id="bt-h" tabindex="-1">${t.h}</h2><p>${t.a}</p>
     <div class="bt-m">${foundingMedal()}<p><b>${t.m}</b>${t.b}</p></div>
-    <div class="bt-a"><a class="bt-b" href="#/contact">${t.go}</a>${has ? '' : `<button type="button" class="bt-b is-l" data-get>${t.badge}</button>`}<button class="bt-b is-l">${t.close}</button></div></form><i class="bt-r" aria-hidden="true"></i>`
+    <div class="bt-a"><a class="bt-b" href="/contact">${t.go}</a>${has ? '' : `<button type="button" class="bt-b is-l" data-get>${t.badge}</button>`}<button class="bt-b is-l">${t.close}</button></div></form><i class="bt-r" aria-hidden="true"></i>`
   document.body.append(box)
   box.addEventListener('close', () => { box?.remove(); box = null; if (from.isConnected) from.focus({ preventScroll: true }) })
   box.addEventListener('click', (e) => {

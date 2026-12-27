@@ -49,7 +49,7 @@ const pale = (s: Shot, x: number, y: number, r: number, a: number) => {
 const r087: Reel = {
   id: '087',
   cls: 'Euclid',
-  route: '#/scp/087',
+  route: '/scp/087',
   ink: '#4d5b46',
   say: [
     [TX('Behind a janitor’s door, somebody is crying.', 'Atrás da porta da zeladoria, alguém está chorando.'), TX('It is always 200 metres further down.', 'Está sempre 200 metros mais abaixo.')],
@@ -98,7 +98,7 @@ const holes = (s: Shot, x: number, y: number, u: number, a: number) => {
 const r055: Reel = {
   id: '055',
   cls: 'Keter',
-  route: '#/scp/055',
+  route: '/scp/055',
   ink: '#8a9097',
   say: [
     [TX('You have watched this tape before.', 'Você já viu esta fita.'), TX('You do not remember it.', 'Você não se lembra.')],
@@ -228,7 +228,7 @@ const kitchen = (s: Shot, z = 0) => {
 const r426: Reel = {
   id: '426',
   cls: 'Euclid',
-  route: '#/scp/426',
+  route: '/scp/426',
   ink: '#d32f1e',
   say: [
     [TX('Hello. I am SCP-426.', 'Olá. Eu sou o SCP-426.'), TX('I am a toaster.', 'Eu sou uma torradeira.')],

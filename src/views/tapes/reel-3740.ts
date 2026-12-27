@@ -107,7 +107,7 @@ const streaks = (s: Shot, v: number) => {
 export const reel3740: Reel = {
   id: '3740',
   cls: 'Keter',
-  route: '#/scp/3740',
+  route: '/scp/3740',
   ink: '#3fb4c4',
   say: [
     [TX('He once blew the front off a building.', 'Uma vez, ele arrancou com um sopro a frente de um prédio.'), TX('Today he is happy. Hold on.', 'Hoje ele está contente. Segure-se.')],

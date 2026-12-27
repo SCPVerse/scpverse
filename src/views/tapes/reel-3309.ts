@@ -112,7 +112,7 @@ const desk = (s: Shot, sun = 0) => {
 export const reel3309: Reel = {
   id: '3309',
   cls: 'Keter',
-  route: '#/scp/3309',
+  route: '/scp/3309',
   ink: '#6a3fc0',
   say: [
     [TX('A note on the file.', 'Um bilhete na ficha.'), TX('Nobody saw who left it.', 'Quem deixou não foi visto.')],

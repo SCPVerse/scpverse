@@ -53,8 +53,8 @@ export function loadFiles(): Promise<Files> {
 export const titleOf = (f: FileRow, L: Lang = getLang()) => (L === 'pt-BR' && f.pt) || f.title || `SCP-${f.id}`
 /** "SCP-049, Plague Doctor", or the number alone when the wiki gives no title. */
 export const nameOf = (f: FileRow, L: Lang = getLang()) => ((L === 'pt-BR' && f.pt) || f.title ? `SCP-${f.id}, ${titleOf(f, L)}` : `SCP-${f.id}`)
-/** Our own page when there is one, the general file otherwise. */
-export { hrefOf } from './scps'
+/** Our own page when there is one, with a game or to read; the general file otherwise. */
+export { hrefOf, toRead } from './reads'
 /** The address of a file on the wiki. SCP-1231 opens on its warning, and SCP-2615 on the joke that hides it. */
 export const wikiOf = (f: Pick<FileRow, 'id' | 'at'>) => `https://scp-wiki.wikidot.com/${f.at ?? `scp-${f.id}`}`
 export const hookOf = (id: string, L: Lang = getLang()): string => {

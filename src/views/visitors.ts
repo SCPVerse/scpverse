@@ -1,4 +1,5 @@
 // Who comes and what for. Mr. Lost (920), Josie (529), the cake (871) and the rust (106), each with its own errand.
+import { pageAt } from '../address'
 import { tr } from '../ui/room'
 import type { Text } from '../ui/scp-page'
 import { getLang } from '../i18n'
@@ -15,23 +16,23 @@ import { makePurr } from './pages/scp529-sound'
 // ------------------------------------------------------------------ 920
 /** What he makes of each room. */
 const ROOM: Record<string, Text> = {
-  '#/': tr('So many little lights. Is one of them my address?', 'Quanta luzinha. Alguma delas é o meu endereço?'),
-  '#/cameras': tr('Look, I’m over there. So it isn’t here.', 'Olha, eu estou ali. Então não é aqui.'),
-  '#/files': tr('Nearly ten thousand files, and none of them says where it is.', 'Quase dez mil fichas, e nenhuma diz onde fica.'),
-  '#/board': tr('I followed the string to the end. There was a pin.', 'Segui o fio até o fim. Tinha um alfinete.'),
-  '#/trails': tr('A trail! Now I’ll get there. Which way does it start?', 'Uma trilha! Agora eu chego. Para que lado ela começa?'),
-  '#/tapes': tr('I’ve seen this film. I don’t get there in the end either.', 'Este filme eu já vi. No final eu também não chego.'),
-  '#/mtf': tr('I asked the task force for directions. They were looking for somebody too.', 'Pedi ajuda à força-tarefa. Eles também estavam procurando alguém.'),
-  '#/factions': tr('I knocked on all ten doors. It wasn’t any of them.', 'Bati nas dez portas. Não era nenhuma.'),
-  '#/site/43': tr('I came down a kilometre. There’s no lift on my paper.', 'Desci um quilômetro. No meu papel não tem elevador.'),
-  '#/timeline': tr('I came in at 2007. Has it been long?', 'Eu entrei em 2007. Faz muito tempo?'),
-  '#/years': tr('Is it still this year?', 'Ainda é este ano?'),
-  '#/compare': tr('Lovely house. Not the one on my paper.', 'Que casa bonita. Não é a do meu papel.'),
-  '#/depot': tr('I asked for myself at the lost and found. They hadn’t found me.', 'Perguntei por mim nos achados e perdidos. Não tinham me achado.'),
-  '#/night': tr('Everything here is in order by number. I got lost at 1.', 'Aqui está tudo em ordem de número. Eu me perdi no 1.'),
-  '#/daily': tr('Did somebody get out? I’m trying to get in.', 'Alguém fugiu? Eu estou tentando entrar.'),
-  '#/archive': tr('All these stamps, and my paper came without one.', 'Tanto selo, e o meu papel veio sem nenhum.'),
-  '#/second': tr('I could tell it too, but I missed that part.', 'Eu também podia contar, mas perdi essa parte.'),
+  '/': tr('So many little lights. Is one of them my address?', 'Quanta luzinha. Alguma delas é o meu endereço?'),
+  '/cameras': tr('Look, I’m over there. So it isn’t here.', 'Olha, eu estou ali. Então não é aqui.'),
+  '/files': tr('Nearly ten thousand files, and none of them says where it is.', 'Quase dez mil fichas, e nenhuma diz onde fica.'),
+  '/board': tr('I followed the string to the end. There was a pin.', 'Segui o fio até o fim. Tinha um alfinete.'),
+  '/trails': tr('A trail! Now I’ll get there. Which way does it start?', 'Uma trilha! Agora eu chego. Para que lado ela começa?'),
+  '/tapes': tr('I’ve seen this film. I don’t get there in the end either.', 'Este filme eu já vi. No final eu também não chego.'),
+  '/mtf': tr('I asked the task force for directions. They were looking for somebody too.', 'Pedi ajuda à força-tarefa. Eles também estavam procurando alguém.'),
+  '/factions': tr('I knocked on all ten doors. It wasn’t any of them.', 'Bati nas dez portas. Não era nenhuma.'),
+  '/site/43': tr('I came down a kilometre. There’s no lift on my paper.', 'Desci um quilômetro. No meu papel não tem elevador.'),
+  '/timeline': tr('I came in at 2007. Has it been long?', 'Eu entrei em 2007. Faz muito tempo?'),
+  '/years': tr('Is it still this year?', 'Ainda é este ano?'),
+  '/compare': tr('Lovely house. Not the one on my paper.', 'Que casa bonita. Não é a do meu papel.'),
+  '/depot': tr('I asked for myself at the lost and found. They hadn’t found me.', 'Perguntei por mim nos achados e perdidos. Não tinham me achado.'),
+  '/night': tr('Everything here is in order by number. I got lost at 1.', 'Aqui está tudo em ordem de número. Eu me perdi no 1.'),
+  '/daily': tr('Did somebody get out? I’m trying to get in.', 'Alguém fugiu? Eu estou tentando entrar.'),
+  '/archive': tr('All these stamps, and my paper came without one.', 'Tanto selo, e o meu papel veio sem nenhum.'),
+  '/second': tr('I could tell it too, but I missed that part.', 'Eu também podia contar, mas perdi essa parte.'),
 }
 const ANY: [string, Text][] = [
   ['a', tr('End of the corridor, they told me. Which corridor?', 'Me disseram que era no fim do corredor. Qual corredor?')],
@@ -48,7 +49,7 @@ const FIST = (flip: boolean) => `<svg viewBox="0 0 52 34" width="34" height="22"
 export function lost(): Guest {
   const told = TOLD[getNote('920.told', '')]
   const heard = getNote<string[]>('920.heard', [])
-  const here = location.hash
+  const here = pageAt()
   // the room itself is the best reason; the second time in the same room he remembers what he was told, and after that
   // he says the general line he has not said for the longest time
   const any = ANY.map(([k, t]) => [k, t, heard.lastIndexOf(k)] as const).sort((a, b) => a[2] - b[2])[0]
@@ -62,7 +63,7 @@ export function lost(): Guest {
   return {
     id: '920', name: tr('SCP-920, Mr. Lost', 'SCP-920, Sr. Perdido'), size: [112, 178],
     // the address he is after is the wrong one the visitor typed; whoever never got lost sees one of his own
-    card: { head: tr('Looking for', 'Procuro'), body: paths.at(-1) ?? (getLang() === 'en' ? '#/round-the-corner' : '#/logo-ali') },
+    card: { head: tr('Looking for', 'Procuro'), body: paths.at(-1) ?? (getLang() === 'en' ? '/round-the-corner' : '/logo-ali') },
     seen() {
       if (!own && told) setNote('920.told', '')
       else setNote('920.heard', [...heard, own ? here : any[0]].slice(-10))

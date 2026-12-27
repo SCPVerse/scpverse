@@ -1,6 +1,7 @@
 // SCP-1296 away from its page: the car finds the visitor wherever they went. It needs what the file says it needs, room to
 // stop, so it measures the bottom edge of the page and takes a place with nothing in it, or drives on to the next page.
 // Whoever starts the site calls bindDelivery() once. It is the last in line: any other trace goes first (data/traces.ts).
+import { pageAt } from '../../address'
 import { anyTrace, straying } from '../../data/traces'
 import { freq } from '../../data/alerts'
 import { getLang } from '../../i18n'
@@ -17,9 +18,9 @@ const FIRST = 4200
 const FAR = 400
 const USED = 'a[href],button,input,select,textarea,summary,label,iframe,[role=button],[role=slider],[role=link],[role=tab],[tabindex]:not([tabindex="-1"]),[draggable=true],[contenteditable=true]'
 /** SCP pages, trials and tapes never see it. Neither do the rooms where somebody is listening or deciding something. */
-const NOT_HERE = /^#\/(scp|prova|tape|tapes|dispatch|shift|taste|cameras)(\/|\?|$)/
+const NOT_HERE = /^\/(scp|prova|tape|tapes|dispatch|shift|taste|cameras)(\/|\?|$)/
 
-const may = () => due() && !isCalm() && freq() !== 'none' && !anyTrace() && !straying() && !NOT_HERE.test(location.hash) && !document.hidden
+const may = () => due() && !isCalm() && freq() !== 'none' && !anyTrace() && !straying() && !NOT_HERE.test(pageAt()) && !document.hidden
   && !document.querySelector('[data-trace]:not([data-trace="1296"]), .gate:not([hidden]), dialog[open], .mn-p:not([hidden])') && !document.activeElement?.matches('input, textarea, select')
 
 /** The lowest line it can stand on: the bottom of the window, or the tabs of a phone. */
@@ -75,7 +76,7 @@ export const gaps = (h = 94) => {
 let out: (() => void) | null = null
 /** One stop on this page. It stays put for a while, and is gone as soon as the page moves. */
 async function stopBy(done: () => void): Promise<void> {
-  const page = location.hash
+  const page = pageAt()
   const base = ground()
   // the full size where there is room for it, and the size of a phone where there is not
   let [big, w, h, k, left] = [innerWidth >= 760, 244, 142, 0.64, -1]
@@ -90,7 +91,7 @@ async function stopBy(done: () => void): Promise<void> {
   const { car, llama } = await import('./scp1296-art')
   const o = openOrder()
   // the page may have changed while the drawing was on its way
-  if (out || !o || location.hash !== page || !may()) return
+  if (out || !o || pageAt() !== page || !may()) return
   const L = getLang()
   const t = (en: string, pt: string) => (L === 'en' ? en : pt)
   const still = reducedMotion()
@@ -110,7 +111,7 @@ async function stopBy(done: () => void): Promise<void> {
     clearInterval(beat)
     el.getAnimations({ subtree: true }).forEach((a) => a.cancel())
     el.remove()
-    removeEventListener('hashchange', stop)
+    removeEventListener('scpverse:go', stop)
     removeEventListener('scroll', moved, true)
     removeEventListener('resize', moved)
     removeEventListener('scpverse:trace', stop)
@@ -127,7 +128,7 @@ async function stopBy(done: () => void): Promise<void> {
     if (ground() !== base || !free([left, base - h, left + w, base], now) || document.querySelector('dialog[open], .mn-p:not([hidden])')) stop()
   }, 4000)
   out = stop
-  addEventListener('hashchange', stop)
+  addEventListener('scpverse:go', stop)
   addEventListener('scroll', moved, { capture: true, passive: true })
   addEventListener('resize', moved)
   addEventListener('scpverse:trace', stop)
@@ -158,7 +159,7 @@ async function stopBy(done: () => void): Promise<void> {
       if (out !== stop) return
       btn.remove()
       const a = document.createElement('a')
-      a.href = '#/scp/1296'
+      a.href = '/scp/1296'
       a.addEventListener('click', (e) => (following.on = !(e.metaKey || e.ctrlKey || e.shiftKey)))
       a.style.cssText = 'position:absolute;inset:0;display:block;color:#23262c;outline-offset:-4px'
       const say = got.length > 1 ? t('See them in the field', 'Ver no pasto') : t('See her in the field', 'Ver no pasto')
@@ -180,16 +181,16 @@ export function bindDelivery(): void {
   let since = 0
   let been = false
   let tries = 0
-  const arrive = () => { page = location.hash; since = performance.now(); been = false; tries = 0 }
+  const arrive = () => { page = pageAt(); since = performance.now(); been = false; tries = 0 }
   arrive()
-  addEventListener('hashchange', arrive)
+  addEventListener('scpverse:go', arrive)
   let last = 0
   let looked = 0
   addEventListener('scroll', () => (last = performance.now()), { capture: true, passive: true })
   // most of the time this is one look at the notes: there is no order
   window.setInterval(() => {
     const now = performance.now()
-    if (out || been || page !== location.hash || now - since < FIRST || now - last < 1500 || !may()) return
+    if (out || been || page !== pageAt() || now - since < FIRST || now - last < 1500 || !may()) return
     // measuring reads the whole page: with nothing moved since the last look, it can wait
     if (looked > last && looked > since && now - looked < 8000) return
     looked = now

@@ -8,8 +8,10 @@
   "main": "servidor/src/index.ts",
   "assets": {
     "directory": "./dist",
-    // endereço sem página: o 404.html leva para o lugar certo dentro do site
-    "not_found_handling": "404-page",
+    // o código também alcança os arquivos, para abrir uma página a quem chega sem navegador comum (buscadores, prévias)
+    "binding": "ASSETS",
+    // endereço sem arquivo próprio (scpverse.com/scp/5000): abre a entrada, e o site mostra a página certa
+    "not_found_handling": "single-page-application",
     // os arquivos do site saem direto e não contam como pedido; só /api/* acorda o código
     "run_worker_first": ["/api/*"]
   },

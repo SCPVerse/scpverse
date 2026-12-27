@@ -114,7 +114,7 @@ const room = (s: Shot) => {
 export const reel662: Reel = {
   id: '662',
   cls: 'Safe',
-  route: '#/scp/662',
+  route: '/scp/662',
   ink: '#5f7f86',
   say: [
     [TX('There is nothing inside this bell to strike it.', 'Este sino não tem badalo.'), TX('It rings anyway, and somebody comes.', 'Toca mesmo assim, e alguém vem.')],

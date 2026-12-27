@@ -1,5 +1,6 @@
 // SCP-1370 away from his page: the room of the building in section, the cover, and where he turns up when the case was
 // left open. Whoever keeps the shared lists imports from here. Nothing here has an id or needs a stylesheet.
+import { pageAt } from '../../address'
 import { G as Move, P as Fill, R as Box, S as Line, type Emblem } from '../../ui/cover-ink'
 import { at, box, C, clock, g, man, P, plant, R, shade, strip, type Draw } from '../site-art'
 import { getLang, onLang } from '../../i18n'
@@ -74,13 +75,13 @@ let out: (() => void) | null = null
 export function standOff(): void {
   out?.()
   // his own page, the other SCPs and the tapes are no place for him
-  if (!loose() || /^#\/(scp|prova|tape)\//.test(location.hash)) return
+  if (!loose() || /^\/(scp|prova|tape)\//.test(pageAt())) return
   const L = getLang()
   const now = new Date()
   const hour = now.toLocaleTimeString(L, { hour: '2-digit', minute: '2-digit' })
   const [W, H] = [150, 178]
   const el = document.createElement('a')
-  el.href = '#/scp/1370'
+  el.href = '/scp/1370'
   el.dataset.trace = '1370'
   el.setAttribute('aria-label', L === 'en' ? 'SCP-1370 got out and is threatening a clock. Take him back to his case' : 'O SCP-1370 saiu e está ameaçando um relógio. Levar de volta para a vitrine')
   Object.assign(el.style, { position: 'fixed', right: '12px', bottom: '0', width: `${W}px`, height: `${H}px`, zIndex: '4', display: 'block', visibility: 'hidden' })
@@ -113,13 +114,13 @@ export function standOff(): void {
     clearTimeout(wait)
     clearInterval(beat)
     lang()
-    removeEventListener('hashchange', stop)
+    removeEventListener('scpverse:go', stop)
     removeEventListener('scroll', moved, true)
     removeEventListener('resize', moved)
     out = null
   }
   out = stop
-  addEventListener('hashchange', stop)
+  addEventListener('scpverse:go', stop)
   addEventListener('scroll', moved, { capture: true, passive: true })
   addEventListener('resize', moved)
   look()

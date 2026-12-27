@@ -128,7 +128,7 @@ const walker = (g: G, a: number) => {
 export const reel1440: Reel = {
   id: '1440',
   cls: 'Keter',
-  route: '#/scp/1440',
+  route: '/scp/1440',
   ink: '#33172b',
   say: [
     [TX('This old man never stays anywhere long.', 'Este velho nunca fica muito tempo no mesmo lugar.'), TX('The spoon he borrowed is bending.', 'A colher que ele pediu está entortando.')],

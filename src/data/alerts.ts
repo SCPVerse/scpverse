@@ -72,7 +72,7 @@ export interface Case {
   /** Alerts since then. */
   age: number
 }
-export const cases = () => getNote<Case[]>('mon.cases', [])
+export const cases = () => getNote<Case[]>('mon.cases', []).map((c) => ({ ...c, route: c.route.replace(/^#/, '') }))
 export function addCase(c: Omit<Case, 'when' | 'age'>): void {
   setNote('mon.cases', [...cases().filter((o) => o.id !== c.id), { ...c, when: Date.now(), age: 0 }].slice(-9))
 }

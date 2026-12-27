@@ -1,5 +1,6 @@
 // A13: two files next to each other, like the poster of a match. The question is which one is harder to contain,
 // and the answer comes from the class alone; when the class cannot tell, the page says so.
+import { addressOf } from '../address'
 import '../styles/compare.css'
 import './compare.css'
 import { CARE, CLASSES, GROUPS, hookOf, hrefOf, loadFiles, nameOf, TAG, titleOf, word, type FileRow, type Files, wikiOf } from '../data/files'
@@ -13,6 +14,7 @@ import { cover, inksOf } from '../ui/cover'
 import { icons } from '../ui/icons'
 import { put, room, tr } from '../ui/room'
 import { esc } from '../ui/scp-page'
+import { authorIn } from '../data/scps'
 
 const T = {
   en: {
@@ -46,7 +48,7 @@ const NOBODY = /^(unknown author|anonymous|staff|scp wiki staff)$/i
 const people = (f: FileRow) => f.authors.flatMap((a) => a.split(/\s*(?:,|&| and )\s*/)).filter((a) => a && !NOBODY.test(a))
 const fix = (x: string) => (/^\d+$/.test(x) ? x.replace(/^0+(?=\d{3})/, '').padStart(3, '0') : x)
 
-/** #/compare is the house you filled (prova/pvcasa.ts). #/compare/fichas and #/compare/173-096: this table. */
+/** /compare is the house you filled (prova/pvcasa.ts). /compare/fichas and /compare/173-096: this table. */
 export function compareView(ab = ''): View {
   if (!/^\d{1,4}-\d{1,4}$/.test(ab)) ab = 'fichas'
   const m = /^(\d{1,4})-(\d{1,4})$/.exec(ab)
@@ -77,7 +79,7 @@ export function compareView(ab = ''): View {
   function poster(main: HTMLElement, L: Lang, d: Files, end: (f: () => void) => void): void {
     const s = T[L]
     const list = (x: string[]) => (x.length < 2 ? (x[0] ?? '') : `${x.slice(0, -1).join(', ')}${s.and}${x[x.length - 1]}`)
-    main.innerHTML = `<header class="cm-hd"><div><h1>${s.h}</h1><p>${s.lead}</p></div><p class="cm-do"><a class="cm-b is-l" href="#/compare">${s.play}</a><button type="button" class="cm-b" data-rand>${s.rand}</button><button type="button" class="cm-b is-l" data-swap>${s.swap}</button></p></header>
+    main.innerHTML = `<header class="cm-hd"><div><h1>${s.h}</h1><p>${s.lead}</p></div><p class="cm-do"><a class="cm-b is-l" href="/compare">${s.play}</a><button type="button" class="cm-b" data-rand>${s.rand}</button><button type="button" class="cm-b is-l" data-swap>${s.swap}</button></p></header>
       <p class="cm-bad" role="status">${bad ? put(s.bad, { x: esc(bad) }) : ''}</p>
       <div class="cm-tape">${[0, 1].map((i) => `<section class="cm-h" data-i="${i}"><div class="cm-q"><label for="cmq${i}">${s.pick[i]}</label><input id="cmq${i}" type="text" role="combobox" aria-expanded="false" aria-controls="cml${i}" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="${s.ph}" /><ul id="cml${i}" role="listbox" aria-label="${s.pick[i]}" hidden></ul></div><div class="cm-in"></div></section>`).join('')}
         <span class="cm-x" aria-hidden="true">×</span></div>
@@ -109,7 +111,7 @@ export function compareView(ab = ''): View {
           <div><dt>${r.rule}</dt><dd>${rule ? esc(rule) : `${s.noRule} <a href="${wiki}" target="_blank" rel="noopener noreferrer">${s.noRule2}<span class="sr-only">${s.tab}</span></a>`}</dd></div>
           <div><dt>${r.year}</dt><dd class="is-big">${f.date.slice(0, 4)}</dd></div>
           <div><dt>${r.votes}</dt><dd class="is-big">${f.rating.toLocaleString(L)}</dd></div>
-          <div><dt>${f.sure ? r.by : r.posted}</dt><dd>${esc(list(f.authors)) || '…'}</dd></div></dl>`
+          <div><dt>${f.sure ? r.by : r.posted}</dt><dd>${esc(list(f.authors.map((a) => authorIn(a, L)))) || '…'}</dd></div></dl>`
       inputs[i].value = nameOf(f, L)
     }
     // the rows of the two halves line up, like a table
@@ -201,7 +203,7 @@ export function compareView(ab = ''): View {
       ids = [a, b]
       vote = -1
       q('.cm-bad').textContent = ''
-      history.replaceState(history.state, '', `#/compare/${a}-${b}`)
+      history.replaceState(history.state, '', addressOf(`/compare/${a}-${b}`))
       paint(which)
       hush({ f: 500, to: 2400, q: 0.8, dur: 0.3, vol: 0.08 })
       const [ra, rb] = [RANK[row(0).cls] ?? 1, RANK[row(1).cls] ?? 1]

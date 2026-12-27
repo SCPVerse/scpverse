@@ -99,7 +99,7 @@ const towers = (s: Shot, a: number) => {
 export const reel1499: Reel = {
   id: '1499',
   cls: 'Safe',
-  route: '#/scp/1499',
+  route: '/scp/1499',
   ink: '#93a889',
   say: [
     [TX('Watch the chair. He seals the mask and counts to one.', 'Olhe para a cadeira. Ele veda a máscara e conta até um.'), TX('The camera has nobody to film now. The radio goes on.', 'Agora a câmera não tem quem filmar. O rádio continua.')],

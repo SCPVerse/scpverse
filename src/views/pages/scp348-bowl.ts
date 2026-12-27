@@ -22,7 +22,8 @@ export interface Bowl {
   left(k: number): void
   spoonful(): void
   mode(m: 'wait' | 'eat' | 'look'): void
-  write(lines: string[] | null, worn: boolean): void
+  /** What is at the bottom: the bowl's own lines, or what the visitor wrote there, already drawn. */
+  write(what: string[] | HTMLCanvasElement | null, worn: boolean): void
   /** Tilt (positive: the inside faces the visitor) and turn, in radians. */
   pose(tilt: number, turn: number, s?: number): void
   tilt: number
@@ -623,15 +624,16 @@ export function makeBowl(cv: HTMLCanvasElement, reduced: boolean, hands: Hands):
       if (reduced) (at.lift = lift), settle(), draw()
       else gsap.to(at, { lift, duration: 1.1, ease: 'power2.inOut', onUpdate: settle })
     },
-    write(lines, w) {
+    write(what, w) {
       worn = w
       shown = 0
-      print.visible = !!lines
-      if (!lines) return
+      print.visible = !!what
+      if (!what) return draw()
+      const lines = Array.isArray(what)
       ink.map?.dispose()
-      ink.map = tex(words(lines, w))
+      ink.map = tex(lines ? words(what, w) : what)
       ink.needsUpdate = true
-      if (reduced) return (shown = 1), draw()
+      if (reduced || !lines) return (shown = 1), draw()
       const o = { k: 0 }
       gsap.to(o, { k: 1, duration: 3.2, ease: 'sine.inOut', onUpdate: () => (shown = o.k) })
     },
@@ -682,7 +684,7 @@ export function flatBowl(host: HTMLElement, reduced: boolean, hands: Hands): Bow
   let part = 0
   const top = inside().toDataURL()
   const side = outside().toDataURL()
-  host.innerHTML = `<svg viewBox="-110 -110 220 220" aria-hidden="true"><ellipse cx="8" cy="12" rx="102" ry="102" opacity=".3"/><circle r="100" fill="#fcfcfa"/><image href="${top}" x="-96" y="-96" width="192" height="192" clip-path="circle(96px at 96px 96px)"/><g class="f-t" fill="#3a74ad" text-anchor="middle" font-size="17" font-weight="500"></g><circle class="f-s" r="0"/><g class="f-o" visibility="hidden"><rect x="-110" y="-60" width="220" height="120" rx="14" fill="#fcfcfa"/><svg x="-104" y="-52" width="208" height="104" viewBox="880 0 800 512" preserveAspectRatio="xMidYMid slice"><image href="${side}" width="2560" height="512"/></svg></g></svg>`
+  host.innerHTML = `<svg viewBox="-110 -110 220 220" aria-hidden="true"><ellipse cx="8" cy="12" rx="102" ry="102" opacity=".3"/><circle r="100" fill="#fcfcfa"/><image href="${top}" x="-96" y="-96" width="192" height="192" clip-path="circle(96px at 96px 96px)"/><image class="f-w" x="-69" y="-69" width="138" height="138" visibility="hidden"/><g class="f-t" fill="#3a74ad" text-anchor="middle" font-size="17" font-weight="500"></g><circle class="f-s" r="0"/><g class="f-o" visibility="hidden"><rect x="-110" y="-60" width="220" height="120" rx="14" fill="#fcfcfa"/><svg x="-104" y="-52" width="208" height="104" viewBox="880 0 800 512" preserveAspectRatio="xMidYMid slice"><image href="${side}" width="2560" height="512"/></svg></g></svg>`
   const q = (s: string) => host.querySelector<SVGElement>(s)!
   const lit = () => (worn ? (at.tilt > 0.4 ? 1 : 0.2) : 1)
   const draw = () => {
@@ -700,6 +702,7 @@ export function flatBowl(host: HTMLElement, reduced: boolean, hands: Hands): Bow
     async fill(s) {
       c = LOOK[s].c1
       note = null
+      q('.f-w').setAttribute('visibility', 'hidden')
       part = 1
       draw()
       await new Promise((ok) => setTimeout(ok, reduced ? 0 : 900))
@@ -707,7 +710,14 @@ export function flatBowl(host: HTMLElement, reduced: boolean, hands: Hands): Bow
     left: (k) => ((part = k), draw()),
     spoonful,
     mode: (x) => void (m = x),
-    write: (l, w) => ((note = l), (worn = w), draw()),
+    write(what, w) {
+      const lines = Array.isArray(what)
+      note = lines ? what : null
+      worn = w
+      if (what && !lines) q('.f-w').setAttribute('href', what.toDataURL())
+      q('.f-w').setAttribute('visibility', what && !lines ? 'visible' : 'hidden')
+      draw()
+    },
     pose: (tilt, turn) => (Object.assign(at, { tilt, turn }), draw(), hands.move()),
     get tilt() { return at.tilt },
     get turn() { return at.turn },

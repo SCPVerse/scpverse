@@ -1,4 +1,4 @@
-// SCP-1733, Season Opener: the pilot chapter, on trial at #/prova/1733. A recorder on a desk, a wheel, a wax pencil and
+// SCP-1733, Season Opener: the pilot chapter, on trial at /prova/1733. A recorder on a desk, a wheel, a wax pencil and
 // a recording that is never the same twice. This file is the desk and the order of the story (pesquisa/capitulos/1733.md).
 // The picture is pv1733-show.ts and what it uses; the words are pv1733-words.ts.
 import './pv1733.css'

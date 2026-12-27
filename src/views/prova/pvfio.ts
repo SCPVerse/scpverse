@@ -1,4 +1,4 @@
-// The red string, the investigation (#/prova/fio, beside #/board). A file was torn off the board, and the records that led to it
+// The red string, the investigation (/prova/fio, beside /board). A file was torn off the board, and the records that led to it
 // were ripped in half. Each card holds the half that says what happened; the other half is behind the card it happened with. The
 // visitor reads, and takes the string there. The last record leads to the empty place, and the ending belongs to that file.
 // Records in pvfio-cases-*.ts, cards in pvfio-cards.ts, drawings in pvfio-gap.ts, wool in pvfio-wool.ts, endings in pvfio-end-*.ts.

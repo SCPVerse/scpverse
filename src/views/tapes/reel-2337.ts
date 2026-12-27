@@ -76,7 +76,7 @@ const downs = (s: Shot) => {
 export const reel2337: Reel = {
   id: '2337',
   cls: 'Euclid',
-  route: '#/scp/2337',
+  route: '/scp/2337',
   ink: '#ee7d22',
   say: [
     [TX('A field in Sussex. Three agents came to look into a noise.', 'Um campo em Sussex. Três agentes foram atrás de um barulho.'), TX('The noise said good morning.', 'O barulho deu bom dia.')],

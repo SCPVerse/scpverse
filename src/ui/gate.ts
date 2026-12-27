@@ -1,4 +1,5 @@
 // Entry screen: the first user gesture, and the sound choice.
+import { pageAt } from '../address'
 import { reducedMotion } from './calm'
 import { logoSvg } from './insignia'
 import { gsap } from 'gsap'
@@ -48,7 +49,7 @@ function offerSound(): void {
 
 export function showGate(skip: boolean): void {
   const saved = getNote<'sound' | 'quiet' | null>('gate', null)
-  const deep = !['', '#', '#/'].includes(location.hash)
+  const deep = pageAt() !== '/'
   if (skip || saved || deep) {
     resolveEntered()
     if (skip) return
@@ -76,9 +77,9 @@ export function showGate(skip: boolean): void {
       </div>
       <p class="gate-hint" data-i18n="gate.soundHint"></p>
       ${BETA ? '<p class="gate-hint" data-i18n="gate.beta"></p>' : ''}
-      <p class="gate-first"><a href="#/first" data-i18n="gate.first"></a></p>
+      <p class="gate-first"><a href="/first" data-i18n="gate.first"></a></p>
     </div>
-    <div class="gate-foot"><span class="gate-age"></span><p><span data-i18n="gate.horror"></span> <a href="#/notice" data-i18n="gate.notice"></a> · <a href="#/privacy" data-i18n="nav.privacy"></a> · <a href="#/terms" data-i18n="nav.terms"></a><br /><span data-i18n="common.fanNote"></span></p></div>
+    <div class="gate-foot"><span class="gate-age"></span><p><span data-i18n="gate.horror"></span> <a href="/notice" data-i18n="gate.notice"></a> · <a href="/privacy" data-i18n="nav.privacy"></a> · <a href="/terms" data-i18n="nav.terms"></a><br /><span data-i18n="common.fanNote"></span></p></div>
   `
   document.body.append(el)
   const outlet = document.getElementById('app')!

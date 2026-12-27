@@ -58,7 +58,7 @@ const storm = (s: Shot, n: number, v: number) => {
 export const reel143: Reel = {
   id: '143',
   cls: 'Euclid',
-  route: '#/scp/143',
+  route: '/scp/143',
   ink: '#c65f82',
   say: [
     [TX('The loveliest view the Foundation has.', 'A vista mais bonita que a Fundação tem.'), TX('Nobody is allowed to walk in it today.', 'Hoje é proibido passear nela.')],

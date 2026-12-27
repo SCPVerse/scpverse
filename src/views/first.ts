@@ -1,4 +1,4 @@
-// S8, M7. Orientation (#/first): five slides for whoever has never read a file. Skippable, and it remembers where you stopped.
+// S8, M7. Orientation (/first): five slides for whoever has never read a file. Skippable, and it remembers where you stopped.
 import '../styles/first.css'
 import { gsap } from 'gsap'
 import { applyI18n, getLang, onLang } from '../i18n'
@@ -83,11 +83,11 @@ export function firstView(): View {
       },
       {
         h: T('End of shift.', 'Fim do turno.'),
-        html: () => `<div class="s-e"><h1>${x(slides[4].h)}</h1><p>${x(T('You know what the Foundation is, how to read a file and what a class means. The other nine thousand files work the same way, when they are not cheating.', 'Você sabe o que é a Fundação, como se lê uma ficha e o que a classe quer dizer. As outras nove mil funcionam assim também, quando não estão trapaceando.'))}</p><nav><a href="#/scp/173"><b>${x(T('Go into the 173 cell', 'Entrar na cela do 173'))}</b><span>${x(T('You already know the rule.', 'A regra você já sabe.'))}</span></a><a href="#/taste"><b>${x(T('Find out what you like', 'Descobrir do que você gosta'))}</b><span>${x(T('Seven quick choices.', 'Sete escolhas rápidas.'))}</span></a><a href="#/"><b>${x(T('Take the globe', 'Assumir o globo'))}</b><span>${x(T('A real alert is coming in.', 'Tem um alerta chegando.'))}</span></a></nav></div>`,
+        html: () => `<div class="s-e"><h1>${x(slides[4].h)}</h1><p>${x(T('You know what the Foundation is, how to read a file and what a class means. The other nine thousand files work the same way, when they are not cheating.', 'Você sabe o que é a Fundação, como se lê uma ficha e o que a classe quer dizer. As outras nove mil funcionam assim também, quando não estão trapaceando.'))}</p><nav><a href="/scp/173"><b>${x(T('Go into the 173 cell', 'Entrar na cela do 173'))}</b><span>${x(T('You already know the rule.', 'A regra você já sabe.'))}</span></a><a href="/taste"><b>${x(T('Find out what you like', 'Descobrir do que você gosta'))}</b><span>${x(T('Seven quick choices.', 'Sete escolhas rápidas.'))}</span></a><a href="/"><b>${x(T('Take the globe', 'Assumir o globo'))}</b><span>${x(T('A real alert is coming in.', 'Tem um alerta chegando.'))}</span></a></nav></div>`,
       },
     ]
     root.innerHTML = `${topbar('none')}<main id="main" tabindex="-1"><div class="fs-s"><div class="fs-i" tabindex="-1">${slides[at].html(L)}</div></div>
-      <div class="fs-c"><button type="button" class="fs-b" data-go="-1" ${at ? '' : 'disabled'} aria-label="${x(U.back)}"><span>${icons.arrow}</span></button><ol aria-label="${x(U.of).replace('{n}', String(at + 1))}">${slides.map((s, i) => `<li><button type="button" data-at="${i}" aria-label="${x(s.h)}"${i === at ? ' aria-current="step"' : ''}></button></li>`).join('')}</ol>${at < 4 ? `<button type="button" class="fs-b fs-n" data-go="1">${x(U.next)}${icons.arrow}</button><a href="#/">${x(U.skip)}</a>` : `<button type="button" class="fs-b fs-n" data-at="0">${x(U.again)}</button>`}</div>
+      <div class="fs-c"><button type="button" class="fs-b" data-go="-1" ${at ? '' : 'disabled'} aria-label="${x(U.back)}"><span>${icons.arrow}</span></button><ol aria-label="${x(U.of).replace('{n}', String(at + 1))}">${slides.map((s, i) => `<li><button type="button" data-at="${i}" aria-label="${x(s.h)}"${i === at ? ' aria-current="step"' : ''}></button></li>`).join('')}</ol>${at < 4 ? `<button type="button" class="fs-b fs-n" data-go="1">${x(U.next)}${icons.arrow}</button><a href="/">${x(U.skip)}</a>` : `<button type="button" class="fs-b fs-n" data-at="0">${x(U.again)}</button>`}</div>
       <p class="fs-f">${at < 4 ? x(U.saved) : x(U.credit)}</p></main>`
     applyI18n(root)
     off.forEach((f) => f())

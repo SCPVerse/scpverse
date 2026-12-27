@@ -162,7 +162,7 @@ const lap = (a: number, w: number, h: number): [number, number] => {
 export const reel093: Reel = {
   id: '093',
   cls: 'Euclid',
-  route: '#/scp/093',
+  route: '/scp/093',
   ink: '#a3301c',
   say: [
     [TX('Put it on the floor and it runs.', 'No chão, ele corre.'), TX('Faster and faster, through whatever is in the way.', 'Cada vez mais rápido, atravessando o que estiver na frente.')],

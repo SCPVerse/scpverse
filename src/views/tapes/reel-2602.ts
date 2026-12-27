@@ -176,7 +176,7 @@ const SPOT: [number, number] = [0.83, 0.24]
 export const reel2602: Reel = {
   id: '2602',
   cls: 'Former',
-  route: '#/scp/2602',
+  route: '/scp/2602',
   ink: '#9c3f2c',
   say: [
     [TX('On your right, the front. Brick, 1921.', 'À sua direita, a fachada. Tijolo, 1921.'), TX('This used to be a library.', 'Isso foi uma biblioteca.')],

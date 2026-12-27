@@ -178,7 +178,7 @@ const SPOT: [number, number] = [0.335, 0.6]
 export const reel073: Reel = {
   id: '073',
   cls: 'Euclid',
-  route: '#/scp/073',
+  route: '/scp/073',
   ink: '#c3d0de',
   say: [
     [TX('Paper dies in his hands.', 'O papel morre na mão dele.'), TX('The words do not.', 'As palavras, não.')],

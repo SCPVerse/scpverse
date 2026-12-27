@@ -80,7 +80,7 @@ test('the day the free quota is over, who comes back from Google sees the site a
     return prepare(sql)
   }
   const r = await quietly(() => v.signIn('1'))
-  assert.deepEqual([r.status, r.headers.get('Location')], [302, `${SITE}/?login=failed#/mine`])
+  assert.deepEqual([r.status, r.headers.get('Location')], [302, `${SITE}/mine?login=failed`])
   assert.ok(!v.jar.has('__Host-scpv'))
 })
 

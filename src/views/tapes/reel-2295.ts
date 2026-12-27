@@ -85,7 +85,7 @@ const ball = (g: G, x: number, y: number, r: number, a: number) => {
 export const reel2295: Reel = {
   id: '2295',
   cls: 'Safe',
-  route: '#/scp/2295',
+  route: '/scp/2295',
   ink: '#c2577f',
   say: [
     [TX('A grandmother posted this bear to a boy called Tommy.', 'Uma avó mandou este urso pelo correio para um menino chamado Tommy.'), TX('The mail van crashed on the way.', 'O carro dos correios bateu no caminho.')],

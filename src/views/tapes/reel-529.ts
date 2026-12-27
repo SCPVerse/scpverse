@@ -46,7 +46,7 @@ let scene: HTMLCanvasElement | null = null
 export const reel529: Reel = {
   id: '529',
   cls: 'Safe',
-  route: '#/scp/529',
+  route: '/scp/529',
   ink: '#e0a62c',
   say: [
     [TX('The night shift was filming the corridor when she came in.', 'O turno da noite filmava o corredor quando ela entrou.'), TX('The other half never followed.', 'A outra metade não veio atrás.')],

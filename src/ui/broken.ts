@@ -14,7 +14,7 @@ export function brokenView(): View {
   el.id = 'main'
   el.tabIndex = -1
   el.className = 'brk'
-  el.innerHTML = `<div><h1>${h}</h1><p>${p}</p><button type="button" class="brk-b">${again}</button><a href="#/">${home}</a></div>`
+  el.innerHTML = `<div><h1>${h}</h1><p>${p}</p><button type="button" class="brk-b">${again}</button><a href="/">${home}</a></div>`
   const go = () => location.reload()
   return {
     el,

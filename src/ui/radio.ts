@@ -1,5 +1,6 @@
 // S36. The Foundation radio: one station that keeps playing while the visitor reads. The visitor's own browser does the
 // talking (Web Speech) where a line has no recording; the hum, the hiss and the tones are ours. Without a voice, the captions carry the programme alone.
+import { pageAt } from '../address'
 import '../styles/radio.css'
 import { gsap } from 'gsap'
 import { getLang, onLang } from '../i18n'
@@ -27,7 +28,7 @@ let told = ''
 let anyway = 0
 const speech = 'speechSynthesis' in window ? window.speechSynthesis : null
 let release = () => {}
-const openId = () => /^#\/(?:scp|file)\/(\w+)/.exec(location.hash)?.[1] ?? ''
+const openId = () => /^\/(?:scp|file)\/(\w+)/.exec(pageAt())?.[1] ?? ''
 const has = () => isStarted() && !isMuted()
 
 /** The recording when there is one; else the device's own voice; else time for the eyes to read. */
@@ -205,7 +206,7 @@ export function toggleRadio(): void {
   turn = 0
   told = ''
   offLang = onLang(() => { frame(); wake(); next() })
-  window.addEventListener('hashchange', onHash)
+  window.addEventListener('scpverse:go', onHash)
   window.addEventListener('scpverse:mute', onMute)
   wake()
   next()
@@ -222,7 +223,7 @@ function stop(): void {
   silence()
   stopBed()
   offLang()
-  window.removeEventListener('hashchange', onHash)
+  window.removeEventListener('scpverse:go', onHash)
   window.removeEventListener('scpverse:mute', onMute)
   el?.remove()
   el = null

@@ -1,6 +1,7 @@
 // SCP-920 away from the page that never was. goAlong(): the visitor asked to come with him, and following him means
 // getting lost too, so both end up in some room of the Site. His visits to other pages are in
 // visitors.ts. A corner is used only while there is nothing in it to read, press or look at.
+import { pageAt } from '../address'
 import { getLang } from '../i18n'
 import { voice, sfx } from '../audio/samples'
 import { getNote, setNote } from '../store'
@@ -12,8 +13,8 @@ import { LINES, type LineId } from './lost-920-lines'
 import { drawMan, STAND, STRIDE, type Item, type Pose } from './lost-920-man'
 
 /** Common rooms only: no SCP, nothing with an alert, a telephone or a clock running against the visitor. */
-const NOT = ['#/', '#/dispatch', '#/shift', '#/cameras']
-const common = () => rooms.map((r) => r.href).filter((h) => !h.startsWith('#/scp/') && !NOT.includes(h))
+const NOT = ['/', '/dispatch', '/shift', '/cameras']
+const common = () => rooms.map((r) => r.href).filter((h) => !h.startsWith('/scp/') && !NOT.includes(h))
 const later = (ms: number) => new Promise<void>((r) => window.setTimeout(r, ms))
 
 export async function goAlong(item: Item | null): Promise<void> {
@@ -25,7 +26,7 @@ export async function goAlong(item: Item | null): Promise<void> {
   channelTo(to)
   // he gets there half a step later
   await later(2300)
-  if (location.hash !== to) return
+  if (pageAt() !== to) return
   const n = getNote('920.with', 0)
   setNote('920.with', n + 1)
   await visit(item, (['there1', 'there2', 'there3'] as const)[n % 3])
@@ -63,7 +64,7 @@ const ground = () => { const r = document.querySelector('.tabs')?.getBoundingCli
 let out: (() => void) | null = null
 export async function visit(item: Item | null, line: LineId | null): Promise<void> {
   out?.()
-  const page = location.hash
+  const page = pageAt()
   const L = getLang()
   const still = reducedMotion()
   const el = document.createElement('div')
@@ -91,7 +92,7 @@ export async function visit(item: Item | null, line: LineId | null): Promise<voi
     if (main) spot = { left: false, k: 0.62, r: new DOMRect(0, 0, main.parentElement!.clientWidth, 150), low: false }
     else {
       await later(600)
-      if (location.hash !== page) return
+      if (pageAt() !== page) return
       spot = find()
     }
   }
@@ -148,7 +149,7 @@ export async function visit(item: Item | null, line: LineId | null): Promise<voi
     cancelAnimationFrame(raf)
     clearInterval(beat)
     el.remove()
-    removeEventListener('hashchange', stop)
+    removeEventListener('scpverse:go', stop)
     removeEventListener('scroll', stop, true)
     removeEventListener('resize', sized)
     if (out === stop) out = null
@@ -156,7 +157,7 @@ export async function visit(item: Item | null, line: LineId | null): Promise<voi
   // the page filled up, or moved: he gives the place back at once
   const beat = window.setInterval(() => (main ? el.isConnected : looker(el, !!line)(r)) || stop(), 900)
   out = stop
-  addEventListener('hashchange', stop)
+  addEventListener('scpverse:go', stop)
   // the strip is part of the page and scrolls with it
   if (!main) addEventListener('scroll', stop, { capture: true, passive: true })
   addEventListener('resize', sized)

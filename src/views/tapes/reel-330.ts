@@ -127,7 +127,7 @@ const table = (s: Shot, c: number[]) => {
 export const reel330: Reel = {
   id: '330',
   cls: 'Safe',
-  route: '#/scp/330',
+  route: '/scp/330',
   ink: '#0f7a52',
   say: [
     [TX('Take a sweet.', 'Pegue um doce.'), TX('Take two, if you like. Read the note first.', 'Pegue dois, se quiser. Leia o bilhete antes.')],

@@ -12,9 +12,10 @@ import * as A from './pv3008-sound'
 import { Feet, walker, type Walker } from './pv3008-walk'
 import { fovOf, near, type Mark, type Step } from '../../ui/look'
 import type { Lang } from '../../i18n'
+import type { Eve } from './pv3008-dinner-words'
 
 export type Cp = 'd1' | 'n1' | 'd2' | 'x2' | 'n2' | 'd3' | 'n3'
-export interface Save { cp: Cp; loose: [Kind, number, number, number, RGB, string?][]; fed: boolean; folded: number; caught: number; calm?: boolean }
+export interface Save { cp: Cp; loose: [Kind, number, number, number, RGB, string?][]; fed: boolean; folded: number; caught: number; calm?: boolean; /** Only the chapter kept behind ?cap=1 writes this one. */ eve?: Eve }
 export type End = 'out' | 'town' | 'staff'
 export interface Ui {
   say(who: Who, text: string, key: string): number
@@ -28,17 +29,17 @@ export interface Ui {
   save(s: Save): void
   night(on: boolean): void
 }
-interface Act { id: string; x: number; y: number; z: number; text: string; r: number; run(): void; from?: [number, number]; far?: boolean; w?: number; /** The furniture itself, when there is one: the whole of it answers to the crosshair. */ p?: Piece }
-interface Staff extends Walker { b: Body; mode: 'off' | 'roam' | 'still' | 'come' | 'beat' | 'rest' | 'fold' | 'leave' | 'grab'; v: number; t: number; say: number; at: Block | null; foot: number; to: [number, number] | null; idle: number; poke: number; wake: number; stand: [number, number] | null; keep: number }
-interface Folk extends Walker { id: string; b: Body; pose: Pose; /** Where it is going; the corners on the way are its trail. */ to: [number, number][] | null; v: number; then?: Pose; look: boolean; y: number }
-type Wait = number | (() => boolean)
-type Script = Generator<Wait, void, unknown>
+export interface Act { id: string; x: number; y: number; z: number; text: string; r: number; run(): void; from?: [number, number]; far?: boolean; w?: number; /** Named at the edge of the picture from anywhere, when it is out of it. */ edge?: boolean; /** The furniture itself, when there is one: the whole of it answers to the crosshair. */ p?: Piece }
+export interface Staff extends Walker { b: Body; mode: 'off' | 'roam' | 'still' | 'come' | 'beat' | 'rest' | 'fold' | 'leave' | 'grab'; v: number; t: number; say: number; at: Block | null; foot: number; to: [number, number] | null; idle: number; poke: number; wake: number; stand: [number, number] | null; keep: number }
+export interface Folk extends Walker { id: string; b: Body; pose: Pose; /** Looks there instead of at you. */ eye?: { x: number; z: number }; /** Where it is going; the corners on the way are its trail. */ to: [number, number][] | null; v: number; then?: Pose; look: boolean; y: number }
+export type Wait = number | (() => boolean)
+export type Script = Generator<Wait, void, unknown>
 
 const TAU = Math.PI * 2
 const turn = (a: number, b: number) => ((((b - a) % TAU) + TAU * 1.5) % TAU) - Math.PI
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v))
 const dist = (a: { x: number; z: number }, x: number, z: number) => Math.hypot(a.x - x, a.z - z)
-const EYE = 1.6
+export const EYE = 1.6
 
 export class Game {
   scene = new THREE.Scene()
@@ -50,6 +51,10 @@ export class Game {
   hand: Step = { x: 0, y: 0, moving: false, run: false }
   /** How far from the crosshair a thing may be and still answer, in radians. Fingers and bare keys get more. */
   reach = 0.5
+  /** How high the eyes are: lower on a chair. */
+  eye = EYE
+  /** The lamp somebody keeps on outside the gate. */
+  porch = true
   /** Quarter turns given to what is in your arms. */
   spin = 0
   path: [number, number][] = []
@@ -57,7 +62,7 @@ export class Game {
   carry: { k: Kind; c: RGB } | null = null
   staff: Staff[] = []
   folk: Folk[] = []
-  private feet: Feet
+  protected feet: Feet
   acts: Act[] = []
   best: Act | null = null
   day = 1
@@ -90,32 +95,32 @@ export class Game {
   private fieldT = 0
   private route: [number, number][] = []
   private routeT = 0
-  private t = 0
+  protected t = 0
   private ringT = 0
-  private spoke = 0 // until when somebody is speaking
-  private queue: Say[] = []
-  private lean = 0
+  protected spoke = 0 // until when somebody is speaking
+  protected queue: Say[] = []
+  protected lean = 0
   private on: Block | null = null
   private poke = 0
   private grab: { s: Staff; t: number; why: string } | null = null
   private last = '' // what gave way last
-  private gate = 0
-  private gateTo = 0
+  protected gate = 0
+  protected gateTo = 0
   private gateT = 0 // how long it has been held open for somebody
   private door = 0 // how closed the white door is
   private seenT = 0
   private exit = false
   private gone = 0
   private marksOn: [number, number][] = []
-  private lookAt: { x: number; y: number; z: number; t: number } | null = null
-  private pts: { x: number; y: number; z: number; r: number; c: RGB }[] = []
-  private s: Words
+  protected lookAt: { x: number; y: number; z: number; t: number } | null = null
+  protected pts: { x: number; y: number; z: number; r: number; c: RGB }[] = []
+  protected s: Words
   private steer = false // nobody is holding the eyes: the walk may turn them
   siege = { rate: 0, from: 0, n: 0 }
   gazeT = 0
   asked = false
 
-  constructor(cv: HTMLCanvasElement, private ui: Ui, private L: Lang, private calm: boolean) {
+  constructor(cv: HTMLCanvasElement, protected ui: Ui, protected L: Lang, protected calm: boolean) {
     this.s = T[L] as Words
     this.gl = new THREE.WebGLRenderer({ canvas: cv, antialias: true, powerPreference: 'high-performance' })
     this.gl.outputColorSpace = THREE.LinearSRGBColorSpace // the shader already paints in screen colours
@@ -184,7 +189,7 @@ export class Game {
   private rim = new THREE.Mesh(new THREE.BufferGeometry(), keep(new THREE.MeshBasicMaterial({ color: new THREE.Color(1, 0.96, 0.84), side: THREE.BackSide })))
   private held: THREE.Mesh
   private ground: THREE.Mesh[]
-  private geoOf: (n: string, make: (b: Bld) => void) => THREE.BufferGeometry
+  protected geoOf: (n: string, make: (b: Bld) => void) => THREE.BufferGeometry
 
   // ------------------------------------------------------------------ talking
   /** Nobody is in yet: forget what the first seconds wanted to say. */
@@ -201,7 +206,7 @@ export class Game {
   get quiet() {
     return !this.queue.length && this.t > this.spoke
   }
-  private speak() {
+  protected speak() {
     if (this.t < this.spoke) return
     const k = this.queue.shift()
     if (!k) return
@@ -212,7 +217,7 @@ export class Game {
       cap(both('chime'))
     }
   }
-  private pan(x: number, z: number) {
+  protected pan(x: number, z: number) {
     const a = turn(this.me.yaw, Math.atan2(-(x - this.me.x), -(z - this.me.z)))
     return clamp(-Math.sin(a), -1, 1) * 0.85
   }
@@ -269,7 +274,7 @@ export class Game {
     this.wait = 0
     this.step(0.001)
   }
-  private *story(s: Save): Script {
+  protected *story(s: Save): Script {
     const at = ['d1', 'n1', 'd2', 'x2', 'n2', 'd3', 'n3'].indexOf(s.cp)
     if (at === 0) yield* this.day1()
     if (at <= 1) yield* this.night1(s)
@@ -286,21 +291,21 @@ export class Game {
   snap(cp = this.cp): Save {
     return { cp, loose: this.shop.loose.filter((b) => !b.town).map((b) => [b.k, b.x, b.z, b.ry, b.c]), fed: this.fed, folded: this.folded, caught: this.caught }
   }
-  private stand(x: number, z: number, yaw: number) {
+  protected stand(x: number, z: number, yaw: number) {
     Object.assign(this.me, { x, z, yaw, pitch: 0, vx: 0, vz: 0 })
   }
-  private time(from: number | null, to: number, secs: number) {
+  protected time(from: number | null, to: number, secs: number) {
     if (from !== null) this.clock = from
     this.pace = { to, rate: Math.max(0, to - this.clock) / secs }
   }
-  private act(a: Act) {
+  protected act(a: Act) {
     this.acts = this.acts.filter((q) => q.id !== a.id)
     this.acts.push(a)
   }
-  private drop(id: string) {
+  protected drop(id: string) {
     this.acts = this.acts.filter((q) => q.id !== id)
   }
-  private daylight(on = true) {
+  protected daylight(on = true) {
     this.night = !on
     this.lit = on ? 999 : -1
     this.lampOn = !on
@@ -478,7 +483,7 @@ export class Game {
   private outside() {
     return this.town ? this.me.x > TOWN.wall : this.me.z > ROOM.z
   }
-  private still(i: number, x: number, z: number, wake: number) {
+  protected still(i: number, x: number, z: number, wake: number) {
     const q = this.staff[i]
     this.put(q, x, z, 0)
     q.mode = 'still'
@@ -487,7 +492,7 @@ export class Game {
   }
 
   /** 22:00. The far rows go first, one bang each, and the last one is above your head. */
-  private *dusk(): Script {
+  protected *dusk(): Script {
     this.ui.hush()
     const far = this.calm ? 8 : 9
     this.lit = far * ROW
@@ -512,7 +517,7 @@ export class Game {
     this.staff.forEach((q) => this.off(q))
     yield 0.5
   }
-  private *sunrise(): Script {
+  protected *sunrise(): Script {
     this.siege.rate = 0
     this.staff.forEach((q) => {
       if (q.mode === 'off' || q.mode === 'fold') return
@@ -736,19 +741,19 @@ export class Game {
   }
 
   /** The three weak spots of the wall, the gate among them. */
-  private wall() {
+  protected wall() {
     this.shop.loose.filter((b) => ['n', 'gate', 's'].includes(b.town ?? '')).forEach((b) => this.shop.drop(b))
     for (const w of WEAK) this.shop.add(piece('muro', TOWN.wall, w.z, Math.PI / 2, w.c), { town: w.id, grip: w.id === 's' ? 0.6 : 1.1, nx: -1, nz: 0 })
   }
-  private open(on: boolean) {
+  protected open(on: boolean) {
     this.gateTo = on ? 1 : 0
     A.creak(2, this.pan(TOWN.wall, TOWN.z))
     A.setDown(1)
   }
-  private lamps() {
+  protected lamps() {
     return [{ x: -70, y: 3.7, z: -56, r: 19, c: [1.05, 0.64, 0.3] as RGB }, { x: -60.6, y: 3.7, z: -56, r: 13, c: [0.95, 0.58, 0.28] as RGB }, { x: -57.5, y: 3.9, z: -56, r: 17, c: [0.95, 0.62, 0.34] as RGB }]
   }
-  private townfolk() {
+  protected townfolk() {
     const add = (id: string, x: number, z: number, yaw: number, pose: Pose, y = 0) => {
       const b = new Body(this.shop, this.geoOf, { who: id })
       this.scene.add(b.root)
@@ -763,14 +768,14 @@ export class Game {
     add('caio', -68.9, -55.25, Math.PI, 'sit', -0.02)
     this.pts = this.lamps()
   }
-  private who(id: string) {
+  protected who(id: string) {
     return this.folk.find((f) => f.id === id)!
   }
-  private move(f: Folk, x: number, z: number, yaw: number, pose: Pose = 'still') {
+  protected move(f: Folk, x: number, z: number, yaw: number, pose: Pose = 'still') {
     const p = this.feet.nearest(x, z) ?? [x, z]
     Object.assign(f, { x: p[0], z: p[1], yaw, pose, to: null, trail: [], held: 0 })
   }
-  private send(f: Folk, to: [number, number][], then: Pose = 'still', v = 1.7) {
+  protected send(f: Folk, to: [number, number][], then: Pose = 'still', v = 1.7) {
     Object.assign(f, { to: [...to], then, v, pose: 'walk', y: 0, trail: [], held: 0 })
   }
 
@@ -1073,12 +1078,12 @@ export class Game {
     this.ui.tags([], null)
     this.ui.end(e)
   }
-  private fade = 0
-  private fadeK = 0
+  protected fade = 0
+  protected fadeK = 0
   private locked = false
 
   // ------------------------------------------------------------------ the staff
-  private off(q: Staff) {
+  protected off(q: Staff) {
     q.mode = 'off'
     q.b.root.visible = false
     q.b.k = 0
@@ -1180,7 +1185,7 @@ export class Game {
     return o
   }
   /** One step along the shortest way to you. */
-  private follow(q: Staff, v: number, dt: number) {
+  protected follow(q: Staff, v: number, dt: number) {
     const f = this.field!
     let i = Math.floor((q.x - f.ox) / f.cell)
     let j = Math.floor((q.z - f.oz) / f.cell)
@@ -1206,10 +1211,10 @@ export class Game {
     this.feet.way(q, this.me.x, this.me.z)
     q.trail.length = Math.min(q.trail.length, 5)
   }
-  private outer(b: Block): [number, number] {
+  protected outer(b: Block): [number, number] {
     return [b.x - b.nx * ((Math.abs(b.nx) ? b.x1 - b.x0 : b.z1 - b.z0) / 2 + 0.5), b.z - b.nz * ((Math.abs(b.nz) ? b.z1 - b.z0 : b.x1 - b.x0) / 2 + 0.5)]
   }
-  private crew(dt: number) {
+  protected crew(dt: number) {
     const m = this.me
     this.shop.loose.forEach((b) => (b.hits = 0))
     this.fieldT -= dt
@@ -1417,7 +1422,7 @@ export class Game {
     b.nx = thinX ? Math.sign(this.home.x - b.x) || 1 : 0
     b.nz = thinX ? 0 : Math.sign(this.home.z - b.z) || -1
   }
-  private take(q: Staff) {
+  protected take(q: Staff) {
     if (this.grab || !this.running || this.gone > 0) return
     q.mode = 'grab'
     this.ui.hush()
@@ -1460,7 +1465,7 @@ export class Game {
 
   // ------------------------------------------------------------------ you
   /** What your hands can do right now, besides what the script offers. */
-  private offers(): Act[] {
+  protected offers(): Act[] {
     const o: Act[] = [...this.acts]
     const m = this.me
     const fx = -Math.sin(m.yaw)
@@ -1511,6 +1516,10 @@ export class Game {
   }
   private lifted = false
   /** Where the thing in your arms goes if you let go now. It is always shown, also when there is no room for it. */
+  /** What is in your arms can be set down anywhere. The folded ones only go to the pile. */
+  get loose() {
+    return !!this.carry && this.carry.k !== 'dobrado'
+  }
   spotAt: { x: number; z: number; ry: number; mark: boolean; bad: boolean } | null = null
   private quarter = 0
   /** On the chalk when you are looking at it, or on the floor where the crosshair is. */
@@ -1518,7 +1527,7 @@ export class Game {
   rail(p: { x0: number; x1: number; z0: number; z1: number }) {
     return p.x1 > TOWN.wall - 1.65 && p.x0 < TOWN.wall + 0.3 && p.z1 > TOWN.z - 3.75 && p.z0 < TOWN.z - 1.2
   }
-  private aimSpot() {
+  protected aimSpot(): void {
     this.spotAt = null
     if (!this.carry || this.carry.k === 'dobrado') return
     const m = this.me
@@ -1560,7 +1569,7 @@ export class Game {
     this.spotAt = { x: m.x + fx * far, z: m.z + fz * far, ry, mark: false, bad: true }
   }
   turnIt(d = 1) {
-    if (!this.carry || this.carry.k === 'dobrado' || this.spotAt?.mark) return
+    if (!this.carry || !this.loose || this.spotAt?.mark) return
     this.spin = (this.spin + d + 4) % 4
     A.step(true)
   }
@@ -1575,7 +1584,7 @@ export class Game {
   }
   private settle = 0
   private back = 0.5 // how far from the furniture the head stays while the hands push
-  private brace(b: Block) {
+  protected brace(b: Block) {
     this.settle = 1.5
     if (dist(this.me, b.x + b.nx * 0.85, b.z + b.nz * 0.85) > 0.3) this.go(b.x + b.nx * (this.wide(b) + 0.42), b.z + b.nz * (this.wide(b) + 0.42))
   }
@@ -1631,7 +1640,7 @@ export class Game {
     const h = p ? model(p.k).h : 0
     const cy = Math.cos(pitch)
     const d = [-Math.sin(yaw) * cy, Math.sin(pitch), -Math.cos(yaw) * cy]
-    const e = [m.x, EYE, m.z]
+    const e = [m.x, this.eye, m.z]
     if (p && a.id !== 'broom') {
       // straight through it?
       const lo = [p.x0, p.y, p.z0]
@@ -1657,7 +1666,7 @@ export class Game {
     let bs = 1e9
     for (const a of list) {
       const d = dist(this.me, a.x, a.z)
-      if (d > (a.far ? 16 : this.acts.includes(a) ? Math.max(9, a.r) : a.r + 0.4)) continue
+      if (d > (a.far ? 16 : this.acts.includes(a) ? Math.max(a.edge ? 16 : 9, a.r) : a.r + 0.4)) continue
       const [o, l] = this.aside(a, yaw, pitch)
       const same = this.best && this.best.id === a.id && this.best.x === a.x && this.best.z === a.z
       if (o > (same ? max * 1.25 : d < 1.2 ? Math.max(max, 0.5) : max)) continue
@@ -1712,7 +1721,7 @@ export class Game {
     this.steer = false
     this.lookAt = null
   }
-  private walkMe(dt: number) {
+  protected walkMe(dt: number) {
     const m = this.me
     const { hand } = this
     if (hand.moving) {
@@ -1843,7 +1852,7 @@ export class Game {
       const l = this.lookAt
       l.t -= dt
       m.yaw += turn(m.yaw, Math.atan2(-(l.x - m.x), -(l.z - m.z))) * (1 - Math.exp(-dt * 3.6))
-      m.pitch = near(m.pitch, Math.atan2(l.y - EYE, dist(m, l.x, l.z)), 3.6, dt)
+      m.pitch = near(m.pitch, Math.atan2(l.y - this.eye, dist(m, l.x, l.z)), 3.6, dt)
       if (l.t <= 0) this.lookAt = null
     }
     if (this.grab) this.held2(dt)
@@ -1880,7 +1889,7 @@ export class Game {
     }
     this.focus()
   }
-  private people(dt: number) {
+  protected people(dt: number) {
     for (const f of this.folk) {
       if (f.pose !== 'sit') this.feet.free(f)
       if (f.to && f.v > 0) {
@@ -1898,9 +1907,10 @@ export class Game {
           }
         }
       }
-      const a = Math.atan2(this.me.x - f.x, this.me.z - f.z)
-      f.b.look = f.look && f.pose !== 'lean' && dist(f, this.me.x, this.me.z) < 7 ? clamp(turn(f.yaw, a), -1.1, 1.1) : 0
-      if (f.pose === 'still' && Math.abs(turn(f.yaw, a)) > 1.1 && dist(f, this.me.x, this.me.z) < 5) f.yaw += turn(f.yaw, a) * Math.min(1, dt * 2)
+      const to = f.eye ?? this.me
+      const a = Math.atan2(to.x - f.x, to.z - f.z)
+      f.b.look = f.look && f.pose !== 'lean' && (f.eye || dist(f, this.me.x, this.me.z) < 7) ? clamp(turn(f.yaw, a), -1.1, 1.1) : 0
+      if (f.pose === 'still' && f.look && Math.abs(turn(f.yaw, a)) > 1.1 && dist(f, this.me.x, this.me.z) < 5) f.yaw += turn(f.yaw, a) * Math.min(1, dt * 2)
       f.b.pose(f.pose === 'walk' && f.held > 0.4 ? 'still' : f.pose, dt, f.v * 0.7)
       f.b.root.position.set(f.x, f.y, f.z)
       f.b.root.rotation.y = f.yaw
@@ -1914,7 +1924,7 @@ export class Game {
       return this.ui.tags([], null)
     }
     const list = this.offers()
-    this.best = this.carry && this.carry.k !== 'dobrado' ? (list[0] ?? null) : this.pointed(list, m.yaw, m.pitch, this.reach)
+    this.best = this.loose ? (list[0] ?? null) : this.pointed(list, m.yaw, m.pitch, this.reach)
     const { best } = this
     this.cam.updateMatrixWorld()
     const [W, H] = this.wh
@@ -1926,11 +1936,11 @@ export class Game {
       const s = turn(m.yaw, Math.atan2(-(x - m.x), -(z - m.z)))
       out.push({ id, text, x: ((v.x + 1) / 2) * W, y: ((1 - v.y) / 2) * H, on: best?.id === id, edge: seen ? 0 : s > 0 ? -1 : 1 })
     }
-    if (!this.carry || this.carry.k === 'dobrado') for (const a of list) {
+    if (!this.loose) for (const a of list) {
       const d = dist(m, a.x, a.z)
       const story = this.acts.includes(a)
       if (/^(hold|up)/.test(a.id)) dot(a.id, a.text, a.x, a.y, a.z, true)
-      else if (story && d < Math.max(9, a.r + 0.4)) dot(a.id, a.text, a.x, a.y, a.z, d <= a.r + 0.4)
+      else if (story && (a.edge || d < Math.max(9, a.r + 0.4))) dot(a.id, a.text, a.x, a.y, a.z, a.edge || d <= a.r + 0.4)
       else if (a === best && !a.p) dot(a.id, a.text, a.x, a.y, a.z, false)
     }
     if (this.way) dot('way', this.s.way, this.way.x, this.way.y, this.way.z, true)
@@ -1983,7 +1993,7 @@ export class Game {
     const bob = Math.sin(m.bob * Math.PI) * 0.018 * this.gait
     const lb = this.lean * this.back
     const shove = this.on && !calm ? this.on.shake * this.lean * 0.022 : 0
-    cam.position.set(m.x + Math.sin(m.yaw) * (lb + shove), EYE + bob - this.lean * 0.1, m.z + Math.cos(m.yaw) * (lb + shove))
+    cam.position.set(m.x + Math.sin(m.yaw) * (lb + shove), this.eye + bob - this.lean * 0.1, m.z + Math.cos(m.yaw) * (lb + shove))
     cam.rotation.set(m.pitch, m.yaw, 0)
     cam.updateMatrixWorld()
     U.uT.value = this.t % 100
@@ -2015,7 +2025,7 @@ export class Game {
     const nk = U.uNight.value
     if (nk > 0.02 && this.day > 1) for (const [x, y, z] of BULBS) gl.push({ x, y, z, r: 0.8, c: [0.75 * nk, 0.46 * nk, 0.2 * nk] })
     if (nk > 0.02 && this.day > 1) {
-      gl.push({ x: -57.6, y: 3.9, z: -56, r: 5, c: [0.5 * nk, 0.32 * nk, 0.15 * nk] })
+      if (this.porch) gl.push({ x: -57.6, y: 3.9, z: -56, r: 5, c: [0.5 * nk, 0.32 * nk, 0.15 * nk] })
       // from the aisles the town is a glow over the shelves
       if (m.x > -59 && Math.abs(m.z + 56) > 4) for (const z of [-65, -56, -47]) gl.push({ x: -66, y: 5, z, r: 15, c: [0.3 * nk, 0.18 * nk, 0.075 * nk] })
     }

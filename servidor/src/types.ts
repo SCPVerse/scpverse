@@ -19,6 +19,8 @@ export interface Rooms { idFromName(name: string): unknown; get(id: unknown): { 
 /** Everything the owner sets in the Cloudflare panel. A part whose keys are missing stays closed. */
 export interface Env {
   DB: Database
+  /** The files of the site. Only asked for a page: the rest never comes through here. */
+  ASSETS?: { fetch(r: Request): Promise<Response> }
   /** The rooms where two people watch SCP-173 together (pair-room.ts). Without it that part stays closed. */
   PAIR?: Rooms
   /** Mixes the visitor's address before anything is counted. */

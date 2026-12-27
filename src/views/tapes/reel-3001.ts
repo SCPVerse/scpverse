@@ -108,7 +108,7 @@ const SPOT: [number, number] = [0.36, 0.62]
 export const reel3001: Reel = {
   id: '3001',
   cls: 'Euclid',
-  route: '#/scp/3001',
+  route: '/scp/3001',
   ink: '#2c3566',
   say: [
     [TX('There is only one light in this place.', 'Neste lugar só existe uma luz.'), TX('It is on because somebody is talking.', 'Ela está acesa porque alguém está falando.')],

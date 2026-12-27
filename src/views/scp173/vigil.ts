@@ -36,7 +36,7 @@ export function mountVigil(root: HTMLElement): () => void {
     el.hidden = false
     el.innerHTML = `<h2 class="h173">${t.h}</h2>${v.seconds ? `<p class="vig-a">${t.all}</p><p class="vig-n">${span(v.seconds, en)}</p>` : `<p class="vig-a">${t.first}</p>`}
       <p>${[v.watching ? t.now.replace('{n}', v.watching.toLocaleString(L)) : '', v.since ? t.since.replace('{t}', clock(v.since)) : ''].filter(Boolean).join(' ')}</p>${g ? `<p class="vig-g">${g}</p>` : ''}<p class="vig-y">${mine > 4 ? t.you.replace('{t}', span(mine, en)) : ''}</p>
-      <div class="vig-t"><a class="btn-173" href="#/watch">${t.two}</a><p>${t.twoP}</p></div>`
+      <div class="vig-t"><a class="btn-173" href="/watch">${t.two}</a><p>${t.twoP}</p></div>`
   }
   const eye = new IntersectionObserver((e) => { seen = e[e.length - 1].isIntersecting }, { threshold: 0.35 })
   eye.observe(cell)

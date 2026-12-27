@@ -576,7 +576,7 @@ export function fax(s: Sig): Running {
     ;(act.querySelector('button') as HTMLElement).focus({ preventScroll: true })
   }
   function finish(focus = !!act.contains(document.activeElement)) {
-    const wiki = news && !s.scp.route!.startsWith('#')
+    const wiki = news && !s.scp.route!.startsWith('/')
     act.replaceChildren(d.btn('sig-go', wiki ? T.tearW : T.tear, () => {
       if (!hasSfx('papel-grande')) hush({ f: 3200, to: 700, q: 0.7, dur: 0.45, vol: 0.12 })
       sfx('papel-grande')

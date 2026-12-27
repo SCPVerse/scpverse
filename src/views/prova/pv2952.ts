@@ -1,4 +1,4 @@
-// SCP-2952: the chapter "Here, boy", on trial at #/prova/2952. Three days in a garage in Portland with the front end of a
+// SCP-2952: the chapter "Here, boy", on trial at /prova/2952. Three days in a garage in Portland with the front end of a
 // corgi of thirty thousand kilometres, and one gesture: pull towards you. It asks him to come, then to stay calm, then to
 // come when he may. This file is the order of the story and the hand (pesquisa/capitulos/2952.md). He is painted in
 // pv2952-dog.ts, the garage in pv2952-room.ts, his side from close by in pv2952-fur.ts; the words are in pv2952-words.ts.

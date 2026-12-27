@@ -190,7 +190,7 @@ function mount(ctx: PageCtx) {
   const page = (q: Sheet, full = true) => {
     const e = TESTS[q.id]
     const obs = q.done ? [!q.again && e.grows ? e.grows[L] : '', `${s.said}“${(q.again ? e.say2 : e.say)[L]}”`].filter(Boolean).join(' ') : ''
-    return `<div class="rz-row"><h3>${s.item}${q.again && !e.item2 ? `<span>${s.again}</span>` : ''}</h3><p>${esc(itemOf(q))}.</p></div>
+    return `<div class="rz-row rz-item"><h3>${s.item}${q.again && !e.item2 ? `<span>${s.again}</span>` : ''}</h3><p>${esc(itemOf(q))}.</p></div>
       ${q.again ? '' : `<div class="rz-row"><h3>${s.piece}</h3><p>${esc(e.piece[L])}</p></div>`}
       <div class="rz-row rz-ter"><h3>${s.test}</h3><ul>${lines(q)}</ul></div>
       ${obs ? `<div class="rz-row rz-obs"><h3>${s.obs}</h3><p>${esc(obs)}</p></div>` : ''}
@@ -221,8 +221,15 @@ function mount(ctx: PageCtx) {
     el.dataset.s = visit.signs.includes(id) ? 'on' : 'off'
     el.querySelector('span')!.textContent = id === 'head' && visit.round.includes('toaster') && visit.signs.includes('head') ? 'SCP-426' : dept(id).name[L]
   })
-  // the last line written, with the earlier sheets just under it
-  const bottom = () => paper.scrollTo({ top: Math.max(0, sheet.offsetTop + sheet.offsetHeight + 10 - paper.offsetTop - paper.clientHeight), behavior: reduced ? 'instant' : 'smooth' })
+  // only as far as the start of what is new, never to the end of the sheet: the title and the item asked for stay in sight
+  // where the paper has room, and on a short paper the item holds the top (.rz-item)
+  const showNew = (q: string) => {
+    const el = sheet.querySelector<HTMLElement>(q)
+    if (!el) return
+    const end = sheet.offsetTop + sheet.offsetHeight + 10
+    const start = el.offsetTop + Math.min(el.offsetHeight + 8, 80)
+    paper.scrollTo({ top: Math.max(0, Math.min(end, start) - paper.offsetTop - paper.clientHeight), behavior: reduced ? 'instant' : 'smooth' })
+  }
 
   // ---- it speaks
   let mute = 0
@@ -297,7 +304,7 @@ function mount(ctx: PageCtx) {
       q.log.push(n)
       sheet.querySelector('.rz-ter ul')?.insertAdjacentHTML('beforeend', `<li class="is-new">${esc(line[L])}</li>`)
       live.textContent = line[L]
-      bottom()
+      showNew('.rz-ter li:last-child')
     }
     if (n === 'end') void speak(id, again)
     if (!again && BREAKS[id]?.at === n && !visit.broken.includes(id)) {
@@ -360,7 +367,7 @@ function mount(ctx: PageCtx) {
     const end = nuts || !visit.signs.length
     step = end ? 'breach' : 'idle'
     paint()
-    bottom()
+    showNew('.rz-obs')
     live.textContent = [e.grows && !again ? e.grows[L] : '', !again ? `${s.slip}: ${e.slip[L]}` : '', q.quit ? `${s.quit.replace('{x}', dept(q.quit).name[L])} “${q.why}”` : ''].filter(Boolean).join(' ')
     if (nuts) return ctx.later(reduced ? 1200 : 2400, () => over('nuts'))
     if (end) ctx.later(reduced ? 2600 : 4200, breach)
@@ -374,7 +381,7 @@ function mount(ctx: PageCtx) {
     say.classList.remove('is-on')
     sheet.insertAdjacentHTML('beforeend', `<p class="rz-st">${s.nobody}</p>`)
     live.textContent = s.nobody
-    bottom()
+    showNew('.rz-st')
     root.classList.add('is-alarm')
     const sc: Scene = EXITS[last]
     await view!.play(sc, null, (n) => {

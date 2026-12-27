@@ -34,7 +34,7 @@ const SPOT: [number, number] = [0.66, 0.66]
 export const reel018: Reel = {
   id: '018',
   cls: 'Euclid',
-  route: '#/scp/018',
+  route: '/scp/018',
   ink: RED,
   say: [
     [TX('It was in a warehouse of old toys.', 'Estava num depósito de brinquedos velhos.'), TX('It bounced higher than it should.', 'Quicou mais alto do que devia.')],

@@ -93,7 +93,7 @@ const cave = (s: Shot) => {
 const r2317: Reel = {
   id: '2317',
   cls: 'Keter',
-  route: '#/scp/2317',
+  route: '/scp/2317',
   ink: '#a81f17',
   say: [
     [TX('A basement door.', 'Uma porta de porão.'), TX('That is all your badge lets you read.', 'É só isso que o seu crachá deixa ler.')],

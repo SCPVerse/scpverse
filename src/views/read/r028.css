@@ -1,0 +1,93 @@
+/* SCP-028 to read: a slice of earth behind glass. Copper-red soil, wine-dark holes, pink animals, green veins of old copper.
+   The hole itself is drawn by r028-dig.ts, under the words. Past the last chamber, the grey of his own room. */
+.rd-028 { --pg: #fbe3c2; --pi: #35121d; --pi2: #5c2c38; --pa: #a1331d; --pl: rgb(53 18 29 / 0.4); --ph: 'Fredoka', sans-serif; --pb: 'Sofia Sans', sans-serif;
+  --c: max(40px, 50vw - 620px); background: #9fa8a3; font-size: 21px; line-height: 1.42; }
+.rd-028 main { position: relative; isolation: isolate; } .rd-028 p { margin: 0; } .rd-028 svg { display: block; }
+
+.rd-028 .t-dig { --sky: 158px; position: relative; isolation: isolate; display: grid; grid-template-columns: var(--c) repeat(12, minmax(0, 1fr)) var(--c); row-gap: 128px; padding: calc(var(--sky) + 46px) 0 150px; background: linear-gradient(#cfe6dc, #fbe3c2 var(--sky), #742e38 var(--sky)); color: #ffe9d6; overflow: clip; cursor: pointer; }
+.rd-028 .t-earth, .rd-028 .t-live { position: absolute; inset: 0; pointer-events: none; } .rd-028 .t-earth { z-index: -1; } .rd-028 .t-cut { position: absolute; left: 0; top: 0; }
+.rd-028 .t-r, .rd-028 .t-art { overflow: visible; pointer-events: none; }
+.rd-028 .t-air { position: absolute; left: 0; right: 0; top: 0; height: var(--sky); pointer-events: none; } .rd-028 .t-air svg { position: absolute; bottom: -5px; } .rd-028 .is-air1 { width: 92px; right: calc(var(--c) + 330px); } .rd-028 .is-air2 { width: 138px; right: calc(var(--c) + 180px); }
+
+/* the title is dug too: the same rim, the same dark */
+.rd-028 .t-top { position: relative; grid-column: 2 / 9; grid-row: 1; align-self: start; }
+.rd-028 h1 { margin: 0; font: 700 clamp(60px, 9.300vw, 146px)/0.96 'Fredoka', sans-serif; letter-spacing: 0.01em; color: #2b0d17; -webkit-text-stroke: 16px #f6c39c; paint-order: stroke fill; text-shadow: 0 5px 0 #7a2b33, 0 -4px 0 #7a2b33, 4px 0 0 #7a2b33, -4px 0 0 #7a2b33; }
+.rd-028 h1 span { display: block; width: max-content; }
+.rd-028 .t-hole { position: absolute; width: 112px; height: 112px; margin: -56px 0 0 -56px; border-radius: 47% 53% 50% 50% / 52% 48% 52% 48%; background: #2b0d17; box-shadow: 0 0 0 7px #f6c39c, 0 0 0 12px #7a2b33; overflow: hidden; } .rd-028 .t-hole .t-r { width: 92px; margin: 13px auto 0; }
+.rd-028 .t-hole.is-h1 { left: 26%; bottom: -186px; margin: 0; }
+
+/* the chambers: the box holds the words, the hole goes a little beyond it */
+.rd-028 .t-ch { position: relative; display: grid; align-items: center; gap: 24px 48px; padding: 58px 72px; }
+.rd-028 .t-say { position: relative; display: grid; gap: 13px; } .rd-028 h2 { margin: 0; font: 600 42px/1.04 'Fredoka', sans-serif; color: #a8e6d3; }
+.rd-028 .t-pic { min-width: 0; pointer-events: none; } .rd-028 .t-art { width: 100%; height: auto; }
+.rd-028 .t-ch.is-first { grid-column: 9 / 14; grid-row: 1; margin-top: 54px; padding: 56px 54px 60px; } .rd-028 .t-what { font-size: 25px; line-height: 1.32; font-weight: 600; color: #fff6ea; }
+.rd-028 .is-book { grid-column: 2 / 11; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); }
+.rd-028 .t-ch.is-keys { --n: 4.4; align-self: start; } .rd-028 .is-breath { --n: 4; } .rd-028 .is-heap { --n: 4.6; } .rd-028 .is-bare { --n: 4.6; } .rd-028 .a-heap2.a-heap2 { display: none; }
+.rd-028 .is-keys { grid-column: 2 / 8; grid-row: 3; grid-template-columns: 170px minmax(0, 1fr); padding-top: 34px; } .rd-028 .is-keys .t-pic { order: -1; }
+.rd-028 .is-engine { grid-column: 9 / 14; grid-row: 3; align-self: end; margin-top: 170px; margin-bottom: -60px; } .rd-028 .is-engine .t-pic { order: -1; width: 210px; margin: -6px auto 0; }
+.rd-028 .is-family { grid-column: 4 / 14; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); padding-top: 44px; } .rd-028 .is-family .t-pic { order: -1; }
+.rd-028 .is-niches { grid-column: 2 / 11; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); }
+.rd-028 .t-nic { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px 12px; }
+.rd-028 .is-ice { grid-column: 2 / 14; padding: 58px 84px 72px; } .rd-028 .is-ice .t-say { grid-template-columns: 5fr 6fr; column-gap: 48px; } .rd-028 .is-ice h2 { grid-row: 1 / 3; } .rd-028 .is-ice .t-pic { margin-top: 26px; } .rd-028 .is-ice .t-art { overflow: visible; clip-path: inset(-60px 0 0 0 round 0 0 90px 90px); }
+.rd-028 .is-heap { grid-column: 2 / 14; padding: 62px 90px 50px; } .rd-028 .is-heap .t-say { grid-template-columns: 1fr 1fr; column-gap: 48px; } .rd-028 .is-heap h2 { grid-column: 1 / -1; font-size: 58px; } .rd-028 .is-heap .t-pic { margin-top: -58px; }
+.rd-028 .is-bolt { grid-column: 2 / 9; grid-row: 8; grid-template-columns: 190px minmax(0, 1fr); gap: 24px 36px; } .rd-028 .is-bolt .t-pic { order: -1; }
+.rd-028 .is-breath { grid-column: 9 / 14; grid-row: 9; margin-top: -250px; } .rd-028 .is-breath .t-pic { order: -1; width: 230px; margin: 0 auto; }
+.rd-028 .is-bare { grid-column: 3 / 9; grid-row: 10; margin-top: -170px; }
+.rd-028 .is-cell { grid-column: 4 / 14; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); background: #c8cdc5; color: #17211f; padding: 48px 56px 52px; } .rd-028 .is-cell h2 { color: #17211f; } .rd-028 .is-cell [data-rp='bar'] { grid-column: 1 / -1; }
+.rd-028 .t-nook { position: absolute; width: 168px; height: 138px; top: 42%; left: calc(100% + 96px); display: grid; place-items: center; pointer-events: none; } .rd-028 .t-nook .t-r { width: 124px; } .rd-028 .t-nook .is-front { width: 88px; } .rd-028 .t-nook.is-d { left: calc(100% + 130px); top: 52%; }
+
+/* who walks in the tunnels */
+.rd-028 .t-run { position: absolute; left: 0; top: 0; width: 0; height: 0; } .rd-028 .t-run .t-r { position: absolute; width: 112px; left: -56px; top: -34px; }
+.rd-028.is-alive .t-run { transition: transform 160ms linear; }
+
+/* his side of the glass */
+.rd-028 .t-room { position: relative; background: linear-gradient(#9fa8a3 60%, #8f9a95 60%); color: #121b1a; } .rd-028 .t-sill { position: relative; z-index: 1; height: 46px; background: linear-gradient(#5f8a80 0 34px, #2c3334 34px); border-top: 5px solid #2c3334; box-shadow: 0 16px 30px rgb(20 30 30 / 0.4); }
+.rd-028 .t-out { display: grid; gap: 16px; width: min(1040px, 100vw - 48px); margin: 0 auto; padding: 86px 0 54px; font-size: 25px; line-height: 1.4; font-weight: 500; } .rd-028 .t-out p { max-width: 40ch; } .rd-028 .t-out h2 { font-size: 58px; color: inherit; margin-bottom: 8px; }
+.rd-028 .t-out { grid-template-columns: 5fr 6fr; gap: 16px 56px; } .rd-028 .t-out > p { grid-column: 2; } .rd-028 .t-out h2 { grid-row: 1 / 4; } .rd-028 .t-out.is-b { margin: 0 auto; padding: 62px 0 100px; } .rd-028 .t-room { background: linear-gradient(#9fa8a3 50%, #8f9a95 50%); } .rd-028 .t-see { position: relative; } .rd-028 .t-see > .t-art { width: 100%; height: min(620px, 42vw); min-height: 410px; overflow: hidden; }
+.rd-028 .t-foot { position: relative; padding: 70px max(24px, 50vw - 520px) 90px; background: #26302f; color: #e6eae4; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 40px 64px; align-items: start; font-size: 17px; }
+.rd-028 .t-card .rp-next { display: grid; gap: 6px; padding: 26px 28px 30px; background: #f6c39c; color: #35121d; text-decoration: none; font-size: 20px; line-height: 1.35; border-radius: 26px 30px 24px 32px; } .rd-028 .rp-next b { font: 700 46px/1 'Fredoka', sans-serif; } .rd-028 .rp-nn { font-weight: 700; } .rd-028 .rp-next:hover { background: #ffd8ba; } .rd-028 .rp-next:focus-visible { outline: 4px solid #a8e6d3; outline-offset: 4px; }
+.rd-028 .t-small { display: grid; gap: 14px; } .rd-028 .t-li { display: flex; flex-wrap: wrap; gap: 4px 26px; }
+
+/* the glass at the end: the button is only the pane, and says so when a key gets to it */
+.rd-028 .t-pane-b { position: absolute; padding: 0; border: 0; border-radius: 4px; background: none; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; } .rd-028 .t-pane-b:focus-visible { outline: 5px solid #35121d; outline-offset: 7px; box-shadow: 0 0 0 7px #fff6ea; }
+.rd-028 .t-in .t-fr, .rd-028 .t-in.is-here .t-sd { display: none; } .rd-028 .t-in.is-here .t-fr { display: inline; }
+/* who comes to a finger over the chambers */
+.rd-028 .t-come { position: absolute; width: 138px; translate: -50% -46%; } .rd-028 .t-come > svg { width: 100%; overflow: visible; }
+.rd-028 .t-wall { position: absolute; height: 84px; margin-top: -42px; overflow: hidden; } .rd-028 .t-wall .t-r { position: absolute; right: 0; bottom: 0; width: 146px; } .rd-028 .t-wall.is-right { scale: -1 1; }
+
+@media (min-width: 861px) and (max-width: 1240px) { .rd-028 .t-nook { display: none; } .rd-028 .t-dig { font-size: 19px; } .rd-028 .t-ch { padding: 46px 48px; } .rd-028 h2 { font-size: 34px; } }
+
+@media (max-width: 860px) {
+  .rd-028 { font-size: 19px; }
+  .rd-028 .t-dig { --sky: 132px; display: block; padding: calc(var(--sky) + 26px) 0 96px; } .rd-028 .t-nook { display: none; }
+  .rd-028 .t-top { margin: 0 20px; } .rd-028 h1 { font-size: clamp(54px, 18vw, 120px); -webkit-text-stroke-width: 11px; }
+  .rd-028 .t-come { width: 88px; } .rd-028 .t-wall { height: 62px; margin-top: -31px; } .rd-028 .t-wall .t-r { width: 104px; }
+  .rd-028 .t-hole.is-h1 { width: 84px; height: 84px; left: auto; right: 14px; bottom: -46px; } .rd-028 .is-h1 .t-r { width: 70px; margin-top: 9px; }
+  .rd-028 .is-air1 { width: 62px; right: 104px; } .rd-028 .is-air2 { width: 90px; right: 14px; }
+  .rd-028 .t-ch.t-ch { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 40px 30px 42px; margin: 104px 10px 0 34px; } .rd-028 .t-ch:nth-of-type(odd) { margin: 104px 34px 0 10px; }
+  .rd-028 .t-ch.is-first { margin: 72px 10px 0; } .rd-028 .t-what { font-size: 23px; } .rd-028 h2 { font-size: 34px; }
+  .rd-028 .t-ch .t-pic.t-pic { order: 0; margin: 0 auto; width: 100%; }
+  .rd-028 .t-ch.is-keys { padding-top: 0; } .rd-028 .t-ch.is-keys .t-pic.t-pic { order: -1; width: 160px; } .rd-028 .t-ch.is-engine .t-pic.t-pic { width: 190px; } .rd-028 .t-ch.is-breath .t-pic.t-pic { width: 210px; }
+  .rd-028 .t-ch.is-bolt { padding-top: 0; } .rd-028 .t-ch.is-bolt .t-pic.t-pic { order: -1; width: 180px; margin-top: 56px; } .rd-028 .t-ch.is-family .t-pic.t-pic { order: -1; margin-top: -14px; }
+  .rd-028 .t-ch.is-ice.is-ice, .rd-028 .t-ch.is-heap.is-heap { margin: 104px 8px 0; padding: 40px 32px 38px; } .rd-028 :is(.is-ice, .is-heap) .t-say { grid-template-columns: minmax(0, 1fr); } .rd-028 .is-ice h2 { grid-row: auto; } .rd-028 .is-ice .t-art { height: 260px; } .rd-028 .is-heap h2 { font-size: 40px; } .rd-028 .t-ch.is-heap .t-pic.t-pic { margin-top: -20px; } .rd-028 .t-art.a-heap { display: none; } .rd-028 .t-art.a-heap2.a-heap2 { display: block; }
+  .rd-028 .t-ch.is-cell.is-cell { margin: 104px 14px 0; padding: 32px 22px 34px; }
+  .rd-028 .t-out { grid-template-columns: minmax(0, 1fr); padding: 60px 0 30px; font-size: 22px; } .rd-028 .t-out h2 { font-size: 42px; grid-row: auto; } .rd-028 .t-out > p { grid-column: 1; } .rd-028 .t-out.is-b { padding: 40px 0 70px; }
+  .rd-028 .t-foot { grid-template-columns: minmax(0, 1fr); padding: 46px 20px 70px; }
+}
+
+/* only a living page moves; standing still, it is all there */
+.rd-028.is-alive .t-doze { transform-box: fill-box; transform-origin: 50% 100%; animation: r028-doze 3.400s ease-in-out infinite; } .rd-028.is-alive .t-doze.is-2 { animation-delay: -1.200s; } .rd-028.is-alive .t-doze.is-3 { animation-delay: -2.300s; }
+@keyframes r028-doze { 50% { transform: scale(1.015, 1.055); } }
+.rd-028.is-alive .t-swing { transform-box: fill-box; transform-origin: 50% 0; animation: r028-swing 4.200s ease-in-out infinite; } @keyframes r028-swing { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+.rd-028.is-alive .t-shiver { transform-box: fill-box; animation: r028-shiver 5s linear infinite; } @keyframes r028-shiver { 0%, 78%, 86%, 94%, 100% { transform: none; } 82%, 90% { transform: translateX(3px); } }
+.rd-028.is-alive .t-push { transform-box: fill-box; animation: r028-push 3s ease-in-out infinite; } @keyframes r028-push { 0%, 55%, 100% { transform: none; } 72% { transform: translateX(14px); } }
+.rd-028.is-alive .t-back { transform-box: fill-box; animation: r028-back 7s ease-in-out infinite; } @keyframes r028-back { 0%, 100% { transform: none; } 50% { transform: translateX(-46px); } }
+.rd-028.is-alive .t-orb { transform-box: fill-box; transform-origin: 50% 50%; animation: r028-orb 26s linear infinite; } @keyframes r028-orb { to { transform: rotate(360deg); } }
+.rd-028.is-alive .is-go .t-leg { transform-box: fill-box; transform-origin: 50% 0; animation: r028-leg 300ms ease-in-out infinite alternate; } .rd-028.is-alive .is-go .t-leg.is-b { animation-direction: alternate-reverse; } @keyframes r028-leg { from { transform: rotate(-16deg); } to { transform: rotate(16deg); } }
+.rd-028.is-alive .is-hop { animation: r028-hop 460ms cubic-bezier(0.3, 0, 0.3, 1); } @keyframes r028-hop { 40% { transform: translateY(-14px); } 70% { transform: translateY(3px); } }
+.rd-028.is-alive .t-run.is-called { transition: transform 620ms cubic-bezier(0.4, 0, 0.2, 1); }
+.rd-028.is-alive .t-come { animation: r028-open 260ms ease-out; } @keyframes r028-open { from { transform: scale(0.1); } }
+.rd-028.is-alive .t-come .t-up { animation: r028-rise 480ms 140ms cubic-bezier(0.2, 0.9, 0.3, 1.150) backwards; } @keyframes r028-rise { from { transform: translateY(80px); } }
+.rd-028.is-alive .t-come .t-clod { animation: r028-clod 520ms ease-in backwards; } @keyframes r028-clod { from { transform: translateY(-46px); } }
+.rd-028.is-alive .t-wall .t-r { animation: r028-in 420ms ease-out; } @keyframes r028-in { from { transform: translateX(-100%); } }
+.rd-028.is-alive .t-dug { animation: r028-dug 620ms cubic-bezier(0.3, 0, 0.2, 1); } @keyframes r028-dug { from { transform: scale(0.05); } }

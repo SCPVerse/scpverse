@@ -14,10 +14,15 @@ import { look, type Mark } from '../../ui/look'
 import { Game, type Cp, type End, type Save } from './pv3008-game'
 import { at, HERE, NAME, T, type Who, type Words } from './pv3008-words'
 import { tale } from './pv3008-tale'
+import { Evening, type Named } from './pv3008-dinner'
+import { DINNER_NODES } from './pv3008-dinner-tale'
+import { DHERE, DOURS, DT, type Eve } from './pv3008-dinner-words'
 import * as A from './pv3008-sound'
 
 const x = (en: string, pt: string): Text => ({ en, 'pt-BR': pt })
-const NOTE = 'pv3008.save'
+/** The first piece of the chapter "O que se carrega", only for whoever has the address: ?cap=1. It keeps its own place. */
+const CAP = new URLSearchParams(location.search).get('cap') === '1'
+const NOTE = CAP ? 'pv3008.cap' : 'pv3008.save'
 
 function mount(ctx: PageCtx) {
   const { main, L } = ctx
@@ -65,8 +70,21 @@ function mount(ctx: PageCtx) {
       sayEl.classList.remove('is-on')
       speaker?.stop()
     },
+    /** The same words again, now with what the hand does, until it was done. */
+    hold(who: Who, text: string, how: string) {
+      clearTimeout(hush)
+      sayEl.dataset.who = who
+      sayEl.innerHTML = `${who === 'me' ? '' : `<b>${esc(NAME[who][L])}</b> `}<span>${esc(text)}</span><small>${esc(how)}</small>`
+      sayEl.classList.add('is-on')
+    },
+    close: (e: Eve) => closing(e),
     tags(t: Mark[], aim: { text: string; far: boolean } | null) {
       hands.marks(t)
+      if (CAP) for (const m of t as Named[]) {
+        const b = stage.querySelector<HTMLElement>(`.pov-m[data-id="${CSS.escape(m.id)}"]`)
+        b?.style.setProperty('--dx', `${m.dx ?? 0}px`)
+        b?.style.setProperty('--ty', m.up ? '-18px' : '34px')
+      }
       hands.aim(aim?.text ?? null, aim?.far)
     },
     paper(k: 'note' | 'p1' | 'p2' | 'p3', done: () => void) {
@@ -93,8 +111,10 @@ function mount(ctx: PageCtx) {
     },
     end: (e: End) => finish(e),
     save(v: Save) {
+      if (CAP && !stage.classList.contains('is-in')) return // the table behind the sign is not a place somebody got to
       last = v
       setNote(NOTE, v)
+      if (CAP) return
       const n = { d1: 0, n1: 0, d2: 1, x2: 1, n2: 1, d3: 2, n3: 2 }[v.cp]
       if (n > nights) {
         setNote('pv3008.nights', (nights = n))
@@ -162,6 +182,22 @@ function mount(ctx: PageCtx) {
     }))
     if (e !== 'staff') setNote(NOTE, { ...(last as Save), cp: 'd1', loose: [], caught: 0 })
   }
+  /** The end of the piece: the table at breakfast, drawn from above. */
+  function closing(e: Eve) {
+    const d = DT[L]
+    if (!reading) setNote(NOTE, null)
+    stage.classList.remove('is-tale')
+    stage.classList.add('is-end')
+    ui.hush()
+    const plate = (cx: number, cy: number, full: boolean) => `<circle cx="${cx}" cy="${cy}" r="27" fill="#fffaf0"/><circle cx="${cx}" cy="${cy}" r="18" fill="none" stroke="#d9c7a8" stroke-width="2"/>${full ? [0, 1, 2, 3, 4].map((i) => `<circle cx="${(cx + Math.cos(i * 1.26) * 9).toFixed(1)}" cy="${(cy + Math.sin(i * 1.26) * 9).toFixed(1)}" r="5.4" fill="#6d4530"/>`).join('') : ''}`
+    const at: [number, number, boolean][] = [[50, 100, true], [140, 50, true], [250, 50, false], [360, 50, true], [140, 150, true], [250, 150, true], [360, 150, true], [450, 100, false]]
+    open(`<div class="lj-table" role="group" aria-labelledby="lj-eh" tabindex="-1"><svg viewBox="0 0 500 200" role="img" aria-label="${esc(d.plates)}"><rect x="6" y="8" width="488" height="184" rx="5" fill="#d9a86c"/><path d="M250 8v184M6 70h488M6 131h488" stroke="#c18d52" stroke-width="2"/>${at.map((q) => plate(...q)).join('')}</svg><h2 id="lj-eh">${esc(d.endT)}</h2><p>${esc(d.endP)}</p><div class="lj-b2"><button type="button" data-a="0">${esc(d.endA)}</button><button type="button" data-a="3">${esc(d.endB)}</button></div></div>`)
+    over.querySelectorAll<HTMLButtonElement>('button').forEach((b) => b.addEventListener('click', () => {
+      const n = +b.dataset.a!
+      if (reading) return read(n ? (e.box === 'out' ? 'c-out2' : 'c-in2') : undefined, n ? e : undefined)
+      start({ ...fresh, eve: n ? { ...e, at: 3, hole: undefined, looked: undefined } : { at: 0 } })
+    }))
+  }
   /** The amnestic: the lines of the record go one after the other, and the first sentence of the page is left. */
   function forget() {
     const form = over.querySelector<HTMLElement>('.lj-form')!
@@ -176,7 +212,7 @@ function mount(ctx: PageCtx) {
   }
 
   // ---- going in
-  const fresh: Save = { cp: 'd1', loose: [], fed: false, folded: 0, caught: 0 }
+  const fresh: Save = CAP ? { cp: 'n2', loose: [], fed: true, folded: 0, caught: 0, eve: { at: 0 } } : { cp: 'd1', loose: [], fed: false, folded: 0, caught: 0 }
   let reading = false
   function start(from: Save | null) {
     title.hidden = true
@@ -189,14 +225,14 @@ function mount(ctx: PageCtx) {
     window.scrollTo(0, 0)
     hands.lock()
   }
-  function read(from?: string) {
+  function read(from?: string, eve?: Eve) {
     reading = true
     title.hidden = true
     stage.classList.remove('is-title', 'is-end')
     stage.classList.add('is-tale')
     over.hidden = false
     over.innerHTML = '<div class="lj-tale" role="group"></div>'
-    tale(over.firstElementChild as HTMLElement, L, { calm, from, sound: (n) => A.air.set(n ? 1 : 0), end: (e) => {
+    tale(over.firstElementChild as HTMLElement, L, { calm, from: CAP ? (from ?? 'c-in') : from, ...(CAP ? { more: DINNER_NODES, close: closing, eve } : {}), sound: (n) => A.air.set(n ? 1 : 0), end: (e) => {
       stage.classList.remove('is-tale')
       finish(e)
     } })
@@ -206,7 +242,7 @@ function mount(ctx: PageCtx) {
   $('.lj-read').addEventListener('click', () => read())
 
   try {
-    game = new Game(cv, ui, L, calm)
+    game = CAP ? new Evening(cv, ui, L, calm) : new Game(cv, ui, L, calm)
   } catch {
     stage.classList.add('is-flat')
     $('.lj-go').textContent = s.read
@@ -249,9 +285,10 @@ function mount(ctx: PageCtx) {
     g.reach = hands.touch ? 0.36 : hands.locked ? 0.26 : 0.5
     if (!document.querySelector('.gate:not([hidden]), dialog[open], .mn-p:not([hidden])')) {
       const k = dt > 0.034 ? 2 : 1
+      if (g instanceof Evening) g.touch = hands.touch
       g.hand = { ...n, x: n.x / k, y: n.y / k }
       for (let i = 0; i < k; i++) g.step(dt / k)
-      hands.alt(g.carry && g.carry.k !== 'dobrado' && !g.spotAt?.mark ? s.rot : null)
+      hands.alt(g.loose && !g.spotAt?.mark ? s.rot : null)
     }
     moving = n.moving
     g.draw(dt)
@@ -276,7 +313,7 @@ function mount(ctx: PageCtx) {
     if (g.night) return g.say('hHold')
     const how = hands.touch ? 'hWalk' : 'hWalkK'
     g.say(g.me.x === 0 && Math.abs(g.me.z - 2.4) < 0.5 ? how : n % 2 ? 'hArrow' : how)
-  }, { after: 14, times: 6, when: () => g.running && !g.frozen && g.quiet && !moving && !!g.goal })
+  }, { after: 14, times: 6, when: () => !CAP && g.running && !g.frozen && g.quiet && !moving && !!g.goal })
   ctx.onEnd(help.stop)
 
   if (import.meta.env.DEV) {
@@ -287,7 +324,7 @@ function mount(ctx: PageCtx) {
         hands,
         go: (cp: Cp, o: Partial<Save> = {}) => start({ ...fresh, cp, ...o }),
         run: (secs: number) => { g.hand = { x: 0, y: 0, moving: false, run: false }; for (let i = 0; i < secs * 30 && !g.frozen; i++) g.step(1 / 30) },
-        stat: () => ({ busy: +busy.toFixed(2), calls: g.gl.info.render.calls, tris: g.gl.info.render.triangles, q: +q.toFixed(2), clock: g.clock, cp: g.cp, me: [g.me.x, g.me.z].map((v) => +v.toFixed(1)), over: g.over }),
+        stat: () => ({ busy: +busy.toFixed(2), calls: g.gl.info.render.calls, tris: g.gl.info.render.triangles, q: +q.toFixed(2), clock: g.clock, cp: g.cp, me: [g.me.x, g.me.z].map((v) => +v.toFixed(1)), over: g.over, ...(g instanceof Evening ? { eve: { ...g.eve } } : {}) }),
       },
     })
   }
@@ -296,16 +333,19 @@ function mount(ctx: PageCtx) {
 const body = (L: Lang) => {
   const s = T[L] as Words
   const saved = getNote<Save | null>(NOTE, null)
-  return `<section class="lj" aria-labelledby="lj-h"><canvas tabindex="0" role="application" aria-label="${esc(s.cv)}"></canvas>
+  const d = CAP ? DT[L] : s
+  const back = saved && (CAP ? !!saved.eve?.at : saved.cp !== 'd1')
+  return `<section class="lj${CAP ? ' is-cap' : ''}" aria-labelledby="lj-h"><canvas tabindex="0" role="application" aria-label="${esc(s.cv)}"></canvas>
     <div class="lj-vig" aria-hidden="true"></div>
     <p class="lj-say" role="status"></p>
     <div class="lj-dark" aria-hidden="true"></div>
-    <div class="lj-title"><div class="lj-sg"><h1 id="lj-h">SCP-3008</h1><p>${s.lead}</p><div class="lj-b">${saved && saved.cp !== 'd1' ? `<button type="button" class="lj-on">${s.on}</button>` : ''}<button type="button" class="lj-go">${s.go}</button></div></div><button type="button" class="lj-read">${s.read}</button></div>
+    <div class="lj-title"><div class="lj-sg"><h1 id="lj-h">SCP-3008</h1><p>${d.lead}</p><div class="lj-b">${back ? `<button type="button" class="lj-on">${d.on}</button>` : ''}<button type="button" class="lj-go">${d.go}</button></div></div><button type="button" class="lj-read">${s.read}</button></div>
     <div class="lj-over" hidden></div></section>`
 }
 
+const ours = (t: Text): Text => (CAP ? { en: t.en + DOURS.en, 'pt-BR': t['pt-BR'] + DOURS['pt-BR'] } : t)
 export const view = () => {
-  setHere(...HERE)
+  setHere(...(CAP ? [...DHERE, ...HERE.slice(1, 2), ...HERE.slice(3, 4)] : HERE))
   return scpPage({
     id: '3008',
     trial: true,
@@ -324,6 +364,6 @@ export const view = () => {
         x('The entrance is watched all the time. Whoever comes out is held, questioned and given an amnestic.', 'A entrada é vigiada o tempo todo. Quem sai é detido, interrogado e recebe um amnéstico.'),
       ],
     },
-    ours: x('Your three days, the lamp, the room with three walls, W. and the notebook, Nair, Rui, Yara and Caio, the staff who fold like cardboard, the door that fades when you look away and waking up at the same dusk are SCPVerse creations. So are the badge with no name, the shirt that changes colour and turning into one of the staff when they catch you a third time: the file does not say where the staff come from. The persimmon and green shop is ours too: no real store, brand or uniform is shown.', 'Os seus três dias, a luminária, o quarto de três paredes, W. e o caderno, Nair, Rui, Yara e Caio, os funcionários que dobram feito papelão, a porta que some quando você olha para o lado e acordar no mesmo fim de tarde são criação do SCPVerse. O crachá sem nome, a camisa que muda de cor e virar funcionário na terceira vez em que pegam você também são nossos: a ficha não diz de onde os funcionários vêm. A loja caqui e verde também é nossa: nenhuma loja, marca ou uniforme de verdade aparece aqui.'),
+    ours: ours(x('Your three days, the lamp, the room with three walls, W. and the notebook, Nair, Rui, Yara and Caio, the staff who fold like cardboard, the door that fades when you look away and waking up at the same dusk are SCPVerse creations. So are the badge with no name, the shirt that changes colour and turning into one of the staff when they catch you a third time: the file does not say where the staff come from. The persimmon and green shop is ours too: no real store, brand or uniform is shown.', 'Os seus três dias, a luminária, o quarto de três paredes, W. e o caderno, Nair, Rui, Yara e Caio, os funcionários que dobram feito papelão, a porta que some quando você olha para o lado e acordar no mesmo fim de tarde são criação do SCPVerse. O crachá sem nome, a camisa que muda de cor e virar funcionário na terceira vez em que pegam você também são nossos: a ficha não diz de onde os funcionários vêm. A loja caqui e verde também é nossa: nenhuma loja, marca ou uniforme de verdade aparece aqui.')),
   })
 }

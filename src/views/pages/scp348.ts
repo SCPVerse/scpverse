@@ -8,7 +8,9 @@ import { loop, sfx, voice, type Layer } from '../../audio/samples'
 import { cap } from '../../ui/captions'
 import { record } from '../../ui/game'
 import { focusEnd, setHere, stuck } from '../../ui/here'
+import { trial } from '../prova/pvfim-kit'
 import { flatBowl, makeBowl, type Bowl } from './scp348-bowl'
+import { farEnd, type Far } from './scp348-end'
 import { AGES, DADS, HERE, noteOf, SAY, SPOTS, T, TASTES, x, type Age, type Dad, type Say, type Spot } from './scp348-lines'
 
 const SIPS = 9
@@ -65,6 +67,8 @@ function mount(ctx: PageCtx) {
     sipB.hidden = s !== 'eat'
     bowl.mode(s === 'eat' ? 'eat' : s === 'read' || s === 'side' ? 'look' : 'wait')
     size()
+    if (s === 'fill') clean = false
+    far.away(!free())
   }
 
   // ------------------------------------------------ the sheet
@@ -287,6 +291,8 @@ function mount(ctx: PageCtx) {
     const who = mine.age === 'young' ? T.young : mine.age === 'old' ? T.old : T.some
     paper(`<h2 class="so-log">${T.log[L]}</h2><dl><dt>${T.who[L]}</dt><dd>${esc(`${who[L]}, ${ail!.name[L]}`)}</dd><dt>${T.bg[L]}</dt><dd class="is-hand">${T.bgP[L]}</dd><dt>${T.notes[L]}</dt><dd class="is-hand">${(half ? T.nStop : w ? T.nMsg : T.nNone)[L]}</dd></dl>${half ? '' : `<p class="so-open">${T.open[L]}</p>`}
       <button type="button" class="so-more" data-a="${half ? 'back' : 'again'}">${half ? T.back[L] : T.again[L]}</button>`, 'is-end')
+    // whoever is already at the other end of the table is not called back
+    if (below) return wash()
     sfx('papel', { vol: 0.3 })
     focusEnd(form.querySelector<HTMLElement>('.so-log')!)
   }
@@ -306,6 +312,36 @@ function mount(ctx: PageCtx) {
     void say('again')
     form.querySelector<HTMLElement>('.so-spot')?.focus({ preventScroll: true })
   }
+
+  // ------------------------------------------------ one bowl for the whole table: here, or at the far end
+  let clean = true
+  let below = false
+  const free = () => st === 'hurt' || st === 'end' || st === 'stopped'
+  /** She takes it to the far end and washes it: no soup and no words are left here. */
+  const wash = () => {
+    if (clean || !free()) return
+    clean = true
+    $('.so-sr').textContent = ''
+    bowl.write(null, false)
+    bowl.left(0)
+    if (st !== 'stopped') return
+    // there is no soup left to go back to
+    go('end')
+    bowl.pose(0.55, 0.1, 2)
+    Object.assign(form.querySelector<HTMLElement>('.so-more')!, { textContent: T.again[L] }).dataset.a = 'again'
+  }
+  const far: Far = farEnd(ctx, () => {
+    scrollTo({ top: 0, behavior: reduced ? 'instant' : 'smooth' })
+    ;(sipB.hidden ? main : sipB).focus({ preventScroll: true })
+  })
+  const io = new IntersectionObserver((all) => all.forEach((e) => {
+    if (e.target === stage) return void (e.isIntersecting && clean && bowl.write(far.leave(), false))
+    below = e.isIntersecting
+    if (below) wash()
+    else far.drop()
+  }))
+  io.observe(stage)
+  io.observe(far.el.querySelector('.cr-back')!)
 
   // ------------------------------------------------ hands
   form.addEventListener('click', (e) => {
@@ -391,6 +427,8 @@ function mount(ctx: PageCtx) {
     run++
     spoken++
     ro.disconnect()
+    io.disconnect()
+    far.off()
     help.stop()
     air?.stop()
     clock?.stop()
@@ -403,7 +441,7 @@ function mount(ctx: PageCtx) {
 
 export const view = () => {
   setHere(...HERE)
-  return scpPage({
+  const page = scpPage({
     id: '348',
     body: (L) => `<section class="so" aria-labelledby="so-h">
       <div class="so-win" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
@@ -414,18 +452,10 @@ export const view = () => {
       <div class="so-sheet" role="group" aria-label="${T.sheet[L]}"><p class="so-title">${T.title[L]}</p><div class="so-form"></div></div>
     </section>`,
     mount,
-    file: {
-      about: [
-        x('A white ceramic bowl with light blue flowers, about 20 cm across and 9 cm high. On the side, in Chinese, it says “thinking of you”. When somebody with a small illness or injury is near, it fills with soup by itself. The soup is never quite the same.', 'Uma tigela de cerâmica branca com flores azul-claras, de uns 20 cm de largura e 9 cm de altura. Do lado está escrito, em chinês, “pensando em você”. Perto de alguém com uma doença ou um machucado pequeno, ela se enche de sopa sozinha. A sopa varia.'),
-        x('It was found in an attic by a child whose parents were always working, and who got used to getting better with it. Children who eat from it several times say that they were alone at the table and did not feel lonely.', 'Quem a achou, num sótão, foi uma criança com os pais sempre no trabalho, que se acostumou a melhorar com ela. Crianças que comem ali várias vezes contam que estavam sozinhas à mesa e não se sentiram sós.'),
-        x('Sometimes, when the soup is gone, a short message comes up at the bottom, in the language the person knows best. What it says fits what there is, or was, between that person and their father. A few hours later, or with the next soup, it is gone. Nobody knows if it comes from the father or from the bowl.', 'Às vezes, quando a sopa acaba, aparece no fundo um recado curto, na língua que a pessoa conhece melhor. O que ele diz combina com o que existe, ou existiu, entre ela e o pai. Some depois de algumas horas, ou com a próxima sopa. Ninguém sabe se vem do pai ou da tigela.'),
-        x('For adults it is mostly soup, and some feel that something is missing. Out of more than a hundred, four got a message, faded and worn. One man, who had killed his father, could not eat: the bowl filled with salt water and stayed like that for three hours. Another, aged 60 and near the end of his life, said that it was the best he had ever had, and that the pain had let up.', 'Para adultos costuma ser só sopa, e alguns acham que falta alguma coisa. De mais de cem, quatro receberam um recado, apagado e gasto. Um homem, que tinha matado o pai, não conseguiu comer: a tigela se encheu de água salgada e ficou assim por três horas. Outro, de 60 anos e no fim da vida, disse que era a melhor que já tinha provado, e que a dor deu uma trégua.'),
-      ],
-      contain: [
-        x('An ordinary locker at Site-19 is enough. A test needs approval from level 3 or above and a list of who will be taking part.', 'Um armário comum no Sítio-19 basta. Um teste precisa de aprovação de nível 3 ou acima e de uma lista de quem vai participar.'),
-        x('The tests with children were presented as surveys about new food at public schools.', 'Os testes com crianças foram apresentados como pesquisas sobre comida nova em escolas públicas.'),
-      ],
-    },
+    // the file is told in the notebook (scp348-end.ts), which takes the place of the shared block
+    file: { about: [], contain: [] },
     ours: x('The table, the woman with the survey, the kinds of soup and the words at the bottom are SCPVerse creations; the article has its own messages. For somebody who never had a father, we let the bowl speak for itself. What you mark here is not stored or sent anywhere.', 'A mesa, a mulher da pesquisa, os tipos de sopa e as palavras do fundo são criação do SCPVerse; o artigo tem os recados dele. Para quem não teve pai, deixamos a tigela falar por ela mesma. O que você marca aqui não é guardado nem enviado para lugar nenhum.'),
   })
+  // the end is already in its place: this is only for ?fim=1, which opens the page there
+  return trial(page, 'fim', (root) => ({ el: root.querySelector<HTMLElement>('.cr')! }))
 }

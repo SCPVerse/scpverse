@@ -34,7 +34,7 @@ function street(s: Shot, x: number, y: number, z: number, deep: boolean, n = 0, 
 export const reel1678: Reel = {
   id: '1678',
   cls: 'Euclid',
-  route: '#/scp/1678',
+  route: '/scp/1678',
   ink: '#8fa35a',
   say: [
     [TX('London, tonight.', 'Londres, hoje à noite.'), TX('Now one kilometre lower.', 'Agora, um quilômetro para baixo.')],

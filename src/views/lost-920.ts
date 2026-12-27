@@ -2,6 +2,7 @@
 // them, goes that way and comes out somewhere else: whoever gives him directions stays where they are, he is the one
 // who gets lost. Nobody has to answer him, and nothing on the page waits for him.
 //   import('./lost-920').then((m) => m.meet(host))   // any page with an empty strip of its own; safe to call again
+import { pageAt } from '../address'
 import './lost-920.css'
 import { getLang } from '../i18n'
 import { reducedMotion } from '../ui/calm'
@@ -19,7 +20,7 @@ const DAY = 24 * 3_600_000
 const FIST = '<svg viewBox="0 0 52 34" fill="none" aria-hidden="true"><path d="M2 8h9v18H2z" fill="currentColor"/><path d="M12 9.500C17 9 19 6 24 6h23a3.600 3.600 0 0 1 0 7.200H33M33 13.200a3.500 3.500 0 0 1 0 6.600a3.300 3.300 0 0 1 -1.500 5.800a2.900 2.900 0 0 1 -2.500 4.400H18c-3 0 -4 -2.500 -6 -3M25 13.200h8M25 19.800h8M25 25.600h6.500M24 6c-1 4 -4 6 -7 6" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 
 /** The address as it was typed, short enough for a small piece of paper. */
-export const typed = (hash = location.hash): string => {
+export const typed = (hash = pageAt()): string => {
   let s = hash
   try { s = decodeURIComponent(hash) } catch { /* a loose %: as it came */ }
   return s.length > 28 ? `${s.slice(0, 27)}…` : s
@@ -29,7 +30,7 @@ export const typed = (hash = location.hash): string => {
 interface Now { hash: string; n: number; item: Item | null; day: boolean; asleep: boolean; from: Dir; trip: number; dirs: Dir[]; gone: boolean; at: number; chat: number; hello: boolean }
 let now: Now | null = null
 let live: { host: HTMLElement; el: HTMLElement; key: string; stop(): void } | null = null
-addEventListener('hashchange', () => { if (now && now.hash !== location.hash) now = null })
+addEventListener('scpverse:go', () => { if (now && now.hash !== pageAt()) now = null })
 
 function begin(): Now {
   const n = getNote('920.n', 0) + 1
@@ -38,7 +39,7 @@ function begin(): Now {
   const paths = getNote<string[]>('920.paths', []).filter((p) => typeof p === 'string' && p !== typed())
   setNote('920.paths', [...paths, typed()].slice(-3))
   const side = getNote<Dir>('920.side', 'right')
-  return { hash: location.hash, n, item: n > 1 ? ITEMS[(n - 2) % 4] : null, day: gap > 0.75 * DAY, asleep: gap > 7 * DAY, from: OTHER[DIRS.includes(side) ? side : 'right'], trip: 1, dirs: [], gone: false, at: 0.5, chat: 0, hello: false }
+  return { hash: pageAt(), n, item: n > 1 ? ITEMS[(n - 2) % 4] : null, day: gap > 0.75 * DAY, asleep: gap > 7 * DAY, from: OTHER[DIRS.includes(side) ? side : 'right'], trip: 1, dirs: [], gone: false, at: 0.5, chat: 0, hello: false }
 }
 
 export interface Place {
@@ -53,7 +54,7 @@ export interface Place {
 export function meet(host: HTMLElement, place: Place = {}): () => void {
   // the page may have gone while this file was on its way
   if (!host.isConnected) return () => {}
-  const key = `${location.hash}|${getLang()}|${reducedMotion()}`
+  const key = `${pageAt()}|${getLang()}|${reducedMotion()}`
   if (live?.key === key) {
     if (live.host !== host || !live.el.isConnected) { host.append(live.el); live.host = host }
     return live.stop
@@ -74,7 +75,7 @@ function stage(host: HTMLElement, place: Place): { el: HTMLElement; stop(): void
     <button type="button" class="l920-m" aria-label="${UI.man[L]}"></button>
     ${DIRS.map((d) => `<button type="button" class="l920-h" data-d="${d}" aria-label="${UI[d][L]}">${FIST}</button>`).join('')}
     <button type="button" class="l920-j" hidden>${UI.join[L]}</button></section>
-    <p class="l920-cr">${CREDIT[L][0]} <a href="#/scp/920">${CREDIT[L][1]}</a></p>`
+    <p class="l920-cr">${CREDIT[L][0]} <a href="/scp/920">${CREDIT[L][1]}</a></p>`
   el.style.display = 'contents'
   host.append(el)
   const $ = <T extends HTMLElement>(s: string) => el.querySelector<T>(s)!
@@ -804,8 +805,8 @@ const STEPS: Record<string, { en: string; 'pt-BR': string }> = {
   'passo-neve': { en: 'footsteps in snow', 'pt-BR': 'passos na neve' },
   'passo-concreto': { en: 'footsteps on concrete', 'pt-BR': 'passos no concreto' },
 }
-/** #/site/207: the Site they built around him, and could not find again. */
-const isSite = () => /^#\/site\/0*207\/?$/.test(location.hash)
+/** /site/207: the Site they built around him, and could not find again. */
+const isSite = () => /^\/site\/0*207\/?$/.test(pageAt())
 function signpost(g: CanvasRenderingContext2D, W: number, gy: number, k: number, L: 'en' | 'pt-BR'): void {
   g.save()
   g.translate(W < 560 ? 74 : W * 0.17, gy - 4)

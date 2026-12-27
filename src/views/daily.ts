@@ -1,4 +1,4 @@
-// P24: the case desk (#/daily). A sealed envelope a day, the same for everybody. You write a file on a strip of paper, and the
+// P24: the case desk (/daily). A sealed envelope a day, the same for everybody. You write a file on a strip of paper, and the
 // strip comes back marked in pencil: a ring is the same, a line through it is different, an arrow says which way to look.
 // Rules in data/cases.ts, files and clues in data/cases-pool.ts.
 import { work } from '../ui/together'
@@ -13,6 +13,7 @@ import { getNote, setNote } from '../store'
 import { focusEnd, setHere, stuck } from '../ui/here'
 import { CLASSES, hrefOf, loadFiles, TAG, word, type FileRow, type Files } from '../data/files'
 import { backOf, caseOf, compare, find, fits, freeCase, hintOf, kindOf, lineOf, nameIn, result, shelf, STRIPS, yearOf } from '../data/cases'
+import { authorIn } from '../data/scps'
 import { copyText, dayKey, dayMove, dayText } from '../data/cases-day'
 import { yuleNow } from '../data/yule'
 import { hush, scratchSound, stampSound, tick } from '../audio/sound'
@@ -124,7 +125,7 @@ function desk(main: HTMLElement, L: Lang, end: (f: () => void) => void, d: Files
     const n = cur.ids.length
     if (n < 2) return `<div class="day-nt"><p>${t.ask}</p><ul><li><span class="day-v">Safe${pencil(RING[0], 'is-ring')}</span> ${t.marks[0]}</li><li><span class="day-v">Safe${pencil(LINE[0], 'is-line')}</span> ${t.marks[1]}</li><li><span class="day-v is-go">${arrow(1)}</span> ${t.marks[2]}</li></ul></div>`
     const back = n > 3 ? backOf(answer, L) : ''
-    const sign = n > 3 && answer.sure && answer.authors[0] !== 'Unknown Author' ? `<p>${put(t.by, { a: esc(answer.authors.join(', ')) })}</p>` : ''
+    const sign = n > 3 && answer.sure && answer.authors[0] !== 'Unknown Author' ? `<p>${put(t.by, { a: esc(answer.authors.map((a) => authorIn(a, L)).join(', ')) })}</p>` : ''
     const rear = side && !!(back || sign)
     return `<div class="day-nt is-slip${fresh && n === 2 ? ' is-fall' : fresh && n === 4 && rear ? ' is-turn' : ''}"><h2>${rear ? t.slipB : t.slip}</h2>${rear ? (back ? `<p>${esc(back)}</p>` : '') + sign : `<p>${esc(hintOf(answer, L))}</p>`}${back || sign ? `<button type="button" data-turn>${t.turn[Number(rear)]}</button>` : ''}</div>`
   }

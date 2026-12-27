@@ -1,4 +1,4 @@
-// The red string (#/board): what a record is, and the investigation that ends at SCP-085. In each record one name is missing, and
+// The red string (/board): what a record is, and the investigation that ends at SCP-085. In each record one name is missing, and
 // three cards are offered for it. The facts are those of pvfio-cases-a.ts, checked in the files; what would have happened with
 // the wrong card is ours, from what the file of that card says about it.
 import { x, type Text } from './pvfio-types'

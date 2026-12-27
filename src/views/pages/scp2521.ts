@@ -173,7 +173,27 @@ function mount(ctx: PageCtx) {
     const r = cv.getBoundingClientRect()
     return [((e.clientX - r.left) / r.width) * cv.width, ((e.clientY - r.top) / r.height) * cv.height]
   }
+  // the ghost of a stroke: a pencil draws a house, slowly, until the first touch. A picture, never a letter
+  const hint = $<HTMLElement>('.w-hint')
+  const trace = hint.querySelector<SVGPathElement>('.tr')!
+  const nib = hint.querySelector('.nib')!
+  const len = trace.getTotalLength()
+  const q = { k: 1 }
+  const ghost = () => {
+    const p = trace.getPointAtLength(len * q.k)
+    trace.style.strokeDasharray = `${len * q.k} ${len}`
+    nib.setAttribute('transform', `translate(${p.x} ${p.y})`)
+  }
+  ghost()
+  const slow = reduced || old ? null : gsap.fromTo(q, { k: 0 }, { k: 1, duration: 4.5, ease: 'sine.inOut', repeat: -1, repeatDelay: 1.4, onUpdate: ghost })
+  const unhint = () => {
+    slow?.kill()
+    hint.remove()
+  }
+  if (old) unhint()
+  ctx.onEnd(() => slow?.kill())
   cv.addEventListener('pointerdown', (e) => {
+    unhint()
     cv.setPointerCapture(e.pointerId)
     at = pos(e)
     g.beginPath()
@@ -200,6 +220,7 @@ function mount(ctx: PageCtx) {
   }
   cv.addEventListener('pointerup', up)
   cv.addEventListener('pointercancel', up)
+  $('.w-more').addEventListener('click', () => signs[0].scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' }))
   $('.w-rub').addEventListener('click', () => {
     g.clearRect(0, 0, cv.width, cv.height)
     setNote('2521.draw', '')
@@ -223,11 +244,11 @@ export const view = () =>
     id: '2521',
     bare: true,
     title: DOTS,
-    body: () => `<section class="w-h"><h1 aria-label="${DOTS}">${dots}</h1>${f(it(400, 420, 1.24), 800)}</section>
+    body: () => `<section class="w-h"><h1 aria-label="${DOTS}">${dots}</h1>${f(it(400, 420, 1.24), 800)}<button type="button" class="w-more" aria-label="↓"><svg viewBox="0 0 56 56" aria-hidden="true"><path d="M14 22l14 14 14-14"/></svg></button></section>
       ${SIGNS.map((s, i) => `<section class="w-s" tabindex="0" role="img" aria-label="${i + 1}/${SIGNS.length} ${HEARD[i]}">${s}</section>`).join('')}
       <section class="w-two"><div class="w-k"><div class="w-air" aria-hidden="true"><svg><path/></svg></div><div class="w-in"><svg viewBox="0 0 80 56" aria-hidden="true"><path d="M2 2h76v52H2z"/><path class="ln" d="M12 16h6M24 16h6M36 16h6M48 16h6M60 16h8M12 28h6M24 28h6M36 28h6M48 28h6M60 28h8M22 42h36"/></svg><input aria-label="|" maxlength="6" autocomplete="off" autocapitalize="off" spellcheck="false" /></div></div>
-        <div class="w-d"><canvas role="img" aria-label="✎"></canvas><button type="button" class="w-rub" aria-label="⌫"><svg viewBox="0 0 60 44" aria-hidden="true"><path d="M4 22 22 4h34v36H22z"/><path class="ln" d="m30 14 16 16m0-16L30 30"/></svg></button>${`<svg class="w-okk" viewBox="0 0 110 110" aria-hidden="true">${ok(55, 55)}</svg>`}</div></section>
-      ${signs()}<nav class="w-n"><a href="#/" aria-label="←"><svg viewBox="0 0 120 120" aria-hidden="true"><path class="ar" d="M92 60H28m26-26L28 60l26 26"/></svg></a><a href="#/file/2521" aria-label="✎ ©"><svg viewBox="0 0 120 120" aria-hidden="true">${page(52, 78, 0.8)}<g transform="translate(92 100) scale(.5)">${man(0, 0)}</g></svg></a><a href="#/scp/055" aria-label="→"><svg viewBox="0 0 120 120" aria-hidden="true"><path class="ar" d="M28 60h64M66 34l26 26-26 26"/></svg></a></nav>`,
+        <div class="w-d"><canvas role="img" aria-label="✎"></canvas><i class="w-edge"></i><i class="w-edge"></i><svg class="w-hint" viewBox="0 0 300 260" aria-hidden="true"><path class="tr" d="M60 225V112L150 45l90 67v113H60"/><g class="nib"><path d="M0 0l8-26 44-44 18 18-44 44z"/></g></svg><button type="button" class="w-rub" aria-label="⌫"><svg viewBox="0 0 60 44" aria-hidden="true"><path d="M4 22 22 4h34v36H22z"/><path class="ln" d="m30 14 16 16m0-16L30 30"/></svg></button>${`<svg class="w-okk" viewBox="0 0 110 110" aria-hidden="true">${ok(55, 55)}</svg>`}</div></section>
+      ${signs()}<nav class="w-n"><a href="/" aria-label="←"><svg viewBox="0 0 120 120" aria-hidden="true"><path class="ar" d="M92 60H28m26-26L28 60l26 26"/></svg></a><a href="/file/2521" aria-label="✎ ©"><svg viewBox="0 0 120 120" aria-hidden="true">${page(52, 78, 0.8)}<g transform="translate(92 100) scale(.5)">${man(0, 0)}</g></svg></a><a href="/scp/055" aria-label="→"><svg viewBox="0 0 120 120" aria-hidden="true"><path class="ar" d="M28 60h64M66 34l26 26-26 26"/></svg></a></nav>`,
     mount,
     scene: (c, out) => {
       const o = c.createOscillator()

@@ -1,4 +1,4 @@
-// P23: the first red string (#/prova/fio-antigo while developing; #/board is views/prova/pvfio2.ts since 26/12/2026). Somebody pinned a note: get from this file to that one. Every string says why its two files
+// P23: the first red string (/prova/fio-antigo while developing; /board is views/prova/pvfio2.ts since 26/12/2026). Somebody pinned a note: get from this file to that one. Every string says why its two files
 // belong together (data/links.ts, reasons checked by tools/build-links.py), and pulling one brings its card to your hand.
 // The wool itself lives in find-board-string.ts.
 import { work } from '../ui/together'

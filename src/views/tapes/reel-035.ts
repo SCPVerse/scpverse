@@ -86,7 +86,7 @@ const back = ({ g }: Shot, x: number, y: number, u: number, c: string) => {
 export const reel035: Reel = {
   id: '035',
   cls: 'Keter',
-  route: '#/scp/035',
+  route: '/scp/035',
   ink: '#8a2444',
   say: [
     [TX('In this film, the mask was not smiling.', 'Neste filme, a máscara não sorria.'), TX('Now it is, and so are the pictures of it.', 'Agora sorri, e os retratos dela também.')],

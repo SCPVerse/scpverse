@@ -144,7 +144,7 @@ const curtain = (s: Shot, k: number) => {
 export const reel4999: Reel = {
   id: '4999',
   cls: 'Keter',
-  route: '#/scp/4999',
+  route: '/scp/4999',
   ink: '#a58f6c',
   say: [
     [TX('He only comes when nobody else is in the room.', 'Ele só vem quando não tem mais ninguém no quarto.'), TX('Nobody has ever heard his voice.', 'Ninguém nunca ouviu a voz dele.')],

@@ -167,7 +167,7 @@ const drape = (g: G, w: number, y: number, sway: number) => {
 export const reel701: Reel = {
   id: '701',
   cls: 'Euclid',
-  route: '#/scp/701',
+  route: '/scp/701',
   ink: '#55555f',
   say: [
     [TX('One night, the king asks for more wine.', 'Numa noite, o rei pede mais vinho.'), TX('The next night, he asks for one more chair.', 'Na noite seguinte, ele pede mais uma cadeira.')],

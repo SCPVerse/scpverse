@@ -4,14 +4,15 @@ import { at, SAY, T } from './pv3008-words'
 import type { Lang } from '../../i18n'
 import type { Text } from '../../ui/scp-page'
 import type { End } from './pv3008-game'
+import type { Eve } from './pv3008-dinner-words'
 
 const x = (en: string, pt: string): Text => ({ en, 'pt-BR': pt })
 type Pick2 = { t: Text; to: string | ((m: Mem) => string); do?: (m: Mem) => void; if?: (m: Mem) => boolean }
-interface Mem { fed: boolean; front: Text[]; side: number; folded: boolean; slips: number }
-interface Node2 { p: Text[]; c: Pick2[]; night?: boolean; end?: End; saw?: boolean }
-const says = (k: keyof typeof SAY): Text => x(`“${SAY[k][1]}”`, `“${SAY[k][2]}”`)
+export interface Mem { fed: boolean; front: Text[]; side: number; folded: boolean; slips: number; calm?: boolean; eve?: Eve }
+export interface Node2 { p: Text[]; c: Pick2[]; night?: boolean; end?: End | 'dinner'; saw?: boolean }
+export const says = (k: keyof typeof SAY): Text => x(`“${SAY[k][1]}”`, `“${SAY[k][2]}”`)
 const paper = (k: 'note' | 'p1' | 'p2' | 'p3'): Text => x(T.en[k].join(' '), T['pt-BR'][k].join(' '))
-const go = (t: Text, to: Pick2['to'], o: Partial<Pick2> = {}): Pick2 => ({ t, to, ...o })
+export const go = (t: Text, to: Pick2['to'], o: Partial<Pick2> = {}): Pick2 => ({ t, to, ...o })
 const SIDES = [x('on the left', 'da esquerda'), x('in the middle', 'do meio'), x('on the right', 'da direita')]
 const lean = (next: string, bad: string): Pick2[] => SIDES.map((s, i) => go(x(`Lean on the piece ${s.en}`, `Encostar na peça ${s['pt-BR']}`), (m) => {
   if (i === m.side) return next
@@ -58,15 +59,16 @@ const NODES: Record<string, Node2> = {
   'end-town': { p: [], c: [], end: 'town' },
   kept: { p: [], c: [], end: 'staff' },
 }
-function SAY_(k: keyof typeof SAY): Text {
+export function SAY_(k: keyof typeof SAY): Text {
   return x(SAY[k][1], SAY[k][2])
 }
 
-export function tale(host: HTMLElement, L: Lang, o: { calm: boolean; from?: string; sound(night: boolean): void; end(e: End): void }): void {
-  const mem: Mem = { fed: false, front: [], side: 0, folded: false, slips: 0 }
+export function tale(host: HTMLElement, L: Lang, o: { calm: boolean; from?: string; sound(night: boolean): void; end(e: End): void; /** The scenes of a chapter, and what happens after its last one. */ more?: Record<string, Node2>; close?(e: Eve): void; eve?: Eve }): void {
+  const mem: Mem = { fed: false, front: [], side: 0, folded: false, slips: 0, calm: o.calm, eve: o.eve && { ...o.eve } }
+  const all = { ...NODES, ...o.more }
   const show = (id: string) => {
-    const n = NODES[id]
-    if (n.end) return o.end(n.end)
+    const n = all[id]
+    if (n.end) return n.end === 'dinner' ? o.close?.(mem.eve ?? { at: 0 }) : o.end(n.end)
     if (id === 'broom') mem.folded = true
     if (n.saw) mem.side = Math.floor(Math.random() * 3)
     o.sound(!!n.night)
@@ -99,5 +101,5 @@ export function tale(host: HTMLElement, L: Lang, o: { calm: boolean; from?: stri
     host.scrollTop = 0
     art.focus({ preventScroll: true })
   }
-  show(o.from && NODES[o.from] ? o.from : 'start')
+  show(o.from && all[o.from] ? o.from : 'start')
 }

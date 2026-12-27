@@ -1,4 +1,4 @@
-// S24. Site-43 cut in half (#/site/43). You scroll and the lift goes down. The plan is ours; what each
+// S24. Site-43 cut in half (/site/43). You scroll and the lift goes down. The plan is ours; what each
 // place holds comes from the Site-43 dossier and from the files, in our own words.
 import '../styles/site43.css'
 import { gsap } from 'gsap'

@@ -1,4 +1,4 @@
-// S26. One object, ten owners (#/owners). The umbrella and every text are SCPVerse creations; what each
+// S26. One object, ten owners (/owners). The umbrella and every text are SCPVerse creations; what each
 // group wants and how it talks comes from the Groups of Interest page of the wiki, read on 24/12/2026.
 import '../styles/owners.css'
 import { gsap } from 'gsap'

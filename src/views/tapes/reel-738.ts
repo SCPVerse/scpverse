@@ -94,7 +94,7 @@ const page = (s: Shot, lines: string[], x: number, y: number, z: number, wrote =
 export const reel738: Reel = {
   id: '738',
   cls: 'Keter',
-  route: '#/scp/738',
+  route: '/scp/738',
   ink: '#7a3fae',
   say: [
     [TX('A lawyer of the Foundation sits down.', 'Um advogado da Fundação se senta.'), TX('The throne turns round. On camera, it is empty.', 'O trono se vira. Na câmera, está vazio.')],

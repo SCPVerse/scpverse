@@ -19,10 +19,12 @@ export interface S {
   /** The last one, while the room still wears it. */
   end: End | ''
 }
+let raw: string | null = null // the archive as this tab last read or wrote it
 const fresh = (): S => ({ v: 1, placed: [], did: [], night: 1, out: '', ends: [], end: '' })
 export function load(): S {
   try {
-    const s = JSON.parse(localStorage.getItem(KEY) ?? 'null') as Partial<S> | null
+    raw = localStorage.getItem(KEY)
+    const s = JSON.parse(raw ?? 'null') as Partial<S> | null
     if (!s || s.v !== 1) return fresh()
     const f = { ...fresh(), ...s }
     f.placed = [...new Set((Array.isArray(f.placed) ? f.placed : []).filter((x) => IDS.includes(x)))]
@@ -35,7 +37,14 @@ export function load(): S {
 }
 export function save(s: S): void {
   try {
-    localStorage.setItem(KEY, JSON.stringify(s))
+    // another tab may have closed the story since: an end that was reached there is never written over
+    const now = localStorage.getItem(KEY)
+    if (now && now !== raw) {
+      const ends = (JSON.parse(now) as Partial<S> | null)?.ends
+      if (Array.isArray(ends)) s.ends = [...new Set([...ends, ...s.ends])]
+    }
+    raw = JSON.stringify(s)
+    localStorage.setItem(KEY, raw)
   } catch {
     // storage blocked: the night lasts while the page is open
   }
@@ -83,4 +92,4 @@ export function how(id: Id): string {
 export const readX = (id: Extra): boolean => list(`pv${id}.ends`).length > 0
 /** How the visitor left the drawing of the 1193. */
 export const torn = () => getNote<string>('pv1193.roll', 'whole') === 'torn'
-export const WHERE: Record<Id | Extra, string> = { '1193': '#/scp/1193', '701': '#/scp/701', '3008': '#/scp/3008', '096': '#/scp/096', '093': '#/scp/093', '5000': '#/scp/5000', '049': '#/scp/049' }
+export const WHERE: Record<Id | Extra, string> = { '1193': '/scp/1193', '701': '/scp/701', '3008': '/scp/3008', '096': '/scp/096', '093': '/scp/093', '5000': '/scp/5000', '049': '/scp/049' }

@@ -64,7 +64,7 @@ const last = (s: Pick<Shot, 'w' | 'h'>) => { const w = Math.min(s.w * 0.94, s.h 
 export const reel1296: Reel = {
   id: '1296',
   cls: 'Anomalous Phenomenon',
-  route: '#/scp/1296',
+  route: '/scp/1296',
   ink: '#7fc4e8',
   say: [
     [TX('The parking lot of the Site. This camera keeps one picture a second.', 'O estacionamento do Sítio. Esta câmera guarda uma imagem por segundo.'), TX('No gate opened. The guards saw nothing come in.', 'Nenhum portão abriu. Os guardas não viram nada entrar.')],

@@ -425,7 +425,7 @@ function mount(ctx: PageCtx) {
     if (reduced) plane?.frame()
   }
   const coming = () => {
-    lay('note', `<div tabindex="-1" class="q-note is-you"><h2>${t(UI.coming)}</h2><p>${t(UI.comingP)}</p><div class="q-row"><a class="q-b is-red" href="#/files">${t(UI.leave)}</a></div></div>`)
+    lay('note', `<div tabindex="-1" class="q-note is-you"><h2>${t(UI.coming)}</h2><p>${t(UI.comingP)}</p><div class="q-row"><a class="q-b is-red" href="/files">${t(UI.leave)}</a></div></div>`)
     focusEnd($('.q-note'))
   }
   sheet.addEventListener('click', (e) => {

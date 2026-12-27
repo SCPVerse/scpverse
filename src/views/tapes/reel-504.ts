@@ -84,7 +84,7 @@ const talk = (s: Shot, x: number, y: number, u: number, a: number) => {
 export const reel504: Reel = {
   id: '504',
   cls: 'Safe',
-  route: '#/scp/504',
+  route: '/scp/504',
   ink: '#c8452e',
   say: [
     [TX('A tomato on a table. Nobody is laughing.', 'Um tomate na mesa. Ninguém está rindo.'), TX('Somebody is about to tell a joke.', 'Alguém vai contar uma piada.')],

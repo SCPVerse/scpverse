@@ -149,7 +149,7 @@ const NOTE = {
 export const reel4000: Reel = {
   id: '4000',
   cls: 'Keter',
-  route: '#/scp/4000',
+  route: '/scp/4000',
   ink: '#eadfc6',
   say: [
     [TX('Somebody is walking. We may not say where.', 'Alguém vai andando. Não podemos dizer onde.'), TX('The weather has been kind.', 'O tempo tem ajudado.')],

@@ -90,7 +90,7 @@ const chair = (g: G, x: number, y: number, u: number, c: string) => {
 export const reel348: Reel = {
   id: '348',
   cls: 'Safe',
-  route: '#/scp/348',
+  route: '/scp/348',
   ink: '#5f8fc4',
   say: [
     [TX('There is a bowl in the attic. It is empty.', 'Tem uma tigela no sótão. Está vazia.'), TX('Then somebody in the house catches a cold.', 'Até que alguém da casa pega um resfriado.')],

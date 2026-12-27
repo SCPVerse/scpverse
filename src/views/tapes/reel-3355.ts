@@ -58,7 +58,7 @@ const A = { en: ['16 Cedar St', '1190 Cedar St'], 'pt-BR': ['Rua Cedro, 16', 'Ru
 export const reel3355: Reel = {
   id: '3355',
   cls: 'Safe',
-  route: '#/scp/3355',
+  route: '/scp/3355',
   ink: '#caa06a',
   say: [
     [TX('Depot camera, two in the morning.', 'Câmera do depósito, duas da manhã.'), TX('Watch the third box.', 'Olhe a terceira caixa.')],

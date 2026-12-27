@@ -80,7 +80,7 @@ const room = (s: Shot, o: Room) => {
 export const reel1313: Reel = {
   id: '1313',
   cls: 'Keter',
-  route: '#/scp/1313',
+  route: '/scp/1313',
   ink: '#8a4a1e',
   say: [
     [TX('An ordinary sum. You could do it.', 'Uma conta comum. Você saberia fazer.'), TX('Please do not.', 'Por favor, não faça.')],

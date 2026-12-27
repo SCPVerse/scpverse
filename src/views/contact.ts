@@ -1,4 +1,4 @@
-// #/contact: the gatehouse. A porter behind the glass, an incident sheet in three copies and four rubber stamps.
+// /contact: the gatehouse. A porter behind the glass, an incident sheet in three copies and four rubber stamps.
 // The sheet leaves by the best road that exists (data/support.ts): straight to `reportUrl`, or as a filled-in issue on
 // GitHub, or, while there is neither, as text to copy, and the page says so. The porter is an SCPVerse creation.
 import './contact.css'
@@ -113,7 +113,7 @@ export function contactView(): View {
   const b = books()
   const { reportUrl, github, discord } = b.links
   const road: Road = reportUrl ? 'send' : github ? 'github' : 'copy'
-  const prev = backTo('/contact')?.href.slice(1) ?? ''
+  const prev = backTo('/contact')?.href ?? ''
   const fresh = (): Draft => ({ kind: 'bug', where: '', what: '', want: '', device: true, lang: true })
   const blank = fresh()
   // a draft with a field of another shape (an edited file) must not lock the door for good
@@ -130,7 +130,7 @@ export function contactView(): View {
     const t: Words = T[L]
     const names = new Map(rooms.flatMap((r) => [r.name.en, r.name['pt-BR']].map((x) => [x.toLowerCase(), r.href] as const)))
     const here = prev ? placeName(prev, L) : null
-    if (here) names.set(here.toLowerCase(), `#${prev}`)
+    if (here) names.set(here.toLowerCase(), prev)
     if (auto && here) d.where = here
     const keep = () => setNote(NOTE, written() || (!auto && d.where.trim()) ? d : undefined)
     const device = deviceOf(t)
@@ -171,7 +171,7 @@ export function contactView(): View {
         <div class="ctt-w"><div class="ctt-gl">${porter}</div><div class="ctt-tr"><i></i></div></div>
         <p class="ctt-say" aria-live="polite"><span class="sr-only">${t.says}: </span><q></q></p></div>
       <div class="ctt-r"></div></div>
-      <section class="ctt-o"><h2>${t.other}</h2><ul>${door(github, t.gh, t.ghP)}${door(discord, t.dc, t.dcP)}<li><a href="#/support">${t.sup}</a><span>${t.supP}</span></li></ul><p>${t.ours}</p></section>`
+      <section class="ctt-o"><h2>${t.other}</h2><ul>${door(github, t.gh, t.ghP)}${door(discord, t.dc, t.dcP)}<li><a href="/support">${t.sup}</a><span>${t.supP}</span></li></ul><p>${t.ours}</p></section>`
     const side = main.querySelector<HTMLElement>('.ctt-r')!
     const man = main.querySelector<HTMLElement>('.ctt-w')!
     const speech = main.querySelector<HTMLElement>('.ctt-say q')!
@@ -213,11 +213,11 @@ export function contactView(): View {
         <fieldset><legend>${t.ask}</legend><div class="ctt-ks">${KINDS.map((k) => `<label class="ctt-k k-${k}"><input type="radio" name="ctt-k" value="${k}" class="sr-only" ${d.kind === k ? 'checked' : ''}/><i aria-hidden="true"></i><b>${t.kinds[k][0]}</b><span>${t.kinds[k][1]}</span></label>`).join('')}</div></fieldset>
         <div class="ctt-fd"><label for="ctt-where">${t.where} <small>${t.opt}</small></label><input id="ctt-where" type="text" list="ctt-list" maxlength="${MAX.where}" autocomplete="off" placeholder="${t.whereP}" value="${esc(d.where)}" /><datalist id="ctt-list">${rooms.map((r) => `<option value="${esc(r.name[L])}"></option>`).join('')}</datalist></div>
         ${area('what')}${area('want')}
-        <p class="ctt-cr" ${d.kind === 'rights' ? '' : 'hidden'}>${t.credits} <a href="#/credits">${t.creditsL}</a>.</p>
+        <p class="ctt-cr" ${d.kind === 'rights' ? '' : 'hidden'}>${t.credits} <a href="/credits">${t.creditsL}</a>.</p>
         <fieldset class="ctt-al"><legend>${t.along}</legend><p>${t.alongP}</p>${(['device', 'lang'] as const).map((k) => `<label class="ctt-tg"><input type="checkbox" data-t="${k}" ${d[k] ? 'checked' : ''}/><span><b>${t[k]}</b> ${k === 'device' ? esc(device) : t.langName}</span></label>`).join('')}</fieldset>
         <div class="ctt-tp" aria-hidden="true"><label>${t.trap}<input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
         <div class="ctt-hm" hidden></div>
-        <p class="ctt-pv">${t.priv[road]}${road === 'send' ? ` <a href="#/privacy">${t.privL}</a>` : ''}</p>
+        <p class="ctt-pv">${t.priv[road]}${road === 'send' ? ` <a href="/privacy">${t.privL}</a>` : ''}</p>
         <div class="ctt-bs"><button type="submit" class="ctt-go">${t.go[road]}${road === 'github' ? icons.external : ''}</button><button type="button" class="ctt-wp" data-wipe>${t.wipe}</button></div><p class="ctt-kp">${t.kept}</p></form>`
       const f = side.querySelector<HTMLFormElement>('form')!
       const count = (id: 'what' | 'want') => {

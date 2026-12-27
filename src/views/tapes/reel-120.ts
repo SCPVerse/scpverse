@@ -109,7 +109,7 @@ const wall = (s: Shot, y: number) => {
 export const reel120: Reel = {
   id: '120',
   cls: 'Safe',
-  route: '#/scp/120',
+  route: '/scp/120',
   ink: '#ff8fb4',
   say: [
     [TX('One step over the edge.', 'Um passo por cima da borda.'), TX('He came out somewhere else.', 'Ele saiu em outro lugar.')],

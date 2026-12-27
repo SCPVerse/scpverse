@@ -89,7 +89,7 @@ const blinks = (t: number) => t % 3.7 < 0.14
 export const reel527: Reel = {
   id: '527',
   cls: 'Euclid',
-  route: '#/scp/527',
+  route: '/scp/527',
   ink: '#e0a020',
   say: [
     [TX('A man reads the paper.', 'Um homem lê o jornal.'), TX('Wait until he lowers it.', 'Espere ele baixar.')],

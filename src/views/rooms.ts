@@ -1,6 +1,7 @@
 // P10: the Site. A living cutaway of the building, from the roof to the deep: every room is drawn as itself and is a
 // door. People cross the halls and take the lift, the light stays on where the visitor has been, the hour and the
 // weather change it. Places: rooms-plan.ts. Drawings: site-art*.ts (site-art-index.ts describes them for other views).
+import { goPage } from '../address'
 import { labelOf } from '../data/label'
 import './rooms.css'
 import { applyI18n, getLang, onLang, type Lang } from '../i18n'
@@ -48,7 +49,7 @@ const HEAR: Record<string, string> = { dispatch: 'telefone', '914': 'engrenagem'
 const AIR: Record<Floor, string> = { ops: 'escritorio', files: 'ventilacao', teams: 'ventilacao', near: 'maquina', far: 'lampada', keter: 'goteira', library: 'relogio' }
 
 /** Nobody remembers having been to SCP-055, the lights included. */
-const been = (r: Room, key: string) => key !== '055' && (!!getNote<Record<string, number>>('been', {})[r.href.slice(1)] || !!getMine().seen[key])
+const been = (r: Room, key: string) => key !== '055' && (!!getNote<Record<string, number>>('been', {})[r.href] || !!getMine().seen[key])
 function call(): [string, Text] {
   const hour = yuleNow().getHours()
   // now and then, not all day: one hour in four
@@ -147,7 +148,7 @@ export function roomsView(): View {
         <div class="wx" aria-hidden="true">${calm ? '' : sky === 'snow' ? bits(small.matches ? 16 : 34, 'flake') : sky === 'rain' ? bits(small.matches ? 18 : 40, 'drop') : ''}</div>
         ${worksAt(p, L)}
         <div class="shaft" style="--x:${p.shaft.x};--w:${p.shaft.w};--y:${p.ground - (p.kind === 'wide' ? 140 : 86)}" aria-hidden="true"><div class="car"><svg viewBox="0 0 70 96" preserveAspectRatio="none">${R(0, 0, 70, 96, '#e0a13a', 4)}${R(6, 9, 58, 80, '#fff0b8')}${R(0, 0, 70, 6, '#ffcf5a', 3)}${P('M6 89L20 78H50L64 89z', '#c98a3a')}</svg><span class="you">${walker({ coat: '#2f7f77', s: 3, hair: 'short' })}</span></div></div>
-        ${heads.map((f) => { const h = f.id === 'library' ? { ...p.lib, y: p.lib.y } : p.halls.find((v) => v.floor === f.id)!; return `<section class="fl" data-f="${f.id}" aria-labelledby="fl-${f.id}"><h2 id="fl-${f.id}" tabindex="-1" style="${place(h)}"${f.id === 'library' ? ' class="is-lib"' : ''}>${f.n ? `<span class="sr-only">${t.floor} </span><b>${f.n}</b> ` : ''}<span class="fl-w">${f.name}</span><span class="sr-only">. </span><span class="fl-t">${f.tip}</span></h2>${f.id === 'library' ? '' : `<a class="on-foot" href="#/rooms/${f.id}" style="${place(h)}">${icons.walk}<span>${t.walk}</span><span class="sr-only"> (${f.name})</span></a>`}${list(f.id).map((r) => door(r, L, on, p.kind)).join('')}</section>` }).join('')}
+        ${heads.map((f) => { const h = f.id === 'library' ? { ...p.lib, y: p.lib.y } : p.halls.find((v) => v.floor === f.id)!; return `<section class="fl" data-f="${f.id}" aria-labelledby="fl-${f.id}"><h2 id="fl-${f.id}" tabindex="-1" style="${place(h)}"${f.id === 'library' ? ' class="is-lib"' : ''}>${f.n ? `<span class="sr-only">${t.floor} </span><b>${f.n}</b> ` : ''}<span class="fl-w">${f.name}</span><span class="sr-only">. </span><span class="fl-t">${f.tip}</span></h2>${f.id === 'library' ? '' : `<a class="on-foot" href="/rooms/${f.id}" style="${place(h)}">${icons.walk}<span>${t.walk}</span><span class="sr-only"> (${f.name})</span></a>`}${list(f.id).map((r) => door(r, L, on, p.kind)).join('')}</section>` }).join('')}
         <div class="ppl" aria-hidden="true">${p.halls.map((h) => `<div class="hall" data-f="${h.floor}" style="${place(h)}"></div>`).join('')}</div>
         <div class="rail"><nav class="btns" aria-label="${t.lift}">${heads.slice(0, 6).map((f) => `<button type="button" data-go="${f.id}" aria-label="${t.floor} ${f.n}, ${f.name}"><b>${f.n}</b></button>`).join('')}<button type="button" class="st-find" aria-label="${t.find}">${icons.find}</button></nav></div>
         <p class="deep">${t.down}</p>
@@ -225,7 +226,7 @@ export function roomsView(): View {
       if (going) return
       going = true
       sfx('porta-metal', { vol: 0.35 })
-      const go = () => void (location.hash = r.getAttribute('href')!)
+      const go = () => goPage(r.getAttribute('href')!)
       if (calm) return go()
       const b = r.getBoundingClientRect()
       const k = Math.min(2.1, Math.max(1.25, Math.min((innerWidth * 0.8) / b.width, (innerHeight * 0.7) / b.height)))

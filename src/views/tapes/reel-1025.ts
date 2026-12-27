@@ -88,7 +88,7 @@ const pad = (s: Shot, k: number) => {
 export const reel1025: Reel = {
   id: '1025',
   cls: 'Safe',
-  route: '#/scp/1025',
+  route: '/scp/1025',
   ink: '#2e7559',
   say: [
     [TX('One book, about fifteen hundred pages, all of them about illness.', 'Um livro de umas mil e quinhentas páginas, todas sobre doenças.'), TX('Somebody read one. Then came the cough.', 'Alguém leu uma. Depois veio a tosse.')],

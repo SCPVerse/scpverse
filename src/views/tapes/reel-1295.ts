@@ -117,7 +117,7 @@ const foot = (g: G, i: number, x: number, y: number, u: number, step: number) =>
 export const reel1295: Reel = {
   id: '1295',
   cls: 'Keter',
-  route: '#/scp/1295',
+  route: '/scp/1295',
   ink: '#d98a5f',
   say: [
     [TX('Four old men. The same table every day.', 'Quatro senhores. A mesma mesa todo dia.'), TX('Nobody ever got the joke on tape.', 'Ninguém conseguiu gravar a piada.')],

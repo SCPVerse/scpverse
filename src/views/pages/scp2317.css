@@ -29,6 +29,8 @@
 .d-old del { text-decoration: line-through 2px var(--hot); opacity: 0.78; }
 .d-up { margin-top: 24px; width: 100%; min-height: 66px; padding: 0 24px; background: var(--hot); color: var(--bg); font: 800 20px/1.1 'Archivo', sans-serif; }
 .d-up:hover { background: var(--ink); }
+/* each level sends the reading back to the start of the new text: the button stays within reach, with a band of paper around it */
+.d-up { position: sticky; bottom: 12px; z-index: 1; box-shadow: 0 0 0 12px var(--bg); transition: box-shadow 900ms; }
 .sp-2317 .d :focus-visible { outline-color: var(--hot); }
 @media (max-width: 860px) { .d { grid-template-columns: minmax(0, 1fr); } .d-pic { height: 34dvh; z-index: 1; } .d-r { padding: 24px 18px 40px; } .d h1 { font-size: 18vw; } }
 

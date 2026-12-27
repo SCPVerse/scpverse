@@ -141,7 +141,7 @@ const disc = (g: G, x: number, y: number, r: number, p: number, turn: number) =>
 export const reel1342: Reel = {
   id: '1342',
   cls: 'Euclid',
-  route: '#/scp/1342',
+  route: '/scp/1342',
   ink: '#f3dc7a',
   say: [
     [TX('25 September 1982. A blue light, high over the Pacific.', '25 de setembro de 1982. Uma luz azul, bem alto, sobre o Pacífico.'), TX('Where it shone there is now a probe. It is falling.', 'Onde ela brilhou, agora há uma sonda. Ela está caindo.')],

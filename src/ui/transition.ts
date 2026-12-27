@@ -1,4 +1,5 @@
 // The blink: eyelids close over the screen, the route changes, eyelids open.
+import { goPage } from '../address'
 import { reducedMotion } from './calm'
 import { gsap } from 'gsap'
 import { blinkSound } from '../audio/sound'
@@ -22,7 +23,7 @@ function ensure(): HTMLElement {
 export function blinkTo(hash: string): void {
   const reduced = reducedMotion()
   if (reduced) {
-    location.hash = hash
+    goPage(hash)
     return
   }
   const el = ensure()
@@ -34,7 +35,7 @@ export function blinkTo(hash: string): void {
     .fromTo(top, { yPercent: -100 }, { yPercent: 0, duration: 0.32, ease: 'power3.in' }, 0)
     .fromTo(bottom, { yPercent: 100 }, { yPercent: 0, duration: 0.32, ease: 'power3.in' }, 0)
     .add(() => {
-      location.hash = hash
+      goPage(hash)
     })
     .to(top, { yPercent: -100, duration: 1.1, ease: 'expo.out' }, '+=0.45')
     .to(bottom, { yPercent: 100, duration: 1.1, ease: 'expo.out' }, '<')

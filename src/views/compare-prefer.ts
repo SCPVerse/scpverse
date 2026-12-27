@@ -104,7 +104,7 @@ export function preferView(first?: string): View {
       main.innerHTML = `<div class="wr-st">
         ${two.map((o, k) => `<section class="wr-h" data-k="${k}" style="--bg:${SCENES[o.id].bg}"><div class="wr-w" aria-hidden="true"><svg viewBox="-700 -450 1400 900" preserveAspectRatio="xMidYMid slice">${SCENES[o.id].art(L)}</svg></div>
           <button type="button" class="wr-b" data-pick="${k}"><span class="wr-s">${o.say[i]}</span></button></section>`).join(`<span class="wr-or" aria-hidden="true">${s.or}</span>`)}
-        <h1 class="wr-q">${s.h}</h1><a class="wr-tb" href="#/compare/fichas">${s.table}</a>
+        <h1 class="wr-q">${s.h}</h1><a class="wr-tb" href="/compare/fichas">${s.table}</a>
         <div class="wr-me"><p class="wr-say" role="status" hidden></p><button type="button" class="wr-fig" aria-label="${s.drag}" tabindex="-1"><svg viewBox="-350 -340 700 620">${portrait(marks(), cloth())}</svg></button></div>
         <div class="wr-c" hidden></div></div>`
       const st = main.querySelector<HTMLElement>('.wr-st')!
@@ -318,7 +318,7 @@ export function preferView(first?: string): View {
         <div class="wr-tx"><p class="wr-pt">${s.port}</p><h1>${c.title[i]}</h1><p class="wr-lead">${c.more[i]}</p>
         <ul class="wr-ra">${tell.map((p) => { const d = sides(byKey(p.key)); return `<li>${fill(s.rather, { a: d[p.side].say[i], b: d[1 - p.side].say[i] })}</li>` }).join('')}</ul>
         ${shy ? `<p>${fill(s.avoid, { x: COSTS[shy].avoid[i] })}</p>` : ''}<p>${fill(s.job, { x: c.job[i] })}</p>
-        <p class="wr-a"><button type="button" class="wr-go" data-save>${s.save}</button><button type="button" class="wr-q2" data-again>${s.again}</button><a href="#/compare/fichas">${s.table}</a></p></div>
+        <p class="wr-a"><button type="button" class="wr-go" data-save>${s.save}</button><button type="button" class="wr-q2" data-again>${s.again}</button><a href="/compare/fichas">${s.table}</a></p></div>
         <section class="wr-rd"><h2>${s.read}</h2><ul></ul></section><p class="wr-by"></p></div>`
       const list = () => {
         if (!main.isConnected || !files) return

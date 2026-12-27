@@ -1,4 +1,4 @@
-// The sealed box (#/prova/caixa): everything that is said. The rules of the five tools and of the bear were checked in the files.
+// The sealed box (/prova/caixa): everything that is said. The rules of the five tools and of the bear were checked in the files.
 import { tr } from '../../ui/room'
 import type { Text } from '../../ui/scp-page'
 

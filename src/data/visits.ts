@@ -11,7 +11,7 @@ const MOST = 3
 const GAP = 30 * 60_000
 /** The rooms somebody may walk into. A new page stays out until it is written here: SCP files and tapes are pages of their own,
     and a wrong address, a game, a form or a legal text is no place for a visit. */
-const ROOMS = /^#\/(archive|night|depot|cameras|files|mine|tapes|board|years|rooms|site\/43|owners|seized|second|timeline|credits|coverage|(trails|compare|mtf|factions)(\/[^/?]+)?)\/?(\?.*)?$/
+const ROOMS = /^\/(archive|night|depot|cameras|files|mine|tapes|board|years|rooms|site\/43|owners|seized|second|timeline|credits|coverage|(trails|compare|mtf|factions)(\/[^/?]+)?)\/?(\?.*)?$/
 
 const log = (): Log => {
   const l = getNote<Partial<Log>>('trace.visits', {})

@@ -1,5 +1,6 @@
 // G5: two people keep SCP-173 in sight, each on a device of their own. There is no chat: the only thing one can say to the
 // other is "I am going to blink". The server decides when nobody was looking (servidor/src/room.ts); this page only draws it.
+import { goPage } from '../address'
 import '../styles/scp173.css'
 import './watch.css'
 import { applyI18n, getLang, onLang } from '../i18n'
@@ -49,7 +50,7 @@ export function watchView(param: string): View {
   let quit = () => {}
   let quitLang = () => {}
   const L = getLang
-  const top = () => `<header class="p173-top"><a class="p173-back" href="#/scp/173">${icons.back}<span>${T[L()].back}</span></a><div class="p173-ctl">${controls()}</div></header>`
+  const top = () => `<header class="p173-top"><a class="p173-back" href="/scp/173">${icons.back}<span>${T[L()].back}</span></a><div class="p173-ctl">${controls()}</div></header>`
   const stop = () => { cancelAnimationFrame(raf); quit(); quit = () => {}; pair?.leave(); pair = null }
 
   /** Outside the cell: open one, or type a code. `said` is why the last one closed. */
@@ -71,13 +72,13 @@ export function watchView(param: string): View {
       b.disabled = true
       const r = await openPair()
       if (!alive) return
-      if (r.ok) location.hash = `#/watch/${r.data.code}`
+      if (r.ok) goPage(`/watch/${r.data.code}`)
       else hall(t.bad)
     })
     root.querySelector('form')!.addEventListener('submit', (e) => {
       e.preventDefault()
       const c = pairCode(root.querySelector<HTMLInputElement>('#w2-c')!.value.split('/').pop()!)
-      if (c) location.hash = `#/watch/${c}`
+      if (c) goPage(`/watch/${c}`)
       else root.querySelector('.w2-er')!.textContent = t.wrong
     })
   }
@@ -89,7 +90,7 @@ export function watchView(param: string): View {
 
   const cell = (code: string) => {
     const t = T[L()]
-    const url = `${location.origin}${location.pathname}#/watch/${code}`
+    const url = `${location.origin}/watch/${code}`
     root.innerHTML = `${top()}<main id="main" tabindex="-1"><section class="cell w2-cell" aria-label="${t.h}"><div class="cell-scene" aria-hidden="true">${cellSvg()}<i class="cell-lid cell-lid-t"></i><i class="cell-lid cell-lid-b"></i></div>
       <div class="w2-in"><p>${t.link}</p><output>${show(code)}</output><p><button type="button" class="btn-173" data-copy>${t.copy}</button>${'share' in navigator ? `<button type="button" class="btn-173" data-share>${t.send}</button>` : ''}</p><p>${t.wait}</p></div>
       <p class="w2-say" role="status"></p>
@@ -155,7 +156,7 @@ export function watchView(param: string): View {
       pair = null
       note({ f: 70, to: 40, type: 'sawtooth', dur: 0.9, vol: 0.12 })
       focusEnd(box.querySelector('h2')!)
-      box.querySelector('button')!.addEventListener('click', () => (location.hash = '#/watch'))
+      box.querySelector('button')!.addEventListener('click', () => goPage('/watch'))
     }
     pair = enterPair(code, (m) => {
       if (!alive || over) return

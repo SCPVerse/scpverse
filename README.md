@@ -32,7 +32,7 @@ Found a mistake in the lore, a broken control, a typo? [Open an issue](../../iss
 
 ## Licence
 
-- Text, art and sound derived from the SCP universe: [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Each page credits the author of its article, and `#/credits` lists everything.
+- Text, art and sound derived from the SCP universe: [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Each page credits the author of its article, and `/credits` lists everything.
 - Files from other people keep their own licence, listed in `LICENCAS.md`.
 - Code: MIT, see `LICENSE`.
 
@@ -46,4 +46,4 @@ O SCPVerse não tem ligação com a SCP Wiki. Os textos, personagens e ideias s�
 
 Achou um erro de lore, um controle ruim, uma palavra errada? [Conte para a gente](../../issues/new/choose). Quer construir junto? Leia o [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Textos, arte e som derivados do universo SCP: CC BY-SA 3.0, com crédito a cada autor em `#/credits`. Código: MIT.
+Textos, arte e som derivados do universo SCP: CC BY-SA 3.0, com crédito a cada autor em `/credits`. Código: MIT.

@@ -86,7 +86,7 @@ const last = (w: number, h: number): Pt[] => {
 export const reel033: Reel = {
   id: '033',
   cls: 'Euclid',
-  route: '#/scp/033',
+  route: '/scp/033',
   ink: '#f0e2bf',
   spot: SPOT,
   way: 'find',

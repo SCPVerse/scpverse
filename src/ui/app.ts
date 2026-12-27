@@ -1,5 +1,5 @@
 // A17: the site as an app (install, work offline) and the address people can share (U16).
-import { rooms } from '../data/rooms'
+import { pageAt } from '../address'
 let ask: (Event & { prompt(): Promise<void> }) | null = null
 export const canInstall = () => ask !== null
 export async function install(): Promise<void> {
@@ -7,13 +7,9 @@ export async function install(): Promise<void> {
   ask = null
 }
 
-/** The address with a preview picture. Those pages exist only in the built site (tools/pages.ts). */
+/** The address to pass on. In the built site it has a title and a picture of its own (tools/pages.ts). */
 export function shareUrl(): string {
-  const path = location.hash.slice(1).split('?')[0]
-  const root = new URL(import.meta.env.BASE_URL, location.href)
-  // only rooms have such a page; everything else shares the plain address
-  if (!import.meta.env.PROD || path === '/' || !rooms.some((r) => r.href === `#${path}`)) return location.origin + location.pathname + location.hash
-  return new URL(`.${path}/`, root).href
+  return location.origin + pageAt()
 }
 
 export function bindApp(): void {

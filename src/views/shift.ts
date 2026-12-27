@@ -1,4 +1,4 @@
-// P26. The night shift (#/shift): about five minutes at the front desk, from ten at night to six in the morning. The
+// P26. The night shift (/shift): about five minutes at the front desk, from ten at night to six in the morning. The
 // building is open in front of you, dark where nobody is talking; the telephone rings, somebody asks, you answer, and
 // what you said comes back before dawn. Three of the five stories each night (shift-lines.ts), chosen by a seed. You
 // begin with the note of the last night and end by leaving yours.

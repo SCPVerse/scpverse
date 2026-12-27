@@ -12,9 +12,9 @@ const TRIP = '__Host-scpv-login'
 export const KEEP = 30 * DAY
 const forget = (name: string) => cookie(name, '', 0)
 export const loginOpen = (c: Ctx): boolean => !!(c.env.GOOGLE_CLIENT_ID && c.env.GOOGLE_CLIENT_SECRET && secretOk(c))
-const landing = (c: Ctx, back: string, how?: string) => `${c.url.origin}/${how ? `?login=${how}` : ''}#${back}`
-/** A page of ours, the part after the #. Anything else goes to the folder. */
-const pageOf = (s: string | null | undefined): string => (s && /^\/[\w/-]{0,60}$/.test(s) ? s : '/mine')
+const landing = (c: Ctx, back: string, how?: string) => `${c.url.origin}${back}${how ? `?login=${how}` : ''}`
+/** A page of ours. Anything else goes to the folder. */
+const pageOf = (s: string | null | undefined): string => (s && s.length < 62 && /^\/([\w-]+(\/[\w-]+)*)?$/.test(s) ? s : '/mine')
 const callback = (c: Ctx) => `${c.url.origin}/api/auth/google/callback`
 
 export interface Account { id: string; google_key: string; codename: string; created: number; code: string | null; wall: string; wall_value: number }

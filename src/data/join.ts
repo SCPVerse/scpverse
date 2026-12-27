@@ -8,7 +8,7 @@ export interface Folder { mine: Mine; extra: Record<string, string> }
 export const ID = /^[\w-]{1,20}$/
 /** What only makes sense on this device, and the pages that tell the visitor "it stays in this browser" (the numbers).
  *  To send one of them to the account, change what that page says first. */
-export const STAYS = /^((sync|contact|profile|trace|trail|create|055|073|079|085|093|990|1171|1230|1342|3000|3001)\.|gate$|look$|cc$|files\.q$|support\.order$|5000\.why$)/
+export const STAYS = /^((sync|contact|profile|trace|trail|create|055|073|079|085|093|990|1171|1230|1342|3000|3001)\.|gate$|look$|cc$|files\.q$|support\.order$|5000\.why$|dispatch\.night$)/
 /** What lives outside the folder's own key, and the only shape each one may have. */
 export const EXTRA: Record<string, RegExp> = { 'scpverse.173.best': /^\d{1,12}(\.\d{1,6})?$/, 'scpverse.173.clearance': /^2$/ }
 
@@ -47,7 +47,9 @@ const NAMED: Record<string, (mine: unknown[], theirs: unknown[]) => unknown[]> =
   'mon.cases': (a, b) => {
     const by = new Map<unknown, Notes>()
     for (const c of [...a, ...b]) {
-      if (!isMap(c) || typeof c.route !== 'string' || !c.route.startsWith('#/') || !pair(c.at) || !Number.isFinite(c.when) || typeof obj(c.label).en !== 'string' || typeof obj(c.label)['pt-BR'] !== 'string') continue
+      if (!isMap(c) || typeof c.route !== 'string') continue
+      c.route = c.route.replace(/^#/, '')
+      if (!/^\/(?![/\\])/.test(c.route as string) || !pair(c.at) || !Number.isFinite(c.when) || typeof obj(c.label).en !== 'string' || typeof obj(c.label)['pt-BR'] !== 'string') continue
       const had = by.get(c.id)
       if (!had || (c.when as number) > (had.when as number)) by.set(c.id, c)
     }

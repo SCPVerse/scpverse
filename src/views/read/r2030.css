@@ -1,0 +1,66 @@
+/* SCP-2030 to read: a tailor's table. Royal blue cloth, white chalk, and the pieces of one suit in yellow pattern paper. */
+.rd-2030 { --pg: #1f3bab; --pi: #f7f6ee; --pi2: #d8def5; --pa: #ffdc4a; --pl: rgb(247 246 238 / 0.45); --ph: 'Big Shoulders Stencil', sans-serif; --pb: 'Sofia Sans', sans-serif; --lead: #23242e;
+  --rub: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='a' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55 .75' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -4.200 3.050'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23a)'/%3E%3C/svg%3E");
+  background: #1f3bab; font-size: 20px; line-height: 1.42; }
+.rd-2030 main { position: relative; isolation: isolate; background: repeating-linear-gradient(45deg, rgb(255 255 255 / 0.06) 0 1px, #0000 1px 3px), repeating-linear-gradient(-45deg, rgb(8 14 60 / 0.17) 0 1px, #0000 1px 4px), radial-gradient(1300px 900px at 50% 500px, rgb(104 134 246 / 0.45), #0000), #1f3bab; overflow-x: clip; }
+.rd-2030 p { margin: 0; } .rd-2030 svg { display: block; }
+
+.rd-2030 .u-top { position: relative; width: min(1200px, 100vw - 48px); margin: 0 auto; padding: 92px 0 0; text-align: center; }
+.rd-2030 .u-warn { display: inline-block; padding: 7px 18px 8px; border: 2px dashed #f7f6ee; font-size: 17px; font-weight: 600; }
+.rd-2030 h1 { margin: 26px 0 0; font: 800 clamp(66px, 12.200vw, 172px)/0.98 'Big Shoulders Stencil', sans-serif; letter-spacing: -0.005em; text-transform: uppercase; color: #fff; -webkit-mask: var(--rub); mask: var(--rub); } .rd-2030 h1 span { display: block; } .rd-2030 h1 span + span { margin-top: 0.13em; }
+
+/* one piece: the paper with its printed net, the cutting line, the seam, and pencil */
+.rd-2030 .u-table { width: min(1220px, 100vw - 40px); margin: 0 auto; } .rd-2030 .u-row { position: relative; display: grid; }
+.rd-2030 .u-c { position: relative; min-width: 0; color: var(--lead); filter: drop-shadow(0 2px 1px rgb(6 12 50 / 0.5)) drop-shadow(0 12px 14px rgb(6 12 50 / 0.34)); }
+.rd-2030 .u-paper { position: absolute; inset: 0; background: linear-gradient(100deg, #0000 32%, rgb(140 100 10 / 0.2) 32.4%, rgb(255 255 255 / 0.4) 32.900%, #0000 35%), linear-gradient(#0000 57%, rgb(140 100 10 / 0.18) 57.200%, rgb(255 255 255 / 0.4) 57.600%, #0000 60%), radial-gradient(circle, rgb(120 84 8 / 0.27) 1.3px, #0000 1.8px) 0 0 / 34px 34px, #f7dc7e; }
+.rd-2030 .u-line { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; } .rd-2030 .u-line path { fill: none; stroke: #33343f; stroke-width: 2.500; vector-effect: non-scaling-stroke; } .rd-2030 .u-line .u-seam { stroke-width: 1.500; stroke-dasharray: 9 7; stroke: #6d5510; }
+.rd-2030 .u-t { position: relative; font-weight: 500; } .rd-2030 .u-t p + p { margin-top: 12px; } .rd-2030 .u-gap { display: none; }
+.rd-2030 h2 { display: flex; align-items: center; gap: 12px; margin: 0 0 12px; font: 750 28px/1 'Big Shoulders Stencil', sans-serif; letter-spacing: 0.01em; } .rd-2030 h2 b { font-size: 60px; font-weight: 850; line-height: 0.8; }
+.rd-2030 .u-pin { position: absolute; width: 58px; height: 3px; border-radius: 2px; background: linear-gradient(90deg, #eef2f6 36%, #0000 37% 52%, #aeb7c2 53%); left: 40%; top: 5.500%; rotate: 24deg; } .rd-2030 .u-pin::before { content: ''; position: absolute; left: -6px; top: -5px; width: 13px; height: 13px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, #17a28a 45%, #0b5c4e); } .rd-2030 .u-pin.is-2 { left: 58%; top: auto; bottom: 3.500%; rotate: -14deg; }
+
+.rd-2030 .is-jacket { grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 118px; }
+.rd-2030 .u-up { position: absolute; z-index: 1; top: -56px; left: 50%; translate: -50% 0; width: 230px; padding-top: 34px; text-align: center; font-size: 24px; line-height: 1.15; font-weight: 650; } .rd-2030 .u-up::before { content: ''; position: absolute; left: -14px; right: -14px; top: 0; height: 26px; border: 3px dashed #fff; border-top: 0; border-radius: 0 0 50% 50%; }
+.rd-2030 :is(.is-left, .is-right) .u-t { padding: 120px 54px 80px 102px; min-height: 540px; } .rd-2030 .is-right .u-t { padding: 120px 102px 80px 54px; font-size: 21px; }
+.rd-2030 .is-left .u-gap { display: block; float: right; width: 34%; height: 214px; margin: -30px -30px 0 0; shape-outside: polygon(20% 0, 100% 0, 100% 100%); } .rd-2030 .is-right .u-gap { display: block; float: left; width: 38%; height: 214px; margin: -30px 0 0 -30px; shape-outside: polygon(0 0, 100% 0, 0 100%); }
+.rd-2030 .is-left .u-t { font-size: 23px; line-height: 1.36; font-weight: 600; }
+
+.rd-2030 .is-mid { grid-template-columns: 370px minmax(0, 1fr) 350px; gap: 34px; margin-top: 70px; align-items: start; }
+.rd-2030 .is-sleeve { rotate: -2.500deg; } .rd-2030 .is-sleeve .u-t { padding: 120px 66px 74px 70px; }
+.rd-2030 .is-vest { margin-top: 56px; } .rd-2030 .is-vest .u-t { padding: 184px 48px 92px; } .rd-2030 .is-vest .u-pin:not(.is-2) { left: 24%; top: 7%; }
+.rd-2030 .is-pocket { rotate: 1.800deg; margin-top: 20px; } .rd-2030 .is-pocket .u-t { padding: 40px 40px 50px; }
+.rd-2030 .u-shears { width: 380px; margin: 84px 0 0 -40px; rotate: 157deg; filter: drop-shadow(0 -9px 8px rgb(6 12 50 / 0.45)); }
+
+.rd-2030 .is-legs { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 370px; gap: 14px; margin-top: 70px; align-items: start; }
+.rd-2030 :is(.is-legA, .is-legB) .u-t { min-height: 640px; padding: 56px 88px 70px 72px; } .rd-2030 .is-legB .u-t { padding: 56px 72px 70px 88px; }
+.rd-2030 .is-lining { rotate: 1.200deg; margin: 60px 0 0 14px; } .rd-2030 .is-lining .u-t { padding: 44px 34px 48px; } .rd-2030 .is-legB h2 { margin-left: 24px; }
+
+.rd-2030 .is-feet { grid-template-columns: 470px minmax(0, 560px); gap: 60px; align-items: center; margin-top: 56px; padding-left: 60px; } .rd-2030 .u-shoes { width: 100%; filter: drop-shadow(0 14px 12px rgb(6 12 50 / 0.5)); }
+.rd-2030 .is-shoes .u-t { padding: 34px 44px 40px; background: radial-gradient(circle, rgb(120 84 8 / 0.27) 1.3px, #0000 1.800px) 0 0 / 34px 34px, #f7dc7e; clip-path: polygon(0 3%, 34% 0, 72% 2.500%, 100% 0, 99% 40%, 100% 97%, 60% 100%, 22% 98%, 1% 100%); }
+
+/* no pattern left: only the cloth, and chalk */
+.rd-2030 .u-end { width: min(1160px, 100vw - 48px); margin: 120px auto 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 540px); gap: 60px; align-items: center; }
+.rd-2030 .u-chalk { font-size: 25px; line-height: 1.4; font-weight: 600; color: #fff; } .rd-2030 .u-chalk h2 { display: block; margin-bottom: 24px; font-size: 58px; line-height: 0.95; } .rd-2030 .u-chalk p + p { margin-top: 20px; } .rd-2030 .u-chalk .u-love { margin-top: 34px; font: 750 42px/1.04 'Big Shoulders Stencil', sans-serif; color: #ffdc4a; }
+.rd-2030 .u-suit { width: 100%; filter: drop-shadow(0 18px 20px rgb(6 12 50 / 0.45)); }
+
+/* the woven label that goes inside the collar */
+.rd-2030 .u-foot { width: min(1160px, 100vw - 48px); margin: 90px auto 0; padding-bottom: 90px; display: grid; grid-template-columns: 420px minmax(0, 1fr); gap: 64px; align-items: center; }
+.rd-2030 .rp-next { display: grid; justify-items: center; gap: 5px; padding: 26px 34px 28px; text-align: center; text-decoration: none; color: #1b2f8d; background: repeating-linear-gradient(90deg, rgb(27 47 141 / 0.07) 0 1px, #0000 1px 3px), linear-gradient(90deg, #d8d6ca 0 12px, #0000 12px calc(100% - 12px), #d8d6ca calc(100% - 12px)), #fbfaf3; box-shadow: 0 8px 14px rgb(6 12 50 / 0.42); font-size: 19px; line-height: 1.32; }
+.rd-2030 .u-label { position: relative; } .rd-2030 .u-label::before, .rd-2030 .u-label::after { content: ''; position: absolute; z-index: 1; top: -5px; bottom: -5px; left: 4px; width: 4px; background: repeating-linear-gradient(#ffdc4a 0 10px, #0000 10px 16px); } .rd-2030 .u-label::after { left: auto; right: 4px; }
+.rd-2030 .rp-next b { font: 850 62px/0.9 'Big Shoulders Stencil', sans-serif; } .rd-2030 .rp-nw { text-wrap: balance; } .rd-2030 .rp-nn { font-size: 21px; font-weight: 700; } .rd-2030 .rp-next:hover b { text-decoration: underline; text-decoration-thickness: 4px; } .rd-2030 .rp-next:focus-visible { outline: 3px solid #1b2f8d; outline-offset: -22px; }
+.rd-2030 .u-small { display: grid; gap: 12px; font-size: 17px; } .rd-2030 .u-warn { font-weight: 700; } .rd-2030 .u-li { display: flex; flex-wrap: wrap; gap: 0 28px; }
+
+@media (max-width: 1160px) {
+  .rd-2030 .u-table { width: min(720px, 100vw - 28px); } .rd-2030 .u-row.u-row { grid-template-columns: minmax(0, 1fr); gap: 44px; margin-top: 44px; padding-left: 0; }
+  .rd-2030 .is-jacket { padding-top: 104px; } .rd-2030 .u-row .u-up { top: 0; } .rd-2030 .u-row .u-c { margin: 0; } .rd-2030 .u-c .u-t.u-t { min-height: 0; } .rd-2030 .u-up { top: 0; }
+  .rd-2030 .is-sleeve { width: 86%; } .rd-2030 .is-sleeve .u-t { padding: 120px 18% 64px; } .rd-2030 .is-legA .u-t { padding: 50px 24% 60px 20%; } .rd-2030 .is-legB .u-t { padding: 50px 20% 60px 24%; } .rd-2030 .is-row .is-pocket, .rd-2030 .is-pocket { width: 78%; margin-left: auto !important; } .rd-2030 .u-shears { display: none; } .rd-2030 .is-legA { width: 90%; } .rd-2030 .is-legB { width: 90%; margin-left: auto !important; }
+  .rd-2030 .u-shoes { width: min(400px, 88%); margin: 0 auto; }
+  .rd-2030 .u-end { width: min(680px, 100vw - 40px); grid-template-columns: minmax(0, 1fr); margin-top: 90px; } .rd-2030 .u-suit { width: min(480px, 100%); margin: 0 auto; }
+  .rd-2030 .u-foot { width: min(680px, 100vw - 40px); grid-template-columns: minmax(0, 1fr); gap: 44px; } .rd-2030 .u-label { max-width: 420px; width: 100%; margin: 0 auto; }
+}
+@media (max-width: 560px) {
+  .rd-2030 { font-size: 19px; } .rd-2030 h1 { font-size: 14.500vw; white-space: nowrap; } .rd-2030 .u-top { padding-top: 84px; }
+  .rd-2030 .u-row .u-c.u-c { width: 100%; rotate: none; } .rd-2030 .is-left .u-t { font-size: 21px; padding: 104px 44px 64px 62px; } .rd-2030 .is-right .u-t { padding: 104px 62px 64px 34px; }
+  .rd-2030 :is(.is-left, .is-right) .u-gap { height: 172px; margin-top: -30px; }
+  .rd-2030 .is-sleeve .u-t { padding: 92px 54px 56px 60px; } .rd-2030 .is-vest .u-t { padding: 160px 34px 76px; } .rd-2030 .is-pocket .u-t { padding: 34px 32px 44px; } .rd-2030 .is-legA .u-t { padding: 40px 56px 54px 64px; } .rd-2030 .is-legB .u-t { padding: 40px 60px 54px 66px; } .rd-2030 .is-lining .u-t { padding: 40px 28px 44px; } .rd-2030 .is-shoes .u-t { padding: 30px 28px 36px; }
+  .rd-2030 .u-chalk { font-size: 21px; } .rd-2030 .u-chalk h2 { font-size: 46px; } .rd-2030 .u-chalk .u-love { font-size: 34px; }
+}

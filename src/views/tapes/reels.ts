@@ -127,7 +127,7 @@ const boom = () => note({ f: 62, to: 34, dur: 1.4, vol: 0.2, attack: 0.02 })
 const r173: Reel = {
   id: '173',
   cls: 'Euclid',
-  route: '#/scp/173',
+  route: '/scp/173',
   ink: '#c4391f',
   say: [
     [TX('Three people go in.', 'Três pessoas entram.'), TX('They warn each other before they blink.', 'Uma avisa a outra antes de piscar.')],
@@ -220,7 +220,7 @@ const works = (s: Shot, a: number, m = 1) => {
 const r914: Reel = {
   id: '914',
   cls: 'Safe',
-  route: '#/scp/914',
+  route: '/scp/914',
   ink: '#a8782c',
   say: [
     [TX('You put something in one side.', 'Você põe uma coisa de um lado.'), TX('Something else comes out of the other.', 'Do outro, sai outra.')],
@@ -340,7 +340,7 @@ const jelly = (g: CanvasRenderingContext2D, x: number, y: number, r: number, t: 
 const r999: Reel = {
   id: '999',
   cls: 'Safe',
-  route: '#/scp/999',
+  route: '/scp/999',
   ink: '#e07a10',
   say: [
     [TX('Most tapes on this shelf end badly.', 'Quase toda fita desta estante acaba mal.'), TX('Not this one.', 'Esta não.')],
@@ -447,7 +447,7 @@ const farm = (s: Shot, lit = true, x = 0) => {
 const r4666: Reel = {
   id: '4666',
   cls: 'Keter',
-  route: '#/scp/4666',
+  route: '/scp/4666',
   ink: '#1f4a7a',
   say: [
     [TX('Snow. A house far from the others.', 'Neve. Uma casa longe das outras.'), TX('A child says there is a man by the trees.', 'Uma criança diz que tem um homem perto das árvores.')],
@@ -537,7 +537,7 @@ const box = (s: Shot, bad: number, lift = 0) => {
 const r895: Reel = {
   id: '895',
   cls: 'Euclid',
-  route: '#/scp/895',
+  route: '/scp/895',
   ink: '#3e6b4f',
   say: [
     [TX('The coffin is closed.', 'O caixão está fechado.'), TX('The camera disagrees.', 'A câmera discorda.')],

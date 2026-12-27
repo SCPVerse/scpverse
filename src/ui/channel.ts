@@ -2,6 +2,7 @@
 // a: the picture collapses to a line and a dot, then the new channel opens (CRT)
 // b: a burst of static covers the cut
 // c: the eyelid blink (the first slice's transition)
+import { goPage, pageAt } from '../address'
 import { reducedMotion } from './calm'
 import { gsap } from 'gsap'
 import { crtOff, staticBurst } from '../audio/sound'
@@ -54,15 +55,15 @@ function noise(canvas: HTMLCanvasElement, ms: number): Promise<void> {
 
 const reduced = () => reducedMotion()
 
-/** Navigate to a hash route with the channel-change transition. */
+/** Goes to a page with the channel-change transition. */
 export function channelTo(hash: string, style: 'a' | 'b' | 'c' = CHANNEL): void {
   if (want !== null) {
     want = hash
     return
   }
-  if (location.hash === hash) return
+  if (pageAt() === hash) return
   if (reduced()) {
-    location.hash = hash
+    goPage(hash)
     return
   }
   if (style === 'c') return blinkTo(hash)
@@ -70,7 +71,7 @@ export function channelTo(hash: string, style: 'a' | 'b' | 'c' = CHANNEL): void 
   const cut = () => {
     const to = want!
     want = null
-    location.hash = to
+    goPage(to)
   }
   // still opening from the last change: that opening gives way to this one
   run?.kill()
@@ -115,12 +116,12 @@ export function channelTo(hash: string, style: 'a' | 'b' | 'c' = CHANNEL): void 
     .to(line, { opacity: 0, duration: 0.2 }, '<')
 }
 
-/** Every in-app link (#/...) changes channel; modified clicks keep the browser's behaviour. */
+/** Every link to a page of the site changes channel; modified clicks keep the browser's behaviour. */
 export function interceptLinks(): void {
   document.addEventListener('click', (e) => {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
-    const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href^="#/"]')
-    if (!a || a.target) return
+    const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href^="/"]')
+    if (!a || a.target || a.hasAttribute('download') || /^\/(\/|api\/)/.test(a.getAttribute('href')!)) return
     e.preventDefault()
     channelTo(a.getAttribute('href')!)
   })

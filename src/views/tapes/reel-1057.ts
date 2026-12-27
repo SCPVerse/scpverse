@@ -135,7 +135,7 @@ const Y0 = 0.62
 export const reel1057: Reel = {
   id: '1057',
   cls: 'Safe',
-  route: '#/scp/1057',
+  route: '/scp/1057',
   ink: '#8e3fd0',
   say: [
     [TX('This tank is empty. Keep an eye on the weeds.', 'Este tanque está vazio. Repare nas algas.'), TX('It gets five kilos of food, three times a day.', 'Ele recebe cinco quilos de comida, três vezes por dia.')],

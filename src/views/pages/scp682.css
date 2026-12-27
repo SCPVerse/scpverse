@@ -102,6 +102,8 @@
 .rz-row { padding: 9px 0 11px; border-bottom: 1.5px solid rgb(58 15 22 / 0.45); }
 .rz-row h3, .rz-slip h3 { display: flex; flex-wrap: wrap; gap: 0 10px; font: 700 15px/1.35 'Archivo', sans-serif; color: #7d1712; }
 .rz-row h3 span { color: #3a0f16; }
+/* top is minus the paper's own padding, or the writing would show above the held row */
+.rz-in > .rz-item { position: sticky; top: -18px; z-index: 1; background: #fff8e6; }
 .rz-row p, .rz-ter li, .rz-slip p { font: 400 1.06rem/1.38 'Courier Prime', monospace; }
 .rz-row p.rz-wait { color: #1f3f9a; font: 400 19px/1.4 var(--hand); }
 .rz-blank { min-height: 76px; }
@@ -150,7 +152,7 @@
   .rz-o.is-used .rz-t::after { bottom: 30px; right: 4%; width: 16px; height: 7px; }
   .rz-cb { grid-area: 4 / 1 / 5 / 3; margin: 14px 0 0; padding: 14px 6px 0; border-radius: 10px 10px 0 0; rotate: none; }
   .rz-clip { height: 24px; top: -11px; width: 104px; } .rz-clip::after { top: 3px; width: 11px; height: 11px; }
-  .rz-pp, .rz-all { padding: 6px 14px 6px; }
+  .rz-pp, .rz-all { padding: 6px 14px 6px; } .rz-in > .rz-item { top: -6px; }
   .rz-in header { display: none; } [data-step='over'] .rz-in header { display: block; padding: 6px 0; } .rz-in h2 { font-size: 1.3rem; }
   .rz-mg { margin-top: 4px; font-size: 16px; line-height: 1.35; }
   .rz-row { padding: 5px 0 6px; } .rz-row h3, .rz-slip h3 { font-size: 14px; } .rz-row p, .rz-ter li, .rz-slip p, .rz-le { font-size: 1rem; line-height: 1.32; } .rz-blank { min-height: 40px; }
@@ -160,7 +162,7 @@
   [data-step='over'].rz { grid-template-rows: 66px minmax(120px, 1fr) 0 70%; } [data-step='over'] .rz-bench { visibility: hidden; height: 0; margin: 0; overflow: hidden; }
   .rz-in .rz-his { font-size: 1.6rem; }
 }
-@media (min-width: 861px) and (max-height: 760px) { .rz { grid-template-rows: 68px minmax(0, 1fr) auto; } .rz-in h2 { font-size: 1.3rem; } .rz-cb { padding-top: 24px; } .rz-pp, .rz-all { padding: 10px 16px 8px; } }
+@media (min-width: 861px) and (max-height: 760px) { .rz { grid-template-rows: 68px minmax(0, 1fr) auto; } .rz-in h2 { font-size: 1.3rem; } .rz-cb { padding-top: 24px; } .rz-pp, .rz-all { padding: 10px 16px 8px; } .rz-in > .rz-item { top: -10px; } }
 @media (min-width: 861px) and (max-width: 1180px) { .rz-sgs { gap: 2px 8px; } .rz-t { font-size: 0.98rem; } }
 .calm .rz :is(*, *::before, *::after) { animation: none; transition: none; }
 @media (prefers-reduced-motion: reduce) { .rz *, .rz *::before, .rz *::after { animation: none; transition: none; } }

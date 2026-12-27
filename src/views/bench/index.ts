@@ -11,7 +11,7 @@ import { reducedMotion } from '../../ui/calm'
 import { getNote, setNote } from '../../store'
 import { hush, note, setPageScene, stampSound, telexTick } from '../../audio/sound'
 import { whenEntered } from '../../ui/gate'
-import { className, scpById } from '../../data/scps'
+import { authorIn, className, scpById } from '../../data/scps'
 import { OBJECTS } from './objects'
 import { focusEnd, setHere, stuck, type Stuck } from '../../ui/here'
 
@@ -166,8 +166,8 @@ export function benchView(): View {
         <ol>${have.map((i) => `<li data-i="${i}"><b>${esc(line(i)[0])}</b><span>${esc(line(i)[1])}</span></li>`).join('')}${Array.from({ length: 6 - have.length }, () => '<li class="is-blank" aria-hidden="true"></li>').join('')}</ol>
         <p class="r-ask" hidden></p>
         <div class="r-end">${full ? `<p><b class="r-st">${s.filed}</b>${esc(obj.end[L])}</p>` : ''}<p class="r-who"><span>${s.who}</span>${full ? `${SIGN}<span class="sr-only">${s.signed}</span>` : ''}</p><div class="r-go"></div>
-        ${own?.route || !own ? `<p><a href="${own?.route ?? `#/file/${obj.id}`}">${s.open}</a></p>` : ''}${own?.route ? '' : `<p><a href="https://scp-wiki.wikidot.com/scp-${obj.id}" target="_blank" rel="noopener noreferrer">${s.orig}${newTab()}</a></p>`}
-        <p><small>${s.by.replace('{id}', obj.id).replace('{a}', esc(scp.author === 'Unknown Author' && L === 'pt-BR' ? 'autoria desconhecida' : scp.author))}</small></p></div>`
+        ${own?.route || !own ? `<p><a href="${own?.route ?? `/file/${obj.id}`}">${s.open}</a></p>` : ''}${own?.route ? '' : `<p><a href="https://scp-wiki.wikidot.com/scp-${obj.id}" target="_blank" rel="noopener noreferrer">${s.orig}${newTab()}</a></p>`}
+        <p><small>${s.by.replace('{id}', obj.id).replace('{a}', esc(authorIn(scp.author, L)))}</small></p></div>`
       if (full) {
         // signed: the next thing goes on the table. After the last one, the table is empty
         const go = OBJECTS.map((_, k) => (cur + 1 + k) % OBJECTS.length).find((k) => found(OBJECTS[k].id).length < 6)

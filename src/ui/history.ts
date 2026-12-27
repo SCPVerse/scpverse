@@ -30,5 +30,5 @@ export function backTo(here: string): { href: string; label: string } | null {
   const prev = i >= 0 ? trail[i - 1] : trail[trail.length - 1]
   if (!prev || prev === '/' || prev === here) return null
   const name = placeName(prev, getLang())
-  return name ? { href: `#${prev}`, label: `${getLang() === 'en' ? 'Back to' : 'Voltar para'} ${name}` } : null
+  return name ? { href: prev, label: `${getLang() === 'en' ? 'Back to' : 'Voltar para'} ${name}` } : null
 }

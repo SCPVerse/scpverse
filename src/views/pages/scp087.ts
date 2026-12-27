@@ -1017,7 +1017,7 @@ export const view = () => {
       <section class="st-well" hidden><div class="st-stage" tabindex="-1" role="img" aria-label="${s.aria}"><canvas></canvas></div>
         <div class="st-hud"><p class="st-rad" role="status" aria-label="${s.team}"><svg viewBox="0 0 26 40" width="22" height="34" aria-hidden="true"><path d="M5 0h4v12H5z"/><path d="M2 11h22v29H2z"/><path d="M6 16h14v5H6zM6 24h14v2H6zM6 28h14v2H6zM6 32h14v2H6z" fill="#10130f"/></svg><span></span></p>
           <p class="st-line" role="status"></p>
-          <div class="st-ctl"><button type="button" class="st-act" hidden></button><button type="button" class="st-dn">${s.down}</button><button type="button" class="st-up">${s.up}</button><button type="button" class="st-lamp"></button><a href="#/">${s.out}</a></div></div>
+          <div class="st-ctl"><button type="button" class="st-act" hidden></button><button type="button" class="st-dn">${s.down}</button><button type="button" class="st-up">${s.up}</button><button type="button" class="st-lamp"></button><a href="/">${s.out}</a></div></div>
         <div class="st-end" hidden></div></section>`
     },
     mount,

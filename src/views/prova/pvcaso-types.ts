@@ -1,4 +1,4 @@
-// The case desk, second version (#/prova/caso): something got out tonight, and the envelope brings what it left behind.
+// The case desk, second version (/prova/caso): something got out tonight, and the envelope brings what it left behind.
 // Shapes shared by the cases (pvcaso-cases.ts), the file cards (pvcaso-cards.ts), the drawings (pvcaso-art.ts) and the desk (pvcaso.ts).
 import type { Lang } from '../../i18n'
 export type Text = Record<Lang, string>

@@ -1,0 +1,60 @@
+/* SCP-2718 to read: a program at night. The dark is petrol blue, the orders are cream, the comments olive, and the only light in
+   the room comes through the last of a lime soda. Red belongs to the error alone. */
+.rd-2718 { --pg: #06191f; --pi: #f4ead2; --pi2: #bfc98a; --pa: #d3e04a; --pl: rgb(244 234 210 / 0.28); --ph: 'Sofia Sans', sans-serif; --pb: 'Sofia Sans', sans-serif; --cream: #f4ead2; --olive: #bfc98a; --num: #34707c; --red: #ff7a66; --lane: 1.76em;
+  font-size: 22px; line-height: 1.45; background: #06191f; color: var(--cream); }
+.rd-2718 p { margin: 0; text-wrap: pretty; }
+.rd-2718 h1, .rd-2718 h2 { margin: 0; }
+
+.rd-2718 .n-run { display: grid; grid-template-columns: 40vw minmax(0, 1fr); }
+/* the margin: the list, as tall as the window, staying put while the program goes by */
+.rd-2718 .n-side { padding-top: 84px; background: linear-gradient(90deg, #031116, #051820 82%, #06191f); }
+.rd-2718 .n-col { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; font: 800 min(17vh, 10.3vw)/1 'Sofia Sans Extra Condensed', sans-serif; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; color: var(--num); }
+.rd-2718 .n-col > * { position: absolute; left: 3vw; top: 0; height: calc(100% / 7); width: 1.72em; display: flex; align-items: center; font-weight: 800; will-change: transform; }
+.rd-2718 .n-col > b { -webkit-text-stroke: 0.09em #04151b; paint-order: stroke fill; }
+.rd-2718 .n-col > i { z-index: 0; } .rd-2718 .n-col > b { z-index: 1; }
+.rd-2718 .n-col > i::before { content: ''; position: absolute; inset: 9% -2% 9% -4%; border-radius: 6px; background: linear-gradient(#01080b, #0a1f16); box-shadow: inset 0 0.05em 0.11em #000, inset 0 -0.02em 0 rgb(211 224 74 / 0.75), 0 0 0.5em rgb(211 224 74 / 0.13); }
+
+.rd-2718 .n-text { padding: 130px 6vw 0 5.4vw; }
+.rd-2718 .n-text > * { max-width: 720px; }
+.rd-2718 h1 { max-width: 9.2em; font-size: clamp(56px, 7vw, 104px); line-height: 0.98; font-weight: 300; letter-spacing: -0.04em; }
+.rd-2718 .n-what { margin: 44px 0 52px; font-size: clamp(24px, 1.95vw, 29px); line-height: 1.36; }
+/* a comment: two slashes, then somebody talking */
+.rd-2718 .n-c { position: relative; padding-left: 52px; color: var(--olive); } .rd-2718 .n-c + .n-c { margin-top: 20px; }
+.rd-2718 .n-c::before { content: '//'; content: '//' / ''; position: absolute; left: 0; font-weight: 700; letter-spacing: 0.02em; color: #8c9a55; }
+.rd-2718 .n-text section { position: relative; margin-top: 128px; }
+.rd-2718 .n-code { display: grid; gap: 7px; margin-bottom: 26px; font: 400 20px/1.45 'Martian Mono', monospace; letter-spacing: -0.045em; color: var(--cream); }
+.rd-2718 .n-code p { padding-left: 1.5em; text-indent: -1.5em; overflow-wrap: anywhere; } .rd-2718 .n-code .is-in { margin-left: 2.2em; }
+.rd-2718 .n-code s { color: #8fa9a9; text-decoration: line-through 2px var(--cream); } .rd-2718 .n-code strong { font-weight: 500; color: var(--red); }
+.rd-2718 .n-bot { display: block; width: 116px; height: auto; overflow: visible; filter: drop-shadow(0 0 44px rgb(211 224 74 / 0.34)); }
+.rd-2718 .has-soda { display: grid; grid-template-columns: minmax(0, 1fr) 116px; column-gap: 44px; max-width: 880px; } .rd-2718 .has-soda .n-code { grid-column: 1 / -1; } .rd-2718 .has-soda .n-bot { align-self: end; }
+
+.rd-2718 .n-warn { padding: 40px 0 26vh; margin-top: 150px; } .rd-2718 .n-warn p { max-width: 22em; font-size: clamp(25px, 2.1vw, 31px); line-height: 1.32; }
+.rd-2718 .n-go { margin-top: 26px; min-height: 52px; padding: 10px 24px; font: 700 19px/1.2 'Sofia Sans', sans-serif; color: #0b1c10; background: var(--pa); border: 0; border-radius: 4px; cursor: pointer; } .rd-2718 .n-go:hover { background: #ecf57d; } .rd-2718 .n-go:focus-visible { outline: 3px solid var(--cream); outline-offset: 4px; }
+
+/* the empty place itself, open from side to side: the P.S. is written in there, between its two neighbours */
+.rd-2718 .n-gap { position: relative; background: #020b0e; }
+.rd-2718 .n-big { font: 800 min(40vw, 560px)/0.74 'Sofia Sans Extra Condensed', sans-serif; letter-spacing: -0.01em; color: var(--num); padding: 0.05em 0 0.06em 3vw; background: #06191f; box-shadow: 0 2px 0 rgb(211 224 74 / 0.6), 0 40px 90px rgb(211 224 74 / 0.09); user-select: none; }
+.rd-2718 .n-big.is-low { box-shadow: 0 -2px 0 rgb(211 224 74 / 0.6); }
+.rd-2718 .n-in { width: min(660px, 84vw); margin: 0 auto; padding: 190px 0 150px; font-size: 24px; line-height: 1.5; font-weight: 350; }
+.rd-2718 .n-in p + p { margin-top: 30px; } .rd-2718 .n-in h2 { margin-bottom: 64px; font-size: clamp(76px, 11vw, 160px); line-height: 0.95; font-weight: 200; letter-spacing: -0.045em; } .rd-2718 .n-in h2 small { display: block; margin-bottom: 14px; font-size: 26px; font-weight: 500; letter-spacing: 0; color: var(--olive); }
+.rd-2718 .n-desk { display: flex; align-items: flex-end; gap: 46px; margin-top: 90px; } .rd-2718 .n-desk .n-bot { width: 92px; filter: none; } .rd-2718 .n-pill { width: 92px; }
+
+.rd-2718 .n-end { width: min(1080px, 88vw); margin: 0 auto; padding: 110px 0 100px; }
+.rd-2718 .n-end .n-code { margin-bottom: 74px; } .rd-2718 .n-stop { scroll-margin-top: 40px; font-size: clamp(38px, 4.4vw, 62px); line-height: 1.04; font-weight: 300; letter-spacing: -0.03em; outline: none; } .rd-2718 .n-stop ~ p { margin-top: 18px; max-width: 33em; }
+.rd-2718 .n-cls { margin: 72px 0 84px; } .rd-2718 .n-cls .acx-0 b { color: var(--red); }
+.rd-2718 .n-foot { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 60px; align-items: start; }
+.rd-2718 .rp-next { display: grid; gap: 6px; padding: 26px 28px 30px; color: #0b1c10; background: var(--pa); text-decoration: none; line-height: 1.32; border-radius: 4px; } .rd-2718 .rp-next b { font: 800 104px/0.8 'Sofia Sans Extra Condensed', sans-serif; padding: 6px 0 10px; white-space: nowrap; } .rd-2718 .rp-nn { font-weight: 800; } .rd-2718 .rp-next:hover { background: #ecf57d; } .rd-2718 .rp-next:focus-visible { outline: 3px solid var(--cream); outline-offset: 4px; }
+.rd-2718 .n-small { display: grid; gap: 16px; font-size: 18px; } .rd-2718 .n-li { display: flex; flex-wrap: wrap; gap: 0 28px; }
+
+@media (max-width: 1000px) { .rd-2718 { --lane: 0px; } .rd-2718 .n-run { grid-template-columns: 25vw minmax(0, 1fr); } .rd-2718 .n-col { font-size: min(17vh, 11.6vw); } .rd-2718 .n-foot { grid-template-columns: minmax(0, 1fr); } }
+/* on a phone the numbers lie on their side, like the spines of a shelf of files */
+@media (max-width: 640px) {
+  .rd-2718 { font-size: 20px; line-height: 1.42; } .rd-2718 .n-run { grid-template-columns: 62px minmax(0, 1fr); }
+  .rd-2718 .n-col { font-size: min(7vh, 60px); } .rd-2718 .n-col > * { left: 0; width: 62px; justify-content: center; } .rd-2718 .n-col > b > span { writing-mode: vertical-rl; rotate: 180deg; } .rd-2718 .n-col > i::before { inset: 4% 9%; }
+  .rd-2718 .n-text { padding: 96px 18px 0 16px; } .rd-2718 h1 { font-size: 13vw; } .rd-2718 .n-what { margin: 30px 0 36px; font-size: 22px; }
+  .rd-2718 .n-c { padding-left: 0; } .rd-2718 .n-c::before { position: static; margin-right: 8px; }
+  .rd-2718 .n-text section { margin-top: 92px; } .rd-2718 .n-code { font-size: 17px; letter-spacing: -0.06em; } .rd-2718 .n-code .is-in { margin-left: 1.2em; }
+  .rd-2718 .has-soda { grid-template-columns: minmax(0, 1fr); } .rd-2718 .has-soda .n-bot { width: 78px; margin: 34px 0 0 auto; }
+  .rd-2718 .n-warn { padding-bottom: 58vh; } .rd-2718 .n-big { font-size: 58vw; } .rd-2718 .n-in { padding: 110px 0 90px; font-size: 21px; } .rd-2718 .n-in p + p { margin-top: 24px; } .rd-2718 .n-in h2 { margin-bottom: 40px; }
+  .rd-2718 .n-end { padding: 70px 0 70px; } .rd-2718 .n-cls { margin: 56px 0; } .rd-2718 .n-foot { gap: 40px; } .rd-2718 .rp-next b { font-size: 88px; }
+}

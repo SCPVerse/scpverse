@@ -116,7 +116,7 @@ const BOARD = [TX('1. crabs', '1. caranguejos'), TX('2. moon men', '2. homens da
 export const reel2006: Reel = {
   id: '2006',
   cls: 'Keter',
-  route: '#/scp/2006',
+  route: '/scp/2006',
   ink: '#d9a400',
   say: [
     [TX('It only wants to scare you.', 'Ele só quer assustar você.'), TX('Please, let it.', 'Por favor, deixe.')],

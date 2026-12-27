@@ -1,4 +1,4 @@
-// #/scp/087: SCP-087 with an end of its own. Somebody was asked to add the staircase to the plan of the building and
+// /scp/087: SCP-087 with an end of its own. Somebody was asked to add the staircase to the plan of the building and
 // kept taping sheets below the last one. Each fact is written on the landing it belongs to, and each sheet carries more
 // graphite than the one above. The measure at the side goes down with whoever reads: the voice is always 200 metres below.
 // Depths come from exploration documents I to III of the file. Every ground is a plain tone, so the words never lose contrast.

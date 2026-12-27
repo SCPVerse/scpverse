@@ -1,4 +1,4 @@
-// The examination bench, second version (#/prova/bancada, beside #/bench). The loupe is still here, for three parts of each
+// The examination bench, second version (/prova/bancada, beside /bench). The loupe is still here, for three parts of each
 // object. What closes the sheet is the trial: the object is put to work on the table and does what its file says it does.
 // The stage is in pvbancada-stage.ts, the loupe in pvbancada-kit.ts and each object has its own file. The table remembers
 // what happened for as long as the visitor stays on the site; nothing is written in the browser.

@@ -10,7 +10,7 @@ export interface Memo {
   from: T2
   subject: T2
   body: T2
-  /** Where the button takes you, '#/scp/018'. */
+  /** Where the button takes you, '/scp/018'. */
   go?: string
   /** It was meant for somebody else, or for another day. */
   odd?: true
@@ -32,7 +32,7 @@ const x = (en: string, pt: string): T2 => ({ en, pt })
 const m = (id: string, when: () => boolean, from: T2, subject: T2, body: T2): Memo => ({ id, when, from, subject, body })
 /** A case: it stays in the tray only while that page has not been opened. */
 const job = (id: string, after: number, subject: T2, body: T2, from = x('Supervisor’s office', 'Supervisão')): Memo =>
-  ({ id: `case-${id}`, when: () => pages() >= after && !seen(id), from, subject, body, go: `#/scp/${id}` })
+  ({ id: `case-${id}`, when: () => pages() >= after && !seen(id), from, subject, body, go: `/scp/${id}` })
 const odd = (id: string, when: () => boolean, from: T2, subject: T2, body: T2): Memo => ({ id, when, from, subject, body, odd: true })
 
 export const MEMOS: Memo[] = [

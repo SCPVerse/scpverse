@@ -1,7 +1,8 @@
 // M5: two small panels every page shares. The lens finds a file; the sliders hold the settings and
-// answer "what do I do here?". Places are not in here: they are named in the bar.
-import { getLang, onLang, type Lang } from '../i18n'
-import { calmToggle, ccToggle, langSwitch, lightChoice, radioToggle, volumes } from './topbar'
+// answer "what do I do here?", and end with the rooms about the site itself, because an SCP page has no other way to them.
+import { goPage, pageAt } from '../address'
+import { applyI18n, getLang, onLang, type Lang } from '../i18n'
+import { calmToggle, ccToggle, langSwitch, lightChoice, places, radioToggle, volumes } from './topbar'
 import { setNote } from '../store'
 import { icons } from './icons'
 import { canInstall, install, shareUrl } from './app'
@@ -32,7 +33,8 @@ export function menu(): string {
   const t = T[L]
   return shell('set', icons.gear, `<div class="mn-h">${about(L)}</div>
       ${lightChoice()}<div class="mn-s" role="group" aria-label="${t.set}">${calmToggle()}${ccToggle()}${radioToggle()}${langSwitch()}</div>${volumes()}
-      <div class="mn-x"><button type="button" class="mn-c" data-copy>${t.copy}</button>${canInstall() ? `<button type="button" class="mn-c" data-install>${t.install}</button>` : ''}</div>`)
+      <div class="mn-x"><button type="button" class="mn-c" data-copy>${t.copy}</button>${canInstall() ? `<button type="button" class="mn-c" data-install>${t.install}</button>` : ''}</div>
+      <nav class="mn-n" aria-labelledby="mn-n"><h2 id="mn-n" data-i18n="nav.more"></h2><div>${places()}</div></nav>`)
 }
 
 const close = (focus = false) => {
@@ -81,10 +83,10 @@ export function bindMenu(): void {
     const q = f.querySelector('input')!.value.trim()
     close()
     setNote('files.q', q)
-    if (location.hash === '#/files') window.dispatchEvent(new Event('scpverse:find'))
-    else location.hash = '#/files'
+    if (pageAt() === '/files') window.dispatchEvent(new Event('scpverse:find'))
+    else goPage('/files')
   })
-  window.addEventListener('hashchange', () => close())
+  window.addEventListener('scpverse:go', () => close())
   // pages that only swap their strings keep the old panels, so they are drawn again here
   onLang(() => window.setTimeout(() => {
     document.querySelectorAll<HTMLElement>('.mn').forEach((m) => {
@@ -92,6 +94,7 @@ export function bindMenu(): void {
       if (m.querySelector('.mn-b')?.getAttribute('aria-label') === T[getLang()][find ? 'find' : 'set']) return
       m.outerHTML = find ? finder() : menu()
     })
+    document.querySelectorAll<HTMLElement>('.mn').forEach(applyI18n)
     window.dispatchEvent(new Event('scpverse:menu'))
     // the panel was rebuilt under the hand that switched the language
     if (open && document.activeElement === document.body) document.querySelector<HTMLElement>(`.mn[data-mn="${open}"] .lang-b[data-lang="${getLang()}"]`)?.focus({ preventScroll: true })

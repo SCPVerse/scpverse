@@ -4,7 +4,8 @@
 // under src/ui) are left alone: their class names must be unique.
 import type { AcceptedPlugin, Rule } from 'postcss'
 
-/** Root class of each page's sheet. src/views/pages/scpNNN.css is .sp-NNN without a line here. */
+/** Root class of each page's sheet. Without a line here: src/views/pages/scpNNN.css is .sp-NNN, src/views/read/rNNN.css
+ *  is .rd-NNN, and a page on trial, src/views/prova/pvNNN.css or pvname.css, is .pv-NNN or .pv-name. */
 const ROOTS: Record<string, string[]> = {
   archive: ['arq-page'], bench: ['bn'], cameras: ['cams-page'], compare: ['cmp'], create: ['mk'], credits: ['cred-page'], daily: ['day'], dispatch: ['dp'],
   factions: ['fx'], 'factions-a': ['fx'], 'factions-b': ['fx'], files: ['fl'], account: ['fl'], find: ['bo', 'ts', 'yr', 'mon'], 'find-board': ['fio'], first: ['fs'], mtf: ['mt'], owners: ['ow'], rooms: ['st'], walk: ['wlk'],
@@ -20,7 +21,7 @@ export function scope(): AcceptedPlugin {
     postcssPlugin: 'scpverse-scope',
     Once(sheet, { result }) {
       const name = (result.opts.from ?? '').replace(/\\/g, '/').split('?')[0].match(/src\/(?:styles|views)\/(?:.*\/)?([\w-]+)\.css$/)?.[1]
-      const roots = name && (ROOTS[name] ?? (name.match(/^scp(\d+)/) ? [`sp-${name.match(/^scp(\d+)/)![1]}`] : name.match(/^pv([a-z]+|\d+)/) ? [`pv-${name.match(/^pv([a-z]+|\d+)/)![1]}`] : null))
+      const roots = name && (ROOTS[name] ?? (name.match(/^scp(\d+)/) ? [`sp-${name.match(/^scp(\d+)/)![1]}`] : name.match(/^r(\d+)/) ? [`rd-${name.match(/^r(\d+)/)![1]}`] : name.match(/^pv([a-z]+|\d+)/) ? [`pv-${name.match(/^pv([a-z]+|\d+)/)![1]}`] : null))
       if (!roots) return
       // every root is a child of #app, which tells it from an inner element with the same short name
       const at = '#app > '

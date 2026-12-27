@@ -1,5 +1,6 @@
 // The frame every bespoke SCP page shares: top bar, the page's own experience, a short file,
 // credit and the next file (S6). Look, motion and sound belong to each page (src/views/pages/*).
+import { pageAt } from '../address'
 import { labelOf } from '../data/label'
 import { cassetteFor } from '../views/tapes/cassette'
 import { getLang, onLang, applyI18n, type Lang } from '../i18n'
@@ -12,7 +13,7 @@ import { icons } from './icons'
 import { reducedMotion } from './calm'
 import { whenEntered } from './gate'
 import { setPageScene, setScene, telexTick, type SceneBuilder } from '../audio/sound'
-import { className, scpById, scps, wikiUrl, type Scp } from '../data/scps'
+import { authorIn, className, scpById, scps, wikiUrl, type Scp } from '../data/scps'
 import { TAPES } from '../data/tapes'
 import { getNote, isFav, markSeen, toggleFav } from '../store'
 import { hasAccount, secondEcho } from '../data/second'
@@ -49,7 +50,7 @@ export interface PageDef {
   bare?: boolean
   /** Tab title, when it is not “SCP-n”. */
   title?: string
-  /** A rebuilt page on trial at #/prova/NNN: its root is .pv-NNN, so the page in use keeps its own styles. */
+  /** A rebuilt page on trial at /prova/NNN: its root is .pv-NNN, so the page in use keeps its own styles. */
   trial?: boolean
 }
 
@@ -62,6 +63,7 @@ const S = {
   about: { en: 'What it is', 'pt-BR': 'O que é' },
   credit: { en: 'Based on “SCP-{id}” by {author}, from the SCP Wiki, under CC BY-SA 3.0. This page is under the same licence.', 'pt-BR': 'Baseado em “SCP-{id}”, de {author}, da SCP Wiki, sob CC BY-SA 3.0. Esta página usa a mesma licença.' },
   tape: { en: 'Watch the recovered tape', 'pt-BR': 'Ver a fita recuperada' },
+  support: { en: 'Support SCPVerse', 'pt-BR': 'Apoiar o SCPVerse' },
   original: { en: 'Read the original article', 'pt-BR': 'Ler o artigo original' },
   inEnglish: { en: '', 'pt-BR': ' (em inglês)' },
   newTab: { en: ' (opens in a new tab)', 'pt-BR': ' (abre em outra aba)' },
@@ -77,7 +79,7 @@ const S = {
 } satisfies Record<string, Text>
 
 /** P2: wherever "back" leads, the way to the monitor is always beside it. */
-export const homeLink = (cls = 'sp-back') => `<a class="${cls} is-home" href="#/" title="${S.home[getLang()]}">${icons.globe}<span>Monitor</span></a>`
+export const homeLink = (cls = 'sp-back') => `<a class="${cls} is-home" href="/" title="${S.home[getLang()]}">${icons.globe}<span>Monitor</span></a>`
 export const newTab = () => `<span class="sr-only">${S.newTab[getLang()]}</span>`
 const star = `<svg class="icon" viewBox="0 0 20 20" width="20" height="20" stroke="currentColor" stroke-width="1.5" stroke-linejoin="miter" aria-hidden="true" focusable="false"><path d="M5 3h10v14l-5-4-5 4z"/></svg>`
 
@@ -102,8 +104,8 @@ export function nextMarkup(id: string): string {
       <span class="nf-go">${S.open[L]}${icons.arrow}</span></a>`
   return `<h2>${S.next[L]}</h2><div class="nf">
     ${link?.route ? card(link, S.byLink[L], me.link!.why[L]) : ''}
-    ${pick ? card(pick, S.byTaste[L], pick.name[L]) : `<div class="nf-card nf-none"><span class="nf-l">${S.byTaste[L]}</span><span class="nf-h">${S.noTaste[L]}</span><a class="nf-go" href="#/taste">${S.takeTest[L]}${icons.arrow}</a></div>`}
-  </div>${hasAccount(id) ? `${echo ? `<p class="nf-echo">${esc(echo[L])}</p>` : ''}<a class="nf-2nd" href="#/second/${id}">${S.second[L]}</a>` : ''}`
+    ${pick ? card(pick, S.byTaste[L], pick.name[L]) : `<div class="nf-card nf-none"><span class="nf-l">${S.byTaste[L]}</span><span class="nf-h">${S.noTaste[L]}</span><a class="nf-go" href="/taste">${S.takeTest[L]}${icons.arrow}</a></div>`}
+  </div>${hasAccount(id) ? `${echo ? `<p class="nf-echo">${esc(echo[L])}</p>` : ''}<a class="nf-2nd" href="/second/${id}">${S.second[L]}</a>` : ''}`
 }
 
 /** Type the cards out the first time they come into view. */
@@ -164,12 +166,12 @@ export function scpPage(def: PageDef): View {
     const L = getLang()
     const list = (a: Text[]) => a.map((p) => `<p>${esc(p[L])}</p>`).join('')
     const cls = acsOpen(s.id)
-    const prev = backTo(def.trial && location.hash.includes('/prova/') ? `/prova/${def.id}` : `/scp/${def.id}`)
-    const credit = S.credit[L].replace('{id}', s.id).replace('{author}', esc(s.author))
+    const prev = backTo(def.trial && pageAt().includes('/prova/') ? `/prova/${def.id}` : `/scp/${def.id}`)
+    const credit = S.credit[L].replace('{id}', s.id).replace('{author}', esc(authorIn(s.author, L)))
     root.innerHTML = `
       <a class="skip" href="#main" data-i18n="common.skip"></a>
       <header class="sp-top">
-        <div class="sp-l"><a class="sp-back" href="${prev?.href ?? '#/'}">${icons.back}<span>${prev?.label ?? S.back[L]}</span></a>${prev ? homeLink() : ''}${cassetteFor(s.id)}</div>
+        <div class="sp-l"><a class="sp-back" href="${prev?.href ?? '/'}">${icons.back}<span>${prev?.label ?? S.back[L]}</span></a>${prev ? homeLink() : ''}${cassetteFor(s.id)}</div>
         <div class="sp-ctl">${favButton(s.id)}${controls()}</div>
       </header>
       <main id="main" tabindex="-1">
@@ -181,8 +183,9 @@ export function scpPage(def: PageDef): View {
           <header><h2 id="spf-${s.id}">${S.file[L]}</h2><p class="spf-c">SCP-${s.id}${cls ? '' : ` · ${S.cls[L]} ${className(s)}`}</p>${cls ? acsBar(cls, L) : ''}</header>
           <div class="spf-b"><div><h3>${S.about[L]}</h3>${list(def.file.about)}</div><div><h3>${S.contain[L]}</h3>${list(def.file.contain)}</div></div>
           <footer><p>${credit}</p><p>${esc(def.ours[L])}</p>${def.warn ? `<p class="spf-w">${esc(def.warn[L])}</p>` : ''}
-            ${TAPES.includes(s.id) ? `<a class="spf-a" href="#/tape/${s.id}">${S.tape[L]}${icons.arrow}</a>` : ''}
-            <a class="spf-a" href="${wikiUrl(s)}" target="_blank" rel="noopener noreferrer">${S.original[L]}${S.inEnglish[L]}${newTab()}${icons.external}</a></footer>
+            ${TAPES.includes(s.id) ? `<a class="spf-a" href="/tape/${s.id}">${S.tape[L]}${icons.arrow}</a>` : ''}
+            <a class="spf-a" href="${wikiUrl(s)}" target="_blank" rel="noopener noreferrer">${S.original[L]}${S.inEnglish[L]}${newTab()}${icons.external}</a>
+            <a class="spf-a" href="/support">${S.support[L]}</a></footer>
         </section>
         <section class="sp-next">${nextMarkup(s.id)}</section>`
         }

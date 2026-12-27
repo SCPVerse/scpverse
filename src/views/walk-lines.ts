@@ -141,7 +141,7 @@ export const GUARDS: Record<Walked, Guard> = {
 
 const been = () => getNote<Record<string, number>>('been', {})
 /** The rooms that exist: an address typed at random is remembered too, and it opens no gate. SCP-055 does not count, and nobody can say why. */
-const CELLS = new Set(live.map((s) => s.route!.slice(1)).filter((p) => p !== '/scp/055'))
+const CELLS = new Set(live.map((s) => s.route!).filter((p) => p !== '/scp/055'))
 /** Containment rooms this visitor has been in. */
 export const badge = () => Object.keys(been()).filter((p) => CELLS.has(p)).length
 const num = (v: unknown) => (typeof v === 'number' ? v : Array.isArray(v) ? v.length : 0)

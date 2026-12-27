@@ -15,7 +15,7 @@ const fresh = (id: string, go = false): Play => ({ id, at: 0, miss: [], turn: 0,
 export const today = () => dayKey(new Date())
 const ofToday = () => CASES[dayNumber(today()) % CASES.length].id
 
-// fio.day and fio.loose belong to the board of #/board
+// fio.day and fio.loose belong to the board of /board
 const KEY = 'fio.case'
 export function begin(): Play {
   // ?fio=2 opens one investigation by its place in the list, for tests

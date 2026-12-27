@@ -869,7 +869,7 @@ class Night extends Time {
     const e = document.createElement('section')
     e.className = 'e4-end'
     e.style.left = `calc(${x} * var(--v))`
-    e.innerHTML = `<p>${this.t.credit}</p><a href="#/scp/408">${this.t.file}</a>`
+    e.innerHTML = `<p>${this.t.credit}</p><a href="/scp/408">${this.t.file}</a>`
     e.querySelector('a')!.addEventListener('focus', (ev) => { this.w.stage.scrollLeft = 0; if ((ev.target as Element).matches(':focus-visible')) this.w.go(x, true) })
     this.layer.append(e)
     // it starts where all of it can be read, unless a room is open there

@@ -1,4 +1,4 @@
-// #/scp/2295: SCP-2295 with an end of its own. Whoever looks after the locker writes to Tommy, the boy who never got
+// /scp/2295: SCP-2295 with an end of its own. Whoever looks after the locker writes to Tommy, the boy who never got
 // the bear, and writes on cloth: the file says cloth has to be left near the bear, because its own does not grow back.
 // The corner missing from the yellow piece of the letter is the belly the bear is wearing. Words in T, facts from the file.
 import './pvfimurso.css'

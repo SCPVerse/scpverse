@@ -63,7 +63,7 @@ export function archiveView(): View {
         <footer class="arq-f">
           <p>${a.note}</p>
           <p>${a.ptLogo}</p>
-          <p><a href="#/credits">${a.credits}</a></p>
+          <p><a href="/credits">${a.credits}</a></p>
         </footer>
       </main>`
     applyI18n(root)

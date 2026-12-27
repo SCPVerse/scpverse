@@ -1,6 +1,7 @@
 // Somebody from a file turns up on another page and says why. One frame for all of them: who it is, one line, what can be done
 // about it, and a way to send them off. They stand on the page and scroll with it, in a corner with nothing to read, press or
 // look at. When there is none (a phone, nearly always) they wait after the last line of the page, on a strip of their own.
+import { pageAt } from '../address'
 import './visitor.css'
 import { getLang, onLang } from '../i18n'
 import type { Text } from './scp-page'
@@ -70,7 +71,7 @@ let out: (() => void) | null = null
 /** `met`: they are in front of the visitor. `sent`: the visitor said not now. */
 export async function arrive(guest: Guest, tell: { met?: () => void; sent?: () => void } = {}): Promise<void> {
   out?.()
-  const page = location.hash
+  const page = pageAt()
   const L = getLang()
   const still = reducedMotion()
   const el = document.createElement('aside')
@@ -79,7 +80,7 @@ export async function arrive(guest: Guest, tell: { met?: () => void; sent?: () =
   el.setAttribute('aria-label', guest.name[L])
   el.innerHTML = `${guest.draw ? '<canvas aria-hidden="true"></canvas>' : ''}<div class="vst-m" style="width:${guest.size[0]}px;height:${guest.size[1]}px">${guest.art ? guest.art() : ''}</div>
     <div class="vst-b">${guest.card ? `<p class="vst-p"><small>${guest.card.head[L]}</small> <b>${esc(guest.card.body)}</b></p>` : ''}<p class="vst-s" role="status"></p><div class="vst-a"></div>
-    <p class="vst-n"><a href="#/scp/${guest.id}">${guest.name[L]}</a><button type="button" class="vst-x">${L === 'en' ? 'Not now' : 'Agora não'}</button></p></div>`
+    <p class="vst-n"><a href="/scp/${guest.id}">${guest.name[L]}</a><button type="button" class="vst-x">${L === 'en' ? 'Not now' : 'Agora não'}</button></p></div>`
   const $ = <E extends HTMLElement>(s: string) => el.querySelector<E>(s)!
   const says = $('.vst-s')
   if (guest.touch) {
@@ -133,7 +134,7 @@ export async function arrive(guest: Guest, tell: { met?: () => void; sent?: () =
   let spot = find()
   for (let i = 0; i < 4 && !spot; i++) {
     await later(500)
-    if (location.hash !== page || !el.isConnected) return el.remove()
+    if (pageAt() !== page || !el.isConnected) return el.remove()
     spot = find()
   }
   let strip = false
@@ -200,7 +201,7 @@ export async function arrive(guest: Guest, tell: { met?: () => void; sent?: () =
     calm()
     el.remove()
     removeEventListener('scpverse:trace', stop)
-    removeEventListener('hashchange', stop)
+    removeEventListener('scpverse:go', stop)
     removeEventListener('resize', sized)
     removeEventListener('scroll', moved)
     clearTimeout(idle)
@@ -247,7 +248,7 @@ export async function arrive(guest: Guest, tell: { met?: () => void; sent?: () =
   const calm = onCalm(() => isCalm() && stop())
   addEventListener('scpverse:trace', stop)
   out = stop
-  addEventListener('hashchange', stop)
+  addEventListener('scpverse:go', stop)
   addEventListener('resize', sized)
   el.addEventListener('click', (e) => {
     const b = (e.target as HTMLElement).closest<HTMLElement>('button')

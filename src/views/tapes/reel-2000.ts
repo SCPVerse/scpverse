@@ -52,7 +52,7 @@ const slab = (s: Shot, r: number, year: number, x = s.w / 2, y = s.h * 0.52) => 
 export const reel2000: Reel = {
   id: '2000',
   cls: 'Thaumiel',
-  route: '#/scp/2000',
+  route: '/scp/2000',
   ink: '#c4851a',
   say: [
     [TX('A closed ranger station.', 'Um posto da guarda desativado.'), TX('The door has just unlocked itself.', 'A porta acaba de destravar sozinha.')],

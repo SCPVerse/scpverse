@@ -1,4 +1,4 @@
-// Achados e perdidos (#/depot): a cardboard box on the counter of a depot, with ten entries of the wiki's Log
+// Achados e perdidos (/depot): a cardboard box on the counter of a depot, with ten entries of the wiki's Log
 // of Anomalous Items inside. The hand goes in, feels, pulls a thing out; the thing is played with, then goes back or
 // stays on the shelf, where it goes on doing what it does. No score, no list, no next button.
 // Things: pvachados-things1/2/3.ts. The room: pvachados-scene.ts. The glove: pvachados-hand.ts. Words: pvachados-words.ts.

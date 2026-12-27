@@ -56,7 +56,7 @@ const nap = (g: G, x: number, y: number, k: number, t: number, a = 1) => {
 export const reel066: Reel = {
   id: '066',
   cls: 'Euclid',
-  route: '#/scp/066',
+  route: '/scp/066',
   ink: '#7a4aa0',
   say: [
     [TX('A kilogram of wool and ribbon.', 'Um quilo de lã e fitas.'), TX('Seven loose ends, seven notes.', 'Sete pontas soltas, sete notas.')],

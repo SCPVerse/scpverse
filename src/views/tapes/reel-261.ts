@@ -110,7 +110,7 @@ const key = (g: G, x: number, y: number, u: number, r: number) => {
 export const reel261: Reel = {
   id: '261',
   cls: 'Safe',
-  route: '#/scp/261',
+  route: '/scp/261',
   ink: '#c2185b',
   say: [
     [TX('An alley in Yokohama. A sign, by hand: out of order.', 'Um beco em Yokohama. Um aviso à mão: fora de serviço.'), TX('It was not out of order.', 'Não estava fora de serviço.')],

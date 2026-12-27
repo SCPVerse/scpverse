@@ -66,7 +66,7 @@ test('a link on another site does not answer the question about age', async () =
   const v = world().visitor()
   for (const s of ['cross-site', 'same-site']) {
     const r = await v.raw('GET', '/api/auth/google?age=ok', { headers: { 'Sec-Fetch-Site': s } })
-    assert.deepEqual([r.headers.get('Location'), r.headers.getSetCookie()], [`${SITE}/#/mine`, []], s)
+    assert.deepEqual([r.headers.get('Location'), r.headers.getSetCookie()], [`${SITE}/mine`, []], s)
   }
   assert.match((await v.raw('GET', '/api/auth/google?age=ok', { headers: { 'Sec-Fetch-Site': 'same-origin' } })).headers.get('Location')!, /^https:\/\/accounts\.google\.com\//)
 })

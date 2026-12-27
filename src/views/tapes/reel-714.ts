@@ -72,7 +72,7 @@ const ball = (g: G, x: number, y: number, r: number) => (oval(g, '#a5141f', x, y
 export const reel714: Reel = {
   id: '714',
   cls: 'Safe',
-  route: '#/scp/714',
+  route: '/scp/714',
   ink: JADE,
   say: [
     [TX('It fits.', 'Serviu.'), TX('It fits everybody.', 'Serve em todo mundo.')],

@@ -103,7 +103,7 @@ const office = (s: Shot, there: boolean, up: number) => {
 export const reel650: Reel = {
   id: '650',
   cls: 'Euclid',
-  route: '#/scp/650',
+  route: '/scp/650',
   ink: '#a3253f',
   say: [
     [TX('While you look at it, it looks at the sky.', 'Enquanto você olha, ela olha para o céu.')],

@@ -29,7 +29,7 @@ const wave = (x: number) => (0.5 + 0.5 * Math.cos(x * 6.2832)) ** 3
 export const reel1281: Reel = {
   id: '1281',
   cls: 'Safe',
-  route: '#/scp/1281',
+  route: '/scp/1281',
   ink: '#9fd0e6',
   say: [
     [TX('We pointed the radio at the ice.', 'Apontamos o rádio para o gelo.'), TX('The ice lit up.', 'O gelo acendeu.')],

@@ -91,7 +91,7 @@ const at = (k: number) => CUTS[Math.min(CUTS.length - 1, Math.floor(k * CUTS.len
 export const reel500: Reel = {
   id: '500',
   cls: 'Safe',
-  route: '#/scp/500',
+  route: '/scp/500',
   ink: '#ff5468',
   say: [
     [TX('One camera, one shelf. It has been recording for years.', 'Uma câmera, uma prateleira. Ela grava há anos.'), TX('Watch the jar.', 'Olhe o pote.')],

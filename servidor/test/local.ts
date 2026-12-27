@@ -85,10 +85,13 @@ const server = createServer(async (req, res) => {
     return void res.end(Buffer.from(await r.arrayBuffer()))
   }
   let file = join(dist, normalize(decodeURIComponent(url.pathname)))
-  if (file.startsWith(dist) && existsSync(file) && statSync(file).isDirectory()) file = join(file, 'index.html')
+  if (file.startsWith(dist) && existsSync(file) && statSync(file).isDirectory()) file = existsSync(`${file}.html`) || !existsSync(join(file, 'index.html')) ? file.replace(/[\\/]$/, '') + '.html' : join(file, 'index.html')
+  if (!existsSync(file) && existsSync(`${file}.html`)) file += '.html'
+  // a page without a file of its own opens by the front door, as on the real server; a lost file does not
+  if (!existsSync(file) && !extname(url.pathname)) file = join(dist, 'index.html')
   const ok = file.startsWith(dist) && existsSync(file)
   res.writeHead(ok ? 200 : 404, { 'Content-Type': TYPE[extname(ok ? file : '.html')] ?? 'application/octet-stream' })
-  res.end(readFileSync(ok ? file : join(dist, '404.html')))
+  res.end(ok ? readFileSync(file) : 'Not found')
 })
 server.on('upgrade', async (req, socket) => {
   const headers = new Headers(req.headers as Record<string, string>)

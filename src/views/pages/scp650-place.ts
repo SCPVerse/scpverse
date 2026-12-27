@@ -12,7 +12,7 @@ export interface Lay {
   D: number
   /** Eye level, and where the far wall meets the floor in the middle of it. */
   hz: number; base: number
-  stand: Spot; near: Spot; peek: Spot; table: Spot; chair: Spot; corner: Spot; both: Spot; behind: Spot; hand: Spot
+  stand: Spot; near: Spot; peek: Spot; table: Spot; chair: Spot; corner: Spot; behind: Spot; hand: Spot
   desk: { edge: number; y: number; k: number; hip: number; w: number }
   paper: { x: number; y: number; w: number; h: number; on: boolean }
 }
@@ -24,18 +24,19 @@ export function lay(W: number, H: number): Lay {
   const k = tall ? Math.min((H * 0.43) / 167, (W * 0.84) / 167) : Math.min((H * 0.5) / 167, 3.4)
   const y = H * (tall ? 0.7 : 0.82)
   const c = D * 0.25
-  const near = tall ? Math.min(W * 0.0086, H * 0.0062) : H * 0.0066
+  const near = tall ? Math.min(W * 0.0096, H * 0.0072) : H * 0.0078
+  // bent over, it is shorter and wider, so it can be nearer
+  const over = tall ? Math.min(W * 0.0137, H * 0.0125) : Math.min(H * 0.0148, W * 0.0137)
   const dk = tall ? Math.min((H * 0.5) / 215, (W * 0.8) / 190) : (H * 0.58) / 215
   const by = H * (tall ? 0.688 : 0.8)
   return {
     W, H, tall, D, hz, base,
     stand: { x: tall ? W * 0.03 : 0, y, k },
-    near: { x: 0, y: H * (tall ? 0.2 : 0.17) + 196 * near, k: near },
+    near: { x: 0, y: H * (tall ? 0.17 : 0.13) + 162 * over, k: over },
     peek: { x: W * (tall ? 0.3 : 0.24), y: H * (tall ? 0.27 : 0.2) + 172 * near, k: near },
     table: { x: tall ? -W * 0.04 : -W * 0.02, y: base + (y - base) * 0.42 - (tall ? 62 : 66) * k * 0.72, k: k * (tall ? 0.76 : 0.8) },
     chair: { x: tall ? W * 0.27 : W * 0.255, y: base + (y - base) * 0.66, k: k * 0.86 },
     corner: { x: -c + (tall ? 6 : 14), y: base + (base - hz) * 0.02, k: k * (tall ? 0.72 : 0.74) },
-    both: { x: 0, y: H * (tall ? 0.745 : 0.95), k: k * (tall ? 1.02 : 1.08) },
     behind: { x: tall ? W * 0.285 : Math.min(W * 0.13, 210), y: y - (y - base) * 0.34, k: k * 0.4 },
     hand: { x: tall ? -W * 0.27 : -Math.min(W * 0.14, 210), y: H * (tall ? 0.725 : 0.88), k: dk * (tall ? 0.62 : 0.6) },
     desk: { edge: H * (tall ? 0.55 : 0.63), y: by, k: dk, hip: by - 98 * dk, w: tall ? W * 0.62 : Math.min(W * 0.5, H * 0.95) },

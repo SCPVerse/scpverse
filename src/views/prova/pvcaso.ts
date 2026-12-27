@@ -1,4 +1,4 @@
-// The case desk, second version (#/daily since 26/12/2026; #/prova/caso still opens it). Something got out tonight. The envelope brings one thing it
+// The case desk, second version (/daily since 26/12/2026; /prova/caso still opens it). Something got out tonight. The envelope brings one thing it
 // left behind, and for as long as nobody says what it is, it goes on leaving more. The visitor phones a team with the name of a
 // file; whoever knows none asks for the round, six short files to hold against what is on the desk. The night ends with the
 // fact behind each piece. Cases in pvcaso-cases.ts, files in pvcaso-cards.ts, drawings in pvcaso-art.ts.

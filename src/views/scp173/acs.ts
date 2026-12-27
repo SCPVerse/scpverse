@@ -1,5 +1,5 @@
-// The classes on SCP-173's sheet. The file gives only Euclid; disruption and risk are SCPVerse's reading (src/data/acs.ts),
-// dashed and with the reason behind a touch, as the owner chose on 24/12/2026.
+// The classes on SCP-173's sheet. The file gives only Euclid; how far it reaches and what it does to whoever is
+// near come below in plain words (src/data/acs.ts).
 import { getLang, onLang } from '../../i18n'
 import { acsBar, bindAcs } from '../../ui/acs-bar'
 import { acsOf } from '../../ui/acs-of'

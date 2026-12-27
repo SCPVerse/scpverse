@@ -90,7 +90,7 @@ const watch = (g: G, x: number, y: number, r: number, turn: number) => {
 export const reel423: Reel = {
   id: '423',
   cls: 'Safe',
-  route: '#/scp/423',
+  route: '/scp/423',
   ink: '#2b4a8f',
   say: [
     [TX('A second-hand book. The story is the one everybody knows.', 'Um livro usado. A história é a que todo mundo conhece.'), TX('Only this copy has a Fred in it.', 'Só que este exemplar tem um Fred.')],

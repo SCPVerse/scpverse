@@ -57,7 +57,7 @@ const SPOT: [number, number] = [0.27, 0.36]
 export const reel179: Reel = {
   id: '179',
   cls: 'Thaumiel',
-  route: '#/scp/179',
+  route: '/scp/179',
   ink: '#f7b98a',
   say: [
     [TX('A probe went to look at the Sun.', 'Uma sonda foi olhar o Sol.'), TX('Somebody was already there.', 'Já havia uma pessoa lá.')],

@@ -1,13 +1,15 @@
-// U16 + A17, at build time only: one small real page per room and per SCP (link previews need a real
-// address, crawlers never see what comes after #), and the service worker with this build's file list.
+// U16 + A17, at build time only: one real page per room and per SCP, with its own title and picture (whoever makes a link
+// preview does not run the site), and the service worker with this build's file list.
 import { createHash } from 'node:crypto'
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { dirname } from 'node:path'
 import type { Plugin } from 'vite'
-import { rooms, slug } from '../src/data/rooms'
+import { placeName, rooms, slug } from '../src/data/rooms'
 import { paperHtml, privacy, terms } from '../src/data/legal'
 
 /** Set SITE_URL when publishing (https://example.com/): pictures in previews need a full address. */
 const SITE = (process.env.SITE_URL ?? '').replace(/\/?$/, '/')
+const up = (s: string) => s[0].toUpperCase() + s.slice(1)
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
 const tags = (title: string, line: string, pic: string, url: string) =>
   [`<meta property="og:type" content="website" />`, `<meta property="og:site_name" content="SCPVerse" />`, `<meta property="og:title" content="${esc(title)}" />`, `<meta property="og:description" content="${esc(line)}" />`,
@@ -21,28 +23,8 @@ export function pages(): Plugin {
     apply: 'build',
     transformIndexHtml: (h) => h.replace('</head>', `  ${tags('SCPVerse', 'Um portal de fã do universo SCP: fichas, jogos e histórias. Cada SCP tem um mundo próprio.', pic('home'), '')}\n  </head>`),
     generateBundle(_, bundle) {
-      for (const r of rooms) {
-        const path = r.href.slice(2)
-        if (!path) continue
-        const up = '../'.repeat(path.split('/').length)
-        const title = `${r.name['pt-BR']} · SCPVerse`
-        this.emitFile({ type: 'asset', fileName: `${path}/index.html`, source: `<!doctype html>
-<html lang="pt-BR">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>${esc(title)}</title>
-    <meta name="description" content="${esc(r.line['pt-BR'])}." />
-    ${tags(title, `${r.line['pt-BR']}.`, pic(slug(r.href)), `${path}/`)}
-    <script>location.replace('${up}' + location.search + '${r.href}')</script>
-    <noscript><meta http-equiv="refresh" content="0;url=${up}${r.href}" /></noscript>
-  </head>
-  <body><p><a href="${up}${r.href}">${esc(title)}</a></p></body>
-</html>
-` })
-      }
       // read without JavaScript: these two have to be real pages (Google asks for it, and so does whoever wants to print them)
-      const papers = [['privacidade', privacy, 'pt-BR', 'privacy'], ['termos', terms, 'pt-BR', 'terms'], ['privacy', privacy, 'en', 'privacidade'], ['terms', terms, 'en', 'termos']] as const
+      const papers = [['privacidade', privacy, 'pt-BR', 'privacy'], ['termos', terms, 'pt-BR', 'terms']] as const
       for (const [path, which, L, other] of papers) this.emitFile({ type: 'asset', fileName: `${path}/index.html`, source: `<!doctype html>
 <html lang="${L}">
   <head>
@@ -56,19 +38,6 @@ export function pages(): Plugin {
   <body><main><nav><a href="/">SCPVerse</a><a href="/${other}/" hreflang="${L === 'en' ? 'pt-BR' : 'en'}">${L === 'en' ? 'Em português' : 'In English'}</a><a href="/${which === privacy ? (L === 'en' ? 'terms' : 'termos') : L === 'en' ? 'privacy' : 'privacidade'}/">${(which === privacy ? terms : privacy)[L].title}</a></nav>${paperHtml(which[L], L)}</main></body>
 </html>
 ` })
-      // an address typed without the # (scpverse.com/credits) goes to its place; one that leads nowhere finds the lost page
-      this.emitFile({ type: 'asset', fileName: '404.html', source: `<!doctype html>
-<html lang="pt-BR">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex" />
-    <title>SCPVerse</title>
-    <script>location.replace('/' + location.search + '#' + location.pathname.replace(/\\/$/, ''))</script>
-  </head>
-  <body><p><a href="/">SCPVerse</a></p></body>
-</html>
-` })
       const entry = Object.values(bundle).find((f) => f.type === 'chunk' && f.isEntry)
       // the home page is a file of its own: kept from the first visit, so the site opens without internet
       const at = (f: string) => { const c = bundle[f]; return c?.type === 'chunk' ? c : undefined }
@@ -80,9 +49,36 @@ export function pages(): Plugin {
       need(entry?.fileName)
       need(home?.fileName)
       const first = [...seen]
-      const core = ['./', 'favicon.svg', 'app.webmanifest', 'app-192.png', ...first, 'fonts/sofia-sans-latin.woff2', 'fonts/sofia-sans-extra-condensed-latin.woff2', 'fonts/martian-mono-latin.woff2', 'fonts/archivo-latin.woff2']
+      const core = ['/', 'favicon.svg', 'app.webmanifest', 'app-192.png', ...first, 'fonts/sofia-sans-latin.woff2', 'fonts/sofia-sans-extra-condensed-latin.woff2', 'fonts/martian-mono-latin.woff2', 'fonts/archivo-latin.woff2']
       const v = createHash('sha256').update(Object.keys(bundle).sort().join()).digest('hex').slice(0, 10)
       this.emitFile({ type: 'asset', fileName: 'sw.js', source: readFileSync('tools/sw.js', 'utf8').replace('__VERSION__', v).replace('__CORE__', JSON.stringify(core)) })
+    },
+    // Every page gets the whole site under its own address (/scp/173 is scp/173.html), with its own title, line and picture.
+    // An address that is not here (/scp/5000) opens index.html, and the site finds the page by itself.
+    writeBundle(o) {
+      const dir = o.dir ?? 'dist'
+      const home = readFileSync(`${dir}/index.html`, 'utf8')
+      const [from, to] = [home.indexOf('<title>'), home.indexOf('</title>')]
+      if (from < 0 || !home.includes('<div id="app"></div>')) throw new Error('pages: index.html has another shape now')
+      const bare = `${home.slice(0, from)}${home.slice(to + 8)}`.replace(/<meta (?:property="og:|name="twitter:|name="description")[^>]*>\s*|<link rel="canonical"[^>]*>\s*/g, '')
+      const write = (path: string, title: string, line: string, p: string, inside = '') => {
+        mkdirSync(dirname(`${dir}/${path}`), { recursive: true })
+        writeFileSync(`${dir}/${path}.html`, bare.replace('</head>', () => `  <title>${esc(title)}</title>\n    <meta name="description" content="${esc(line)}" />\n    ${tags(title, line, p, path)}\n  </head>`).replace('<div id="app"></div>', () => `<div id="app">${inside}</div>`))
+      }
+      for (const r of rooms) if (r.href !== '/') write(r.href.slice(1), `${r.name['pt-BR']} · SCPVerse`, `${r.line['pt-BR']}.`, pic(slug(r.href)))
+      // pages to read: the name and the line come from the file itself, which only the browser can run
+      for (const f of readdirSync('src/views/read')) {
+        const n = /^r(\d+)\.ts$/.exec(f)?.[1]
+        if (!n || existsSync(`${dir}/scp/${n}.html`)) continue
+        const s = readFileSync(`src/views/read/${f}`, 'utf8')
+        const pt = (k: string) => new RegExp(`^  ${k}: x\\('(?:[^'\\\\]|\\\\.)*',\\s*'((?:[^'\\\\]|\\\\.)*)'`, 'm').exec(s)?.[1].replace(/\\(.)/g, '$1')
+        const [name, hook] = [pt('name'), pt('hook')]
+        if (!name || !hook) throw new Error(`pages: src/views/read/${f} has no name or hook that can be read here`)
+        write(`scp/${n}`, `SCP-${n}, ${name} · SCPVerse`, hook, pic(`scp-${n}`))
+      }
+      const doors: [string, string][] = [['rooms', 'Todas as salas do site: fichas, jogos, histórias e páginas de cada SCP.'], ['mtf', 'As Forças-Tarefa Móveis, uma a uma, com o brasão e a função de cada equipe.'], ['credits', 'Quem escreveu cada ficha, de onde vem cada som e o que é do SCPVerse.'], ['coverage', 'O que já tem página no site e o que ainda falta.'], ['support', 'As contas abertas do site e como apoiar.'], ['contact', 'Conte um problema, uma ideia ou um erro. Não precisa de conta.'], ['notice', 'O que tem de pesado no site e como ajustar antes de entrar.']]
+      for (const [path, line] of doors) if (!existsSync(`${dir}/${path}.html`)) write(path, `${up(placeName(`/${path}`, 'pt-BR') ?? 'SCPVerse')} · SCPVerse`, line, pic(path))
+      for (const [path, which] of [['privacy', privacy], ['terms', terms]] as const) write(path, `${which['pt-BR'].title} · SCPVerse`, which['pt-BR'].lead, pic('home'), `<noscript><main lang="en">${paperHtml(which.en, 'en')}</main></noscript>`)
     },
   }
 }

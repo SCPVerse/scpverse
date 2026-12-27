@@ -47,7 +47,7 @@ const FEET: [number, number][] = [[0.2, 0.68], [0.3, 0.7], [0.44, 0.67], [0.53, 
 export const reel2256: Reel = {
   id: '2256',
   cls: 'Euclid',
-  route: '#/scp/2256',
+  route: '/scp/2256',
   ink: '#8fb0c4',
   say: [
     [TX('This film was shot in 1991, on a beach in the Pacific.', 'Este filme é de 1991, numa praia do Pacífico.'), TX('They were a thousand metres tall, and they were in front of the camera.', 'Eles tinham mil metros de altura e estavam na frente da câmera.')],

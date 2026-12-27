@@ -81,7 +81,7 @@ const name = (s: Shot, k: number, size: number) => {
 export const reel2800: Reel = {
   id: '2800',
   cls: 'Safe',
-  route: '#/scp/2800',
+  route: '/scp/2800',
   ink: '#2f7d57',
   say: [
     [TX('He says he hardly ever helped anybody.', 'Ele conta que quase nunca conseguiu ajudar.'), TX('This camera was there one night.', 'Esta câmera estava lá em uma das noites.')],

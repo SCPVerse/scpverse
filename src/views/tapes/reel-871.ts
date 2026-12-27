@@ -123,7 +123,7 @@ const frame = (s: Shot, day: number) => {
 export const reel871: Reel = {
   id: '871',
   cls: 'Keter',
-  route: '#/scp/871',
+  route: '/scp/871',
   ink: '#e58ba0',
   say: [
     [TX('A cake, in a cell. Nobody put it there.', 'Um bolo, numa cela. Ninguém pôs ele ali.'), TX('Three people have one hour.', 'Três pessoas têm uma hora.')],

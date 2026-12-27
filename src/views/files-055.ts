@@ -33,7 +33,7 @@ export function blankCard(host: HTMLElement, L: Lang, on: boolean): void {
   }
   host.innerHTML = `<section class="b55"><button type="button" class="b55-c" aria-label="${t.open}"><span class="b55-f" aria-hidden="true"></span><span class="b55-k" aria-hidden="true">${'<i></i>'.repeat(9)}</span></button>
     <div class="b55-s"><p class="b55-h" role="status">${t.head}</p><h3>${t.slip}</h3><ol>${rows()}</ol><p class="b55-n"${log().length > 2 ? '' : ' hidden'}>${t.not}</p></div>
-    <p class="b55-by">${t.by} <a href="#/scp/055">${t.page}</a></p></section>`
+    <p class="b55-by">${t.by} <a href="/scp/055">${t.page}</a></p></section>`
   const q = <E extends HTMLElement>(s: string) => host.querySelector<E>(s)!
   const card = q<HTMLButtonElement>('.b55-c')
   let busy = false

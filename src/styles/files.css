@@ -46,6 +46,8 @@
 .ix-f { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 12px; margin-top: 28px; }
 .ix-f input, .ix-f select { min-height: 58px; padding: 0 18px; border: 2px solid #1d1a16; border-radius: 0; background: #fffaf0; color: #1d1a16; font: 600 18px/1 'Archivo', sans-serif; }
 .ix-f input::placeholder { color: #6d6252; opacity: 1; }
+/* the browser draws its clear button for the root's dark scheme: white on cream. With the light off the field is dimmed and white shows */
+html[data-light='light'] .ix-f input { color-scheme: light; }
 .ix-n { margin-top: 18px; font-weight: 600; }
 /* drawer */
 .mi-g { display: grid; gap: 0; margin-top: 16px; }

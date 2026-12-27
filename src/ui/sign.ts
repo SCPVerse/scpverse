@@ -1,5 +1,6 @@
 // C2 and C5: getting a badge without leaving the page, and the one line that offers it. The trip through Google always comes
 // back to the page the person was on, at the same height, and always goes through the box about age.
+import { goPage, pageAt } from '../address'
 import { getLang } from '../i18n'
 import { signIn, online } from '../online'
 import { codenameHere, load, onSession, session } from '../session'
@@ -21,7 +22,7 @@ export async function openSign(): Promise<void> {
   const box = document.createElement('dialog')
   box.className = 'bt-d sg'
   box.setAttribute('aria-labelledby', 'sg-h')
-  box.innerHTML = `<form method="dialog"><h2 id="sg-h" tabindex="-1">${t.h}</h2>${open ? `<p>${t.p}</p><p>${t.what} <a href="#/privacy">${t.priv}</a> · <a href="#/terms">${t.terms}</a></p><label class="ac-k"><input type="checkbox" data-age /><span>${put(t.age, { n: AGE })}</span></label><p class="sg-no" role="alert"></p><p><button type="button" class="ac-go">${G}<span>${t.go}</span></button></p><p>${t.back}</p>` : `<p>${t.off}</p>`}<div class="bt-a"><button class="bt-b is-l">${t.close}</button></div></form>`
+  box.innerHTML = `<form method="dialog"><h2 id="sg-h" tabindex="-1">${t.h}</h2>${open ? `<p>${t.p}</p><p>${t.what} <a href="/privacy">${t.priv}</a> · <a href="/terms">${t.terms}</a></p><label class="ac-k"><input type="checkbox" data-age /><span>${put(t.age, { n: AGE })}</span></label><p class="sg-no" role="alert"></p><p><button type="button" class="ac-go">${G}<span>${t.go}</span></button></p><p>${t.back}</p>` : `<p>${t.off}</p>`}<div class="bt-a"><button class="bt-b is-l">${t.close}</button></div></form>`
   document.body.append(box)
   box.addEventListener('close', () => { box.remove(); from?.focus({ preventScroll: true }) })
   box.addEventListener('click', (e) => {
@@ -35,7 +36,7 @@ export async function openSign(): Promise<void> {
     }
     tab.set('scpverse.y', String(Math.round(scrollY)))
     tab.set(HERE, '1')
-    signIn(location.hash.slice(1) || '/')
+    signIn(pageAt())
   })
   box.showModal()
   box.querySelector<HTMLElement>('h2')!.focus()
@@ -72,9 +73,9 @@ export function bindSign(): void {
       if (!a || told) return
       told = true
       window.setTimeout(off)
-      if (location.hash === '#/mine') return
+      if (pageAt() === '/mine') return
       const t = T[getLang()]
-      show(put(t.hi, { n: a.codename }), a.names?.length ? t.pick : t.folder, () => (location.hash = '#/mine'))
+      show(put(t.hi, { n: a.codename }), a.names?.length ? t.pick : t.folder, () => goPage('/mine'))
     })
     void load()
   }
@@ -84,8 +85,8 @@ export function bindSign(): void {
   let due = false
   const off = onMine(() => { if (has()) { due = true; off() } })
   const turn = () => {
-    if (!due || location.hash.startsWith('#/scp/') || location.hash === '#/mine' || document.querySelector('dialog[open]')) return
-    window.removeEventListener('hashchange', turn)
+    if (!due || pageAt().startsWith('/scp/') || pageAt() === '/mine' || document.querySelector('dialog[open]')) return
+    window.removeEventListener('scpverse:go', turn)
     due = false
     void load().then(() => {
       if (codenameHere() || !session().open?.login) return
@@ -94,5 +95,5 @@ export function bindSign(): void {
       show(t.line, t.get, () => void openSign())
     })
   }
-  window.addEventListener('hashchange', turn)
+  window.addEventListener('scpverse:go', turn)
 }

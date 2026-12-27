@@ -1,4 +1,4 @@
-// The archive at night (#/night): the place between the chapters. Five folders are out, each with a card that
+// The archive at night (/night): the place between the chapters. Five folders are out, each with a card that
 // carries the same name; reading a chapter to the end lets the visitor put its folder back by hand, and each time the
 // room changes and Nilce, on the telephone, has to explain one more thing. The story is in pesquisa/capitulos/fio.md,
 // the words in pvarquivo-words.ts, the room in pvarquivo-room.ts, what is remembered in pvarquivo-state.ts.
@@ -747,7 +747,7 @@ function mount(main: HTMLElement, L: Lang, onEnd: (f: () => void) => void) {
   }
   const dawn = () => {
     place?.set({ ...world(), off: true }, true)
-    const el = panel(`<p class="pva-big">${esc(T.dawn[L])}</p><div class="pva-bs"><button type="button" data-a="n">${esc(T.tomorrow[L])}</button><a class="is-plain" href="#/rooms">${esc(T.quit[L])}</a></div>`, T.dawn[L], 'is-dawn')
+    const el = panel(`<p class="pva-big">${esc(T.dawn[L])}</p><div class="pva-bs"><button type="button" data-a="n">${esc(T.tomorrow[L])}</button><a class="is-plain" href="/rooms">${esc(T.quit[L])}</a></div>`, T.dawn[L], 'is-dawn')
     el.querySelector('button')!.addEventListener('click', () => {
       s.night = 2
       save(s)
@@ -855,7 +855,7 @@ function mount(main: HTMLElement, L: Lang, onEnd: (f: () => void) => void) {
   const last = (e: End) => {
     const el = panel(
       `<header><b>RAISA</b><h2>${esc(T.fTitle[L])}</h2></header><p class="pva-big ${e === 'name' ? 'is-ink' : ''}">${esc((e === 'name' ? T.eName : e === 'guide' ? T.eGuide : T.eSlip)[L])}</p>
-      <div class="pva-bs"><button type="button" data-a="stay">${esc(T.stay[L])}</button><button type="button" data-a="again" class="is-plain">${esc(T.reopen[L])}</button><button type="button" data-a="anew" class="is-plain">${esc(T.anew[L])}</button><a class="is-plain" href="#/rooms">${esc(T.quit[L])}</a></div>`,
+      <div class="pva-bs"><button type="button" data-a="stay">${esc(T.stay[L])}</button><button type="button" data-a="again" class="is-plain">${esc(T.reopen[L])}</button><button type="button" data-a="anew" class="is-plain">${esc(T.anew[L])}</button><a class="is-plain" href="/rooms">${esc(T.quit[L])}</a></div>`,
       T.fTitle[L], `is-form is-last is-${e}`)
     sfx('carimbo')
     el.addEventListener('click', (ev) => {

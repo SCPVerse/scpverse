@@ -6,7 +6,7 @@ import { setScene } from '../audio/sound'
 import { icons } from '../ui/icons'
 import type { View } from '../router'
 import { galleryUrl, insignias } from '../data/insignias'
-import { scps, wikiUrl } from '../data/scps'
+import { authorIn, scps, wikiUrl } from '../data/scps'
 import { SOUND_CREDITS } from '../data/sound-credits'
 
 const ext = (href: string, label: string) =>
@@ -70,7 +70,7 @@ export function creditsView(): View {
             <div class="tbl"><table>${head}<tbody>
               ${row(`“SCP-173” ${c.by} Moto42`, u.scp173, c.ccbysa, ext('https://scp-wiki.wikidot.com/scp-173', 'scp-wiki.wikidot.com'))}
               ${row(`“Instalações Seguras” (SCP-PT-BR)`, u.lus, c.ccbysa, ext('https://scp-pt-br.wikidot.com/instalacoes-seguras', 'scp-pt-br.wikidot.com'))}
-              ${scps.filter((s) => s.id !== '173').map((s) => row(`“SCP-${s.id}” ${c.by} ${s.author}`, s.route ? u.page : u.hook, c.ccbysa, ext(wikiUrl(s), 'scp-wiki.wikidot.com'))).join('')}
+              ${scps.filter((s) => s.id !== '173').map((s) => row(`“SCP-${s.id}” ${c.by} ${authorIn(s.author, getLang())}`, s.route ? u.page : u.hook, c.ccbysa, ext(wikiUrl(s), 'scp-wiki.wikidot.com'))).join('')}
               ${row(`“Bees” ${c.by} Akumeoy`, u.page, c.ccbysa, ext('https://scp-wiki.wikidot.com/bees', 'scp-wiki.wikidot.com'))}
               ${row(`“Log of Anomalous Items” ${c.by} carriontrooper, DrBerggren, LongWalkHome, deku_link, SnakeoilSage, The_Direful_Spring, Tagliafierro, Jack Ike, Taffeta, SansTSkele`, u.page, c.ccbysa, ext('https://scp-wiki.wikidot.com/log-of-anomalous-items', 'scp-wiki.wikidot.com'))}
               ${row('SCP Wiki', u.wikiGeneral, c.ccbysa, ext('https://scp-wiki.wikidot.com/licensing-guide', 'scp-wiki.wikidot.com'))}
@@ -93,7 +93,7 @@ export function creditsView(): View {
                 .join('')}
             </tbody></table></div>
             <p class="cred-p">${c.acsThanks}</p>
-            <p class="cred-p"><a href="#/archive">${t().archive.heading}</a></p>
+            <p class="cred-p"><a href="/archive">${t().archive.heading}</a></p>
           </section>
 
           <section aria-labelledby="c-not">
@@ -102,7 +102,7 @@ export function creditsView(): View {
           </section>
 
           <footer class="cred-f">
-            <a class="btn btn-quiet" href="#/">${icons.back}<span>${t().common.backToMonitor}</span></a>
+            <a class="btn btn-quiet" href="/">${icons.back}<span>${t().common.backToMonitor}</span></a>
           </footer>
         </article>
       </main>`

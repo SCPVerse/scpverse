@@ -99,7 +99,7 @@ let rung = 0
 export const reel184: Reel = {
   id: '184',
   cls: 'Euclid',
-  route: '#/scp/184',
+  route: '/scp/184',
   ink: '#a9d8a0',
   say: [
     [TX('A kitchen cupboard, sixty centimetres tall.', 'Um armário de cozinha, com sessenta centímetros de altura.'), TX('Nine metres of string have gone into it so far.', 'Já entraram nove metros de barbante.')],

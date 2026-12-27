@@ -161,7 +161,7 @@ Rodada 10: o Arquivo de Insígnias (`#/archive`) mostra as 43 peças abaixo. As 
 | `three-moons-initiative-icon.svg` | daveyoufool | CC BY-SA 3.0 | art:groups-of-interest | scp-wiki.wdfiles.com (art:groups-of-interest) |
 | Ícones do ACS: `thaumiel`, `neutralized`, `pending`, `explained`, `esoteric`, `apollyon`, `archon`, `cernunnos`, `decommissioned`, `hiemal`, `tiamat`, `ticonderoga`, `uncontained` | Woedenaz | CC BY-SA 3.0 | mesma base dos ícones do ACS acima (licença padrão da página; **para o dono vetar se quiser**) | scp-wiki.wdfiles.com (component:anomaly-class-bar) |
 
-Onde aparece: logo no portão, no boot (se desenha e acende), no cabeçalho e no ícone da aba (`public/favicon.svg`, gerado do mesmo arquivo); ícone da classe no cartão do alerta e no marcador do globo; barra de classes na ficha de cada SCP com página própria (`src/ui/acs-bar.ts`) e, só com os ícones, em `#/file/<número>`. Ícones de Woedenaz, CC BY-SA 3.0, recoloridos; o desenho em volta é do SCPVerse, sob a mesma licença. O que a ficha original não diz aparece tracejado, como leitura do SCPVerse.
+Onde aparece: logo no portão, no boot (se desenha e acende), no cabeçalho e no ícone da aba (`public/favicon.svg`, gerado do mesmo arquivo); ícone da classe no cartão do alerta e no marcador do globo; barra de classes na ficha de cada SCP com página própria (`src/ui/acs-bar.ts`) e, só com os ícones, em `#/file/<número>`. Ícones de Woedenaz, CC BY-SA 3.0, recoloridos; o desenho em volta é do SCPVerse, sob a mesma licença. Só aparecem as classes que a ficha original usa.
 
 Na versão em português, o portão mostra `scp-logo-pt.svg` nas cores originais no lugar do logo principal. Todas as outras peças da rodada 10 aparecem só no Arquivo de Insígnias e na página de créditos.
 

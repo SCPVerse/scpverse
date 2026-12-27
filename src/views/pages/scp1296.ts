@@ -1,6 +1,7 @@
 // SCP-1296: a telephone line that delivers llamas. The leaflet gives the words, the salesman takes two questions, and then
 // comes the only thing that is its own: the visitor drags "you are here" to another place, and the car is there. If they
 // leave the page instead, it finds them on another one (scp1296-stray.ts). What came is kept in the field.
+import { goPage } from '../../address'
 import './scp1296.css'
 import { gsap } from 'gsap'
 import { esc, scpPage, type PageCtx, type Text } from '../../ui/scp-page'
@@ -351,7 +352,7 @@ function mount(ctx: PageCtx, mem: Mem) {
     tw(gsap.to(pin, { x: px + b.left + b.width / 2 - a.left - a.width / 2, y: py + b.top + b.height * 0.62 - a.top - a.height / 2, duration: reduced ? 0.01 : 0.35, ease: 'power2.out', onComplete: () => {
       leaving = false
       const p = to.dataset.p!
-      if (p === 'exit') return void (location.hash = '#/rooms')
+      if (p === 'exit') return goPage('/rooms')
       mem.at = p as Place
       road()
     } }))
@@ -842,7 +843,7 @@ export function view() {
         <button type="button" data-p="closet" aria-label="${T.goTo[L] + T.closet[L]}"><span>${T.closet[L]}</span></button>
         <button type="button" data-p="booth" aria-label="${T.stay[L]}"><span>${T.booth[L]}</span></button>
         <button type="button" data-p="base" aria-label="${T.goTo[L] + T.base[L]}"><span>${T.base[L]}</span></button>
-        <a data-p="exit" href="#/rooms" aria-label="${T.leave[L]}"><span>${T.exit[L]}</span><small>${T.walk[L]}</small><svg viewBox="0 0 40 24" width="40" height="24" aria-hidden="true"><path d="M3 12h30M24 4l9 8-9 8" fill="none" stroke="currentColor" stroke-width="4"/></svg></a>
+        <a data-p="exit" href="/rooms" aria-label="${T.leave[L]}"><span>${T.exit[L]}</span><small>${T.walk[L]}</small><svg viewBox="0 0 40 24" width="40" height="24" aria-hidden="true"><path d="M3 12h30M24 4l9 8-9 8" fill="none" stroke="currentColor" stroke-width="4"/></svg></a>
         <div class="lh-pin" aria-hidden="true"><i></i><b>${T.you[L]}</b></div></div></div>
       <button type="button" class="lh-tel" aria-label="${L === 'en' ? 'Telephone' : 'Telefone'}"></button>
       <button type="button" class="lh-door" aria-label="${T.open[L]}" hidden><span>${T.open[L]}</span></button>

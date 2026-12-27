@@ -1,4 +1,4 @@
-// The red string, the investigation (#/prova/fio). Shapes shared by the records (pvfio-cases-*.ts), the cards (pvfio-cards.ts),
+// The red string, the investigation (/prova/fio). Shapes shared by the records (pvfio-cases-*.ts), the cards (pvfio-cards.ts),
 // the board (pvfio.ts) and the five endings (pvfio-end-*.ts).
 import type { Lang } from '../../i18n'
 import type { Files } from '../../data/files'

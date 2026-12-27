@@ -140,7 +140,7 @@ const bloom = (g: G, x: number, y: number, r: number, foot: number, c: [string, 
 export const reel1609: Reel = {
   id: '1609',
   cls: 'Euclid',
-  route: '#/scp/1609',
+  route: '/scp/1609',
   ink: '#8a5a34',
   say: [
     [TX('There was no chair here a minute ago.', 'Um minuto atrás não tinha cadeira aqui.'), TX('It came for whoever was tired.', 'Ela vinha para quem estava cansado.')],

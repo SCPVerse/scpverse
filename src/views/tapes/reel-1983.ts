@@ -130,7 +130,7 @@ let since = 0
 export const reel1983: Reel = {
   id: '1983',
   cls: 'Keter',
-  route: '#/scp/1983',
+  route: '/scp/1983',
   ink: '#d3b5f2',
   say: [
     [TX('This front door opens on another place.', 'Esta porta da frente dá em outro lugar.'), TX('Shapes walk out of it.', 'De lá saem vultos.')],

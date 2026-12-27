@@ -191,7 +191,7 @@ const shaft = (s: Shot) => {
 export const reel1193: Reel = {
   id: '1193',
   cls: 'Safe',
-  route: '#/scp/1193',
+  route: '/scp/1193',
   ink: '#f5c518',
   say: [
     [TX('Five rings, on weekday mornings.', 'Cinco toques, em manhã de dia útil.'), TX('The dial was glued: this telephone only takes calls.', 'Colaram o disco: aqui só se atende.')],

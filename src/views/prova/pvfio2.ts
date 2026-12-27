@@ -1,4 +1,4 @@
-// The red string (#/board since 26/12/2026; the board it replaced is at #/prova/fio-antigo while developing). The visitor said of
+// The red string (/board since 26/12/2026; the board it replaced is at /prova/fio-antigo while developing). The visitor said of
 // the first investigation that the link between the files was hard to find. Here every record is a whole story with one name torn out of it, there are three cards for
 // the name, and the string ends up tied from the words of the record to the words of the card. A wrong card tells what it would
 // have done there, and stays crossed out: nothing is lost and nobody goes back. The route to the torn file is always in sight.

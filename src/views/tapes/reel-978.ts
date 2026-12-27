@@ -77,7 +77,7 @@ const ready = () => {
 export const reel978: Reel = {
   id: '978',
   cls: 'Safe',
-  route: '#/scp/978',
+  route: '/scp/978',
   ink: '#d3262e',
   say: [
     [TX('Everyone smiled for the camera.', 'Todos sorriram para a câmera.'), TX('The camera was not taken in.', 'A câmera não acreditou.')],

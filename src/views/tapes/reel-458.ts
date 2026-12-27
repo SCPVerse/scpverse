@@ -47,7 +47,7 @@ const hands = (s: Shot, n: number, k: number, from = 1) => {
 export const reel458: Reel = {
   id: '458',
   cls: 'Safe',
-  route: '#/scp/458',
+  route: '/scp/458',
   ink: '#c8452e',
   say: [
     [TX('Nobody ordered this pizza.', 'Ninguém pediu esta pizza.'), TX('It’s somebody’s favourite anyway.', 'Mesmo assim, é a preferida de alguém.')],

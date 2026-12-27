@@ -64,7 +64,7 @@ const desk = (s: Shot) => { fill(s, '#3a2c1c'); for (let i = 0; i < 6; i++) (s.g
 export const reel169: Reel = {
   id: '169',
   cls: 'Keter',
-  route: '#/scp/169',
+  route: '/scp/169',
   ink: '#1c6f6a',
   say: [
     [TX('The pencil is from last year.', 'O lápis é do ano passado.'), TX('The islands have moved since.', 'As ilhas já saíram do lugar.')],

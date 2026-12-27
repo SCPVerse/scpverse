@@ -1,11 +1,11 @@
-// P26. The camera room (#/cameras). Eight cameras and one night: things wander from one screen to the next, the tape
+// P26. The camera room (/cameras). Eight cameras and one night: things wander from one screen to the next, the tape
 // goes back to show what you missed, and Nei, who is on the round, goes wherever you send them (rules in night.ts,
 // pictures in stage.ts). Whoever only wants to look has the six cells on their own, as before (feeds.ts).
 import './cameras.css'
 import type { View } from '../../router'
 import { reducedMotion } from '../../ui/calm'
 import { whenEntered } from '../../ui/gate'
-import { scpById, wikiUrl } from '../../data/scps'
+import { authorIn, scpById, wikiUrl } from '../../data/scps'
 import { esc, newTab } from '../../ui/scp-page'
 import { put, room, tr } from '../../ui/room'
 import { record } from '../../ui/game'
@@ -118,7 +118,7 @@ export function camerasView(): View {
       }
       $('.mode').textContent = free ? t.night : t.free
       const s = cur < 6 ? scpById(feeds[cur].id) : null
-      $('.fine').textContent = `${s ? `${put(t.by, { id: s.id, a: s.author })} ` : ''}${t.ours}`
+      $('.fine').textContent = `${s ? `${put(t.by, { id: s.id, a: authorIn(s.author, L) })} ` : ''}${t.ours}`
       live.hidden = past === null
       wear()
     }

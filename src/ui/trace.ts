@@ -1,5 +1,6 @@
 // M9: what SCP-106 leaves behind. For about six hours a crust of rust follows the visitor down the
 // left edge of every page: thirteen pixels, under nobody's words, fading as the hours go by.
+import { pageAt } from '../address'
 import { getNote, tab } from '../store'
 import { loose, rusting } from '../data/traces'
 import { came, caller, notToday } from '../data/visits'
@@ -18,7 +19,7 @@ const crust = () => {
 }
 let el: HTMLElement | null = null
 function draw(): void {
-  const on = rusting() && !location.hash.startsWith('#/scp/')
+  const on = rusting() && !pageAt().startsWith('/scp/')
   if (!on) {
     el?.remove()
     el = null
@@ -36,19 +37,19 @@ function draw(): void {
 /** Now and then somebody from a file turns up on another page and says why (data/visits.ts decides who and when). */
 const visit = (page: string) => {
   // whoever has already moved on gets the visit on the next page, once
-  if (location.hash !== page || page.startsWith('#/scp/')) return
-  // the trial of #/prova/visitas, while developing: only the one chosen there comes
+  if (pageAt() !== page || page.startsWith('/scp/')) return
+  // the trial of /prova/visitas, while developing: only the one chosen there comes
   const who = import.meta.env.DEV ? tab.get('visitas') : null
-  if (who) return void (isCalm() || page.startsWith('#/prova/') || Promise.all([import('./visitor'), import('../views/visitors')]).then(([v, w]) => v.arrive(w.WHO[who]())))
+  if (who) return void (isCalm() || page.startsWith('/prova/') || Promise.all([import('./visitor'), import('../views/visitors')]).then(([v, w]) => v.arrive(w.WHO[who]())))
   // SCP-1370 stands on every page that has an empty corner, until somebody takes him back
   if (loose()) return void import('../views/pages/scp1370-room').then((m) => m.standOff())
   const k = caller(page)
-  if (k) void Promise.all([import('./visitor'), import('../views/visitors')]).then(([v, w]) => { if (location.hash === page) void v.arrive(w.WHO[k](), { met: () => came(k), sent: notToday }) })
+  if (k) void Promise.all([import('./visitor'), import('../views/visitors')]).then(([v, w]) => { if (pageAt() === page) void v.arrive(w.WHO[k](), { met: () => came(k), sent: notToday }) })
 }
 export function bindTrace(): void {
   draw()
-  window.addEventListener('hashchange', draw)
-  window.addEventListener('hashchange', () => window.setTimeout(visit, 2500, location.hash))
+  window.addEventListener('scpverse:go', draw)
+  window.addEventListener('scpverse:go', () => window.setTimeout(visit, 2500, pageAt()))
   window.addEventListener('scpverse:trace', draw)
   onCalm(draw)
   window.setInterval(draw, 60_000)

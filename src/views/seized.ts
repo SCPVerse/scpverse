@@ -1,4 +1,4 @@
-// S27. Seized papers (#/seized): nine documents the groups wrote about themselves. Each one is a real page of the
+// S27. Seized papers (/seized): nine documents the groups wrote about themselves. Each one is a real page of the
 // SCP Wiki, credited and linked; what is on the table here is our summary, laid out by us in that group's manner.
 import '../styles/seized.css'
 import { gsap } from 'gsap'

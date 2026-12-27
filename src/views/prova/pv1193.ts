@@ -1,4 +1,4 @@
-// SCP-1193, "Aham": the chapter, on trial at #/prova/1193. Five mornings by a yellow telephone, and one thing to say.
+// SCP-1193, "Aham": the chapter, on trial at /prova/1193. Five mornings by a yellow telephone, and one thing to say.
 // This file is the order of the story and the hook (pesquisa/capitulos/1193.md). The room is pv1193-scene.ts, the paper
 // pv1193-paper.ts, the gesture pv1193-hold.ts and the words pv1193-words.ts.
 import './pv1193.css'

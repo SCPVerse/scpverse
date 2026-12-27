@@ -1,4 +1,4 @@
-// A10: reading trails. #/trails is a printed hiking map with one route per trail; #/trails/<id> walks one of them.
+// A10: reading trails. /trails is a printed hiking map with one route per trail; /trails/<id> walks one of them.
 // Every count here comes from data/trails.ts. A trail without a spot on the map gets a computed one, below the others.
 import '../styles/trails.css'
 import { minsOf, TRAILS, trailMins, type Blaze, type Trail } from '../data/trails'
@@ -120,7 +120,7 @@ export function trailsView(id = ''): View {
     main.innerHTML = `<div class="tr-top"><h1>${s.h}</h1><p>${id ? s.none : s.lead}</p></div>
       <nav class="tr-map" aria-label="${s.h}"><canvas aria-hidden="true"></canvas><svg class="tr-ways" aria-hidden="true"></svg>
         <p class="tr-you">${s.you}</p>
-        ${TRAILS.map((x) => `<a class="tr-sg" data-id="${x.id}" href="#/trails/${x.id}" style="--c:${x.color}">
+        ${TRAILS.map((x) => `<a class="tr-sg" data-id="${x.id}" href="/trails/${x.id}" style="--c:${x.color}">
           <span class="tr-sn">${blaze(x)}<b>${x.name[L]}</b></span><span class="tr-sl">${x.line[L]}</span><span class="tr-sm">${put(s.n, { m: trailMins(x) })}</span><span class="tr-sp">${pips(x)}</span></a>`).join('')}</nav>
       <section class="tr-how"><h2>${s.how}</h2><p>${s.how1}</p><p>${s.how2}</p><p>${s.how3}</p></section>`
     const map = main.querySelector<HTMLElement>('.tr-map')!
@@ -238,12 +238,12 @@ function walk(main: HTMLElement, L: Lang, t: Trail, d: Files, end: (f: () => voi
         <button type="button" class="tr-ck" data-ck="${x.id}"><i aria-hidden="true"></i><span></span></button></div></li>`
   }
   main.innerHTML = `<article class="tr-one" style="--c:${t.color}"><canvas aria-hidden="true"></canvas>
-    <header class="tr-hd"><a class="tr-bk" href="#/trails">${icons.back}${s.back}</a><h1>${blaze(t)}${t.name[L]}</h1><p>${t.lead[L]}</p><p>${put(s.sum, { k: t.steps.length, m: trailMins(t) })}</p></header>
+    <header class="tr-hd"><a class="tr-bk" href="/trails">${icons.back}${s.back}</a><h1>${blaze(t)}${t.name[L]}</h1><p>${t.lead[L]}</p><p>${put(s.sum, { k: t.steps.length, m: trailMins(t) })}</p></header>
     <div class="tr-body"><ol>${t.steps.map(stop).join('')}</ol><svg class="tr-path" aria-hidden="true"><path class="tr-c"/><path class="tr-d"/><path class="tr-l"/></svg><svg class="tr-over" aria-hidden="true"><g class="tr-me"><path d="M0 0-13-25a14.500 14.500 0 1 1 26 0z"/><circle cy="-32" r="6" fill="#fff"/></g></svg>
       </div>
     <section class="tr-end" style="background:${t.view[0]}">${lookout(t)}<div class="tr-fog" aria-hidden="true"></div>
       <div class="tr-et"><p class="tr-lf" role="status"></p><div class="tr-fin" hidden><h2 tabindex="-1">${t.end.h[L]}</h2><p>${t.end.p[L]}</p></div>
-        <p class="tr-go"><a class="tr-b" href="#/trails/${other.id}">${put(s.next, { t: other.name[L] })}${icons.arrow}</a><button type="button" class="tr-b is-l" data-again hidden>${s.again}</button></p></div>
+        <p class="tr-go"><a class="tr-b" href="/trails/${other.id}">${put(s.next, { t: other.name[L] })}${icons.arrow}</a><button type="button" class="tr-b is-l" data-again hidden>${s.again}</button></p></div>
       <p class="tr-stp" hidden>${blaze(t)}<b>${s.stamp}</b></p></section>
     <p class="tr-by">${put(s.by, { a: esc(authors.join(', ')) })}</p></article>`
 

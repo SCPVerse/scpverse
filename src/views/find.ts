@@ -1,4 +1,4 @@
-// Round 16. S30 taste test (#/taste) · S31 the first red string board (#/prova/fio-antigo) · S32 the year you stopped (#/years).
+// Round 16. S30 taste test (/taste) · S31 the first red string board (/prova/fio-antigo) · S32 the year you stopped (/years).
 import '../styles/find.css'
 import { gsap } from 'gsap'
 import type { View } from '../router'

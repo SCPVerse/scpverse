@@ -1,5 +1,6 @@
 // Who is signed in, and what the server has open today, for every page that wants to know. Whoever never had an
 // account only asks this when a page about accounts is opened. Everybody counts once every five minutes as being on duty.
+import { pageAt } from './address'
 import { getLang } from './i18n'
 import { adopt, emptyHere, keepInStep, me, onDuty, online, status, syncFolder, type Account, type Status, type Stop } from './online'
 import { getNote } from './store'
@@ -91,7 +92,7 @@ export async function answer(how: 'empty' | 'keep' | 'join'): Promise<void> {
 // the question lives in My folder; on any other page one line leads there
 let line: HTMLElement | null = null
 function nudge(): void {
-  const wanted = (now.stop === 'emptied' || now.stop === 'other') && location.hash !== '#/mine'
+  const wanted = (now.stop === 'emptied' || now.stop === 'other') && pageAt() !== '/mine'
   if (!wanted) {
     line?.remove()
     line = null
@@ -99,7 +100,7 @@ function nudge(): void {
     line = document.createElement('p')
     line.className = 'acct-n'
     line.setAttribute('role', 'status')
-    line.innerHTML = `<a href="#/mine">${getLang() === 'en' ? 'Your folder has a question for you' : 'Sua pasta precisa de uma resposta sua'}</a>`
+    line.innerHTML = `<a href="/mine">${getLang() === 'en' ? 'Your folder has a question for you' : 'Sua pasta precisa de uma resposta sua'}</a>`
     document.body.append(line)
   }
 }
@@ -109,7 +110,7 @@ const EVERY = 5 * 60_000
 export function bindSession(entered: Promise<void>): void {
   if (!online()) return
   if (getNote<string | null>('sync.who', null) || codenameHere()) void load()
-  window.addEventListener('hashchange', nudge)
+  window.addEventListener('scpverse:go', nudge)
   let last = 0
   const ping = async () => {
     if (document.hidden || Date.now() - last < EVERY - 1000) return

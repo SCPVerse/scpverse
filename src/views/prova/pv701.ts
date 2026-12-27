@@ -1,4 +1,4 @@
-// SCP-701, The Hanged King's Tragedy: the chapter "The Prompter", on trial at #/prova/701. The story and what the hand
+// SCP-701, The Hanged King's Tragedy: the chapter "The Prompter", on trial at /prova/701. The story and what the hand
 // does are in pesquisa/capitulos/701.md; this file is the desk of it: who enters, who forgets, what was whispered.
 // Boots and boards: pv701-boots.ts, pv701-stage.ts. The book: pv701-book.ts. The pencil: pv701-hand.ts. Words: pv701-words.ts.
 import './pv701.css'

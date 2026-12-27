@@ -1,6 +1,7 @@
 // P11: a floor of the Site on foot. The visitor is one small person in a long corridor. Lights come on where they
 // walk, a door's window opens on its room when they stop, guards remark on what they have been up to, and two
 // corridors have a gate. Nobody has to walk: the building seen in cross-section (rooms.ts) opens every door at once.
+import { goPage } from '../address'
 import './rooms.css'
 import './walk.css'
 import { applyI18n, getLang, onLang, type Lang } from '../i18n'
@@ -40,7 +41,7 @@ const FIRST = 640
 const SPEED = 330
 const DOOR = { w: 150, h: 246 }
 const ART = { w: 300, h: 206 }
-const been = (k: string, href: string) => k !== '055' && (!!getNote<Record<string, number>>('been', {})[href.slice(1)] || !!getMine().seen[k])
+const been = (k: string, href: string) => k !== '055' && (!!getNote<Record<string, number>>('been', {})[href] || !!getMine().seen[k])
 const YOU = { coat: '#ffb547', open: '#fdf6e4', s: 3, hr: 0, hair: 'short' as const, legs: '#2a3550' }
 
 /** Things that stand between the doors. */
@@ -116,16 +117,16 @@ export function walkView(which = 'near'): View {
         <div class="wa-back" aria-hidden="true"><i class="wa-pipe"></i><i class="wa-dado"></i><i class="wa-ground"></i></div>
         ${lit.map(([a, b]) => `<i class="wa-zone" data-a="${a}" data-b="${b}" style="left:${u(a)};width:${u(b - a + 1)}" aria-hidden="true"></i>`).join('')}
         ${doors.map((_, i) => (i % 2 ? '' : `<p class="wa-post p${(i / 2) % 3}" aria-hidden="true" style="left:${u(i ? at(i) - 90 - (gate && i === gate.after ? gap : 0) : at(0) - 100)}">${i ? POSTER[(i / 2 - 1 + i0 * 2) % POSTER.length][L] : `<b>${f.n}</b>`}</p>`)).join('')}
-        <section class="wa-lift" style="left:${u(LIFT)}" aria-label="${t.lift}"><b class="wa-no" aria-hidden="true">${f.n}</b><span class="wa-cab" aria-hidden="true"><i></i><i></i></span><nav>${(FLOOR_ORDER as Walked[]).map((k) => `<a href="#/rooms/${k}" ${k === floor ? 'aria-current="page"' : ''} aria-label="${t.to} ${FL[k].n}, ${FL[k].name[L]}">${FL[k].n}</a>`).join('')}</nav></section>
+        <section class="wa-lift" style="left:${u(LIFT)}" aria-label="${t.lift}"><b class="wa-no" aria-hidden="true">${f.n}</b><span class="wa-cab" aria-hidden="true"><i></i><i></i></span><nav>${(FLOOR_ORDER as Walked[]).map((k) => `<a href="/rooms/${k}" ${k === floor ? 'aria-current="page"' : ''} aria-label="${t.to} ${FL[k].n}, ${FL[k].name[L]}">${FL[k].n}</a>`).join('')}</nav></section>
         ${doors.map((r, i) => (i === (gate?.after ?? -1) ? `<div class="wa-gate" style="left:${u(gateX)}" aria-hidden="true"><i></i></div>` : '') + door(r, i) + (i % 2 && i < doors.length - 1 && Math.abs(at(i) + 240 - guardX) > 120 ? `<svg class="wa-prop" style="left:${u(at(i) + 240)}" viewBox="-60 -140 120 146" aria-hidden="true">${PROPS[(i + i0) % PROPS.length](f.dado)}</svg>` : '')).join('')}
-        ${next || prev ? `<a class="wa-st" data-i="${doors.length}" href="#/rooms/${next ?? 'ops'}" draggable="false" style="left:${u(end)}"><svg viewBox="0 0 220 290" aria-hidden="true">${R(0, 0, 220, 290, dk(f.wall, 0.55), 4)}${R(10, 10, 200, 280, '#1a1412')}${next ? Array.from({ length: 8 }, (_, i) => R(10 + i * 24, 92 + i * 25, 200 - i * 24, 25, dk(f.dado, i * 0.09))).join('') : Array.from({ length: 8 }, (_, i) => R(10 + i * 24, 265 - i * 25, 200 - i * 24, 25, dk(f.dado, 0.1 + i * 0.07))).join('')}</svg><b>${next ? t.down : t.up} ${FL[next ?? 'ops'].name[L]}</b></a>` : ''}
+        ${next || prev ? `<a class="wa-st" data-i="${doors.length}" href="/rooms/${next ?? 'ops'}" draggable="false" style="left:${u(end)}"><svg viewBox="0 0 220 290" aria-hidden="true">${R(0, 0, 220, 290, dk(f.wall, 0.55), 4)}${R(10, 10, 200, 280, '#1a1412')}${next ? Array.from({ length: 8 }, (_, i) => R(10 + i * 24, 92 + i * 25, 200 - i * 24, 25, dk(f.dado, i * 0.09))).join('') : Array.from({ length: 8 }, (_, i) => R(10 + i * 24, 265 - i * 25, 200 - i * 24, 25, dk(f.dado, 0.1 + i * 0.07))).join('')}</svg><b>${next ? t.down : t.up} ${FL[next ?? 'ops'].name[L]}</b></a>` : ''}
         <span class="wa-npc" aria-hidden="true"></span>
         <button type="button" class="wa-g" style="left:${u(guardX)}" aria-label="${t.talk} ${G.name}"><svg viewBox="-34 -112 68 120" aria-hidden="true">${man(0, 0, { h: 100, coat: G.coat, hat: G.hat, s: G.s, hr: G.hr, hair: G.hair, a: 14, b: 4, f: -1, hold: floor === 'files' ? R(-5, -6, 21, 16, '#e0a13a', 1) : R(0, -3, 13, 6, '#1d1512', 2) })}</svg></button>
         <p class="wa-say" role="status"></p>
         <span class="wa-pal" aria-hidden="true" hidden>${SLIME}</span>
         <span class="wa-you" aria-hidden="true">${walker(YOU)}</span>
       </div>
-      <header class="wa-h"><h1><small>${f.n}</small> ${f.name[L]}</h1><a href="#/rooms">${icons.back}<span>${t.cut}</span></a></header>
+      <header class="wa-h"><h1><small>${f.n}</small> ${f.name[L]}</h1><a href="/rooms">${icons.back}<span>${t.cut}</span></a></header>
       <div class="wa-pad"><button type="button" data-dir="-1" aria-label="${t.left}">${icons.back}</button><div class="wa-mid"><p class="wa-tip">${t.hint}</p><button type="button" class="wa-act" hidden></button><button type="button" class="wa-in" hidden>${t.go}</button></div><button type="button" data-dir="1" aria-label="${t.right}">${icons.back}</button></div>
     </div></main>`
     applyI18n(root)
@@ -282,7 +283,7 @@ export function walkView(which = 'near'): View {
       going = true
       sfx(+el.dataset.i! === doors.length ? f.step : 'porta-metal', { vol: 0.35 })
       setNote('walk.from', { p: el.getAttribute('href')!.slice(1) })
-      const go = () => void (location.hash = el.getAttribute('href')!)
+      const go = () => goPage(el.getAttribute('href')!)
       if (calm) return go()
       el.classList.add('is-go')
       you.classList.add('is-gone')
@@ -409,7 +410,7 @@ export function walkView(which = 'near'): View {
     stop.push(() => air.stop())
     // back from a room: at its door
     const from = getNote<{ p: string } | null>('walk.from', null)
-    if (!place && from) { const d = all.find((a) => a.getAttribute('href') === `#${from.p}` && !a.inert); if (d) pos = spot(d) }
+    if (!place && from) { const d = all.find((a) => a.getAttribute('href') === from.p && !a.inert); if (d) pos = spot(d) }
     size()
     look()
     paint(0)

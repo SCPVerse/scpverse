@@ -3,6 +3,7 @@
 // from the control room) and "you" (the visitor looked too, and it comes to them first). On the other pages a small
 // seal goes along, in a spot the page is not using: the time and somebody running. When there is news, or when it is
 // touched, it opens into the bar that says where he is and the one thing to do. It survives a reload and dies with the tab.
+import { pageAt } from '../address'
 import './chase.css'
 import { getLang, onLang, type Lang } from '../i18n'
 import { isCalm } from './calm'
@@ -16,7 +17,7 @@ import { getNote, setNote } from '../store'
 const KEY = 'scpverse.096'
 const SHAPE = 5 // hunts saved by an older version are dropped
 const READ = 12 // seconds on a file before it is remembered
-const HOME = '#/scp/096'
+const HOME = '/scp/096'
 
 // ------------------------------------------------------------------ the route
 /** One second in the room is a minute out there. Everything below is in minutes after 17:30. */
@@ -329,10 +330,10 @@ export const sayKm = (d: number, L: Lang) => {
   const s = T[L]
   return d >= 10 ? `${Math.round(d).toLocaleString(L)} ${s.km}` : d >= 1 ? `${d.toLocaleString(L, { maximumFractionDigits: 1, minimumFractionDigits: 1 })} ${s.km}` : `${Math.max(1, Math.round(d * 100)) * 10} ${s.m}`
 }
-const atHome = () => location.hash === HOME
+const atHome = () => pageAt() === HOME
 /** The file on screen, if there is one. */
 const here = () => {
-  const m = location.hash.match(/^#\/(?:scp|file)\/([\w-]+)$/)
+  const m = pageAt().match(/^\/(?:scp|file)\/([\w-]+)$/)
   return m && m[1] !== '096' ? m[1] : ''
 }
 /** Something new to do: the next Tab goes to its button, from anywhere on the page, and Tab after it goes back. */
@@ -820,7 +821,7 @@ function mount() {
     document.body.append(el)
     timer = window.setInterval(loop, 250)
     const l = onLang(draw)
-    window.addEventListener('hashchange', onHash)
+    window.addEventListener('scpverse:go', onHash)
     window.addEventListener('resize', onResize)
     document.addEventListener('keydown', onTab, true)
     document.addEventListener('scroll', onScroll, { capture: true, passive: true })
@@ -834,7 +835,7 @@ function mount() {
       document.removeEventListener('pointerdown', onPress, true)
       for (const n of ['pointerup', 'pointercancel']) document.removeEventListener(n, onLift, true)
       window.removeEventListener('resize', onResize)
-      window.removeEventListener('hashchange', onHash)
+      window.removeEventListener('scpverse:go', onHash)
     }
   }
   page = { id: here(), at: Date.now() }

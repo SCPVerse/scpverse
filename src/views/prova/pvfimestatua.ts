@@ -1,4 +1,4 @@
-// #/scp/173: SCP-173 with an end of its own. The people who go in every two weeks to clean painted the instructions on
+// /scp/173: SCP-173 with an end of its own. The people who go in every two weeks to clean painted the instructions on
 // the cell door: the red side is what you read in the corridor, the bare side is what you read once locked in, and the red
 // side comes back when you are out. The order of the text is the order of staying alive. Two strips of tape run down beside
 // it, one for each pair of eyes: they start when the door opens, only break one at a time, and end when it is locked again.
