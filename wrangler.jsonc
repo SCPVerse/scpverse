@@ -8,10 +8,11 @@
   "main": "servidor/src/index.ts",
   "assets": {
     "directory": "./dist",
-    // o código também alcança os arquivos, para abrir uma página a quem chega sem navegador comum (buscadores, prévias)
+    // o código alcança os arquivos: é ele que abre a entrada para um endereço sem arquivo próprio (scpverse.com/mtf/e11)
     "binding": "ASSETS",
-    // endereço sem arquivo próprio (scpverse.com/scp/5000): abre a entrada, e o site mostra a página certa
-    "not_found_handling": "single-page-application",
+    // nada de "single-page-application": com ele, um arquivo de código que sumiu volta como página, com "200 OK" e validade
+    // de um ano, e o navegador de quem visita guarda o erro (visto no ar em 26/12/2026). Assim quem responde é src/app.ts
+    "not_found_handling": "none",
     // os arquivos do site saem direto e não contam como pedido; só /api/* acorda o código
     "run_worker_first": ["/api/*"]
   },

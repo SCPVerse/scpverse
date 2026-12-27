@@ -12,7 +12,8 @@ self.addEventListener('fetch', (e) => {
   // answers about a person never go into the cache
   if (u.pathname.startsWith('/api/')) return
   const keep = (res) => {
-    if (res.ok) {
+    // a page in place of a file (a code file that is gone) is never stored
+    if (res.ok && (r.mode === 'navigate' || !(res.headers.get('Content-Type') || '').includes('text/html'))) {
       const copy = res.clone()
       e.waitUntil(caches.open(V).then((c) => c.put(r, copy)))
     }

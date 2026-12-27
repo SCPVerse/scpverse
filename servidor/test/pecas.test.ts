@@ -32,6 +32,8 @@ test('the model of wrangler.jsonc points at files that exist, and holds no secre
   // written for the root of the public repository, where servidor/ is one step down
   for (const p of [cfg.main, cfg.d1_databases[0].migrations_dir]) assert.ok(existsSync(new URL(`../../${p}`, import.meta.url)), p)
   assert.deepEqual(cfg.assets.run_worker_first, ['/api/*'])
+  // a lost file must reach app.ts, which says 404; any other value answers it with a page and a year of cache
+  assert.deepEqual([cfg.assets.not_found_handling, cfg.assets.binding], ['none', 'ASSETS'])
   assert.equal(cfg.vars, undefined)
   const vars = readFileSync(new URL('../.dev.vars.example', import.meta.url), 'utf8').split('\n').filter((l) => l && !l.startsWith('#'))
   for (const l of vars) assert.match(l.trim(), /^[A-Z_]+=$/)
