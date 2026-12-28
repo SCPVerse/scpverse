@@ -10,6 +10,8 @@
 //     p.licence  link to the licence, and right after it the one to /support: a line of links, not a word inside a sentence
 //     p.source   link to the original                p.ours   what SCPVerse made up, as def.ours says it
 //     p.next     link to the next file: .rp-next, holding b (SCP-n), .rp-nn (name) and .rp-nw (why)
+//     p.left     what the original has and this page does not, and the SCPs tied to the story: .rp-left, holding .rp-lh (heading),
+//                a ul of facts and .rp-kin (links). Empty when the page gives neither `left` nor `kin`
 //   A piece left out, or hidden, is said in the console while developing (and the photo test counts that as an error).
 //   mount(ctx)  only for a drawing or a light gesture; ctx is the one of scpPage. ctx.reduced: the whole page, standing still.
 // The style is rNNN.css, tied to .rd-NNN by tools/scope.ts. The root is also .sp, so --pg --pi --pi2 --pa --pl --ph --pb
@@ -18,6 +20,9 @@
 import './read-page.css'
 import { applyI18n, getLang, onLang, type Lang } from '../i18n'
 import { setPageScene, setScene, type SceneBuilder } from '../audio/sound'
+import { CARES } from '../data/care'
+import { askNow, lineOf, listed } from './care-ask'
+import { HEAVY, HEAVY_NAME, HUSH } from '../data/heavy'
 import { hrefOf } from '../data/reads'
 import { authorIn } from '../data/scps'
 import type { View } from '../router'
@@ -28,10 +33,11 @@ import { whenEntered } from './gate'
 import { setHere } from './here'
 import { backTo } from './history'
 import { icons } from './icons'
+import { lineBack } from './line-back'
 import { esc, favButton, homeLink, newTab, type PageCtx, type Text } from './scp-page'
-import { bindTopbar, controls } from './topbar'
+import { bindTopbar, controls, keepLine } from './topbar'
 
-export interface Pieces { bar: string; credit: string; author: string; licence: string; source: string; ours: string; next: string }
+export interface Pieces { bar: string; credit: string; author: string; licence: string; source: string; ours: string; next: string; left: string }
 
 export interface ReadDef {
   id: string
@@ -43,6 +49,10 @@ export interface ReadDef {
   /** The classes, as in src/data/acs.ts, with the reason (why) for each one that is our reading. */
   acs: Omit<AcsEntry, 'id'>
   ours: Text
+  /** What the original has and this page leaves out, one plain sentence each (two to five). Never an essential fact: that goes in the page. */
+  left?: Text[]
+  /** Two or three SCPs tied to this story, each with the reason in half a line. */
+  kin?: { id: string; name: Text; why: Text }[]
   /** The next file, and the reason in the voice of the page. It may be any number. */
   next: { id: string; name: Text; why: Text }
   body(L: Lang, p: Pieces): string
@@ -59,29 +69,38 @@ const S = {
   why: x('The two sentences under the class are our summary of the file too.', 'As duas frases embaixo da classe também são nosso resumo da ficha.'),
   why1: x('The sentence under the class is our summary of the file too.', 'A frase embaixo da classe também é nosso resumo da ficha.'),
   support: x('Support SCPVerse', 'Apoiar o SCPVerse'),
+  heavy: x('The original article deals with {x}.', 'O artigo original fala de {x}.'),
+  care: x('Content: {x}.', 'Aviso: {x}.'),
+  hush: x('The original article has a heavy theme.', 'O artigo original tem um tema pesado.'),
+  left: x('What the original also has', 'O que o original tem a mais'),
+  kin: x('Tied to this story', 'Ligados a esta história'),
   source: x('Read the original article', 'Ler o artigo original (em inglês)'),
 }
 
 function piecesOf(d: ReadDef, L: Lang): Pieces {
   const word = (k: string, t: string) => `<span data-rp="${k}">${esc(t)}</span>`
   const out = (k: string, href: string, t: string) => `<a class="rp-a" data-rp="${k}" href="${href}" target="_blank" rel="noopener noreferrer">${t}${newTab()}${icons.external}</a>`
-  const author = word('author', authorIn(d.author, L)), w = d.acs.why
+  const author = word('author', authorIn(d.author, L)), w = d.acs.origin === 'ours' ? d.acs.why : undefined
+  // what someone may want to know before following the link: these pages leave the worst out, the article does not
+  const deals = (HEAVY[d.id] ?? []).map((k) => HEAVY_NAME[k][L]), last = deals.at(-1)
+  const heavy = HUSH.has(d.id) ? S.hush[L] : last ? S.heavy[L].replace('{x}', deals.length > 1 ? `${deals.slice(0, -1).join(', ')} ${L === 'en' ? 'and' : 'e'} ${last}` : last) : ''
   return {
     bar: `<div data-rp="bar">${acsBar({ ...d.acs, id: d.id }, L)}</div>`,
     credit: S.credit[L].replace('{id}', d.id).replace('{author}', () => author).replace('{licence}', word('licence', 'CC BY-SA 3.0')),
     author,
     licence: out('licence', 'https://creativecommons.org/licenses/by-sa/3.0/', 'CC BY-SA 3.0') + `<a class="rp-a" data-rp="support" href="/support">${S.support[L]}</a>`,
     source: out('source', `https://scp-wiki.wikidot.com/scp-${d.id}`, S.source[L]),
-    // the two sentences under the class are ours on every page, so the page does not have to say it
-    ours: word('ours', [d.ours[L], ...(w && Object.values(w).some(Boolean) ? [(w.disrupt && w.risk ? S.why : S.why1)[L]] : [])].join(' ')),
+    // the two sentences under the class are ours, so the page does not have to say it; the full bar of the file shows none
+    ours: word('ours', [d.ours[L], ...(w && Object.values(w).some(Boolean) ? [(w.disrupt && w.risk ? S.why : S.why1)[L]] : []), ...(heavy ? [heavy] : [])].join(' ')),
     next: `<a class="rp-next" data-rp="next" href="${hrefOf(d.next.id)}"><b>SCP-${d.next.id}</b> <span class="rp-nn">${esc(d.next.name[L])}</span> <span class="rp-nw">${esc(d.next.why[L])}</span></a>`,
+    left: d.left?.length || d.kin?.length ? `<div class="rp-left" data-rp="left">${d.left?.length ? `<p class="rp-lh">${S.left[L]}</p><ul>${d.left.map((t) => `<li>${esc(t[L])}</li>`).join('')}</ul>` : ''}${d.kin?.length ? `<p class="rp-lh">${S.kin[L]}</p><ul class="rp-kin">${d.kin.map((k) => `<li><a href="${hrefOf(k.id)}"><b>SCP-${k.id}</b> ${esc(k.name[L])}</a> <span>${esc(k.why[L])}</span></li>`).join('')}</ul>` : ''}</div>` : '',
   }
 }
 
 const NEEDED = ['bar', 'author', 'licence', 'source', 'support', 'ours', 'next']
 /** While developing: which piece did the page forget, or hide? */
 function check(d: ReadDef, root: HTMLElement): void {
-  const lost = NEEDED.filter((k) => ![...root.querySelectorAll(`[data-rp="${k}"]`)].some((e) => e.checkVisibility({ visibilityProperty: true, opacityProperty: true })))
+  const lost = [...NEEDED, ...(d.left?.length || d.kin?.length ? ['left'] : [])].filter((k) => ![...root.querySelectorAll(`[data-rp="${k}"]`)].some((e) => e.checkVisibility({ visibilityProperty: true, opacityProperty: true })))
   if (root.querySelectorAll('h1').length !== 1) lost.push('one h1')
   if (lost.length) console.warn(`SCP-${d.id}, page to read: missing or hidden: ${lost.join(', ')}`)
 }
@@ -94,21 +113,7 @@ export function readPage(def: ReadDef): View {
   let offLang = () => {}
   let alive = true
   // The browser's Back, or a reload, comes back to the line where the reader was; a link still opens at the top.
-  const was = (history.state as { read?: { id: string; y: number } } | null)?.read
-  let wait = 0
-  const keep = () => {
-    clearTimeout(wait)
-    wait = 0
-    if (alive) history.replaceState({ ...history.state, read: { id: def.id, y: Math.round(scrollY) } }, '')
-  }
-  // a link takes a moment to leave, and writing in the history meanwhile would cancel it
-  let quiet = 0
-  const onScroll = () => { if (!wait && performance.now() > quiet) wait = window.setTimeout(keep, 300) }
-  const onLeave = (e: Event) => {
-    if (!(e.target as HTMLElement).closest('a[href]')) return
-    keep()
-    quiet = performance.now() + 2000
-  }
+  const back = lineBack(root, def.id, () => ({ y: Math.round(scrollY) }))
 
   const stop = () => {
     ends.forEach((fn) => fn())
@@ -116,11 +121,13 @@ export function readPage(def: ReadDef): View {
   }
   const build = () => {
     const L = getLang()
+    // who was asked at the door has read it all; who turned the notice off reads it here
+    const care = CARES[def.id]?.stop && askNow() !== 'none' ? [] : lineOf(def.id)
     const prev = backTo(def.trial ? `/prova/${def.trial}` : `/scp/${def.id}`)
     root.innerHTML = `
       <a class="skip" href="#main" data-i18n="common.skip"></a>
       <header class="sp-top">
-        <div class="sp-l"><a class="sp-back" href="${prev?.href ?? '/'}">${icons.back}<span>${prev?.label ?? S.back[L]}</span></a>${prev ? homeLink() : ''}</div>
+        <div class="sp-l"><a class="sp-back" href="${prev?.href ?? '/'}">${icons.back}<span>${prev?.label ?? S.back[L]}</span></a>${prev ? homeLink() : ''}${care.length ? `<p class="rp-care">${S.care[L].replace('{x}', listed(care, L))}</p>` : ''}</div>
         <div class="sp-ctl">${favButton(def.id)}${controls()}</div>
       </header>
       <main id="main" tabindex="-1">${def.body(L, piecesOf(def, L))}</main>`
@@ -163,17 +170,17 @@ export function readPage(def: ReadDef): View {
       root.addEventListener('click', onClick)
       build()
       markSeen(def.id)
-      if (was?.id === def.id && was.y > 0 && !tab.get('scpverse.y')) {
-        window.scrollTo({ top: was.y, behavior: 'instant' })
-        tab.set('scpverse.y', String(was.y)) // the router asks once more, when the page has its full height
+      const y = back.was?.y ?? 0
+      if (y > 0 && !tab.get('scpverse.y')) {
+        window.scrollTo({ top: y, behavior: 'instant' })
+        tab.set('scpverse.y', String(y)) // the router asks once more, when the page has its full height
       }
-      addEventListener('scroll', onScroll, { passive: true })
-      root.addEventListener('click', onLeave, true)
+      back.start()
       offLang = onLang(() => {
-        const y = window.scrollY
-        stop()
-        build()
-        window.scrollTo(0, y)
+        keepLine(root, () => {
+          stop()
+          build()
+        })
         root.querySelector<HTMLElement>(`.lang-b[data-lang="${getLang()}"]`)?.focus({ preventScroll: true })
       })
       void whenEntered().then(() => {
@@ -184,8 +191,7 @@ export function readPage(def: ReadDef): View {
     },
     unmount() {
       alive = false
-      clearTimeout(wait)
-      removeEventListener('scroll', onScroll)
+      back.stop()
       offLang()
       stop()
       root.removeEventListener('click', onClick)

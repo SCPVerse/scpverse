@@ -55,12 +55,12 @@
 .calm .bc-do, .calm .bc-tr li { animation: none !important; }
 /* the toaster's sheet: a line to write on, a hand, a signature */
 .bc-fm { display: grid; gap: 9px; } .bc-fm label { font: 700 18px/1.25 'Sofia Sans', sans-serif; }
-.bc-fm input { width: 100%; min-height: 52px; padding: 6px 4px 2px; border: 0; border-bottom: 3px solid #1b3f8c; border-radius: 0; background: #f0ead6; color: #1b3f8c; font: 700 19px/1.2 'Segoe Print', 'Bradley Hand', 'Chalkboard SE', 'Fredoka', cursive; padding-left: 12px; } .bc-fm input::placeholder { color: #5b6b86; font-weight: 500; }
+.bc-fm input { width: 100%; min-height: 52px; padding: 6px 4px 2px; border: 0; border-bottom: 3px solid #1b3f8c; border-radius: 0; background: #f0ead6; color: #1b3f8c; font: 700 19px/1.2 'Segoe Print', 'Patrick Hand', 'Bradley Hand', 'Chalkboard SE', 'Fredoka', cursive; padding-left: 12px; } .bc-fm input::placeholder { color: #5b6b86; font-weight: 500; }
 .bc-fm input.is-mine { animation: bc-mine 700ms ease-out; } @keyframes bc-mine { from { background: #ffcf5c; } }
 .bc-er { color: var(--red); font: 700 16px/1.2 'Sofia Sans', sans-serif; } .bc-er:empty { display: none; }
-.bc-or { margin-top: 6px; font: 600 16px/1.2 'Sofia Sans', sans-serif; } .bc-ch { display: grid; } .bc-ch button { min-height: 46px; padding: 7px 0; text-align: left; font: 600 17px/1.2 'Segoe Print', 'Bradley Hand', 'Chalkboard SE', 'Fredoka', cursive; color: #1b3f8c; border-bottom: 1px solid #cfc8b2; } .bc-ch button:hover { background: #f0ead6; }
-.bc-hw { font: 700 18px/1.4 'Segoe Print', 'Bradley Hand', 'Chalkboard SE', 'Fredoka', cursive; color: #1b3f8c; quotes: none; }
-.bc-sg { display: flex; align-items: baseline; gap: 14px; border-bottom: 2px solid var(--ink); padding-bottom: 2px; } .bc-sg b { font: 700 30px/1.2 'Segoe Print', 'Bradley Hand', 'Chalkboard SE', 'Fredoka', cursive; color: #1b3f8c; rotate: -3deg; }
+.bc-or { margin-top: 6px; font: 600 16px/1.2 'Sofia Sans', sans-serif; } .bc-ch { display: grid; } .bc-ch button { min-height: 46px; padding: 7px 0; text-align: left; font: 600 17px/1.2 'Segoe Print', 'Patrick Hand', 'Bradley Hand', 'Chalkboard SE', 'Fredoka', cursive; color: #1b3f8c; border-bottom: 1px solid #cfc8b2; } .bc-ch button:hover { background: #f0ead6; }
+.bc-hw { font: 700 18px/1.4 'Segoe Print', 'Patrick Hand', 'Bradley Hand', 'Chalkboard SE', 'Fredoka', cursive; color: #1b3f8c; quotes: none; }
+.bc-sg { display: flex; align-items: baseline; gap: 14px; border-bottom: 2px solid var(--ink); padding-bottom: 2px; } .bc-sg b { font: 700 30px/1.2 'Segoe Print', 'Patrick Hand', 'Bradley Hand', 'Chalkboard SE', 'Fredoka', cursive; color: #1b3f8c; rotate: -3deg; }
 .calm .bc-fm input { animation: none !important; }
 @media (max-width: 900px) { .bc-ch button { font-size: 16px; } .bc-hw { font-size: 17px; } }
 /* the count: strokes in blue pencil, and the ten that are gone */

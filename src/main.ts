@@ -1,4 +1,4 @@
-import { goPage, pageAt } from './address'
+import { goPage, pageAt, playing } from './address'
 import './styles/base.css'
 import './styles/monitor.css'
 import './styles/roof.css'
@@ -14,6 +14,7 @@ import { bindBeta } from './ui/beta'
 import { bindSign } from './ui/sign'
 import { bindTogether } from './ui/together'
 import { placeSlips } from './ui/slips'
+import { placeTrail } from './ui/trail-next'
 import { bindGloss } from './ui/gloss'
 import { bindApp } from './ui/app'
 import { bindMicro } from './ui/micro'
@@ -28,18 +29,25 @@ import { setFavicon } from './ui/insignia'
 
 import { getNote, setNote, tab } from './store'
 import { READS } from './data/reads'
+import './ui/front.css'
+import { asks } from './ui/care-ask'
+import type { Front } from './ui/front'
+import type { GameView } from './ui/scp-page'
 const params = new URLSearchParams(location.search)
 const outlet = document.getElementById('app')!
 
+let review = ['fim', 'cap', 'level', 'near', 'year'].some((k) => params.has(k))
 // addresses that moved: old links still arrive
 const moved = () => {
   if (pageAt() === '/games') return goPage('/rooms', true)
   // a number without its zeros, or written as the wiki does, is the same file: /scp/55, /scp/SCP-055
   const n = /^\/scp\/(?:scp-?)?0*(\d{1,4})\/?$/i.exec(pageAt())?.[1].padStart(3, '0')
-  if (n && pageAt() !== `/scp/${n}`) goPage(`/scp/${n}`, true)
+  if (n && pageAt() !== `/scp/${n}`) return goPage(`/scp/${n}`, true)
+  // links kept from before the covers: the end and the chapters are inside the game
+  if (n && review && !playing() && covers[`/play/${n}`]) return ((review = false), goPage(`/play/${n}`, true))
+  // only a page with a game has a /play
+  if (n && playing() && !covers[`/play/${n}`]) goPage(`/scp/${n}`, true)
 }
-moved()
-window.addEventListener('scpverse:go', moved)
 
 // every file src/views/pages/scpNNN.ts is the page of SCP-NNN; it loads on demand, with its own styles
 const own = Object.fromEntries(
@@ -62,6 +70,7 @@ const trial = Object.fromEntries(
 
 // the versions that gave way, kept beside the new ones for as long as the owner may want to compare them
 if (import.meta.env.DEV) {
+  trial['/prova/orientacao-antiga'] = () => import('./views/first').then((m) => m.firstView())
   trial['/prova/mesa-antiga'] = () => import('./views/daily').then((m) => m.dailyView())
   trial['/prova/fio-antigo'] = () => import('./views/find-board').then((m) => m.boardView())
   trial['/prova/fim-antigo-173'] = () => import('./views/scp173').then((m) => m.scp173View())
@@ -70,21 +79,39 @@ if (import.meta.env.DEV) {
   trial['/prova/prefere-antigo'] = () => import('./views/compare-prefer').then((m) => m.preferView())
 }
 
+// these three have an end of their own, wrapped around the page: the owner's yes came on 26/12/2026
+Object.assign(own, {
+  '/scp/173': () => import('./views/prova/pvfimestatua').then((m) => m.view()),
+  '/scp/087': () => import('./views/prova/pvfimescada').then((m) => m.view()),
+  '/scp/2295': () => import('./views/prova/pvfimurso').then((m) => m.view()),
+})
+// 28/12/2026: a page with a game opens at its cover (src/ui/front.ts), and the game is one step further, at /play/NNN.
+/** SCP-2521 has no words and nobody remembers SCP-055: their first screen is the page itself. */
+const PLAIN = ['2521', '055']
+const fronts = import.meta.glob<{ front: Front }>('./views/front/f*.ts')
+const covers = Object.fromEntries(Object.entries(own).flatMap(([at, game]) => {
+  const n = at.slice(5)
+  return PLAIN.includes(n) ? [[at, game]] : [
+    // the styles have to arrive in this order: the common cover (above, with the site), the game, and then what this cover wears
+    [at, async () => { const [v, m] = await Promise.all([game(), import('./ui/front')]); return m.frontView(n, v as GameView, (await fronts[`./views/front/f${n}.ts`]?.())?.front ?? {}) }],
+    [`/play/${n}`, game],
+  ]
+}))
+moved()
+window.addEventListener('scpverse:go', moved)
+const tapeOf = (id: string) => import('./views/tapes').then((m) => m.tapeView(id))
+
 const router = createRouter(
   outlet,
   {
     // the pages to read come first, so a page with a game under the same number takes its place
     ...read,
-    ...own,
+    ...covers,
     ...trial,
     // the globe and its lists are heavy: whoever arrives by a direct link does not download them
     '/': () => import('./views/monitor').then((m) => m.monitorView({ alertNow: params.has('alert') })),
     '/watch': () => import('./views/watch').then((m) => m.watchView('')),
     '/watch/*': (code: string) => import('./views/watch').then((m) => m.watchView(code)),
-    // these three have an end of their own, wrapped around the page: the owner's yes came on 26/12/2026
-    '/scp/173': () => import('./views/prova/pvfimestatua').then((m) => m.view()),
-    '/scp/087': () => import('./views/prova/pvfimescada').then((m) => m.view()),
-    '/scp/2295': () => import('./views/prova/pvfimurso').then((m) => m.view()),
     '/credits': () => import('./views/credits').then((m) => m.creditsView()),
     '/support': () => Promise.all([import('./views/support'), import('./data/support').then((m) => m.readWall())]).then(([m]) => m.supportView()),
     '/coverage': () => import('./views/coverage').then((m) => m.coverageView()),
@@ -102,9 +129,11 @@ const router = createRouter(
     '/scp/*': (n) => import('./views/files').then((m) => m.fileView(n)),
     '/files': () => import('./views/files').then((m) => m.indexView()),
     '/mine': () => import('./views/files').then((m) => m.mineView()),
-    '/first': () => import('./views/first').then((m) => m.firstView()),
+    '/first': () => import('./views/firstday').then((m) => m.firstDayView()),
+    '/clock-out': () => import('./views/shift-end').then((m) => m.shiftEndView()),
     '/tapes': () => import('./views/tapes').then((m) => m.shelfView()),
-    '/tape/*': (id: string) => import('./views/tapes').then((m) => m.tapeView(id)),
+    '/tape/*': tapeOf,
+    '/foundation': () => import('./views/foundation').then((m) => m.foundationView()),
     '/taste': () => import('./views/find').then((m) => m.tasteView()),
     '/board': () => import('./views/prova/pvfio2').then((m) => m.view()),
     '/years': () => import('./views/find').then((m) => m.yearsView()),
@@ -134,9 +163,14 @@ const router = createRouter(
   () => import('./views/lost').then((m) => m.lostView()),
   // S35: where the visitor stopped
   (p, y) => {
-    if (/^\/(scp|file)\//.test(p)) setNote('last', { p, y })
+    if (/^\/(scp|file|play)\//.test(p)) setNote('last', { p, y })
     const been = getNote<Record<string, number>>('been', {})
     setNote('been', { ...been, [p]: (been[p] ?? 0) + 1 })
+  },
+  // a page with a heavy theme asks first (src/ui/care.ts): its cover, its game and its tape
+  (p) => {
+    const id = /^\/(?:scp|play|tape)\/(\d+)$/.exec(p)?.[1]
+    return id && asks(id) ? () => import('./ui/care').then((m) => m.careView(id, () => router.remount())) : undefined
   },
 )
 
@@ -161,12 +195,12 @@ bindTrace()
 bindDelivery()
 router.start()
 setMeta()
-showGate(params.get('gate') === 'off')
+showGate(params.get('gate') === 'off', params.get('gate') === 'on')
 bindSession(whenEntered())
 bindSign()
 bindTogether()
-window.addEventListener('scpverse:page', () => void placeSlips())
-onLang(() => window.setTimeout(() => { document.querySelector('.slp')?.remove(); void placeSlips() }))
+window.addEventListener('scpverse:page', () => { void placeSlips(); void placeTrail() })
+onLang(() => window.setTimeout(() => { document.querySelector('.slp')?.remove(); void placeSlips(); void placeTrail() }))
 // SCP-096 keeps coming after a reload; the module only loads when it is needed
 if (tab.get('scpverse.096')) void import('./ui/chase').then((m) => m.resumeChase())
 

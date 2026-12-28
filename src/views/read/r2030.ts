@@ -11,6 +11,8 @@ const x = (en: string, pt: string): Text => ({ en, 'pt-BR': pt })
 const T = {
   h: [x('From the neck', 'Do pescoço'), x('down', 'para baixo')],
   warn: x('This page talks about deaths and missing people.', 'Esta página fala de mortes e de pessoas desaparecidas.'),
+  no: x('Pattern no. SCP-2030', 'Molde nº SCP-2030'),
+  lead: x('Who makes this man’s suits? He hosts hidden-camera pranks on a show that turns up by itself among other programmes. Everyone who fell for one of them died or disappeared that same year.', 'Quem costura para este homem? Ele apresenta pegadinhas de câmera escondida num programa que surge sozinho no meio dos outros. Quem caiu numa delas morreu ou sumiu naquele mesmo ano.'),
   up: x('from here up, there is no footage', 'daqui para cima não há imagem'),
   end: x('I do not need the footage any more', 'Já não preciso das imagens'),
   orig: x('The original is strong reading: it has torture, mutilation and a childbirth scene.', 'O original é pesado: tem tortura, mutilação e uma cena de parto.'),
@@ -22,10 +24,10 @@ const T = {
 }
 const P: Record<Exclude<Piece, 'lining'>, { n: Text; t: Text[] }> = {
   left: { n: x('Jacket, left', 'Paletó, esquerda'), t: [
-    x('SCP-2030 is a hidden-camera prank show that turns up by itself among other programmes. Who makes it is unknown.', 'O SCP-2030 é um programa de pegadinhas com câmera escondida que surge sozinho no meio dos outros. Não se sabe quem faz.'),
-    x('Everyone who appears in it died or disappeared that same year. A robot looks for the episodes day and night and deletes them.', 'Todo mundo que aparece nele morreu ou sumiu naquele mesmo ano. Um robô procura os episódios dia e noite e apaga.')] },
+    x('Who is behind the show is unknown.', 'Quem está por trás do programa, ninguém sabe.'),
+    x('A robot looks for the episodes day and night and deletes them.', 'Um robô procura os episódios dia e noite e apaga.')] },
   right: { n: x('Jacket, right', 'Paletó, direita'), t: [
-    x('I work for the SCP Foundation, which goes after things that ought to be impossible. My job is to find out who the host of the show is.', 'Trabalho na Fundação SCP, que vai atrás de coisas que não deviam ser possíveis. A minha tarefa é descobrir quem é o apresentador.'),
+    x('My job is to find out who the host of these pranks is.', 'A minha tarefa é descobrir quem é o apresentador.'),
     x('The camera only shows him from the neck down. With no face to look for, I am copying the clothes: a royal blue three-piece suit, always the same one. On each piece of the pattern I write what I know.', 'A câmera só o mostra do pescoço para baixo. Sem rosto para procurar, estou copiando a roupa: terno azul royal de três peças, sempre o mesmo. Em cada parte do molde escrevo o que sei.')] },
   sleeve: { n: x('Sleeve', 'Manga'), t: [
     x('Ordinary people find themselves in something impossible, and panic.', 'Gente comum se vê no meio de uma coisa impossível e entra em pânico.'),
@@ -72,7 +74,7 @@ export const view = () => readPage({
     const tag = (k: Text) => `<h2><b aria-hidden="true">${++n}</b>${t(k)}</h2>`
     const piece = (k: keyof typeof P) => `<section class="u-c is-${k}">${paper(k)}<div class="u-t"><i class="u-gap" aria-hidden="true"></i>${tag(P[k].n)}${ps(P[k].t)}</div><i class="u-pin" aria-hidden="true"></i><i class="u-pin is-2" aria-hidden="true"></i></section>`
     return `
-    <header class="u-top"><p class="u-warn">${t(T.warn)}</p><h1>${T.h.map((w) => `<span>${t(w)}</span>`).join(' ')}</h1></header>
+    <header class="u-top"><p class="u-warn">${t(T.warn)}</p><h1>${T.h.map((w) => `<span>${t(w)}</span>`).join(' ')}</h1><p class="u-no">${t(T.no)}</p><p class="u-lead">${t(T.lead)}</p></header>
     <div class="u-table">
       <div class="u-row is-jacket"><p class="u-up">${t(T.up)}</p>${piece('left')}${piece('right')}</div>
       <div class="u-row is-mid">${piece('sleeve')}${piece('vest')}<div>${piece('pocket')}${shears()}</div></div>

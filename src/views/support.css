@@ -58,14 +58,14 @@
 .sup-book tbody th, .sup-book td { padding-top: 10px; padding-bottom: 10px; border-top: 1px solid #8fae86; vertical-align: top; font-weight: 700; font-size: 18px; line-height: 1.25; text-align: left; }
 .sup-book small { display: block; margin-top: 3px; font-size: 16px; font-weight: 500; color: #2f4d43; }
 .sup-book tbody th { padding-right: 14px; }
-.sup-book .is-pencil td { font: 600 17px/1.3 'Segoe Print', 'Bradley Hand', 'Chalkboard SE', 'Fredoka', cursive; color: #46554f; }
+.sup-book .is-pencil td { font: 600 17px/1.3 'Segoe Print', 'Patrick Hand', 'Bradley Hand', 'Chalkboard SE', 'Fredoka', cursive; color: #46554f; }
 .sup-sum { margin-top: 2px; border-top: 3px double #14302b; padding-top: 10px; }
 .sup-sum div { display: flex; justify-content: space-between; gap: 12px; }
 .sup-sum :is(dt, dd) { font-weight: 800; font-size: 18px; }
 .sup-sum dd { width: 104px; }
 .sup-sum.is-none { font-weight: 700; }
 .sup-sm { margin-top: 12px; font-size: 16px; max-width: calc(100% - 118px); }
-.sup-sign { margin-top: auto !important; padding-top: 24px; font: 600 16px/1.4 'Segoe Print', 'Bradley Hand', 'Chalkboard SE', 'Fredoka', cursive; color: #2a3b8c; max-width: calc(100% - 118px); }
+.sup-sign { margin-top: auto !important; padding-top: 24px; font: 600 16px/1.4 'Segoe Print', 'Patrick Hand', 'Bradley Hand', 'Chalkboard SE', 'Fredoka', cursive; color: #2a3b8c; max-width: calc(100% - 118px); }
 .sup-n { font-weight: 800; font-size: 20px; }
 .sup-rule { padding: 12px 14px; background: #fffdf0; box-shadow: 0 3px 6px rgb(20 48 43 / 0.3); rotate: -0.6deg; font-weight: 700; }
 .sup-give { display: inline-flex; align-items: center; align-self: flex-start; min-height: 56px; margin-top: 24px; padding: 0 24px; background: #b3261e; color: #fff; font-size: 20px; font-weight: 800; text-decoration: none; box-shadow: 0 5px 0 #6b100b; }

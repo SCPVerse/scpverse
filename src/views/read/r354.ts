@@ -12,9 +12,10 @@ import { paintGround } from './r354-ground'
 const x = (en: string, pt: string): Text => ({ en, 'pt-BR': pt })
 const T = {
   h: [x('Where', 'Onde'), x('the ground', 'acaba'), x('ends', 'o chão')],
-  what: x('SCP-354 is a pool of red liquid in the north of Canada. Now and then a creature comes out of it, and nearly all of them attack.', 'O SCP-354 é uma poça de líquido vermelho no norte do Canadá. De tempos em tempos sai uma criatura de dentro dela, e quase todas atacam.'),
+  no: x('SCP-354 · northern Canada', 'SCP-354 · norte do Canadá'),
+  what: x('Stop at the first stake. Further down, the ground turns into a red pool, and every so often a creature climbs out of it. Nearly all of them attack.', 'Pare na primeira estaca. Mais para baixo, o chão vira uma poça vermelha, e de tempos em tempos sai dela uma criatura. Quase todas atacam.'),
   who: [
-    x('The Foundation puts away the things that science cannot explain. This one cannot be moved, so they built a post around it.', 'A Fundação guarda as coisas que a ciência não explica. Esta não dá para tirar do lugar, então construíram um posto em volta dela.'),
+    x('The pool cannot be moved, so they built a post around it.', 'Não dá para tirar a poça do lugar, então construíram um posto em volta dela.'),
     x('Today they are going to try to drain the pool. I was sent to measure how far it reaches. I drive a stake at every stop and write on it.', 'Hoje vão tentar esvaziar a poça. Eu vim medir até onde ela vai. Finco uma estaca em cada parada e escrevo nela.'),
   ],
   edge: [
@@ -66,7 +67,7 @@ export const view = () => readPage({
   next: { id: '087', name: x('The Stairwell', 'A Escadaria'), why: x('They have not found the bottom of that one either.', 'Dessa também não acharam o fundo.') },
   body: (L, p) => `
     <svg class="r-f" aria-hidden="true"><filter id="g354" x="-2%" y="-2%" width="104%" height="104%"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.500" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".7 .5" numOctaves="2" seed="9"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.9 2.250" result="t"/><feComposite in="d" in2="t" operator="in"/></filter></svg>
-    <div class="r-sky">${woods()}<p class="r-what">${esc(T.what[L])}</p></div>
+    <div class="r-sky">${woods()}<p class="r-what"><b class="r-no">${esc(T.no[L])}</b>${esc(T.what[L])}</p></div>
     <div class="r-land"><div class="r-ground" aria-hidden="true"></div><svg class="r-rope" aria-hidden="true"></svg>
       <h1 class="${L === 'en' ? 'r-en' : ''}">${T.h.map((w) => `<span>${esc(w[L])}</span>`).join(' ')}</h1>
       ${board('is-1', ps(T.who, L))}

@@ -199,7 +199,7 @@ export const reel4000: Reel = {
         const n = NOTE[s.L][i]
         const c = i < 3 ? n.length : Math.floor(n.length * span(k, 0.02, 0.36))
         g.fillStyle = '#20241f'
-        g.font = `600 ${f}px 'Segoe Print', 'Bradley Hand', cursive`
+        g.font = `600 ${f}px 'Segoe Print', 'Patrick Hand', 'Bradley Hand', cursive`
         g.fillText(n.slice(0, c), x + pw * 0.07, py)
       }
       const up = span(k, 0.4, 0.98)

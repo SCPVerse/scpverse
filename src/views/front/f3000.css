@@ -1,0 +1,6 @@
+/* The title is the tape on a diver's suit: down there, that is the only place a name stays. */
+.sfr.fr-3000.fr-3000 .fr-t { align-self: end; margin-bottom: 0; padding-block: 24px; background: #071419; }
+.sfr.fr-3000.fr-3000 .fr-t h1 { justify-self: start; padding: 20px 26px 22px; background: #f1e6cd; color: #13262c; font-size: clamp(2.4rem, 4.3vw, 3.9rem); outline: 2px dashed #8a7450; outline-offset: -9px; }
+.sfr.fr-3000.fr-3000 .fr-t h1 small { color: #4b4a3a; }
+@media (max-width: 860px) { .sfr.fr-3000.fr-3000 .fr-t h1 { font-size: 10vw; } }
+@media (min-width: 861px) { .sfr.fr-3000.fr-3000 .fr-t { width: min(100%, 560px); } }

@@ -1,5 +1,5 @@
 /* SCP-1983: cut paper. A yellow noon outside, clear night blue inside, and the lined sheet of somebody left-handed. */
-.pv-1983 { --pg: #f5e3a6; --pi: #1b2c4e; --pi2: #4a4a5c; --pa: #a5351f; --pl: rgb(27 44 78 / 0.3); --ink: #1b2c4e; --paper: #fffaf0; --pen: #34438c; --hand: 'Segoe Print', 'Bradley Hand', 'Noteworthy', 'Ink Free', cursive; }
+.pv-1983 { --pg: #f5e3a6; --pi: #1b2c4e; --pi2: #4a4a5c; --pa: #a5351f; --pl: rgb(27 44 78 / 0.3); --ink: #1b2c4e; --paper: #fffaf0; --pen: #34438c; --hand: 'Segoe Print', 'Patrick Hand', 'Bradley Hand', 'Noteworthy', 'Ink Free', cursive; }
 .pv-1983 .sp-top { height: 58px; padding-block: 0; background: #f5e3a6; box-shadow: 0 2px 0 rgb(27 44 78 / 0.25); }
 .no { position: relative; height: 100dvh; min-height: 420px; overflow: hidden; overflow: clip; background: #2b4a7e; color: var(--ink); touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
 .no:focus { outline: none; }

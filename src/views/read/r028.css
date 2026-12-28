@@ -13,6 +13,9 @@
 .rd-028 .t-top { position: relative; grid-column: 2 / 9; grid-row: 1; align-self: start; }
 .rd-028 h1 { margin: 0; font: 700 clamp(60px, 9.300vw, 146px)/0.96 'Fredoka', sans-serif; letter-spacing: 0.01em; color: #2b0d17; -webkit-text-stroke: 16px #f6c39c; paint-order: stroke fill; text-shadow: 0 5px 0 #7a2b33, 0 -4px 0 #7a2b33, 4px 0 0 #7a2b33, -4px 0 0 #7a2b33; }
 .rd-028 h1 span { display: block; width: max-content; }
+/* a stake in the ground above the title, to mark the spot */
+.rd-028 .t-tag { position: absolute; left: 0; bottom: calc(100% + 60px); padding: 3px 11px 4px; border: 3px solid #7a2b33; border-radius: 6px; background: #fff6ea; color: #35121d; font: 600 18px/1.2 'Fredoka', sans-serif; rotate: -2deg; }
+.rd-028 .t-tag::after { content: ''; position: absolute; left: calc(50% - 3px); top: 100%; width: 6px; height: 18px; background: #7a2b33; }
 .rd-028 .t-hole { position: absolute; width: 112px; height: 112px; margin: -56px 0 0 -56px; border-radius: 47% 53% 50% 50% / 52% 48% 52% 48%; background: #2b0d17; box-shadow: 0 0 0 7px #f6c39c, 0 0 0 12px #7a2b33; overflow: hidden; } .rd-028 .t-hole .t-r { width: 92px; margin: 13px auto 0; }
 .rd-028 .t-hole.is-h1 { left: 26%; bottom: -186px; margin: 0; }
 
@@ -60,7 +63,7 @@
 @media (max-width: 860px) {
   .rd-028 { font-size: 19px; }
   .rd-028 .t-dig { --sky: 132px; display: block; padding: calc(var(--sky) + 26px) 0 96px; } .rd-028 .t-nook { display: none; }
-  .rd-028 .t-top { margin: 0 20px; } .rd-028 h1 { font-size: clamp(54px, 18vw, 120px); -webkit-text-stroke-width: 11px; }
+  .rd-028 .t-top { margin: 0 20px; } .rd-028 .t-tag { bottom: calc(100% + 40px); font-size: 16px; } .rd-028 h1 { font-size: clamp(54px, 18vw, 120px); -webkit-text-stroke-width: 11px; }
   .rd-028 .t-come { width: 88px; } .rd-028 .t-wall { height: 62px; margin-top: -31px; } .rd-028 .t-wall .t-r { width: 104px; }
   .rd-028 .t-hole.is-h1 { width: 84px; height: 84px; left: auto; right: 14px; bottom: -46px; } .rd-028 .is-h1 .t-r { width: 70px; margin-top: 9px; }
   .rd-028 .is-air1 { width: 62px; right: 104px; } .rd-028 .is-air2 { width: 90px; right: 14px; }

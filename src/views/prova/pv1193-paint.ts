@@ -5,7 +5,7 @@ export type G = CanvasRenderingContext2D
 export const clamp = (v: number, a = 0, b = 1) => Math.max(a, Math.min(b, v))
 export const lerp = (a: number, b: number, k: number) => a + (b - a) * k
 export const ease = (k: number) => ((k = clamp(k)), k * k * (3 - 2 * k))
-export const HAND = `'Segoe Print', 'Bradley Hand', 'Noteworthy', 'Ink Free', cursive`
+export const HAND = `'Segoe Print', 'Patrick Hand', 'Bradley Hand', 'Noteworthy', 'Ink Free', cursive`
 /** Small steady noise: the same number always gives the same crack in the wall. */
 export const rnd = (n: number) => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s) }
 

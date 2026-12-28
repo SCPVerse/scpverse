@@ -21,7 +21,7 @@
 .j-keys button { min-height: 44px; padding: 6px 16px; border-radius: 22px; background: #38200f; color: #fff3d6; font-size: 16px; font-weight: 600; }
 /* the sheet on the wall */
 .j-sheet { position: absolute; z-index: 0; right: clamp(18px, 4vw, 64px); top: clamp(92px, 14vh, 140px); width: clamp(218px, 17vw, 262px); padding: 26px 18px 18px; rotate: 1.4deg; background: #fffdf3; color: #2d2a3c; box-shadow: 0 2px 0 rgb(120 70 10 / 0.25), 0 9px 16px rgb(110 60 6 / 0.22); pointer-events: none;
-  font: 400 16px/1.36 'Segoe Print', 'Bradley Hand', 'Chalkboard SE', 'Fredoka', cursive; }
+  font: 400 16px/1.36 'Segoe Print', 'Patrick Hand', 'Bradley Hand', 'Chalkboard SE', 'Fredoka', cursive; }
 .j-sheet::before { content: ''; position: absolute; left: 50%; top: -13px; width: 86px; height: 26px; translate: -50% 0; rotate: -2deg; background: rgb(205 196 160 / 0.82); }
 .j-sheet h2 { font: inherit; font-size: 19px; font-weight: 700; line-height: 1.2; text-decoration: underline; text-underline-offset: 5px; }
 .j-sheet ul { margin: 10px 0 12px; padding: 0; list-style: none; display: grid; gap: 5px; }

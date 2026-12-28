@@ -267,7 +267,7 @@ const body = (L: Lang) => {
   return `<section class="d" data-n="0" aria-labelledby="d-h"><div class="d-pic" role="img">${art()}</div>
     <div class="d-r"><h1 id="d-h">SCP-2317</h1><p class="d-l">${s.lead}</p>
       <div class="d-nav" role="group" aria-label="${s.nav}">${N.map((t, i) => `<button type="button" data-i="${i}" aria-label="${s.lv} ${t}">${t}</button>`).join('')}</div><p class="d-b" role="status"></p>
-      <div class="d-doc"></div><button type="button" class="d-up"></button></div></section>`
+      <div class="d-doc"></div></div><button type="button" class="d-up"></button></section>`
 }
 export const view = () => {
   setHere(

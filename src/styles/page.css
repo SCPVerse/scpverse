@@ -47,3 +47,4 @@
 /* the door to it, at the end of a file */
 .nf-echo { margin: 34px 0 0; max-width: 62ch; font-size: 1.2rem; font-weight: 600; line-height: 1.45; } .nf-echo + .nf-2nd { margin-top: 18px; }
 .nf-2nd { display: block; margin-top: 34px; padding: 20px 24px; border: 3px solid currentColor; color: inherit; font-size: 1.3rem; font-weight: 700; line-height: 1.3; text-decoration: none; }
+.rp-care { max-width: 34ch; font-size: 14px; line-height: 1.25; text-wrap: balance; } [data-bar] > .sp-top .rp-care { display: none; } @media (max-width: 720px) { .rp-care { max-width: 132px; } }

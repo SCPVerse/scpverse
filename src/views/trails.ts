@@ -1,7 +1,7 @@
 // A10: reading trails. /trails is a printed hiking map with one route per trail; /trails/<id> walks one of them.
 // Every count here comes from data/trails.ts. A trail without a spot on the map gets a computed one, below the others.
 import '../styles/trails.css'
-import { minsOf, TRAILS, trailMins, type Blaze, type Trail } from '../data/trails'
+import { minsOf, TRAILS, trailMins, type Trail } from '../data/trails'
 import { CARE, caresOf, CLASSES, hookOf, hrefOf, loadFiles, nameOf, titleOf, word, type Files, wikiOf } from '../data/files'
 import { scps } from '../data/scps'
 import { getNote, setNote } from '../store'
@@ -39,12 +39,19 @@ const T = {
     load: 'Abrindo o mapa…', err: 'A lista de fichas não carregou. Confira a conexão e abra esta página de novo.', none: 'Não existe trilha com esse nome. Estas são as que temos.',
   },
 }
-const SHAPE: Record<Blaze, string> = {
-  dot: '<circle r="11"/>', square: '<path d="M-10-10h20v20h-20z"/>', triangle: '<path d="M0-13 12.5 9h-25z"/>', diamond: '<path d="M0-14 12 0 0 14-12 0z"/>',
-  cross: '<path d="M-4.5-12h9v7.5h7.5v9h-7.5v7.5h-9V4.500h-7.500v-9h7.500z"/>', bar: '<path d="M-6-13H6v26H-6z"/>',
-  pair: '<circle cx="-6.500" cy="3" r="6"/><circle cx="6.500" cy="-3" r="6"/>', ring: '<path fill-rule="evenodd" d="M0-12a12 12 0 1 0 0 24 12 12 0 1 0 0-24zM0-5a5 5 0 1 1 0 10 5 5 0 1 1 0-10z"/>',
+/** What each trail is about, cut in the plate that marks its way. Whatever has no fill of its own is a hole: the colour of the trail. */
+const CREAM = '#fff6e0'
+const SIGN: Record<string, string> = {
+  laugh: `<path fill="${CREAM}" d="M-11-1h22a11 11 0 0 1-22 0z"/><path fill="none" stroke="${CREAM}" stroke-width="2.8" stroke-linecap="round" d="M-9.5-6q3-5 6 0M3.5-6q3-5 6 0"/>`,
+  awake: `<path fill="${CREAM}" d="M-14 0Q0-17 14 0 0 17-14 0z"/><circle r="5.8"/><circle cx="1.8" cy="-1.8" r="1.8" fill="${CREAM}"/>`,
+  cry: `<path fill="${CREAM}" d="M0-13.5C5.5-5 9.5-.5 9.5 4a9.5 9.5 0 0 1-19 0C-9.5-.5-5.5-5 0-13.5z"/><path fill="none" stroke-width="2.4" stroke-linecap="round" stroke="currentColor" d="M-4.8 4.5a5 5 0 0 0 4 4.5"/>`,
+  places: `<path fill="${CREAM}" d="M-11 13V-13H11V13H7V-9H-7V13z"/><path fill="${CREAM}" d="M-4.5 13V-6h9V13H2V-3H-2V13z"/>`,
+  classics: `<path fill="${CREAM}" d="M-9.5-13h13l6 6v20h-19z"/><path d="M-5.5-5h8v2.8h-8zM-5.5.5h11v2.8h-11zM-5.5 6h11v2.8h-11z"/>`,
+  format: `<path fill="${CREAM}" d="M-11-13H8V-2L3.5-6-1 0-6-4-11 0z"/><path fill="${CREAM}" d="M-8 5-3 1 2 5 6.5-1 11 3V13H-8z"/>`,
+  friends: `<path fill="${CREAM}" d="M-14-12H4V0H-6l-5 5V0h-3z"/><path fill="${CREAM}" d="M7-6h7V7H12v5L7 7H-3V3H7z"/>`,
+  small: `<circle r="12.5" fill="${CREAM}"/><circle r="8.8" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="-2.8" cy="-2.8" r="1.7"/><circle cx="2.8" cy="-2.8" r="1.7"/><circle cx="-2.8" cy="2.8" r="1.7"/><circle cx="2.8" cy="2.8" r="1.7"/>`,
 }
-export const blaze = (t: Trail, cls = 'tr-bz') => `<svg class="${cls}" viewBox="-18 -18 36 36" aria-hidden="true" fill="${t.color}"><rect x="-17" y="-17" width="34" height="34" fill="#fff"/>${SHAPE[t.blaze]}</svg>`
+export const blaze = (t: Trail, cls = 'tr-bz') => `<svg class="${cls}" viewBox="-18 -18 36 36" aria-hidden="true" fill="${t.color}" color="${t.color}"><rect x="-18" y="-18" width="36" height="36" rx="7"/>${SIGN[t.id]}</svg>`
 
 const PAPER: Pick<Land, 'tints' | 'line' | 'water'> = {
   tints: [[196, 219, 178], [213, 227, 183], [230, 231, 190], [238, 223, 178], [233, 204, 158], [226, 190, 152], [246, 238, 226]],
@@ -238,8 +245,8 @@ function walk(main: HTMLElement, L: Lang, t: Trail, d: Files, end: (f: () => voi
         <button type="button" class="tr-ck" data-ck="${x.id}"><i aria-hidden="true"></i><span></span></button></div></li>`
   }
   main.innerHTML = `<article class="tr-one" style="--c:${t.color}"><canvas aria-hidden="true"></canvas>
-    <header class="tr-hd"><a class="tr-bk" href="/trails">${icons.back}${s.back}</a><h1>${blaze(t)}${t.name[L]}</h1><p>${t.lead[L]}</p><p>${put(s.sum, { k: t.steps.length, m: trailMins(t) })}</p></header>
-    <div class="tr-body"><ol>${t.steps.map(stop).join('')}</ol><svg class="tr-path" aria-hidden="true"><path class="tr-c"/><path class="tr-d"/><path class="tr-l"/></svg><svg class="tr-over" aria-hidden="true"><g class="tr-me"><path d="M0 0-13-25a14.500 14.500 0 1 1 26 0z"/><circle cy="-32" r="6" fill="#fff"/></g></svg>
+    <header class="tr-hd"><a class="tr-bk" href="/trails">${icons.back}${s.back}</a><div class="tr-ct">${blaze(t)}<div><h1>${t.name[L]}</h1><p class="tr-le">${t.lead[L]}</p><p class="tr-su2">${put(s.sum, { k: t.steps.length, m: trailMins(t) })}</p></div></div></header>
+    <div class="tr-body"><ol>${t.steps.map(stop).join('')}</ol><svg class="tr-path" aria-hidden="true"><path class="tr-c"/><path class="tr-d"/><path class="tr-l"/></svg><svg class="tr-over" aria-hidden="true"><g class="tr-me"><path d="M0 0-13-25a14.5 14.5 0 1 1 26 0z"/><circle cy="-32" r="6" fill="#fff"/></g></svg>
       </div>
     <section class="tr-end" style="background:${t.view[0]}">${lookout(t)}<div class="tr-fog" aria-hidden="true"></div>
       <div class="tr-et"><p class="tr-lf" role="status"></p><div class="tr-fin" hidden><h2 tabindex="-1">${t.end.h[L]}</h2><p>${t.end.p[L]}</p></div>
@@ -264,7 +271,9 @@ function walk(main: HTMLElement, L: Lang, t: Trail, d: Files, end: (f: () => voi
     pos = l
     line.style.strokeDasharray = `${l} ${total + 60}`
     const p = casing.getPointAtLength(l)
-    me.setAttribute('transform', `translate(${p.x} ${p.y})`)
+    // at a stop the pin stands on top of the sign, never over its drawing
+    const near = Math.min(...marks.map((_, i) => Math.abs((at[i] ?? 0) - l)))
+    me.setAttribute('transform', `translate(${p.x} ${p.y - Math.max(0, 1 - near / 60) * (svg.clientWidth < 860 ? 24 : 32)})`)
   }
   /** You stand after the last file of an unbroken run; files read out of order still get their tick. */
   const run = () => {
@@ -285,7 +294,7 @@ function walk(main: HTMLElement, L: Lang, t: Trail, d: Files, end: (f: () => voi
       return [r.left - b.left + r.width / 2, r.top - b.top + r.height / 2]
     })
     const small = w < 860
-    const all: [number, number][] = small ? [[pts[0][0], -30]] : [[w / 2, -40], [w / 2 + (pts[0][0] - w / 2) * 0.85, 24]]
+    const all: [number, number][] = small ? [[pts[0][0], -44]] : [[w / 2, -66], [w / 2 + (pts[0][0] - w / 2) * 0.85, 24]]
     pts.forEach((p, i) => {
       const q = all[all.length - 1]
       const gap = p[1] - q[1]

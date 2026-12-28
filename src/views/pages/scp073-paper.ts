@@ -3,7 +3,7 @@
 import { NOTES, type Note } from './scp073-lines'
 import type { Lang } from '../../i18n'
 
-export const HANDF = "'Segoe Print', 'Bradley Hand', 'Chalkboard SE', 'Fredoka', cursive"
+export const HANDF = "'Segoe Print', 'Patrick Hand', 'Bradley Hand', 'Chalkboard SE', 'Fredoka', cursive"
 const rnd = (i: number) => {
   const v = Math.sin(i * 78.233 + 4.1) * 43758.5453
   return v - Math.floor(v)

@@ -61,22 +61,27 @@ export function pages(): Plugin {
       const [from, to] = [home.indexOf('<title>'), home.indexOf('</title>')]
       if (from < 0 || !home.includes('<div id="app"></div>')) throw new Error('pages: index.html has another shape now')
       const bare = `${home.slice(0, from)}${home.slice(to + 8)}`.replace(/<meta (?:property="og:|name="twitter:|name="description")[^>]*>\s*|<link rel="canonical"[^>]*>\s*/g, '')
-      const write = (path: string, title: string, line: string, p: string, inside = '') => {
+      const write = (path: string, title: string, line: string, p: string, inside = '', own = path) => {
         mkdirSync(dirname(`${dir}/${path}`), { recursive: true })
-        writeFileSync(`${dir}/${path}.html`, bare.replace('</head>', () => `  <title>${esc(title)}</title>\n    <meta name="description" content="${esc(line)}" />\n    ${tags(title, line, p, path)}\n  </head>`).replace('<div id="app"></div>', () => `<div id="app">${inside}</div>`))
+        writeFileSync(`${dir}/${path}.html`, bare.replace('</head>', () => `  <title>${esc(title)}</title>\n    <meta name="description" content="${esc(line)}" />\n    ${tags(title, line, p, own)}\n  </head>`).replace('<div id="app"></div>', () => `<div id="app">${inside}</div>`))
       }
       for (const r of rooms) if (r.href !== '/') write(r.href.slice(1), `${r.name['pt-BR']} · SCPVerse`, `${r.line['pt-BR']}.`, pic(slug(r.href)))
+      // the game behind a cover: whoever copies its address sends the picture and the name of that SCP. For a search it is the page itself
+      for (const r of rooms) {
+        const n = /^\/scp\/(\d+)$/.exec(r.href)?.[1]
+        if (n && !['2521', '055'].includes(n)) write(`play/${n}`, `${r.name['pt-BR']} · SCPVerse`, `${r.line['pt-BR']}.`, pic(slug(r.href)), '', `scp/${n}`)
+      }
       // pages to read: the name and the line come from the file itself, which only the browser can run
       for (const f of readdirSync('src/views/read')) {
         const n = /^r(\d+)\.ts$/.exec(f)?.[1]
         if (!n || existsSync(`${dir}/scp/${n}.html`)) continue
         const s = readFileSync(`src/views/read/${f}`, 'utf8')
-        const pt = (k: string) => new RegExp(`^  ${k}: x\\('(?:[^'\\\\]|\\\\.)*',\\s*'((?:[^'\\\\]|\\\\.)*)'`, 'm').exec(s)?.[1].replace(/\\(.)/g, '$1')
+        const pt = (k: string) => new RegExp(`^ {2,4}${k}: x\\('(?:[^'\\\\]|\\\\.)*',\\s*'((?:[^'\\\\]|\\\\.)*)'`, 'm').exec(s)?.[1].replace(/\\(.)/g, '$1')
         const [name, hook] = [pt('name'), pt('hook')]
         if (!name || !hook) throw new Error(`pages: src/views/read/${f} has no name or hook that can be read here`)
         write(`scp/${n}`, `SCP-${n}, ${name} · SCPVerse`, hook, pic(`scp-${n}`))
       }
-      const doors: [string, string][] = [['rooms', 'Todas as salas do site: fichas, jogos, histórias e páginas de cada SCP.'], ['mtf', 'As Forças-Tarefa Móveis, uma a uma, com o brasão e a função de cada equipe.'], ['credits', 'Quem escreveu cada ficha, de onde vem cada som e o que é do SCPVerse.'], ['coverage', 'O que já tem página no site e o que ainda falta.'], ['support', 'As contas abertas do site e como apoiar.'], ['contact', 'Conte um problema, uma ideia ou um erro. Não precisa de conta.'], ['notice', 'O que tem de pesado no site e como ajustar antes de entrar.']]
+      const doors: [string, string][] = [['foundation', 'O que é a Fundação SCP, o que é uma ficha, o que as classes dizem e quem escreve tudo isso. Em uma página curta.'], ['rooms', 'Todas as salas do site: fichas, jogos, histórias e páginas de cada SCP.'], ['mtf', 'As Forças-Tarefa Móveis, uma a uma, com o brasão e a função de cada equipe.'], ['credits', 'Quem escreveu cada ficha, de onde vem cada som e o que é do SCPVerse.'], ['coverage', 'O que já tem página no site e o que ainda falta.'], ['support', 'As contas abertas do site e como apoiar.'], ['contact', 'Conte um problema, uma ideia ou um erro. Não precisa de conta.'], ['notice', 'O que tem de pesado no site e como ajustar antes de entrar.']]
       for (const [path, line] of doors) if (!existsSync(`${dir}/${path}.html`)) write(path, `${up(placeName(`/${path}`, 'pt-BR') ?? 'SCPVerse')} · SCPVerse`, line, pic(path))
       for (const [path, which] of [['privacy', privacy], ['terms', terms]] as const) write(path, `${which['pt-BR'].title} · SCPVerse`, which['pt-BR'].lead, pic('home'), `<noscript><main lang="en">${paperHtml(which.en, 'en')}</main></noscript>`)
     },

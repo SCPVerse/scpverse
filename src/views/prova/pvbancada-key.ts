@@ -81,7 +81,7 @@ function box(L: string): { o: THREE.Group; at: THREE.Vector3[]; lid: THREE.Group
     c.fillStyle = '#fbf6e4'
     c.fillRect(0, 0, 1024, 512)
     c.fillStyle = '#1b3f8c'
-    c.font = '700 74px "Segoe Print", "Bradley Hand", Fredoka, cursive'
+    c.font = '700 74px "Segoe Print", "Patrick Hand", "Bradley Hand", Fredoka, cursive'
     c.textBaseline = 'middle'
     const lines = L === 'en' ? ['Not to be used for:', 'vending machines,', 'lockers,', 'your spare house key.'] : ['Não serve para:', 'máquina de refrigerante,', 'armário,', 'chave reserva de casa.']
     lines.forEach((l, i) => c.fillText(l, 60, 82 + i * 114, 930))

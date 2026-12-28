@@ -12,7 +12,7 @@
 .wlk .e4-sheet, .wlk .e4-end { position: absolute; translate: -50% 0; background: #fdf6e4; color: #1d1512; text-align: left; }
 .wlk .e4-sheet { bottom: calc(184 * var(--v)); z-index: 2; width: max(166px, calc(112 * var(--v))); padding: 10px 11px 8px; pointer-events: none; border-top: calc(6 * var(--v)) solid #5f8f86; rotate: -0.6deg; }
 .wlk .e4-sheet p { margin: 0 0 5px; font: 700 15px/1.25 var(--f-ui); }
-.wlk .e4-sheet ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; font: 600 15px/22px 'Segoe Print', 'Bradley Hand', 'Chalkboard SE', 'Fredoka', cursive; color: #2a3a8a; }
+.wlk .e4-sheet ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; font: 600 15px/22px 'Segoe Print', 'Patrick Hand', 'Bradley Hand', 'Chalkboard SE', 'Fredoka', cursive; color: #2a3a8a; }
 .wlk .e4-sheet li { border-bottom: 1px solid #b9a98a; } .wlk .e4-sheet .is-me { color: #55504a; }
 .wlk .e4-sheet .is-new { clip-path: inset(0 100% 0 0); animation: e4-write 700ms 80ms ease-out forwards; } @keyframes e4-write { to { clip-path: inset(0); } }
 .wlk .e4-end { bottom: calc(300 * var(--v)); z-index: 4; width: min(400px, calc(100vw - 28px)); padding: 11px 15px 4px; border-left: 0; box-shadow: 0 3px 0 rgb(29 21 18 / 0.35); animation: e4-in 500ms ease-out; } @keyframes e4-in { from { opacity: 0; } }

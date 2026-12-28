@@ -14,6 +14,7 @@ import { getNote, setNote } from '../../store'
 import { hush, note } from '../../audio/sound'
 import { hush as quiet, loop, sfx, voice } from '../../audio/samples'
 import type { Lang } from '../../i18n'
+import { plate } from '../pages/scp049-end'
 import { cell, type Pose, type Room } from './pv049-room'
 import { atHand, begin, onTable, play, quiet as unlabelled, type Cue, type End, type Move, type S } from './pv049-play'
 import { BODY, FACTS, LINES, OPEN, SAY, THING, WHY, type Key } from './pv049-lines'
@@ -74,6 +75,7 @@ const LEFT: Record<Exclude<End, 'ill'>, { h: Text; t: (s: S, L: Lang) => string 
 let kept: { s: S; hist: S[]; at: number } | null = null
 
 function mount(ctx: PageCtx) {
+  plate(ctx)
   const { main, L, reduced } = ctx
   const $ = <E extends HTMLElement>(q: string) => main.querySelector<E>(q)!
   const v = $('.v')

@@ -1,0 +1,4 @@
+/* One corner of the picture is folded over, and the back of the sheet is red kami paper. */
+.sfr.sfr.fr-1762 .fr-pic { --f: clamp(90px, 13vw, 200px); background: var(--pg); }
+.sfr.sfr.fr-1762 .fr-pic img { clip-path: polygon(0 0, 100% 0, 100% 100%, var(--f) 100%, 0 calc(100% - var(--f))); transform: none !important; }
+.sfr.sfr.fr-1762 .fr-pic::after { content: ''; position: absolute; left: 0; bottom: 0; width: var(--f); height: var(--f); clip-path: polygon(0 0, 100% 0, 100% 100%); background: linear-gradient(45deg, #8f1a10 50%, #c22a1c 50% 62%, #d8402f 62%); }

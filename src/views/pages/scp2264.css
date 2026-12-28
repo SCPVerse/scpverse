@@ -1,5 +1,5 @@
 /* SCP-2264. Two places that share nothing: a cold blue chamber in London, and a city printed in four flat inks. */
-.sp-2264 { --pg: #f4ead2; --pi: #15100d; --pi2: #5b4a38; --pa: #a81e14; --pl: rgb(21 16 13 / 0.3); --ph: 'Palatino Linotype', Palatino, 'Book Antiqua', 'URW Palladio L', Georgia, serif; --pb: 'Sofia Sans', system-ui, sans-serif; }
+.sp-2264 { --pg: #f4ead2; --pi: #15100d; --pi2: #5b4a38; --pa: #a81e14; --pl: rgb(21 16 13 / 0.3); --ph: 'Palatino Linotype', Palatino, 'Book Antiqua', 'EB Garamond', 'URW Palladio L', Georgia, serif; --pb: 'Sofia Sans', system-ui, sans-serif; }
 .sp-2264 .sp-back, .sp-2264 .sp-ctl > button, .sp-2264 .sp-ctl .mn-b { background-color: #f4ead2; }
 .sp-back { padding: 0 14px 0 10px; border: 1px solid #15100d; } .sp-2264 .sp-ctl > button, .sp-2264 .sp-ctl .mn-b { border-color: #15100d; }
 .sp-2264[data-st='city'] .tpc span { padding: 4px 8px; background: #f4ead2; }

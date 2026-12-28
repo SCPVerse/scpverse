@@ -1,0 +1,7 @@
+/* The button is the receiver of the yellow telephone. */
+.sfr.fr-1193 .fr-a { padding-bottom: 14px; }
+.sfr.fr-1193 .fr-go { position: relative; padding: 6px 78px; min-height: 58px; border-radius: 30px 30px 14px 14px; background: #e2a32a; color: #2a2438; }
+.sfr.fr-1193 .fr-go::before, .sfr.fr-1193 .fr-go::after { content: ''; position: absolute; top: 12px; width: 62px; height: 62px; border-radius: 16px 16px 20px 20px; background: #e2a32a; box-shadow: inset 0 -10px 0 #a86f12; }
+.sfr.fr-1193 .fr-go::before { left: 0; } .sfr.fr-1193 .fr-go::after { right: 0; }
+.sfr.fr-1193 .fr-go:hover, .sfr.fr-1193 .fr-go:hover::before, .sfr.fr-1193 .fr-go:hover::after { background: #f3bb48; }
+@media (max-width: 860px) { .sfr.fr-1193.is-wide .fr-h { grid-template-rows: 240px auto; } }

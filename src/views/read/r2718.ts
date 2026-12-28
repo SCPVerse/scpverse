@@ -14,7 +14,8 @@ import { margin, run } from './r2718-margin'
 const x = (en: string, pt: string): Text => ({ en, 'pt-BR': pt })
 const T = {
   h: x('To whoever is drawn next', 'Para a próxima pessoa sorteada'),
-  what: x('SCP-2718 is a text that nobody can delete. Whoever reads it may be overcome by dread. So a program hides it among the other files of the SCP Foundation, which keeps what science cannot explain. If you come across it, you close the screen and take a drug to forget.', 'O SCP-2718 é um texto que ninguém consegue apagar. Quem lê pode ser tomado pelo pavor. Por isso um programa o esconde entre as outras fichas da Fundação SCP, que guarda o que a ciência não explica. Quem o encontra fecha a tela e toma um remédio para esquecer.'),
+  open: [x('if anyone opens SCP-2718:', 'se alguém abrir o SCP-2718:'), x('close the screen', 'feche a tela')],
+  what: x('Nobody can delete that text, and just reading it can fill a person with dread. Whoever comes across it takes a drug to forget.', 'Ninguém consegue apagar esse texto, e só de ler uma pessoa pode ser tomada pelo pavor. Quem der com ele toma um remédio para esquecer.'),
   me: [
     x('Hi. I am Andrews, I write code, and this time the draw landed on me. If you are reading this, it has landed on you. Congratulations.', 'Oi. Meu nome é Andrews, eu programo, e desta vez o sorteio caiu em mim. Se você está lendo isto, caiu em você. Meus parabéns.'),
     x('This page is the program that does the hiding. The pale lines are orders for the computer. It skips the ones that start with two slashes, so that is where I talk to you. You can read just those.', 'Esta página é o programa que esconde a ficha. As linhas claras são ordens para o computador. As que começam com duas barras ele pula, e é nelas que eu falo com você. Pode ler só essas.'),
@@ -94,7 +95,7 @@ export const view = () => readPage({
     <div class="n-run">
       <div class="n-side">${margin(reducedMotion())}</div>
       <div class="n-text">
-        <header data-m="one"><h1>${t(T.h)}</h1><p class="n-what">${t(T.what)}</p>${say(T.me)}</header>
+        <header data-m="one"><h1>${t(T.h)}</h1>${code([[0, T.open[0]], [1, T.open[1]]])}<p class="n-what">${t(T.what)}</p>${say(T.me)}</header>
         ${RUN.map((s) => `<section data-m="${s.m}"${s.soda ? ' class="has-soda"' : ''}>${code(s.code)}<div class="n-say">${say(s.say)}</div>${s.soda ? bottle(0.3) : ''}</section>`).join('')}
         <section class="n-warn" data-m="order"><p>${t(T.warn)}</p><button type="button" class="n-go">${t(T.go)}</button></section>
       </div>

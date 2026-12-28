@@ -7,6 +7,8 @@ export type G = CanvasRenderingContext2D
 export type Pt = [number, number]
 export const RIM = 600
 export const CUP: Pt = [-182, RIM]
+/** On a narrow, tall screen that is past the edge: the cup comes in until all of it, brush and all, is in sight. */
+export const setCup = (hw: number) => void (CUP[0] = Math.max(-182, 44 - hw))
 export const MIRROR = [-132, 186, 264, 322] as const
 export const SAFE = [-16, 396, 112, 96] as const
 export const DOOR = [-590, 70, 190, 530] as const
@@ -378,8 +380,9 @@ export const armSvg = (part: 'back' | 'front') => `<svg class="tb-arm is-${part}
     : [0, 1, 2, 3].map((i) => `<rect x="${-26 + i}" y="${-46 + i * 20}" width="${50 - i * 3}" height="19" rx="9" fill="#e6ae86" stroke="#b97a57" stroke-width="2"/>`).join('') + '<path d="M22 -34Q40 -30 36 2Q30 18 18 10Q24 -12 14 -26z" fill="#e6ae86" stroke="#b97a57" stroke-width="2" stroke-linejoin="round"/>'
 }</svg>`
 /** The front of the cup, over the handle while the brush stands in it. */
-export const cupSvg = () => {
+export const cupSvg = () => `<svg class="tb-glass" viewBox="0 0 10 10" aria-hidden="true">${cupPaths()}</svg>`
+export const cupPaths = () => {
   const q = (p: Pt[]) => 'M' + p.map(([a, b]) => warp(a, b).map((v) => v.toFixed(1)).join(' ')).join('L')
   const [c] = CUP
-  return `<svg class="tb-glass" viewBox="0 0 10 10" aria-hidden="true"><path d="${q([[c - 27, RIM - 82], [c, RIM - 82], [c + 27, RIM - 82], [c + 25, RIM - 41], [c + 22, RIM], [c, RIM], [c - 22, RIM], [c - 25, RIM - 41]])}z" fill="rgb(214 232 235 / 0.72)"/><path d="${q([[c - 27, RIM - 80], [c, RIM - 80], [c + 27, RIM - 80]])}" stroke="#a9c3c8" stroke-width="5" fill="none"/><path d="${q([[c - 14, RIM - 62], [c - 13, RIM - 38], [c - 12, RIM - 14]])}" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/></svg>`
+  return `<path d="${q([[c - 27, RIM - 82], [c, RIM - 82], [c + 27, RIM - 82], [c + 25, RIM - 41], [c + 22, RIM], [c, RIM], [c - 22, RIM], [c - 25, RIM - 41]])}z" fill="rgb(214 232 235 / 0.72)"/><path d="${q([[c - 27, RIM - 80], [c, RIM - 80], [c + 27, RIM - 80]])}" stroke="#a9c3c8" stroke-width="5" fill="none"/><path d="${q([[c - 14, RIM - 62], [c - 13, RIM - 38], [c - 12, RIM - 14]])}" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/>`
 }

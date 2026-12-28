@@ -1,0 +1,47 @@
+/* The first day at work: a drawn room above, and what the intern says below it. */
+.fd { min-height: 100dvh; display: flex; flex-direction: column; background: #fff8ea; color: #24140f; font: 400 18px/1.45 'Archivo', system-ui, sans-serif; }
+.fd .topbar { flex: none; background: #24140f; color: #fff3da; --amber: #ffd27a; --line: rgb(255 243 218 / 0.3); --text: #fff3da; --text-2: #fff3da; border: 0; }
+.fd :is(.top-nav, .tabs, .top-clock, .beta-b, .radio-b, .calm-b, .light-b), .fd .mn[data-mn='find'], .fd-skip[hidden] { display: none; } .fd .mn-p :is(.radio-b, .calm-b, .light-b) { display: inline-flex; }
+.fd main { flex: 1; display: grid; grid-template-rows: minmax(230px, 1fr) auto; outline: none; min-height: 0; }
+.fd :focus-visible { outline: 3px solid #24140f; outline-offset: 3px; }
+.fd h1:focus-visible { outline: none; }
+.fd-s { position: relative; overflow: hidden; background: #24140f; border-bottom: 4px solid #24140f; min-height: 0; }
+.fd-art { position: absolute; inset: 0; width: 100%; height: 100%; }
+.fd-skip { position: absolute; right: 14px; top: 12px; display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; background: #24140f; color: #fff3da; font-weight: 600; font-size: 16px; text-underline-offset: 4px; } .fd-skip:hover { background: #a3271a; } .fd-skip:focus-visible { outline-color: #fff3da; }
+.fd-me { position: absolute; left: 14px; top: 0; width: 62px; } .fd-me[hidden] { display: none; } .fd-me svg { display: block; width: 100%; height: auto; }
+.fd-talk { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px clamp(18px, 2.4vw, 34px); align-items: center; width: min(1200px, 100%); margin: 0 auto; padding: 20px clamp(18px, 3vw, 40px) 24px; min-height: 178px; }
+.fd-talk .in-face { width: clamp(76px, 8vw, 116px); height: auto; align-self: start; }
+.fd-say { min-height: 5.4em; align-self: start; } .fd h1 { font: 800 clamp(1.6rem, 2.7vw, 2.3rem)/1.12 'Archivo', sans-serif; letter-spacing: -0.015em; text-wrap: balance; outline: none; }
+.fd-nb { white-space: nowrap; } .fd-say p { margin-top: 10px; max-width: 56ch; font-size: 19px; }
+.fd-acts { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: flex-end; }
+.fd-b { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; padding: 0 24px; background: #24140f; color: #fff8ea; border: 2px solid #24140f; font: 700 19px/1.15 'Archivo', sans-serif; } .fd-b:hover { background: #a3271a; border-color: #a3271a; color: #fff8ea; } .fd-b.is-l { background: none; color: #24140f; } .fd-b.is-l:hover { color: #fff8ea; } .fd-b:disabled { opacity: 0.45; }
+.fd-nm { display: grid; gap: 4px; font: 600 16px/1.2 'Archivo', sans-serif; } .fd-nm input { width: 210px; min-height: 56px; padding: 0 14px; background: #fffdf6; border: 2px solid #24140f; border-radius: 0; color: #24140f; font: 700 19px/1.15 'Archivo', sans-serif; } .fd-nm input::placeholder { color: #75614f; opacity: 1; } .fd-acts:has(.fd-nm) { align-items: flex-end; } [data-poke] { cursor: pointer; } .fd-he { cursor: pointer; }
+.fd-bk { display: grid; place-items: center; width: 48px; height: 48px; color: #24140f; order: -1; } .fd-bk:hover { color: #a3271a; }
+.fd-pp { grid-column: 3; grid-row: 1 / span 2; width: min(430px, 36vw); padding: 14px 18px 16px; background: #fffdf6; border: 2px solid #24140f; box-shadow: 6px 6px 0 #e3cfa8; font: 400 17px/1.38 'Courier Prime', 'Courier New', monospace; rotate: 0.6deg; }
+.fd-pp > b { font: 800 26px/1 'Archivo', sans-serif; margin-right: 12px; } .fd-pp p { margin-top: 8px; } .fd-pp p b { display: block; font-family: 'Archivo', sans-serif; font-size: 16px; } .fd-pp .fd-clp { padding: 8px 10px; background: #ffe7a6; font: 500 16px/1.35 'Archivo', sans-serif; }
+.fd-pp .fd-org { display: flex; align-items: center; gap: 9px; margin: 0 0 10px; padding-bottom: 8px; border-bottom: 2px solid #24140f; font: 800 17px/1 'Archivo', sans-serif; } .fd-org svg { width: 30px; height: 30px; }
+.fd-cl .acx-d { width: 38px; } .fd-cl > span:last-child { text-decoration: underline dotted 2px; text-underline-offset: 5px; }
+.fd-cl { display: inline-flex; align-items: center; gap: 9px; vertical-align: middle; min-height: 44px; font: 700 17px/1 'Archivo', sans-serif; color: #24140f; cursor: help; }
+.fd[data-step='job'] .fd-talk:has(.fd-pp) .fd-acts { grid-column: 2; justify-content: flex-start; }
+.fd[data-step='doors'] .fd-acts { grid-column: 2 / -1; justify-content: flex-start; } .fd[data-step='doors'] .fd-say { min-height: 0; grid-column: 2 / -1; }
+.fd-end { grid-column: 2 / -1; } .fd-ln { display: flex; flex-wrap: wrap; gap: 4px 26px; } .fd-ln a { display: inline-flex; align-items: center; min-height: 44px; color: #24140f; font-weight: 700; text-underline-offset: 4px; } .fd-ln a:hover { color: #a3271a; } .fd-by { font-size: 15px; line-height: 1.45; color: #5b3a2c; max-width: 100ch; }
+.fd-card { transform-box: fill-box; transform-origin: 50% 0; animation: fd-swing 3.4s ease-in-out infinite; } @keyframes fd-swing { 0%, 100% { rotate: -2.5deg; } 50% { rotate: 2.5deg; } }
+.fd-th { cursor: pointer; outline: none; } .fd-th:focus-visible > path:last-of-type, .fd-th:hover > path:last-of-type, .fd-th.is-near > path:last-of-type { fill: #ffd27a; } .fd-th:focus-visible { outline: 4px solid #fff3da; }
+.fd-ob { transform-box: fill-box; transform-origin: 50% 100%; } .fd-th.is-near .fd-ob { animation: fd-hop 520ms ease-out; } @keyframes fd-hop { 0%, 100% { transform: none; } 30% { transform: translateY(-16px) scale(0.97, 1.05); } 62% { transform: scale(1.07, 0.92); } }
+.fd-toast { translate: 0 44px; transition: translate 260ms cubic-bezier(0.2, 1.5, 0.4, 1); } .fd-th.is-near .fd-toast { translate: 0 0; }
+.fd-walk { animation: fd-walk 26s 4s linear infinite; } @keyframes fd-walk { 0% { transform: none; } 45%, 100% { transform: translateX(-1300px); } }
+.fd-door { cursor: pointer; } .fd-door:hover .fd-leaf { transform: scaleX(0.94); } .fd-leaf { transition: transform 200ms; }
+.fd-ping circle { transform-box: fill-box; transform-origin: center; animation: fd-ping 1.8s ease-in-out infinite; } @keyframes fd-ping { 50% { transform: scale(1.5); } }
+html.calm .fd :is(.fd-card, .fd-ob, .fd-walk, .fd-ping circle) { animation: none; } @media (prefers-reduced-motion: reduce) { .fd :is(.fd-card, .fd-ob, .fd-walk, .fd-ping circle) { animation: none; } }
+html[data-light='dark'] .fd { background: #1d1613; color: #f7ead6; } html[data-light='dark'] .fd :is(.fd-bk, .fd-ln a, .fd-b.is-l) { color: #f7ead6; } html[data-light='dark'] .fd-b:not(.is-l) { background: #ffd27a; border-color: #ffd27a; color: #24140f; } html[data-light='dark'] .fd-b.is-l { border-color: #f7ead6; } html[data-light='dark'] .fd-by { color: #cdb9a2; } html[data-light='dark'] .fd-pp { color: #24140f; box-shadow: 6px 6px 0 #3d2c22; } html[data-light='dark'] .fd-talk :focus-visible { outline-color: #ffd27a; } html[data-light='dark'] .fd-pp :focus-visible { outline-color: #24140f; }
+@media (max-width: 860px) {
+  body:has(.fd) { padding-bottom: 0; }
+  .fd main { grid-template-rows: minmax(210px, 1fr) auto; }
+  .fd-talk { grid-template-columns: auto minmax(0, 1fr); gap: 12px 14px; padding: 14px 16px 18px; min-height: 0; } .fd-talk .in-face { width: 58px; }
+  .fd-say { min-height: 0; } .fd h1 { font-size: 1.42rem; } .fd-say p { font-size: 17px; margin-top: 6px; }
+  .fd-acts, .fd[data-step='doors'] .fd-acts, .fd[data-step='job'] .fd-talk:has(.fd-pp) .fd-acts, .fd-end, .fd-pp { grid-column: 1 / -1; } .fd-pp { grid-row: auto; width: auto; font-size: 16px; padding: 10px 14px 12px; rotate: 0deg; } .fd-pp p { margin-top: 5px; } .fd-pp p b { display: inline; }
+  .fd-acts { position: sticky; bottom: 0; z-index: 1; margin: 0 -16px -18px; padding: 8px 16px 14px; background: inherit; } .fd-talk { background: inherit; } .fd main { background: inherit; } .fd[data-step='end'] .fd-acts { position: static; margin: 0; padding: 0; } .fd[data-step='doors'] .fd-acts .fd-b { flex-basis: 100%; }
+  .fd-nm { flex: 1 1 100%; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 12px; } .fd-nm input { width: 100%; min-height: 48px; }
+  .fd-b { flex: 1 1 auto; min-height: 52px; padding: 0 14px; font-size: 18px; } .fd-me { width: 48px; left: 10px; } .fd-skip { right: 8px; top: 8px; font-size: 15px; padding: 0 10px; }
+}
+@media (max-width: 860px) and (max-height: 760px) { .fd-pp .fd-org { display: none; } .fd-cl .acx-d { width: 32px; } .fd main { grid-template-rows: minmax(150px, 1fr) auto; } .fd-pp { font-size: 15px; line-height: 1.32; } }

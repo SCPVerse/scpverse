@@ -1,5 +1,5 @@
 /* SCP-3008, rebuilt: persimmon, bottle green and cream. What you can touch wears a price tag. */
-.pv-3008 { --pg: #17332e; --pi: #fbf2e0; --pi2: #cfd6c4; --pa: #ffab85; --pl: rgb(251 242 224 / 0.3); --pb: 'Archivo', system-ui, sans-serif; --cream: #fbf2e0; --ink: #1c2a27; --red: #b93c17; --bottle: #17332e; --hand: 'Segoe Print', 'Bradley Hand', 'Noteworthy', 'Ink Free', cursive; }
+.pv-3008 { --pg: #17332e; --pi: #fbf2e0; --pi2: #cfd6c4; --pa: #ffab85; --pl: rgb(251 242 224 / 0.3); --pb: 'Archivo', system-ui, sans-serif; --cream: #fbf2e0; --ink: #1c2a27; --red: #b93c17; --bottle: #17332e; --hand: 'Segoe Print', 'Patrick Hand', 'Bradley Hand', 'Noteworthy', 'Ink Free', cursive; }
 .pv-3008 .sp-top :is(.lang, .sound-b):not(.mn-p *), .pv-3008 .mn-b:not(:hover, [aria-expanded='true']), .pv-3008 .sp-back { background: var(--bottle); }
 .pv-3008 .sp-back { padding-inline: 12px; }
 /* the shop goes from cream to black under the top: the words beside the tape bring their own ground */
@@ -124,4 +124,5 @@
 .lj-table h2 { margin-top: 26px; font-size: clamp(1.6rem, 3.6vw, 2.3rem); font-weight: 800; line-height: 1.14; letter-spacing: -0.02em; text-wrap: balance; }
 .lj-table p { margin-top: 10px; font-size: 1.12rem; line-height: 1.4; }
 .lj-b2 { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; } .lj-b2 button + button { background: none; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+.lj-paper.is-leaf { rotate: -0.6deg; } .lj-paper.is-leaf p:last-of-type { text-align: right; font-size: 1.4rem; }
 @media (max-width: 720px) { .lj.is-cap .lj-sg { padding: 16px 18px 18px; } .lj.is-cap .lj-sg h1 { font-size: 13vw; } .lj.is-cap .lj-sg p { margin-top: 10px; } .lj.is-cap .lj-b { margin-top: 16px; } .lj-b2 button { width: 100%; } }

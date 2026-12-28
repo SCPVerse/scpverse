@@ -18,6 +18,8 @@ import { lightNow, onLight } from '../ui/light'
 import { rooms } from '../data/rooms'
 import { apart, mountGlobeLive, type Live, type Mark } from './globe-live'
 import type { Running, Sig } from './monitor-kinds'
+import { internFace, person } from '../ui/intern'
+import { backFrom, GLOBE } from '../ui/intern-globe'
 import { icons } from '../ui/icons'
 import { chime, diveSound, hush, note, playUi, setScene, siren, telexTick, tick } from '../audio/sound'
 import { purrFor } from './pages/scp529-sound'
@@ -87,8 +89,8 @@ function alertQueue(): Scp[] {
 /** M7: the note about the orientation is only for somebody who has not been anywhere yet. */
 /** What the monitor says that is not in the dictionary (src/i18n): all of it belongs to this screen alone. */
 const T = {
-  often: x('Alerts', 'Alertas'), rare: x('rare', 'raros'), normal: x('normal', 'normais'), busy: x('busy', 'agitados'), none: x('off', 'desligados'),
-  oftenTip: x('How often alerts come. Press to turn.', 'De quanto em quanto tempo chegam alertas. Aperte para girar.'),
+  often: x('Signals:', 'Sinais:'), rare: x('few', 'poucos'), normal: x('the usual', 'o normal'), busy: x('many', 'muitos'), none: x('none', 'nenhum'),
+  oftenTip: x('How many signals reach the globe.', 'Quantos sinais chegam ao globo.'),
   send: x('Send a team', 'Mandar uma equipe'), jot: x('Just log it', 'Só registrar'), sent: x('{mtf} is on its way to SCP-{id}', '{mtf} a caminho do SCP-{id}'), there: x('{mtf} arrived. SCP-{id} is under watch', '{mtf} chegou. SCP-{id} sob vigilância'),
   you: x('You sent {mtf}', 'Você mandou a {mtf}'), jotted: x('You logged it and moved on', 'Você registrou e seguiu em frente'), open: x('Open {t}', 'Abrir {t}'), go: x('Show on the globe: {t}', 'Mostrar no globo: {t}'),
   star: x('The extra light', 'A luz que sobra'), fly: x('Firefly', 'Vaga-lume'), cat: x('The cat. Stroke it', 'O gato. Fazer carinho'), old: x('Open case', 'Caso aberto'), purr: x('Purring', 'Ronronar'), kind: { call: x('Phone call', 'Ligação'), cam: x('Camera', 'Câmera'), fax: x('Fax', 'Fax'), team: x('Task force', 'Força-tarefa'), silence: x('A Site went silent', 'Um Site em silêncio') },
@@ -135,13 +137,31 @@ const UNDER = ['dispatch', 'cameras', 'shift', 'daily', 'bench']
 
 export function monitorView(opts: { alertNow: boolean }): View {
   const reduced = reducedMotion()
+  // P3: whoever came in by "my first day" meets the globe with one signal and one button; the rest arrives after it
+  const door = getNote<{ id?: string; to?: string; wait?: number; stops?: string[]; day?: number }>('trail.now', {})
+  const seenN = Object.keys(getMine().seen).length
+  /** The next stop of the trail that was chosen, and the first files of somebody new: until the third, only files come in. */
+  const stop = door.wait ? undefined : door.stops?.find((id) => !getMine().seen[id])
+  const green = (getNote('first.step', 0) > 0 || !!door.wait || !!door.day) && seenN < 3
+  let fresh = !!door.wait && !FIRST && !FORCED.kind && !FORCED.tale && !FORCED.later
+  // C2: the intern comes up with whoever took the first day, while there is a trail to walk or until the third file
+  const seenAll = Object.entries(getMine().seen)
+  const lastId = seenAll.sort((a, b) => b[1].at - a[1].at)[0]?.[0]
+  const bye = !green && !door.id && getNote('first.step', 0) > 0 && seenN < 6 && !getNote('first.bye', 0)
+  // he is a visit, not a fixture: one line for the first signal, one for each file they come back from, one goodbye. Then he goes
+  const topic = bye ? 'bye' : lastId ?? 'start'
+  const told = getNote<string[]>('first.said', [])
+  let guide = getNote('first.step', 0) > 0 && (green || bye || (!!door.id && !!door.day)) && !told.includes(topic)
+  if (bye) setNote('first.bye', 1)
   const root = document.createElement('div')
-  root.className = 'mon'
+  // an old visitor who takes the first day again gets the signal, and keeps the room
+  const bare = fresh && !seenN
+  root.className = `mon${bare ? ' is-first' : ''}${green ? ' is-green' : ''}`
   root.innerHTML = `
     ${SKY}${topbar('monitor')}
     <main class="mon-main" id="main" tabindex="-1">
       <section class="mon-stage" aria-labelledby="stage-h">
-        <div class="mon-t"><h1 id="stage-h" data-i18n="monitor.heading"></h1><p data-i18n="monitor.roof"></p></div>
+        <div class="mon-t"><h1 id="stage-h" data-i18n="monitor.heading"></h1><p class="mon-p" data-i18n="monitor.${fresh ? 'firstP' : 'roof'}"></p>${guide ? `<div class="mon-say">${internFace(bye ? 'glad' : 'calm')}<q class="mon-q"></q></div>` : ''}${stop ? `<a class="mon-day1" href="/scp/${stop}"><span data-i18n="monitor.stop"></span>&nbsp;<span class="mon-id">SCP-${stop}</span></a>` : door.day && door.stops ? `<a class="mon-day1 mon-out" href="/clock-out"></a>` : !fresh && isFirstDay() ? '<a class="mon-day1" href="/first" data-i18n="monitor.day1"></a>' : ''}</div>
         ${PED}
         <div class="stage" role="img" data-i18n-aria="monitor.globeLabel">
           <div class="ring-wrap" aria-hidden="true">${ringSvg()}</div>
@@ -163,6 +183,7 @@ export function monitorView(opts: { alertNow: boolean }): View {
           </div>
           <button type="button" class="ghost-b rot-b"></button>
           <button type="button" class="ghost-b often-b"></button>
+          <p class="often-p" hidden></p>
           <button type="button" class="ghost-b wld-b" aria-expanded="false" aria-controls="wld"></button>
         </div>
                 <div class="wld" id="wld" role="dialog" aria-modal="false" aria-labelledby="wld-h" tabindex="-1" hidden>
@@ -187,6 +208,7 @@ export function monitorView(opts: { alertNow: boolean }): View {
             </div>
           </div>
         </div>
+        ${guide || bare ? `<div class="mon-new"><q class="mon-q"></q><svg viewBox="-40 0 700 700" aria-hidden="true">${person({ face: bare || bye ? 'glad' : 'calm' })}</svg></div>` : ''}
         <section class="sig" hidden></section>
         <button type="button" class="mon-cat" hidden>${CAT}</button>
         <button type="button" class="marker-hit" hidden><span class="marker-seal" aria-hidden="true"></span></button>
@@ -198,7 +220,6 @@ export function monitorView(opts: { alertNow: boolean }): View {
       <section class="panel mon-log" aria-labelledby="log-h">
         <header class="panel-h"><h2 id="log-h" data-i18n="monitor.log"></h2><span class="panel-code" aria-hidden="true">LOG·01</span></header>
         <ol class="log" role="log" aria-live="off"></ol>
-        ${isFirstDay() ? `<div class="day1"><b data-i18n="monitor.day1"></b><p data-i18n="monitor.day1P"></p><a href="/first" data-i18n="monitor.day1Go"></a></div>` : ''}
         <p class="panel-note" data-i18n="monitor.logNote"></p>
       </section>
 
@@ -274,9 +295,54 @@ export function monitorView(opts: { alertNow: boolean }): View {
   const timers: number[] = []
   const later = (ms: number, fn: () => void) => timers.push(window.setTimeout(fn, ms))
   let stampSeal: (() => void) | null = null
+  /** He has said it: he walks off and does not come back for the same file. */
+  let going = false
+  const leave = () => {
+    if (!guide || going) return
+    going = true
+    // nobody has seen him yet while the gatehouse is in front or the tab is behind another
+    void whenEntered().then(() => {
+      if (!root.isConnected) return
+      if (!document.hidden) return away()
+      const back = () => {
+        if (document.hidden) return
+        document.removeEventListener('visibilitychange', back)
+        if (root.isConnected) away()
+      }
+      document.addEventListener('visibilitychange', back)
+    })
+  }
+  const away = () => {
+    later(3000, () => setNote('first.said', [...getNote<string[]>('first.said', []).filter((k) => k !== topic), topic]))
+    later(10500, () => {
+      root.classList.add('is-alone')
+      later(900, () => {
+        guide = false
+        root.querySelectorAll('.mon-new, .mon-say').forEach((e) => e.remove())
+      })
+    })
+  }
+  /** What the intern has to say now. */
+  const intern = () => {
+    const L = getLang()
+    const s = fresh && !lastId ? (root.classList.contains('is-alert') ? GLOBE.came : GLOBE.first)[L] : bye ? GLOBE.bye[L] : lastId ? backFrom(lastId, L) : GLOBE.first[L]
+    root.querySelectorAll('.mon-out').forEach((a) => (a.textContent = L === 'en' ? 'End the day' : 'Encerrar o expediente'))
+    root.querySelectorAll('.mon-q').forEach((q) => { if (q.textContent !== s) q.textContent = s })
+    // on the first day he waits for the signal, so that he can point at it
+    if (topic !== 'start' || root.classList.contains('is-alert')) leave()
+  }
 
   // ---------------------------------------------------------------- sites list
   const queue = alertQueue()
+  const lead = fresh ? (door.to ?? '173') : stop
+  const leadAt = lead ? queue.findIndex((s) => s.id === lead) : -1
+  if (leadAt >= 0) queue.unshift(...queue.splice(leadAt, 1))
+  /** The first signal was opened or put aside: from here on the room is whole. */
+  const settled = () => {
+    if (!fresh) return
+    fresh = false
+    setNote('trail.now', { id: door.id, to: door.to, stops: door.stops, day: 1 })
+  }
   const news = () => (alertScp as Sighting).news as Sighting['news'] | undefined
   let turn = 0
   let alertScp = queue[0]
@@ -320,7 +386,7 @@ export function monitorView(opts: { alertNow: boolean }): View {
     root.querySelector('.alert-dismiss')!.textContent = n ? t().alert.dismiss : T.jot[getLang()]
     root.querySelector('.alert-send')!.textContent = T.send[getLang()]
     root.querySelector('.alert-send')!.toggleAttribute('hidden', !!n)
-    root.querySelector('.wiki-day')!.textContent = new Date(`${CHECKED}T12:00`).toLocaleDateString(getLang())
+    root.querySelector('.wiki-day')!.textContent = (alertScp.id === 'today' ? yuleNow() : new Date(`${CHECKED}T12:00`)).toLocaleDateString(getLang())
   }
   const siteName = (id: string) => sites.find((s) => s.id === id)!.name[getLang()]
   let group: Site['group'] = getLang() === 'pt-BR' ? 'lus' : 'main'
@@ -572,8 +638,14 @@ export function monitorView(opts: { alertNow: boolean }): View {
       if (FORCED.tale) return story(FORCED.tale, Math.min(k.TALE[FORCED.tale].pages.length, FORCED.beat) - 1)
       if (FORCED.later && cases()[0]) return news4(cases()[0])!
       if (FORCED.kind) return { kind: FORCED.kind, scp: asked ?? file(can(FORCED.kind)) }
-      if (FIRST) return { kind: 'found', scp: nextSignal() }
+      const first = lead && !FIRST && (live.find((s) => s.id === lead) ?? brain?.cardOf(lead))
+      if (first) {
+        if (leadAt >= 0) turn = 1
+        return { kind: 'found', scp: first }
+      }
+      if (FIRST || fresh) return { kind: 'found', scp: nextSignal() }
     }
+    if (green) return { kind: 'found', scp: file() }
     function story(id: TaleId, n: number): Plan {
       const page = k.TALE[id].pages[n](taleOf(id).c)
       return { kind: page.kind, scp: asked && !fired ? asked : file(can(page.kind)), tale: { id, n } }
@@ -615,6 +687,7 @@ export function monitorView(opts: { alertNow: boolean }): View {
     spot = null
     if (p.kind !== 'found') return void fireKind(p)
     root.classList.add('is-alert')
+    intern()
     dressAlert()
     const site = alertScp.site ? siteName(alertScp.site) : ''
     pushLine(alertScp.id === '173' ? fill(t().feed.alert, { site }) : (alertScp.signal?.[getLang()] ?? t().feed.alertAny), 'alert', { at: targetPos() })
@@ -901,6 +974,7 @@ export function monitorView(opts: { alertNow: boolean }): View {
   // N1: open the file by falling into the globe, onto the signal.
   const openFile = async () => {
     if (diving) return
+    settled()
     // the standard file opens with the signal that led to it
     if (alertScp.route!.startsWith('/file/')) tab.set('scpverse.sig', JSON.stringify({ id: alertScp.id, at: utc(), pos: targetPos(), why: (alertScp as Pick).why }))
     playUi('open')
@@ -963,6 +1037,16 @@ export function monitorView(opts: { alertNow: boolean }): View {
     stWord()
     if (!reduced && turnOn && !root.classList.contains('is-flat')) globe?.setAuto(true)
     syncRot()
+    settled()
+    if (root.classList.contains('is-first')) {
+      root.classList.remove('is-first')
+      const p = $('.mon-t p')
+      p.dataset.i18n = 'monitor.roof'
+      applyI18n($('.mon-t'))
+      window.dispatchEvent(new Event('resize'))
+      furnish()
+      if (!reduced) gsap.fromTo(root.querySelectorAll('.stage-ui, .roof'), { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.8, stagger: 0.15, ease: 'expo.out', clearProps: 'transform,opacity' })
+    }
     if (had) rotB.focus({ preventScroll: true })
     schedule()
   }
@@ -1067,6 +1151,7 @@ export function monitorView(opts: { alertNow: boolean }): View {
 
   // ---------------------------------------------------------------- controls
   const oftenB = $<HTMLButtonElement>('.often-b')
+  let oftenT = 0
   const syncOften = () => {
     const f = freq()
     const L = getLang()
@@ -1074,7 +1159,7 @@ export function monitorView(opts: { alertNow: boolean }): View {
     oftenB.querySelector('span')!.innerHTML = `${T.often[L]} <b>${T[f][L]}</b>`
     oftenB.querySelector<SVGElement>('.kn-n')!.style.rotate = `${[-105, -36, 36, 105][FREQ.indexOf(f)]}deg`
     oftenB.title = T.oftenTip[L]
-    oftenB.setAttribute('aria-label', `${T.often[L]}: ${T[f][L]}. ${T.oftenTip[L]}`)
+    oftenB.setAttribute('aria-label', `${T.often[L]} ${T[f][L]}. ${T.oftenTip[L]}`)
   }
   const syncRot = () => {
     const on = globe?.isAuto() ?? false
@@ -1109,7 +1194,14 @@ export function monitorView(opts: { alertNow: boolean }): View {
     } else if (el.matches('.often-b')) {
       setFreq(FREQ[(FREQ.indexOf(freq()) + 1) % FREQ.length])
       syncOften()
-      announce.textContent = `${T.often[getLang()]}: ${T[freq()][getLang()]}`
+      announce.textContent = `${T.often[getLang()]} ${T[freq()][getLang()]}`
+      // the first press also says, for a while, what the button is for
+      const say = $('.often-p')
+      say.textContent = T.oftenTip[getLang()]
+      say.hidden = false
+      window.clearTimeout(oftenT)
+      oftenT = window.setTimeout(() => (say.hidden = true), 5000)
+      timers.push(oftenT)
       playUi('toggle')
       if (!alertOn) schedule()
     } else if (el.matches('.mon-cat')) {
@@ -1164,7 +1256,7 @@ export function monitorView(opts: { alertNow: boolean }): View {
     const L = getLang()
     const m = t().monitor
     wldB.innerHTML = `${m.reality} <b>${W.name[L]}</b>`
-    wld.innerHTML = `<h2 id="wld-h">${m.realityH}</h2><p>${m.realityP}</p><ul>${worlds.map((w) => `<li><button type="button" class="wld-o wld-${w.id}" data-world="${w.id}" aria-pressed="${w === W}"><b>${w.name[L]}</b><span>${w.line[L]}</span></button></li>`).join('')}</ul><p class="wld-c">${m.realityC}</p>`
+    wld.innerHTML = `<h2 id="wld-h">${m.realityH}</h2><p>${m.realityP}</p><ul>${worlds.map((w) => `<li><button type="button" class="wld-o wld-${w.id}" data-world="${w.id}" aria-pressed="${w === W}"><b>${w.name[L][0].toUpperCase()}${w.name[L].slice(1)}</b><span>${w.line[L]}</span></button></li>`).join('')}</ul><p class="wld-c">${m.realityC}</p>`
   }
   const openWorlds = (on: boolean) => {
     wld.hidden = !on
@@ -1219,13 +1311,14 @@ export function monitorView(opts: { alertNow: boolean }): View {
   const signs = () => root.querySelectorAll<HTMLElement>('[data-under]').forEach((a) => (a.querySelector('span')!.textContent = rooms.find((r) => r.href === a.getAttribute('href'))?.name[getLang()] ?? ''))
   const furnish = () => void import('./site-art-ops').then(({ OPS }) => {
     if (!gone) root.querySelectorAll<HTMLElement>('[data-under]').forEach((a) => {
-      if (!a.clientHeight) return
+      if (!a.clientHeight || a.querySelector('svg')) return
       const [w, h] = [Math.max(180, a.clientWidth), a.clientHeight - 32]
       a.insertAdjacentHTML('afterbegin', `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${OPS[a.dataset.under!](w, h, getLang())}</svg>`)
     })
   }, () => {})
 
   const refreshText = () => {
+    intern()
     stopTyping?.()
     applyI18n(root)
     signs()
@@ -1395,9 +1488,9 @@ export function monitorView(opts: { alertNow: boolean }): View {
       const open = W.id === 'ours' ? cases().filter((c) => !c.told || c.tone !== 'log').slice(-3) : []
       open.forEach((c, i) => later(120 + i * 90, () => pushLine(`${T.old[getLang()]}: ${caseText(c)[getLang()]}`, 'n', { at: c.at, when: new Date(c.when), file: { id: c.id, href: c.route } })))
       later(3200, feedLoop)
-      schedule(opts.alertNow ? 1600 : wait(true))
+      schedule(opts.alertNow ? 1600 : fresh ? 2600 : wait(true))
       // the light of a story needs to know where it stands
       if (taleOf('light').n || cases().some((c) => c.tone === 'star')) void import('./monitor-kinds').then((m) => ((kit = m), showMarks()), () => {})
-      void bornToday()
+      if (!green) void bornToday()
   }
 }

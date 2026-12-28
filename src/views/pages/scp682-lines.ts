@@ -18,6 +18,8 @@ export const DEPTS: { id: Dept; name: Text; quit: Text }[] = [
   { id: 'guard', name: x('Security', 'Guarda'), quit: x('Who is holding the door?', 'Quem está segurando a porta?') },
   { id: 'head', name: x('Director', 'Direção'), quit: x('I was never here.', 'Eu nunca estive aqui.') },
 ]
+/** Said once, low, in the quiet before it goes. In the file it swore to kill everyone involved in a test. */
+export const LEAVING = x('I know who was in this room.', 'Eu sei quem estava nesta sala.')
 /** The same department, asked to sign something it already signed once. */
 export const TWICE = x('You have already tried this.', 'Vocês já tentaram isso.')
 
@@ -68,12 +70,12 @@ export const TESTS: Record<Test, Entry> = {
     log: {
       coils: x('Heating coils on, until the wall glowed.', 'Resistências ligadas até a parede ficar em brasa.'),
       shell: x('It grew a second shell, of solid helium. At this heat that should not exist.', 'Cresceu uma segunda casca, de hélio sólido. Nesse calor, isso não devia existir.'),
-      shatter: x('It had been waiting for the door. The shell burst, and the room froze.', 'Ele estava esperando a porta. A casca estourou e a sala congelou.'),
+      shatter: x('SCP-682 had been waiting for the door. The shell burst, the room froze, and everyone who went in died.', 'O SCP-682 estava esperando a porta. A casca estourou, a sala congelou e quem entrou morreu.'),
     },
-    act: x('Cool the room and open the door', 'Esfriar a sala e abrir a porta'),
+    act: x('Cool the room and send the team in', 'Esfriar a sala e mandar a equipe entrar'),
     grows: x('Some of the pale plates stayed on its back.', 'Algumas placas claras continuaram nas costas.'),
-    slip: x('Observation window cracked. It is holding with tape. Do not lean on it.', 'Vidro da observação trincado. Está seguro com fita. Não encostem.'),
-    by: 'guard', quit: x('It set a trap and we opened the door for it.', 'Ele armou uma armadilha e a gente abriu a porta.'),
+    slip: x('The D-class personnel who went in to collect SCP-682 died. The observation window cracked.', 'Os Classe D que entraram para buscar o SCP-682 morreram. O vidro da observação trincou.'),
+    by: 'guard', quit: x('The shell was bait. None of us saw it.', 'A casca era uma isca. Nenhum de nós percebeu.'),
     say: x('You always come in.', 'Vocês sempre entram.'),
     log2: { again: x('It lay down under the coils and closed its eyes. We turned them off out of spite.', 'Deitou debaixo das resistências e fechou os olhos. Desligamos de raiva.') },
     say2: x('Warmer.', 'Mais quente.'),
@@ -127,7 +129,7 @@ export const TESTS: Record<Test, Entry> = {
     say: x('Oh, no. Please. Not more of those.', 'Ah, não. Por favor. Mais disso, não.'),
     tag2: x('All of them', 'Todos eles'), item2: x('Five thousand peanuts, a hundred tonnes of peanut flour and six hundred litres of peanut punch', 'Cinco mil amendoins, cem toneladas de farinha de amendoim e seiscentos litros de batida de amendoim'),
     log2: {
-      rain: x('Everything in, through the ceiling.', 'Tudo para dentro, pelo teto.'),
+      rain: x('Everything into the chamber, the flour through the ventilation.', 'Tudo para dentro da câmara, a farinha pela ventilação.'),
       more: x('It is swelling. 32%. 54%. We are very happy.', 'Está inchando. 32%. 54%. Estamos muito felizes.'),
       break: x('89%. The walls gave in first.', '89%. As paredes cederam primeiro.'),
       gone: x('It is not coughing any more.', 'Ele parou de tossir.'),
@@ -179,7 +181,7 @@ export const TESTS: Record<Test, Entry> = {
       wait: x('Twenty-four hours without it.', 'Vinte e quatro horas sem ele.'),
       boxes: x('The staff came out with eighteen sealed boxes, put them down and went back in. Nobody wants to open one.', 'Os funcionários saíram com dezoito caixas lacradas, puseram no chão e voltaram para dentro. Ninguém quer abrir.'),
       burst: x('They tore open by themselves on the way. There is a live piece in every box.', 'Rasgaram sozinhas no caminho. Tem um pedaço vivo em cada caixa.'),
-      wrong: x('It put itself together wrong.', 'Ele se montou errado.'),
+      wrong: x('It was putting itself together wrong. It was contained before it finished.', 'Ele estava se montando errado. Foi contido antes de terminar.'),
     },
     act: x('Have the boxes moved', 'Mandar levar as caixas'),
     grows: x('One leg on the back, and four pegs that belong nowhere.', 'Uma perna nas costas e quatro cavilhas que não são de lugar nenhum.'),
@@ -200,7 +202,7 @@ export const TESTS: Record<Test, Entry> = {
       d28: x('Day 28. It is steering home on the solar wind.', 'Dia 28. Está voltando para casa no vento solar.'),
       crash: x('It landed.', 'Pousou.'),
     },
-    grows: x('The wings burned up on the way down. The bones stayed.', 'As asas queimaram na descida. Os ossos ficaram.'),
+    grows: x('When the teams reached it, the wings were gone. They were never found. Burnt spines stayed on its back.', 'Quando as equipes chegaram, as asas tinham sumido. Nunca foram achadas. Nas costas ficaram espinhos queimados.'),
     slip: x('Hole in the roof. Bring an umbrella.', 'Buraco no teto. Tragam guarda-chuva.'),
     by: 'head', quit: x('I signed for a rocket. It was back before the bill.', 'Eu assinei a compra de um foguete. Ele voltou antes da conta.'),
     say: x('I saw all of it from up there. It was disgusting.', 'Vi tudo lá de cima. Que nojo.'),
@@ -232,7 +234,7 @@ export const OUT: Record<Exit | 'nuts', { title: Text; how: Text; his: Text[] }>
   roof: { title: x('It left through the roof', 'Saiu pelo teto'), how: x('It climbed out through the hole it had made when it landed. It did not need the wings.', 'Subiu pelo buraco que ele mesmo abriu quando pousou. Nem precisou das asas.'), his: [x('You showed me the way up.', 'Vocês me mostraram a saída.')] },
   box: { title: x('It left with the cardboard', 'Saiu com o papelão'), how: x('It closed itself in a box and waited for the collection. Two of us helped to carry it.', 'Fechou-se numa caixa e esperou a coleta. Dois de nós ajudaram a carregar.'), his: [x('Thank you for the lift.', 'Obrigado pela carona.')] },
   glass: { title: x('It left through your window', 'Saiu pela sua janela'), how: x('Nothing else was broken, so it broke that. You were standing on this side.', 'Não tinha mais nada quebrado, então ele quebrou isso. Vocês estavam do lado de cá.'), his: [x('You were standing too close.', 'Vocês estavam perto demais.')] },
-  nuts: { title: x('It left through the wall', 'Saiu pela parede'), how: x('It grew to almost twice its size, and the walls did not. Some of us now think that the first allergy was acting.', 'Ele cresceu quase o dobro, e as paredes não. Tem gente aqui achando que a primeira alergia foi teatro.'), his: [x('I was never allergic.', 'Eu nunca tive alergia.'), x('But you were so happy.', 'Mas vocês estavam tão felizes.')] },
+  nuts: { title: x('It left through the wall', 'Saiu pela parede'), how: x('It grew to almost twice its size and the walls gave way. In the escape, 75 staff were killed and 99 were injured. Some of us now think that the first allergy was faked.', 'Ele ficou com quase o dobro do tamanho e as paredes cederam. Na fuga, 75 funcionários morreram e 99 ficaram feridos. Tem gente aqui achando que a primeira alergia foi fingida.'), his: [x('I was never allergic.', 'Eu nunca tive alergia.'), x('But you were so happy.', 'Mas vocês estavam tão felizes.')] },
 }
 
 /** An idea in somebody's own words. The first line that fits wins. */
@@ -251,9 +253,9 @@ export const IDEAS: [RegExp, Test | Text][] = [
   [/[aá]gua|\bwater|afog|drown|\bmar\b|\bsea\b|\bchuv|\brain/i, 'water'],
   [/fogo|\bfire|\bquei?m|\bburn|calor|\bheat|\bhot\b|quente|\blava\b|vulc|volcan|forno|\boven|laser/i, 'heat'],
   [/bomb|nuclear|m[ií]ssil|missile|\barma|\bgun|\btiro|\bshoot|explo|granad|tanque de guerra/i, x('Weapons are in the full log, page after page. It is still here.', 'Arma já está no registro completo, página atrás de página. Ele continua aqui.')],
-  [/[aá]cido|\bacid/i, x('It lives in acid. The last time anybody measured, it was resting.', 'Ele mora no ácido. Da última vez que mediram, estava descansando.')],
+  [/[aá]cido|\bacid/i, x('The acid it is kept in incapacitates it. Even so, it regenerates from it.', 'O ácido em que ele fica o incapacita. Mesmo assim, ele se refaz dali.')],
   [/convers|falar|fale|\btalk|\bspeak|\bask\b|pergunt/i, x('Nobody is allowed to talk to it. It is in the file.', 'É proibido falar com ele. Está na ficha.')],
-  [/abra[cç]|\bhug|\blove|\bamor|amig|friend|\b999\b|carinho|\bpet\b/i, x('We sent that upstairs. It came back with a coffee stain and the word no.', 'Mandamos para a Direção. Voltou com uma mancha de café e a palavra não.')],
+  [/abra[cç]|\bhug|\blove|\bamor|amig|friend|\b999\b|carinho|\bpet\b/i, x('That was tried with SCP-999, a slime that makes people happy. It laughed and seemed to fall asleep. When they took SCP-999 away, it escaped and killed people.', 'Isso já foi testado com o SCP-999, uma geleia que deixa as pessoas felizes. Ele riu e pareceu dormir. Quando tiraram o SCP-999, ele escapou e matou gente.')],
   [/deix|\bleave|sozinho|\balone|nada\b|nothing|solt|\bfree\b|release/i, x('Everybody liked it. Nobody had the courage to sign.', 'Todo mundo gostou. Ninguém teve coragem de assinar.')],
 ]
 export const NOIDEA = x('There is nothing like that in the drawer. We kept your idea. For now, it has to be something from the bench.', 'Não tem nada assim na gaveta. Guardamos a sua ideia. Por enquanto, tem que ser algo da bancada.')

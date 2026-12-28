@@ -20,7 +20,7 @@
 .sp-1689:is([data-st='arm'], [data-st='dig']) :is(.bp-head, .bp-note, .bp-milk) { visibility: hidden; }
 
 /* pinned to the crate */
-.bp-note { position: absolute; left: 0; top: 0; z-index: 1; width: max-content; white-space: nowrap; padding: 8px 14px 9px; background: #fffaf0; box-shadow: 0 3px 8px rgb(38 22 48 / 0.35); font: 700 clamp(16px, 1.4vw, 21px)/1.2 'Segoe Print', 'Bradley Hand', 'Chalkboard SE', 'Fredoka', cursive; transform: translate(calc(var(--nx) - 50%), calc(var(--ny) - 50%)) rotate(-2deg); pointer-events: none; }
+.bp-note { position: absolute; left: 0; top: 0; z-index: 1; width: max-content; white-space: nowrap; padding: 8px 14px 9px; background: #fffaf0; box-shadow: 0 3px 8px rgb(38 22 48 / 0.35); font: 700 clamp(16px, 1.4vw, 21px)/1.2 'Segoe Print', 'Patrick Hand', 'Bradley Hand', 'Chalkboard SE', 'Fredoka', cursive; transform: translate(calc(var(--nx) - 50%), calc(var(--ny) - 50%)) rotate(-2deg); pointer-events: none; }
 .bp-note::before { content: ''; position: absolute; left: 50%; top: -5px; width: 10px; height: 10px; border-radius: 50%; background: #6a2f86; }
 .sp-1689[data-st='end'] .bp-note { visibility: hidden; }
 .bp-milk { position: absolute; left: 0; top: 0; z-index: 1; width: 150px; padding: 6px 10px; background: #fffaf0; font-size: 15px; font-weight: 600; line-height: 1.25; transform: translate(calc(var(--mx) - 50%), var(--my)); pointer-events: none; }

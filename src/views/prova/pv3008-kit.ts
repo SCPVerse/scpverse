@@ -497,6 +497,11 @@ export const MODELS = {
     for (let i = 0; i < 4; i++) b.box(0.18, 0, -0.05 + i * 0.034, 0.2, 0.026, 0.024, [0.93, 0.8, 0.7])
     b.at()
   } },
+  // what each one takes away in the morning: the cot with nothing on it, the blanket, the plates, a sheet of paper
+  caminha0: { w: 0.82, d: 1.46, h: 0.62, make: (b) => cot(b) },
+  coberta: { w: 0.5, d: 0.34, h: 0.2, solid: false, make: (b) => { b.box(0, 0, 0, 0.5, 0.1, 0.34, W1, 1).box(0, 0.1, 0, 0.47, 0.07, 0.31, [0.86, 0.86, 0.86], 1).box(0.12, 0.17, 0.04, 0.13, 0.008, 0.13, P.teal) } },
+  pratos: { w: 0.4, d: 0.4, h: 0.16, solid: false, make: (b) => { for (let i = 0; i < 4; i++) b.at(0, i * 0.035, 0).lathe(0, 0, [[0.1, 0], [0.2, 0.03], [0.0001, 0.03]], P.white, 0, 10); b.at() } },
+  pagina: { w: 0.3, d: 0.4, h: 0.02, solid: false, make: (b) => { b.box(0, 0, 0, 0.3, 0.006, 0.4, P.white); for (let i = 0; i < 6; i++) b.box(i % 2 ? -0.02 : 0, 0.007, -0.14 + i * 0.052, i % 2 ? 0.19 : 0.23, 0.002, 0.014, P.ink) } },
   prato0: { w: 0.4, d: 0.4, h: 0.05, solid: false, make: (b) => { b.lathe(0, 0, [[0.1, 0], [0.2, 0.03], [0.0001, 0.03]], P.white, 0, 10) } },
   // seen from everywhere at the end of the longest aisle to the east
   longe: { w: 6, d: 6, h: CEIL, solid: false, make: (b) => {

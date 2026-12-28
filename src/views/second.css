@@ -1,6 +1,6 @@
 /* P27: a recorder on a table, a witness behind it, the file beside them. Each witness has a room of their own colour.
    The colour classes sit on the page root together with .se, hence .se.se-087. */
-.se { --hand: 'Segoe Print', 'Bradley Hand', 'Chalkboard SE', 'Fredoka', cursive; --wall: #2f49e0; --low: #2338c4; --table: #131c5c; --top: #ffe97a; min-height: 100dvh; background: var(--table); color: #fff; font-family: 'Sofia Sans', system-ui, sans-serif; font-size: 1.12rem; line-height: 1.45; }
+.se { --hand: 'Segoe Print', 'Patrick Hand', 'Bradley Hand', 'Chalkboard SE', 'Fredoka', cursive; --wall: #2f49e0; --low: #2338c4; --table: #131c5c; --top: #ffe97a; min-height: 100dvh; background: var(--table); color: #fff; font-family: 'Sofia Sans', system-ui, sans-serif; font-size: 1.12rem; line-height: 1.45; }
 .se.se-087 { --wall: #48525a; --low: #3a434a; --table: #171c20; --top: #9fb79f; }
 .se.se-999 { --wall: #ffa53d; --low: #ff8f1f; --table: #3a1a0a; --top: #ffd9a3; }
 .se.se-079 { --wall: #7f958f; --low: #6d827c; --table: #22211c; --top: #d9cfb2; }

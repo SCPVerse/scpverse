@@ -1,21 +1,22 @@
 // The frame every bespoke SCP page shares: top bar, the page's own experience, a short file,
 // credit and the next file (S6). Look, motion and sound belong to each page (src/views/pages/*).
-import { pageAt } from '../address'
+import { pageAt, playing } from '../address'
 import { labelOf } from '../data/label'
 import { cassetteFor } from '../views/tapes/cassette'
 import { getLang, onLang, applyI18n, type Lang } from '../i18n'
 import type { View } from '../router'
 import { acsBar, bindAcs } from './acs-bar'
 import { acsOpen } from './acs-of'
-import { bindTopbar, controls } from './topbar'
+import { bindTopbar, controls, keepLine } from './topbar'
 import { backTo } from './history'
 import { icons } from './icons'
+import { holdSpot, lineBack, spotAt } from './line-back'
 import { reducedMotion } from './calm'
 import { whenEntered } from './gate'
 import { setPageScene, setScene, telexTick, type SceneBuilder } from '../audio/sound'
 import { authorIn, className, scpById, scps, wikiUrl, type Scp } from '../data/scps'
 import { TAPES } from '../data/tapes'
-import { getNote, isFav, markSeen, toggleFav } from '../store'
+import { getNote, isFav, markSeen, tab, toggleFav } from '../store'
 import { hasAccount, secondEcho } from '../data/second'
 
 export type Text = Record<Lang, string>
@@ -150,13 +151,40 @@ export function favButton(id: string): string {
   return `<button type="button" class="sound-b fav-b${on ? ' is-on' : ''}" data-fav="${id}" aria-pressed="${on}" aria-label="${S.fav[L]}">${star}<span class="sound-l">${on ? S.faved[L] : S.fav[L]}</span></button>`
 }
 
-export function scpPage(def: PageDef): View {
+/** Pages walked in first person: the window is the game's, and they keep no place in it. */
+const FIRST_PERSON = ['087', '093', '105', '1499', '3008']
+
+/** What the file block needs to know. */
+export type FileDef = Pick<PageDef, 'id' | 'file' | 'ours' | 'warn' | 'title'>
+/** The file in short, with its credit: under the game, and at the page that opens it. */
+export function fileMarkup(def: FileDef, L: Lang): string {
+  const s = scpById(def.id)
+  const list = (a: Text[]) => a.map((p) => `<p>${esc(p[L])}</p>`).join('')
+  const cls = acsOpen(s.id)
+  const credit = S.credit[L].replace('{id}', s.id).replace('{author}', esc(authorIn(s.author, L)))
+  return `<section class="sp-file" aria-labelledby="spf-${s.id}">
+          <header><h2 id="spf-${s.id}">${S.file[L]}</h2><p class="spf-c">SCP-${s.id}${cls ? '' : ` · ${S.cls[L]} ${className(s)}`}</p>${cls ? acsBar(cls, L) : ''}</header>
+          <div class="spf-b"><div><h3>${S.about[L]}</h3>${list(def.file.about)}</div><div><h3>${S.contain[L]}</h3>${list(def.file.contain)}</div></div>
+          <footer><p>${credit}</p><p>${esc(def.ours[L])}</p>${def.warn ? `<p class="spf-w">${esc(def.warn[L])}</p>` : ''}
+            ${TAPES.includes(s.id) ? `<a class="spf-a" href="/tape/${s.id}">${S.tape[L]}${icons.arrow}</a>` : ''}
+            <a class="spf-a" href="${wikiUrl(s)}" target="_blank" rel="noopener noreferrer">${S.original[L]}${S.inEnglish[L]}${newTab()}${icons.external}</a>
+            <a class="spf-a" href="/support">${S.support[L]}</a></footer>
+        </section>`
+}
+
+/** A page with a game keeps its file in sight, for the page that opens it (front.ts). */
+export type GameView = View & { def?: PageDef }
+
+export function scpPage(def: PageDef): GameView {
   const s = scpById(def.id)
   const root = document.createElement('div')
   root.className = def.trial ? `sp pv pv-${def.id}` : `sp sp-${def.id}`
   let ends: (() => void)[] = []
   let offLang = () => {}
   let alive = true
+  // The browser's Back, or a reload, comes back to what was being read under the game; a link still opens at the top.
+  const back = lineBack(root, def.id, () => ({ spot: spotAt(root) }))
+  let unhold = () => {}
 
   const stop = () => {
     ends.forEach((fn) => fn())
@@ -164,14 +192,12 @@ export function scpPage(def: PageDef): View {
   }
   const build = () => {
     const L = getLang()
-    const list = (a: Text[]) => a.map((p) => `<p>${esc(p[L])}</p>`).join('')
-    const cls = acsOpen(s.id)
-    const prev = backTo(def.trial && pageAt().includes('/prova/') ? `/prova/${def.id}` : `/scp/${def.id}`)
-    const credit = S.credit[L].replace('{id}', s.id).replace('{author}', esc(authorIn(s.author, L)))
+    // out of the game is the page that opens it
+    const prev = playing() ? { href: `/scp/${def.id}`, label: `SCP-${def.id}` } : backTo(def.trial && pageAt().includes('/prova/') ? `/prova/${def.id}` : `/scp/${def.id}`)
     root.innerHTML = `
       <a class="skip" href="#main" data-i18n="common.skip"></a>
       <header class="sp-top">
-        <div class="sp-l"><a class="sp-back" href="${prev?.href ?? '/'}">${icons.back}<span>${prev?.label ?? S.back[L]}</span></a>${prev ? homeLink() : ''}${cassetteFor(s.id)}</div>
+        <div class="sp-l"><a class="sp-back" href="${prev?.href ?? '/'}">${icons.back}<span>${prev?.label ?? S.back[L]}</span></a>${prev && !playing() ? homeLink() : ''}${cassetteFor(s.id)}</div>
         <div class="sp-ctl">${favButton(s.id)}${controls()}</div>
       </header>
       <main id="main" tabindex="-1">
@@ -179,14 +205,7 @@ export function scpPage(def: PageDef): View {
         ${
           def.bare
             ? ''
-            : `<section class="sp-file" aria-labelledby="spf-${s.id}">
-          <header><h2 id="spf-${s.id}">${S.file[L]}</h2><p class="spf-c">SCP-${s.id}${cls ? '' : ` · ${S.cls[L]} ${className(s)}`}</p>${cls ? acsBar(cls, L) : ''}</header>
-          <div class="spf-b"><div><h3>${S.about[L]}</h3>${list(def.file.about)}</div><div><h3>${S.contain[L]}</h3>${list(def.file.contain)}</div></div>
-          <footer><p>${credit}</p><p>${esc(def.ours[L])}</p>${def.warn ? `<p class="spf-w">${esc(def.warn[L])}</p>` : ''}
-            ${TAPES.includes(s.id) ? `<a class="spf-a" href="/tape/${s.id}">${S.tape[L]}${icons.arrow}</a>` : ''}
-            <a class="spf-a" href="${wikiUrl(s)}" target="_blank" rel="noopener noreferrer">${S.original[L]}${S.inEnglish[L]}${newTab()}${icons.external}</a>
-            <a class="spf-a" href="/support">${S.support[L]}</a></footer>
-        </section>
+            : `${fileMarkup(def, L)}
         <section class="sp-next">${nextMarkup(s.id)}</section>`
         }
       </main>`
@@ -226,17 +245,23 @@ export function scpPage(def: PageDef): View {
     }
   }
   return {
+    def,
     el: root,
     title: () => (def.title ?? `SCP-${s.id} · ${s.name[getLang()]} · SCPVerse`),
     mount() {
       root.addEventListener('click', onClick)
       build()
       markSeen(s.id)
+      if (!FIRST_PERSON.includes(def.id)) {
+        // a height that somebody else asked for, ?fim=1 and the calm switch come first
+        if (back.was && !back.rewritten() && !tab.get('scpverse.y') && !new URLSearchParams(location.search).has('fim')) unhold = holdSpot(root, back.was.spot, back.start)
+        else back.start()
+      }
       offLang = onLang(() => {
-        const y = window.scrollY
-        stop()
-        build()
-        window.scrollTo(0, y)
+        keepLine(root, () => {
+          stop()
+          build()
+        })
         root.querySelector<HTMLElement>(`.lang-b[data-lang="${getLang()}"]`)?.focus({ preventScroll: true })
       })
       void whenEntered().then(() => {
@@ -247,6 +272,8 @@ export function scpPage(def: PageDef): View {
     },
     unmount() {
       alive = false
+      unhold()
+      back.stop()
       offLang()
       stop()
       root.removeEventListener('click', onClick)

@@ -1,5 +1,5 @@
 /* P26: the camera room at night. A painted brick wall, cream monitors, a green desk with one long tape on it. */
-.cams-page { --hand: 'Segoe Print', 'Bradley Hand', 'Chalkboard SE', 'Fredoka', cursive; --brick: #a8412d; --cream: #ece3cb; --shade: #b9ae90; --felt: #1f5a4c; --yel: #ffd34d; min-height: 100dvh; background: var(--felt); color: #fff; font-family: 'Sofia Sans', system-ui, sans-serif; font-size: 1.1rem; line-height: 1.4; }
+.cams-page { --hand: 'Segoe Print', 'Patrick Hand', 'Bradley Hand', 'Chalkboard SE', 'Fredoka', cursive; --brick: #a8412d; --cream: #ece3cb; --shade: #b9ae90; --felt: #1f5a4c; --yel: #ffd34d; min-height: 100dvh; background: var(--felt); color: #fff; font-family: 'Sofia Sans', system-ui, sans-serif; font-size: 1.1rem; line-height: 1.4; }
 .cams-page .topbar { background: #571d13; }
 .cams-page main { display: grid; grid-template-columns: minmax(0, 1.72fr) minmax(0, 1fr); gap: 0 26px; background: linear-gradient(#0000 calc(100% - 3px), rgb(60 14 6 / 0.28) 0) 0 0 / 100% 34px, linear-gradient(var(--brick), var(--brick)); }
 .cams-page main:focus { outline: none; } .cams-page :is(a, button, input):focus-visible { outline: 3px solid var(--yel); outline-offset: 3px; }

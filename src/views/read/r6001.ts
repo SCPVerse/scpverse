@@ -11,9 +11,9 @@ import { crumbs, earth, empty, few, fur, grass, leaf, loose, salt, strays, tuft 
 const x = (en: string, pt: string): Text => ({ en, 'pt-BR': pt })
 const T = {
   h: [x('Cat', 'Pelo'), x('hair', 'de gata')],
-  what: x('SCP-6001 is an invisible dot in Tokyo that joins our world to another one, almost the same but kinder. Nothing comes out of it to attack. The trouble is that the people over there find us violent, and do not know whether they should talk to us. For now, each side only watches the other.', 'O SCP-6001 é um ponto invisível, em Tóquio, que liga o nosso mundo a outro quase igual, só que mais gentil. Nada sai dele para atacar. O problema é que o pessoal de lá nos acha violentos e não sabe se deve falar com a gente. Por enquanto, cada lado só observa o outro.'),
+  what: x('This hair belongs to a cat who talks. She lives on the far side of a dot in Tokyo, too small to see, in a world almost the same as ours, only kinder. Nobody over there attacks anyone, but they find us violent and have not yet decided whether to talk to us.', 'Este pelo é de uma gata que fala. Ela mora do outro lado de um pontinho em Tóquio, pequeno demais para se ver, num mundo quase igual ao nosso, só que mais gentil. Ninguém de lá ataca ninguém, mas eles nos acham violentos e ainda não sabem se devem falar com a gente.'),
   me: [
-    x('I am David Caspian. I work for the SCP Foundation, which studies the impossible and nearly always ends up locking it away. I went to look at that dot every week. Yesterday they brought me over without asking, and I spent a day there.', 'Sou David Caspian. Trabalho na Fundação SCP, que estuda o impossível e quase sempre acaba trancando o que encontra. Toda semana eu ia olhar esse ponto. Ontem me levaram para o outro lado sem pedir, e passei um dia lá.'),
+    x('I am David Caspian. Every week I went to look at that dot. Yesterday they took me there without asking, and I only got back a day later.', 'Sou David Caspian. Toda semana eu ia olhar esse pontinho. Ontem me levaram para lá sem pedir, e só voltei um dia depois.'),
     x('I am not going to tell my bosses. But my clothes are full of proof. I am going over them with a sticky roller and writing down where each thing came from.', 'Não vou contar aos meus chefes. Só que a minha roupa está cheia de provas. Estou passando o rolo adesivo e anotando de onde veio cada uma.'),
   ],
   file: x('The file on the dot was written over there. In it, the strange place is ours.', 'A ficha do ponto foi escrita do lado de lá. Nela, o lugar estranho é o nosso.'),
@@ -52,7 +52,7 @@ const TURNS: Turn[] = [
 export const view = () => readPage({
   id: '6001',
   name: x('Avalon', 'Avalon'),
-  hook: x('A dot in Tokyo leads to a kinder world, and David Caspian spent a day there. This page is the strip from the sticky roller he used to clean his clothes.', 'Um ponto em Tóquio dá para um mundo mais gentil, e David Caspian passou um dia lá. Esta página é a tira do rolo adesivo com que ele limpou a roupa.'),
+  hook: x('A dot in Tokyo leads to a kinder world, and David Caspian spent a day there. Afterwards he went over his clothes with a sticky roller and wrote down what came off.', 'Um ponto em Tóquio dá para um mundo mais gentil, e David Caspian passou um dia lá. Depois limpou a roupa com um rolo adesivo e anotou o que saiu.'),
   author: 'T Rutherford',
   acs: {
     contain: { name: x('None', 'Nenhuma'), none: true, say: x('Over there they do not use our classes. The file only says that the dot calls for no precautions.', 'Do lado de lá não usam as nossas classes. A ficha só diz que o ponto não pede nenhuma precaução.') },
@@ -71,7 +71,7 @@ export const view = () => readPage({
     <div class="k-jeans" aria-hidden="true"><i class="k-seam"></i>${loose(5)}${loose(83)}</div>
     <div class="k-run">
       <div class="k-strip">
-        <header class="k-turn is-top"><h1>${T.h.map((w) => `<span>${t(w)}</span>`).join(' ')}<canvas aria-hidden="true"></canvas></h1><p class="k-what">${t(T.what)}</p><div class="k-me">${ps(T.me)}</div></header>
+        <header class="k-turn is-top"><p class="k-no">SCP-6001</p><h1>${T.h.map((w) => `<span>${t(w)}</span>`).join(' ')}<canvas aria-hidden="true"></canvas></h1><p class="k-what">${t(T.what)}</p><div class="k-me">${ps(T.me)}</div></header>
         <section class="k-turn is-file"><p>${t(T.file)}</p>${p.bar}</section>
         ${TURNS.map((q) => `<section class="k-turn is-${q.k}"><div class="k-bit">${q.art}</div><div class="k-say"><svg class="k-to" viewBox="0 0 60 40" aria-hidden="true"><path d="M56 12C38 4 18 10 6 30M5 14 5 31 21 27"/></svg><h2>${t(q.at)}</h2>${ps(q.t)}${q.note ? `<p class="k-note">${t(q.note)}</p>` : ''}</div></section>`).join('')}
         <section class="k-turn is-last"><div class="k-dawn" aria-hidden="true"></div><div class="k-say"><h2>${L === 'en' ? 'The rooftop again, sunrise' : 'O telhado de novo, sol nascendo'}</h2>${ps(T.last)}</div><div class="k-bit">${few()}</div><p class="k-keep">${t(T.keep)}</p></section>

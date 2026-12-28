@@ -1,0 +1,3 @@
+/* The door stands alone on the paper, cut along its own stone arch. */
+.sfr.fr-2264.fr-2264 .fr-pic { align-self: center; justify-self: center; height: min(84svh, 840px); aspect-ratio: 590 / 850; margin: 76px 0 24px; border-radius: 50% 50% 0 0 / 35% 35% 0 0; }
+@media (max-width: 860px) { .sfr.fr-2264.fr-2264 .fr-pic { height: calc(100% - 76px); margin: 76px 0 0; } }

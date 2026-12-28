@@ -1,5 +1,5 @@
 /* SCP-5000: flat prints on ash grey, one signal orange that goes out light by light. */
-.sp-5000 { background: #ccd2ca; color: #1c2529; }
+.sp-5000 { --pg: #ccd2ca; --pi: #1c2529; --pi2: #414d4b; --pl: rgb(28 37 41 / 0.34); background: #ccd2ca; color: #1c2529; }
 .ro { --view: max(300px, calc(100dvh - 418px)); display: grid; gap: 18px; padding: 84px clamp(16px, 3.4vw, 52px) 26px; font: 400 18px/1.5 var(--f-ui); }
 .ro :focus-visible { outline: 3px solid #1c2529; outline-offset: 3px; }
 .ro h1 { font: 900 clamp(3rem, 5.4vw, 5rem)/0.82 var(--f-cond); letter-spacing: -0.01em; color: #c23f12; }

@@ -26,7 +26,7 @@ const shelves = (s: Shot) => {
   s.g.fillStyle = 'rgb(20 10 6 / 0.34)'
   s.g.fillRect(0, 0, s.w, s.h)
 }
-const SERIF = "'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif"
+const SERIF = "'Palatino Linotype', Palatino, 'Book Antiqua', 'EB Garamond', Georgia, serif"
 /** The open book, seen a little from above. */
 const open = (s: Shot, y: number, H: number, page: string) => {
   const { g, w } = s

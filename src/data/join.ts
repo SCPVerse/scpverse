@@ -8,7 +8,7 @@ export interface Folder { mine: Mine; extra: Record<string, string> }
 export const ID = /^[\w-]{1,20}$/
 /** What only makes sense on this device, and the pages that tell the visitor "it stays in this browser" (the numbers).
  *  To send one of them to the account, change what that page says first. */
-export const STAYS = /^((sync|contact|profile|trace|trail|create|055|073|079|085|093|990|1171|1230|1342|3000|3001)\.|gate$|look$|cc$|files\.q$|support\.order$|5000\.why$|dispatch\.night$)/
+export const STAYS = /^((sync|contact|profile|trace|trail|create|055|073|079|085|093|990|1171|1230|1342|3000|3001)\.|gate(\.|$)|first\.(name|bye|said)$|shift\.|look$|cc$|files\.q$|support\.order$|5000\.why$|dispatch\.night$)/
 /** What lives outside the folder's own key, and the only shape each one may have. */
 export const EXTRA: Record<string, RegExp> = { 'scpverse.173.best': /^\d{1,12}(\.\d{1,6})?$/, 'scpverse.173.clearance': /^2$/ }
 

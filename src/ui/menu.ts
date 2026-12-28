@@ -7,6 +7,7 @@ import { setNote } from '../store'
 import { icons } from './icons'
 import { canInstall, install, shareUrl } from './app'
 import { getHere } from './here'
+import { askChoice, onAsk, WHEN } from './care-ask'
 
 const T = {
   en: { copy: 'Copy the link to this page', copied: 'Link copied', install: 'Install as an app', find: 'Find a file', ph: 'Number, name or theme', go: 'Search', set: 'Settings', here: 'What do I do here?' },
@@ -33,6 +34,7 @@ export function menu(): string {
   const t = T[L]
   return shell('set', icons.gear, `<div class="mn-h">${about(L)}</div>
       ${lightChoice()}<div class="mn-s" role="group" aria-label="${t.set}">${calmToggle()}${ccToggle()}${radioToggle()}${langSwitch()}</div>${volumes()}
+      <div class="mn-w"><p>${WHEN[L]}</p>${askChoice(L)}</div>
       <div class="mn-x"><button type="button" class="mn-c" data-copy>${t.copy}</button>${canInstall() ? `<button type="button" class="mn-c" data-install>${t.install}</button>` : ''}</div>
       <nav class="mn-n" aria-labelledby="mn-n"><h2 id="mn-n" data-i18n="nav.more"></h2><div>${places()}</div></nav>`)
 }
@@ -65,6 +67,7 @@ export function bindMenu(): void {
       m.querySelector<HTMLInputElement>('.mn-f input')?.focus()
       return
     }
+    if (el.closest('.mn-w')) return onAsk(e)
     const c = el.closest<HTMLElement>('.mn-c')
     if (c) {
       if (c.matches('[data-install]')) void install()

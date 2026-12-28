@@ -22,6 +22,7 @@
 .rd-024 .t-lead { max-width: 29em; font-size: 24px; line-height: 1.38; font-weight: 600; color: #20160c; text-wrap: balance; } .rd-024 .t-beam .t-lead + p { max-width: 38em; color: #20160c; text-wrap: balance; }
 .rd-024 .t-cur { position: absolute; z-index: 1; top: 0; bottom: 0; left: 0; width: 9.500%; background: linear-gradient(90deg, #0000 60%, rgb(60 0 0 / 0.35)), repeating-linear-gradient(90deg, #8e1510 0 6px, var(--red) 14px 24px, #a31d14 32px 36px); clip-path: polygon(0 0, 100% 0, 92% 40%, 62% 72%, 40% 100%, 0 100%); }
 .rd-024 .t-cur.is-r { left: auto; right: 0; transform: scaleX(-1); }
+.rd-024 .t-beam .t-tag { display: table; margin-bottom: 16px; padding: 0 10px; border: 2px solid #20160c; color: #20160c; font-size: 16px; font-weight: 800; letter-spacing: 0.06em; }
 
 .rd-024 .t-scene { display: grid; grid-template-columns: 564fr 636fr; overflow: hidden; } .rd-024 .t-scene svg { width: calc(100% + 1px); height: auto; }
 .rd-024 .t-scene { --wall: var(--amber); --ray: #fcc65c; --c: var(--petrol); --a: var(--cream); --b: var(--red); --lip: #7d120c; --dark: #06262e; --bulb: #fff3c4; --soft: #e56a2a; --man: #1b0f0a; --floor: #7d120c; --rope: #7a4a10; }

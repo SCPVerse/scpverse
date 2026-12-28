@@ -1,0 +1,5 @@
+/* A patch, sewn on by hand and a little crooked. */
+.sfr.fr-2295.fr-2295 .fr-pic { width: min(100% - 4vw, 84svh); aspect-ratio: 1; margin: 92px 0 44px; transform: rotate(1.6deg); background: var(--pa); border-radius: 26px; }
+.sfr.fr-2295.fr-2295 .fr-pic::after { content: ''; position: absolute; inset: 9px; border: 4px dashed var(--pi); border-radius: 20px; }
+.sfr.fr-2295.fr-2295 .fr-pic img { inset: 24px; width: calc(100% - 48px); height: calc(100% - 48px); border-radius: 12px; box-shadow: none; }
+@media (max-width: 860px) { .sfr.fr-2295.fr-2295 .fr-pic { justify-self: center; width: auto; height: calc(100% - 82px); margin: 72px 0 10px; } .sfr.fr-2295.fr-2295 .fr-pic::after { inset: 5px; border-width: 2px; } .sfr.fr-2295.fr-2295 .fr-pic img { inset: 12px; width: calc(100% - 24px); height: calc(100% - 24px); } }

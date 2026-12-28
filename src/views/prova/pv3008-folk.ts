@@ -55,7 +55,7 @@ export const PEOPLE: Record<string, Who> = {
 export type Pose = 'walk' | 'still' | 'beat' | 'fold' | 'wave' | 'sit' | 'lean'
 export class Body {
   root = new THREE.Group()
-  private j: Record<string, THREE.Object3D> = {}
+  readonly j: Record<string, THREE.Object3D> = {}
   t = Math.random() * 9
   k = 0 // how folded
   staff: boolean

@@ -7,6 +7,7 @@ import { emblem714 } from '../views/pages/scp714-room'
 import { emblem109 } from '../views/pages/scp109-room'
 import { emblem018 } from '../views/pages/scp018-room'
 import { emblem650 } from '../views/pages/scp650-room'
+import { emblem002 } from '../views/pages/scp002-room'
 import { emblem143 } from '../views/pages/scp143-room'
 import { emblem2800 } from '../views/pages/scp2800-room'
 import { emblem978 } from '../views/pages/scp978-room'
@@ -216,6 +217,7 @@ const OWN: Emblems = {
   '2800': emblem2800,
   '143': emblem143,
   '650': emblem650,
+  '002': emblem002,
   '018': emblem018,
   '109': emblem109,
   '714': emblem714,

@@ -25,7 +25,7 @@ export interface World {
 }
 
 export const worlds: World[] = [
-  { id: 'ours', name: t('Our own', 'A nossa'), line: t('Nobody knows about any of this.', 'Ninguém sabe de nada disso.') },
+  { id: 'ours', name: t('ours', 'o nosso'), line: t('Nobody knows about any of this.', 'Ninguém sabe de nada disso.') },
   {
     id: 'nightfall', name: t('NIGHTFALL', 'NIGHTFALL'), hub: 'https://scp-wiki.wikidot.com/nightfall-hub', by: 'MoreMuffins',
     line: t('They tried to kill a goddess and failed. The sun never came back.', 'Tentaram matar uma deusa e não conseguiram. O sol não voltou mais.'),

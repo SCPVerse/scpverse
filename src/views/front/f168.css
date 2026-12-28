@@ -1,0 +1,5 @@
+/* The button is her = key. */
+.sfr.sfr.fr-168 .fr-go { min-height: 68px; border-radius: 9px; background: #d9803a; color: #24140d; box-shadow: 0 7px 0 #8c4a1b, 0 9px 0 3px #231a1d; }
+.sfr.sfr.fr-168 .fr-go:hover { background: #e8965a; }
+.sfr.sfr.fr-168 .fr-go:active { transform: translateY(5px); box-shadow: 0 2px 0 #8c4a1b, 0 4px 0 3px #231a1d; }
+.sfr.sfr.fr-168 .fr-a { padding-bottom: 12px; }

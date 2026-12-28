@@ -10,8 +10,8 @@ import { scene, street, studios } from './r024-stage'
 const x = (en: string, pt: string): Text => ({ en, 'pt-BR': pt })
 const T = {
   h: x('Winners go home', 'Quem ganha vai para casa'),
-  what: x('SCP-024 is an abandoned television studio. Whoever walks in hears a voice on the intercom, inviting them to a show with prizes. The winner walks away with a prize. The losers vanish.', 'O SCP-024 é um estúdio de televisão abandonado. Quem entra ouve uma voz no interfone, que convida para um programa de prêmios. Quem ganha vai embora com um prêmio. Quem perde some.'),
-  me: x('The studio is kept closed by the SCP Foundation, which looks after things no one can explain. I command its guards here. After each show a videotape of it turns up in the letterbox outside. This page is the cardboard sleeve of one of them, opened out. I wrote on both sides.', 'Quem mantém o estúdio fechado é a Fundação SCP, que cuida de coisas sem explicação. Eu chefio os guardas dela aqui. Depois de cada programa, uma fita de vídeo com a gravação aparece na caixa de correio, do lado de fora. Esta página é a capa de papelão de uma delas, aberta. Escrevi dos dois lados.'),
+  what: x('“Good evening! Would you like to play for a prize?” The voice comes from the intercom of an abandoned television studio, and it asks the same of whoever walks in. Winners come out with the prize. Losers vanish.', '“Boa noite! Quer concorrer a um prêmio?” A voz sai do interfone de um estúdio de televisão abandonado e faz o mesmo convite a quem entrar. Quem ganha sai de lá com o prêmio. Quem perde some.'),
+  me: x('I command the guards here. After each show a videotape of it turns up in the letterbox outside. This is the cardboard sleeve of one of them, opened out. I wrote on both sides.', 'Eu chefio os guardas daqui. Depois de cada programa, uma fita de vídeo com a gravação aparece na caixa de correio, do lado de fora. Esta é a capa de papelão de uma delas, aberta. Escrevi dos dois lados.'),
   tape: x('What is on the tape', 'O que está na fita'),
   tapeP: [
     x('Before anything starts, the voice warns them: it is very dangerous, and whoever loses does not leave. Saying no is allowed. Whoever says no is put out in the street at once.', 'Antes de começar, a voz avisa: é muito perigoso, e quem perde não sai. Dá para dizer não. Quem diz não é posto na rua na mesma hora.'),
@@ -48,7 +48,7 @@ export const view = () => readPage({
       risk: x('Saying no is enough to get out. Those who accept may vanish, and some shows end with no winner.', 'Basta dizer não para sair. Quem aceita pode sumir, e há programas que terminam sem vencedor.'),
     },
   },
-  ours: x('The guard commander, the sleeve and its drawings are SCPVerse creations. The file does not describe any obstacle, costume or prize: the ones here are made up.', 'Quem chefia os guardas, a capa e os desenhos são criação do SCPVerse. A ficha não descreve nenhum obstáculo, fantasia ou prêmio: os daqui são inventados.'),
+  ours: x('The guard commander, the sleeve, its drawings and the voice’s greeting are SCPVerse creations. The file does not describe any obstacle, costume or prize: the ones here are made up.', 'Quem chefia os guardas, a capa, os desenhos e o cumprimento da voz são criação do SCPVerse. A ficha não descreve nenhum obstáculo, fantasia ou prêmio: os daqui são inventados.'),
   next: { id: '1733', name: x('Season Opener', 'A Abertura da Temporada'), why: x('Another recording. In this one, the people inside begin to notice.', 'Outra gravação. Nesta, quem está dentro começa a perceber.') },
   body: (L, p) => {
     const t = (k: Text) => esc(k[L])
@@ -56,7 +56,7 @@ export const view = () => readPage({
     return `
     <div class="t-net">
       <section class="t-front t-card">
-        <div class="t-open"><i class="t-cur" aria-hidden="true"></i><div class="t-beam"><h1>${t(T.h)}</h1><p class="t-lead">${t(T.what)}</p><p>${t(T.me)}</p></div><i class="t-cur is-r" aria-hidden="true"></i></div>
+        <div class="t-open"><i class="t-cur" aria-hidden="true"></i><div class="t-beam"><p class="t-tag">SCP-024</p><h1>${t(T.h)}</h1><p class="t-lead">${t(T.what)}</p><p>${t(T.me)}</p></div><i class="t-cur is-r" aria-hidden="true"></i></div>
         ${scene('tape')}
         <div class="t-seats"><h2>${t(T.tape)}</h2>${ps(T.tapeP)}</div>
       </section>

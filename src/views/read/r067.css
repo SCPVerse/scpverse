@@ -1,0 +1,41 @@
+/* SCP-067 to read: one cream sheet, one column, two hands. His is upright and grey, the pen's is slanted and blue-black. */
+.rd-067 { --pg: #f7f0dc; --pi: #17203a; --pi2: #4a4f5e; --pa: #b01f28; --pl: rgb(23 32 58 / 0.35); --ph: 'Snell Roundhand', 'Monotype Corsiva', 'Fondamento', 'Apple Chancery', 'Palatino Linotype', Palatino, 'EB Garamond', Georgia, serif; --pb: 'Sofia Sans', sans-serif; --ink: #17203a; background: #f7f0dc; color: #17203a; font: 400 19px/1.5 'Sofia Sans', sans-serif; }
+.rd-067 :is(p, h1) { margin: 0; }
+.rd-067 .k-sheet { overflow: clip; }
+.rd-067 .k-list { max-width: 1120px; margin: 0 auto; padding: 96px 40px 0; }
+.rd-067 .k-list > *, .rd-067 .k-last { font-size: 45px; line-height: 1.3; text-wrap: pretty; } .rd-067 .k-list p { margin-top: 26px; }
+.rd-067 .k-list h1 { font: 400 60px/1.16 'Snell Roundhand', 'Monotype Corsiva', 'Fondamento', 'Apple Chancery', 'Palatino Linotype', Palatino, 'EB Garamond', Georgia, serif; }
+.rd-067 .k-his { font-family: 'Sofia Sans', sans-serif; font-style: normal; font-weight: 400; font-size: 0.86em; color: #6b6757; }
+.rd-067 .k-pens { font-family: var(--ph); font-style: italic; font-weight: 400; color: var(--ink); }
+.rd-067 .k-tip { margin-bottom: 210px; } .rd-067 .k-at { position: relative; display: inline-block; width: 0; height: 0; }
+.rd-067 .k-pen { display: block; overflow: visible; }
+.rd-067 .k-at .k-pen { position: absolute; left: 7px; top: -19px; width: 400px; height: 41px; transform-origin: 0 50%; rotate: var(--turn, 17deg); }
+
+.rd-067 .k-art { position: relative; margin-top: 26px; } .rd-067 .k-last { max-width: 1120px; margin: 0 auto; padding: 0 40px; } .rd-067 .k-word { white-space: nowrap; }
+.rd-067 .k-tree { display: block; width: 100%; max-width: 1440px; height: min(55.6vw, 800px); margin: 24px auto 0; }
+.rd-067 .k-line { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.rd-067 .k-s { fill: none; stroke: var(--ink); stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 0; stroke-dashoffset: 0; transition: stroke-dashoffset 1.9s cubic-bezier(0.4, 0, 0.3, 1) calc((var(--i) + 1) * 520ms); } .rd-067 .k-line .k-s { stroke-width: 3; }
+.rd-067 .k-s.is-paper { stroke: #f7f0dc; }
+.rd-067 .is-blank .k-s { stroke-dasharray: 1 1; stroke-dashoffset: 1; visibility: hidden; transition: none; }
+
+.rd-067 .k-mine { max-width: 1120px; margin: 0 auto; padding: 26px 40px 0; font-size: 30px; line-height: 1.36; color: #5f5b4c; } .rd-067 .k-mine p { max-width: 25em; } .rd-067 .k-mine p + p { margin-top: 18px; }
+.rd-067 .k-mine .k-end { margin-top: 90px; max-width: none; font-size: 104px; line-height: 1; letter-spacing: -0.03em; color: #5f5b4c; }
+
+.rd-067 .k-box { max-width: 700px; margin: 190px auto 0; padding: 26px 34px 34px; border: 16px solid; border-color: #a87747 #8a5d34 #7a502b #95683c; background: #6f1f2a radial-gradient(#7d2935 1px, #0000 1.4px) 0 0 / 5px 5px; color: #fbeedd; } .rd-067 .k-box p { font: italic 400 25px/1.25 var(--ph); } .rd-067 .k-box .k-pen { width: 100%; margin-top: 20px; }
+.rd-067 .k-class { max-width: 860px; margin: 90px auto 0; padding: 0 40px; }
+.rd-067 .k-foot { max-width: 860px; margin: 70px auto 0; padding: 0 40px 120px; font-size: 17px; } .rd-067 .k-foot p + p { margin-top: 12px; } .rd-067 .k-li .rp-a { margin-right: 26px; }
+.rd-067 .rp-next { display: inline-block; margin-top: 44px; padding: 8px 0 12px; border-bottom: 3px solid #c4262e; font: italic 400 30px/1.3 var(--ph); text-decoration: none; } .rd-067 .rp-next b { margin-right: 0.3em; font-weight: 400; } .rd-067 .rp-nw { display: block; font: 400 19px/1.4 'Sofia Sans', sans-serif; color: #5f5b4c; } .rd-067 .rp-next:hover { color: #a51c25; }
+
+@media (max-width: 1023px) {
+  .rd-067 .k-list > *, .rd-067 .k-last { font-size: 36px; } .rd-067 .k-list h1 { font-size: 48px; }
+  .rd-067 .k-tree { height: 600px; margin-top: 80px; } .rd-067 .k-mine .k-end { font-size: 76px; }
+}
+@media (max-width: 599px) {
+  .rd-067 .k-list { padding: 78px 20px 0; } .rd-067 .k-last { padding: 0 20px; } .rd-067 .k-list p { margin-top: 18px; }
+  .rd-067 .k-list > *, .rd-067 .k-last { font-size: 27px; line-height: 1.26; } .rd-067 .k-list h1 { font-size: 34px; line-height: 1.16; }
+  .rd-067 .k-list .k-tip { margin-bottom: 382px; } .rd-067 .k-at .k-pen { width: 340px; height: 35px; top: -15px; left: 5px; }
+  .rd-067 .k-tree { height: 440px; margin-top: 100px; } .rd-067 .k-home { transform: translateX(-168px) scale(0.74); transform-origin: 1097px 800px; } .rd-067 .k-line .k-s { stroke-width: 2.2; }
+  .rd-067 .k-mine { padding: 34px 20px 0; font-size: 23px; } .rd-067 .k-mine .k-end { margin-top: 60px; font-size: 58px; }
+  .rd-067 .k-box { margin: 110px 20px 0; padding: 18px 18px 24px; border-width: 11px; } .rd-067 .k-box p { font-size: 22px; }
+  .rd-067 .k-class { margin-top: 60px; padding: 0 20px; } .rd-067 .k-foot { margin-top: 50px; padding: 0 20px 130px; } .rd-067 .rp-next { font-size: 26px; }
+}

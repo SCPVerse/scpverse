@@ -8,7 +8,7 @@ import type { AcceptedPlugin, Rule } from 'postcss'
  *  is .rd-NNN, and a page on trial, src/views/prova/pvNNN.css or pvname.css, is .pv-NNN or .pv-name. */
 const ROOTS: Record<string, string[]> = {
   archive: ['arq-page'], bench: ['bn'], cameras: ['cams-page'], compare: ['cmp'], create: ['mk'], credits: ['cred-page'], daily: ['day'], dispatch: ['dp'],
-  factions: ['fx'], 'factions-a': ['fx'], 'factions-b': ['fx'], files: ['fl'], account: ['fl'], find: ['bo', 'ts', 'yr', 'mon'], 'find-board': ['fio'], first: ['fs'], mtf: ['mt'], owners: ['ow'], rooms: ['st'], walk: ['wlk'],
+  factions: ['fx'], 'factions-a': ['fx'], 'factions-b': ['fx'], files: ['fl'], account: ['fl'], find: ['bo', 'ts', 'yr', 'mon'], 'find-board': ['fio'], first: ['fs'], firstday: ['fd'], foundation: ['fnd-p'], mtf: ['mt'], owners: ['ow'], rooms: ['st'], walk: ['wlk'],
   scp173: ['p173'], watch: ['w2'], second: ['se'], seized: ['sz'], shift: ['sh'], site43: ['s43'], support: ['sup'], contact: ['ctt'], coverage: ['cov'], privacy: ['prv'], tapes: ['tp'], timeline: ['tl'], trails: ['trl'],
 }
 /** A state may sit on the page's root itself (.is-dark .lamp), so these rules get both readings. */

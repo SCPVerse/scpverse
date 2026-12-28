@@ -439,9 +439,18 @@ function mount(ctx: PageCtx) {
     },
     async catch() {
       let tries = 0
+      let moved = false
       aside('ask')
       for (;;) {
         await serve('ball')
+        // whoever only taps never finds out that the glove moves: after two balls lost it goes a palm down and back by itself
+        if (tries > 1 && !moved) {
+          aside('hit2')
+          for (const to of [0.7, 1]) {
+            const from = want.y
+            await tween(0.7, (q) => (want.y = mix(from, to + R, q)))
+          }
+        }
         await release('drop', 'zDrop')
         mode = 'catch'
         zoneOn('zCatch')
@@ -468,6 +477,7 @@ function mount(ctx: PageCtx) {
         })
         freeBall()
         const won = await done
+        moved ||= Math.hypot(want.x, want.y - 1 - R) > 0.1
         onCaught = onHand = onApex = null
         wait = ''
         zoneOn('')

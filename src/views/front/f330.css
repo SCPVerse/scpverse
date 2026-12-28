@@ -1,0 +1,4 @@
+/* The button is a sweet, twisted at both ends. */
+.sfr.fr-330.fr-330 .fr-go { min-height: 88px; padding: 10px 78px 10px 68px; border-radius: 0; background: repeating-linear-gradient(90deg, rgb(122 20 62 / 0.55) 0 4px, transparent 4px 11px) 0 0 / 44px 100% no-repeat, repeating-linear-gradient(90deg, rgb(122 20 62 / 0.55) 0 4px, transparent 4px 11px) 100% 0 / 44px 100% no-repeat, var(--pa); clip-path: polygon(0 6%, 40px 34%, 50px 10%, 66px 0, calc(100% - 66px) 0, calc(100% - 50px) 10%, calc(100% - 40px) 34%, 100% 6%, calc(100% - 12px) 36%, 100% 50%, calc(100% - 12px) 64%, 100% 94%, calc(100% - 40px) 66%, calc(100% - 50px) 90%, calc(100% - 66px) 100%, 66px 100%, 50px 90%, 40px 66%, 0 94%, 12px 64%, 0 50%, 12px 36%); }
+.sfr.fr-330.fr-330 .fr-go:is(:hover, :focus-visible) { background-color: #fff3c4; }
+.sfr.fr-330.fr-330 .fr-go:focus-visible { outline: 3px solid #1c2a27; outline-offset: -9px; }

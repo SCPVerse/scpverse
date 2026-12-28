@@ -53,6 +53,12 @@ export function creditsView(): View {
               ${row('Big Shoulders Stencil', u.bigShoulders, c.ofl, ext('https://fonts.google.com/specimen/Big+Shoulders+Stencil', 'Google Fonts'))}
               ${row('Archivo', u.archivo, c.ofl, ext('https://fonts.google.com/specimen/Archivo', 'Google Fonts'))}
               ${row('Courier Prime', u.courier, c.ofl, ext('https://fonts.google.com/specimen/Courier+Prime', 'Google Fonts'))}
+              ${row('Fredoka', u.fredoka, c.ofl, ext('https://fontsource.org/fonts/fredoka', 'Fontsource'))}
+              ${row('Patrick Hand', u.patrick, c.ofl, ext('https://fontsource.org/fonts/patrick-hand', 'Fontsource'))}
+              ${row('Comic Neue', u.comic, c.ofl, ext('https://fontsource.org/fonts/comic-neue', 'Fontsource'))}
+              ${row('Fondamento', u.fondamento, c.ofl, ext('https://fontsource.org/fonts/fondamento', 'Fontsource'))}
+              ${row('Caveat', u.caveat, c.ofl, ext('https://fontsource.org/fonts/caveat', 'Fontsource'))}
+              ${row('EB Garamond', u.garamond, c.ofl, ext('https://fontsource.org/fonts/eb-garamond', 'Fontsource'))}
             </tbody></table></div>
           </section>
 

@@ -18,7 +18,7 @@
 .ck-final::before { content: ''; position: absolute; left: 50%; top: -13px; width: 96px; height: 28px; margin-left: -48px; background: rgb(255 246 220 / 0.85); transform: rotate(-2deg); }
 .ck-final h2 { display: flex; justify-content: space-between; align-items: baseline; font-weight: 900; font-size: 25px; letter-spacing: -0.02em; } .ck-final h2:focus { outline: none; box-shadow: none; } .ck-final h2 small { font: 700 17px/1 var(--pb); letter-spacing: 0; }
 .ck-final dl { margin: 10px 0 0; } .ck-final dt { padding-top: 9px; border-top: 2px solid #7fa690; font-weight: 700; font-size: 16px; line-height: 1.2; } .ck-final dd { margin: 2px 0 9px; } .ck-final > p { padding-top: 10px; border-top: 2px solid #1c3a30; } .ck-final > p small { display: block; font-size: 16px; font-weight: 700; } .ck-final > p .ck-hw { font-size: 28px; line-height: 1.2; }
-.ck-hw { font: 600 20px/1.32 'Segoe Print', 'Bradley Hand', 'Chalkboard SE', 'Fredoka', cursive; color: var(--pen); } .ck-hw span { display: inline-block; white-space: nowrap; } .ck-hw i { display: inline-block; font-style: normal; transform: translateY(var(--y)) rotate(var(--r)); }
+.ck-hw { font: 600 20px/1.32 'Segoe Print', 'Patrick Hand', 'Bradley Hand', 'Chalkboard SE', 'Fredoka', cursive; color: var(--pen); } .ck-hw span { display: inline-block; white-space: nowrap; } .ck-hw i { display: inline-block; font-style: normal; transform: translateY(var(--y)) rotate(var(--r)); }
 
 /* the muffs */
 .ck-cup { position: absolute; z-index: 4; top: 0; left: 0; width: var(--cw); height: 100%; pointer-events: none; touch-action: none; will-change: transform; } .ck-cup.is-r { left: auto; right: 0; }

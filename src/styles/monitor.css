@@ -409,8 +409,6 @@ html.calm .brand-mark.is-pulse .ins { animation: none; }
 .mon[data-world='adastra'] .stage::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(circle, #fff 0 1px, transparent 1.6px), radial-gradient(circle, #bcd3ea 0 1px, transparent 1.6px), radial-gradient(circle, #fff 0 1.4px, transparent 2px); background-size: 173px 191px, 97px 113px, 311px 277px; background-position: 20px 30px, 61px 12px, 140px 90px; opacity: 0.75; }
 .mon[data-world='adastra'] .led { background: var(--text-2); }
 /* M7: the note left on the log for whoever arrives today; M8: why this signal came */
-.day1 { margin: 12px; padding: 16px; border: 1px solid var(--amber); background: rgb(255 181 71 / 0.08); color: var(--text); font: 500 16px/1.4 var(--f-ui); } .day1 b { font-size: 19px; color: var(--amber); } .day1 p { margin: 4px 0 12px; }
-.day1 a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; background: var(--amber); color: #1a1208; font-weight: 700; text-decoration: none; } .day1 a:hover { background: var(--text); }
 .alert-why { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line-2); font: 500 15px/1.4 var(--f-ui); color: var(--text); text-wrap: pretty; } .alert-why[hidden] { display: none; }
 .alert.is-typing .alert-why { opacity: 0; }
 /* M22: the one thing on the scope that is coming here */
@@ -623,7 +621,7 @@ html.calm .mon .ct-b, html.calm .mon .ct-t{ animation: none !important; }
   .mon .sil{ padding: 0 18px 16px; } .mon .sil::before{ inset: 0; background: linear-gradient(transparent, rgb(5 4 3 / 0.96) 24%); mask-image: none; } .mon .sil-w{ height: 48px; } .mon .sil-a{ font-size: 18px; }
   .mon .mon-cat{ bottom: auto; top: calc(min(108vw, 64svh) - 58px); right: 2px; }
 }
-.mon[data-world='masquerade'] .day1 a, .mon[data-world='masquerade'] .mon-look { color: #fff; }
+.mon[data-world='masquerade'] .mon-look { color: #fff; }
 .mon :is(.stage-ui, .alert, .fac-seg) :is(.ghost-b, .seg-b) { font-size: 14px; white-space: nowrap; } .mon .stage-ui { flex-wrap: wrap; row-gap: 6px; }
 .mon .wiki-day { font-size: 14px; }
 @media (max-width: 400px) { .mon .lock-l { display: none; } }

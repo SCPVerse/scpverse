@@ -13,10 +13,11 @@ import { at, light, type Eye } from './r1730-model'
 const x = (en: string, pt: string): Text => ({ en, 'pt-BR': pt })
 const T = {
   h: [x('The', 'O Sítio-13'), x('Site-13', 'que vocês'), x('you never built', 'não construíram')],
-  what: x('SCP-1730 was a building from another world that turned up, already in ruins, in the Texas desert. Whatever had been locked inside was loose, the corridors changed places, and hardly anybody who went in came out. The building was surrounded, and teams went in to bring back whoever was still alive.', 'O SCP-1730 foi um prédio de outro mundo que apareceu, já em ruínas, no deserto do Texas. O que estava preso lá dentro tinha se soltado, os corredores mudavam de lugar e quase ninguém que entrava saía. O prédio foi cercado, e equipes entraram para buscar quem ainda estivesse vivo.'),
+  card: x('On paper, over here, this building was cancelled before it existed. Still it turned up in Texas, in ruins, out of another world. Hardly anybody who went in came out.', 'Nos papéis daqui, este prédio foi cancelado antes de existir. Mesmo assim apareceu no Texas, em ruínas, vindo de outro mundo. Quase ninguém que entrou saiu.'),
+  what: x('Whatever had been shut inside was loose, and the corridors changed places. They put a cordon around it, and teams went in after anyone still alive.', 'O que estava trancado lá dentro tinha se soltado, e os corredores mudavam de lugar. Cercaram tudo, e equipes entraram atrás de quem ainda estivesse vivo.'),
   me: [
-    x('I am one of those they brought back. My name is Mohammad Scott. I worked in that building, in my world, for the SCP Foundation. It finds strange and dangerous things and locks them up in places called Sites. You have a Foundation here too.', 'Eu sou um dos que eles tiraram de lá. Meu nome é Mohammad Scott. Eu trabalhava naquele prédio, no meu mundo, para a Fundação SCP. Ela encontra coisas estranhas e perigosas e as tranca em lugares chamados Sítios. Aqui vocês também têm uma Fundação.'),
-    x('Yours showed me this model today. I laughed. I laugh when I am nervous. Then I asked for tags and string.', 'A de vocês me mostrou esta maquete hoje. Eu ri. Eu rio quando fico nervoso. Depois pedi etiquetas e barbante.'),
+    x('I am one of the people those teams got out, and I am called Mohammad Scott. In my world I worked in that building, where we locked away what could not be left loose.', 'Sou um dos que essas equipes tiraram de lá, e me chamo Mohammad Scott. No meu mundo eu trabalhava nesse prédio, onde se trancava o que não podia ficar solto.'),
+    x('Today your Foundation showed me this model. I laughed. I laugh when I am nervous. Then I asked for tags and string.', 'Hoje a Fundação de vocês me mostrou esta maquete. Eu ri. Eu rio quando fico nervoso. Depois pedi etiquetas e barbante.'),
   ],
   here: x('Here', 'Aqui'), mine: x('In my world', 'No meu mundo'), cut: x('cancelled', 'cancelado'), up: x('built', 'construído'),
   hereP: x('Site-13, in Alaska, was cancelled so that Site-19 could be built.', 'O Sítio-13, no Alasca, foi cancelado para erguerem o Sítio-19.'),
@@ -82,6 +83,7 @@ export const view = () => readPage({
     return `
     <section class="m-hero"><canvas data-eye="hero" role="img" aria-label="${t(T.model)}"></canvas>
       <h1 class="is-${L === 'en' ? 'en' : 'pt'}">${T.h.map((w) => `<span data-w="${t(w)}">${t(w)}</span>`).join(' ')}</h1></section>
+    <p class="m-card"><b>SCP-1730</b> ${t(T.card)}</p>
     <section class="m-in"><p class="m-lead">${t(T.what)}</p><div>${ps(T.me)}</div></section>
     <section class="m-two"><div>${num('13', '19')}<h2>${t(T.here)}</h2><p>${t(T.hereP)}</p></div><div>${num('19', '13')}<h2>${t(T.mine)}</h2><p>${t(T.mineP)}</p></div></section>
     <section class="m-side"><canvas data-eye="side" aria-hidden="true"></canvas><i class="m-edge" aria-hidden="true"></i><svg class="m-str" aria-hidden="true"></svg>

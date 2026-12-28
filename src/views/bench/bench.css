@@ -45,7 +45,7 @@
 .bn-main { min-height: calc(100dvh - 58px); }
 @media (min-width: 901px) { .bn-main { height: max(560px, calc(100dvh - 58px)); min-height: 0; } }
 /* the sheet: pencil in the margin, a signature, a stamp, what comes next */
-.bn { --hand: 'Segoe Print', 'Bradley Hand', 'Chalkboard SE', 'Fredoka', cursive; }
+.bn { --hand: 'Segoe Print', 'Patrick Hand', 'Bradley Hand', 'Chalkboard SE', 'Fredoka', cursive; }
 .bn-seg i svg { width: 46px; height: 16px; } .bn-seg i:empty { display: none; }
 .r-sig { fill: none; stroke: #1f3fae; stroke-width: 2.6; stroke-linecap: round; } .bn-seg i .r-sig { stroke: currentColor; stroke-width: 4; }
 .bn-rep .r-ask { margin-top: 16px; color: #8c2219; font: 600 16px/1.5 var(--hand); } .bn-rep .r-ask[hidden] { display: none; }

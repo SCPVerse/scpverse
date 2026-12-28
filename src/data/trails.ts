@@ -13,7 +13,6 @@ export interface Step {
   /** The class would give the ending away: the trail does not print it. */
   hush?: true
 }
-export type Blaze = 'dot' | 'square' | 'triangle' | 'diamond' | 'cross' | 'bar' | 'pair' | 'ring'
 export interface Trail {
   id: string
   name: Text
@@ -22,7 +21,6 @@ export interface Trail {
   /** What to expect, on the trail's own page. */
   lead: Text
   color: string
-  blaze: Blaze
   steps: Step[]
   end: { h: Text; p: Text }
   /** The view from the top: sky, sun, far hills, near hills. */
@@ -36,7 +34,6 @@ export const TRAILS: Trail[] = [
     line: x('Serious people, ridiculous reports.', 'Gente séria, relatórios ridículos.'),
     lead: x('The Foundation never laughs at itself, and that is where the joke is. It starts with the shortest file and ends with one you may want to visit.', 'A Fundação nunca ri de si mesma, e a graça está aí. Começa pela ficha mais curta e termina numa que dá vontade de visitar.'),
     color: '#b3311d',
-    blaze: 'dot',
     view: ['#ffd98a', '#e4512b', '#d98f55', '#8c3a24'],
     steps: [
       { id: '586', words: 361, why: x('Two minutes, and you will laugh at the object class. It shows you the tone of this trail right away.', 'São dois minutos, e você já ri na classe do objeto. Mostra de cara o tom desta trilha.') },
@@ -53,7 +50,6 @@ export const TRAILS: Trail[] = [
     line: x('From Everest to your window.', 'Do Everest até a sua janela.'),
     lead: x('Each stop is closer to home than the one before. It starts on the highest mountain in the world and ends outside a family’s house.', 'Cada parada fica mais perto de casa que a anterior. Começa na montanha mais alta do mundo e termina do lado de fora da casa de uma família.'),
     color: '#2b2f77',
-    blaze: 'triangle',
     view: ['#20264f', '#f3efdc', '#39406f', '#12152f'],
     steps: [
       { id: '5140', words: 1050, why: x('It is far away and almost nobody goes there. You can still tell yourself it is not your problem.', 'É longe e quase ninguém vai até lá. Ainda dá para fingir que não é problema seu.') },
@@ -70,7 +66,6 @@ export const TRAILS: Trail[] = [
     line: x('Someone took care of somebody.', 'Alguém cuidou de alguém.'),
     lead: x('Five files about being looked after, and about missing it. It begins with a bowl of soup, and the last stop asks for a quiet moment.', 'Cinco fichas sobre ser cuidado e sobre sentir falta disso. Começa com um prato de sopa, e a última parada pede um momento de silêncio.'),
     color: '#0f5f73',
-    blaze: 'square',
     view: ['#f0c4b4', '#fff3dc', '#6f9aa3', '#1d4f5c'],
     steps: [
       { id: '348', words: 979, why: x('It opens gently: you are ill, and there is soup. Read the messages at the bottom of the bowl slowly.', 'Começa com jeito: você está doente e tem sopa. Leia devagar os recados no fundo da tigela.') },
@@ -87,7 +82,6 @@ export const TRAILS: Trail[] = [
     line: x('Each door is bigger inside.', 'Cada porta é maior por dentro.'),
     lead: x('You start with an object that fits in one hand and end in a room that holds everybody. At each stop, the space gets bigger.', 'Você começa com um objeto que cabe na mão e termina numa sala onde cabe todo mundo. A cada parada, o espaço aumenta.'),
     color: '#0d6b45',
-    blaze: 'diamond',
     view: ['#c9e4d2', '#f7e27a', '#5aa583', '#0f4a34'],
     steps: [
       { id: '184', words: 669, why: x('The smallest one explains the trail: a thing that makes any house grow inside. Look for the wooden microwave.', 'O menor explica a trilha: uma coisa que faz qualquer casa crescer por dentro. Procure o micro-ondas de madeira.') },
@@ -104,7 +98,6 @@ export const TRAILS: Trail[] = [
     line: x('The five everybody mentions.', 'Os cinco de que todo mundo fala.'),
     lead: x('If you have only heard of SCP, begin here. Four monsters that shaped the rest, and one good reason to stay.', 'Se você só ouviu falar de SCP, comece por aqui. Quatro monstros que deram forma ao resto e um bom motivo para ficar.'),
     color: '#1b1d1c',
-    blaze: 'bar',
     view: ['#f2d15c', '#ffffff', '#8c8a6a', '#2b2d28'],
     steps: [
       { id: '173', words: 237, why: x('The first of all, from 2007. It takes one minute, and every other file follows its way of writing.', 'O primeiro de todos, de 2007. Leva um minuto, e todas as outras fichas seguem o jeito dele de contar.') },
@@ -121,13 +114,12 @@ export const TRAILS: Trail[] = [
     line: x('The file itself is the trick.', 'O truque está na própria ficha.'),
     lead: x('These only work because they are written as files. Read two or three classics first, so that you know what is being broken.', 'Estas só funcionam porque são fichas. Leia antes dois ou três clássicos, para saber o que está sendo quebrado.'),
     color: '#7a2272',
-    blaze: 'cross',
     view: ['#e9c3e4', '#ffe9a8', '#a4609c', '#4c1547'],
     steps: [
       { id: '2602', words: 857, why: x('It still looks like a normal file, but the writer cannot stop repeating something. Count how many times.', 'Ainda parece uma ficha comum, mas quem escreve não consegue parar de repetir uma coisa. Conte quantas vezes.') },
       { id: '2439', words: 980, mind: x('swearing and talk of suicide', 'palavrões e menção a suicídio'), why: x('Now the writer is the wrong person: a prisoner, scratching a wall. The spelling goes, and the form stays.', 'Agora quem escreve é a pessoa errada: um prisioneiro, riscando a parede. A ortografia se perde e a forma continua.') },
       { id: '2521', words: 0, why: x('Here the words go away. It is all drawings, and you will understand it.', 'Aqui as palavras vão embora. É tudo desenho, e você vai entender.') },
-      { id: '1893', words: 1170, mind: x('some versions show a beating', 'algumas versões mostram espancamento'), why: x('The words come back, but as a story. Read it, wait a minute, reload the page and read it again.', 'As palavras voltam, mas em forma de conto. Leia, espere um minuto, recarregue a página e leia de novo.') },
+      { id: '1893', words: 1170, mind: x('some versions show a beating and a suicide', 'algumas versões mostram espancamento e suicídio'), why: x('The words come back, but as a story. Read it, wait a minute, reload the page and read it again.', 'As palavras voltam, mas em forma de conto. Leia, espere um minuto, recarregue a página e leia de novo.') },
       { id: '3393', words: 900, why: x('For the end, a file about the only thing the others left out: whoever is reading. Go all the way down.', 'Para o fim, uma ficha sobre a única coisa que faltava: quem está lendo. Vá até o final.') },
     ],
     end: { h: x('This ending used to be a library.', 'Este final já foi uma biblioteca.'), p: x('You read five files, and at least one of them read you back.', 'Você leu cinco fichas, e pelo menos uma delas leu você.') },
@@ -138,7 +130,6 @@ export const TRAILS: Trail[] = [
     line: x('Friendship, where nobody planned for it.', 'Amizade, onde ninguém tinha planejado.'),
     lead: x('Nearly everything here is locked in a room by itself. In each of these files, someone sits down and talks to it anyway.', 'Quase tudo aqui vive trancado e sozinho numa sala. Em cada uma destas fichas, alguém se senta e conversa mesmo assim.'),
     color: '#b0205e',
-    blaze: 'pair',
     view: ['#ffd9c7', '#fff3b0', '#d98a94', '#7c2f4f'],
     steps: [
       { id: '131', words: 748, why: x('Two small creatures with one eye each follow anyone who is kind to them. Get used to them first; the rest of the trail takes more patience.', 'Duas criaturinhas de um olho só seguem quem é gentil com elas. Comece por aqui, que é fácil. O resto da trilha pede mais paciência.') },
@@ -156,7 +147,6 @@ export const TRAILS: Trail[] = [
     line: x('They would fit in a drawer. Better not.', 'Caberiam numa gaveta. Melhor não.'),
     lead: x('There are no monsters on this trail. You could find any of these things at a jumble sale and take it home.', 'Nesta trilha não há monstros. Qualquer uma destas coisas poderia estar numa feirinha, e você levaria para casa.'),
     color: '#80580a',
-    blaze: 'ring',
     view: ['#cfe6df', '#fff1c2', '#c9a65a', '#5f4310'],
     steps: [
       { id: '585', words: 545, why: x('A pencil sharpener that does its job and does not know when to stop. Every object on this trail has something of that.', 'Um apontador que faz o serviço dele e não sabe a hora de parar. Todos os objetos desta trilha têm um pouco disso.') },

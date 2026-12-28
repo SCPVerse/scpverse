@@ -1,5 +1,5 @@
 /* SCP-1230: a green book in a warm library, and the paper world that stands up inside it */
-.sp-1230 { --pg: #3a1c12; --pi: #fff3d8; --pi2: #e3c49c; --pa: #ffc95e; --pl: rgb(255 243 216 / 0.3); --serif: 'Palatino Linotype', Palatino, 'Book Antiqua', 'Iowan Old Style', Georgia, serif; --ph: var(--serif); --pb: var(--serif); --hand: 'Segoe Print', 'Bradley Hand', 'Noteworthy', 'Ink Free', cursive; font-size: 18px; }
+.sp-1230 { --pg: #3a1c12; --pi: #fff3d8; --pi2: #e3c49c; --pa: #ffc95e; --pl: rgb(255 243 216 / 0.3); --serif: 'Palatino Linotype', Palatino, 'Book Antiqua', 'EB Garamond', 'Iowan Old Style', Georgia, serif; --ph: var(--serif); --pb: var(--serif); --hand: 'Segoe Print', 'Patrick Hand', 'Bradley Hand', 'Noteworthy', 'Ink Free', cursive; font-size: 18px; }
 .sp-1230 .sp-top { z-index: 8; }
 .sp-1230 .sp-top :is(.sp-back, .sp-ctl > .sound-b, .mn-b) { min-height: 44px; padding-inline: 13px; background: #fff6df; color: #2c2433; border: 0; border-radius: 9px 7px 10px 6px; box-shadow: 0 3px 0 rgb(44 36 51 / 0.3); font-family: 'Sofia Sans', sans-serif; font-weight: 700; }
 .sp-1230 .sp-top :is(.sp-back, .sp-ctl > .sound-b, .mn-b):hover { background: #1f5a3a; color: #fff6df; }

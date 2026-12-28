@@ -51,14 +51,14 @@ export function mountDrill(root: HTMLElement) {
     for (let i = 1; i <= total; i++) if (!solved.has((n + i + total) % total)) return (n + i + total) % total
     return -1
   }
-  const rulesList = (hot = 0) =>
-    `<ol class="drill-rules">${d().rules.map((r, i) => `<li class="${hot === i + 1 ? 'is-hot' : ''}"><b>${i + 1}</b><span>${r}</span></li>`).join('')}</ol>`
+  /** C9: the plan right above teaches the rules. Here only the one that decided the case comes back. */
+  const ruleOf = (i: number) => `<p class="drill-rule"><b>${i}</b><span>${d().rules[i - 1]}</span></p>`
 
   const render = () => {
     const s = d()
     el.dataset.phase = phase
     if (phase === 'idle') {
-      body.innerHTML = `<p class="drill-lead">${still ? s.introCalm : fill(s.intro, { s: SECONDS })}</p>${rulesList()}
+      body.innerHTML = `<p class="drill-lead">${still ? s.introCalm : fill(s.intro, { s: SECONDS })}</p>
         <button type="button" class="btn-173 drill-go">${s.start}</button>`
       return
     }
@@ -91,7 +91,7 @@ export function mountDrill(root: HTMLElement) {
     body.innerHTML = `<div class="drill-res"><h3 class="drill-out" tabindex="-1">${ok ? s.right : o ? s.wrong : s.timeout}</h3>
         <p class="drill-why">${o ? o.r : s.timeoutBody}</p>
         ${ok ? '' : `<p class="drill-best">${fill(s.best, { a: best.a })}</p>`}</div>
-      ${rulesList(c.rule)}
+      ${ruleOf(c.rule)}
       <button type="button" class="btn-173 drill-go">${next() < 0 ? s.sign : next() === n ? s.same : s.again}</button>`
   }
 

@@ -522,7 +522,7 @@ html.calm .cam-load path { animation: none; }
 /* ---------------------------------------------------------------- round 11 */
 /* S4: "What would you do?". The clock is the cell's fluorescent tube: it goes out from both ends
    and the wall darkens with it. --dark is 0..1, set by drill.ts. */
-.drill { --dark: 0; position: relative; background: #24231f; padding: clamp(64px, 10vh, 120px) clamp(18px, 4vw, 56px); overflow: hidden; }
+.drill { --dark: 0; position: relative; background: #24231f; padding: clamp(48px, 7vh, 84px) clamp(18px, 4vw, 56px); overflow: hidden; }
 .drill::before { content: ''; position: absolute; inset: 0; background: radial-gradient(90% 60% at 50% 0, rgb(230 240 220 / 0.17), transparent 75%); opacity: calc(1 - var(--dark)); }
 .drill::after { content: ''; position: absolute; inset: 0; background: #060605; opacity: calc(var(--dark) * 0.8); pointer-events: none; }
 .drill-in { position: relative; z-index: 1; max-width: 1000px; margin: 0 auto; }
@@ -533,12 +533,9 @@ html.calm .cam-load path { animation: none; }
 .drill .h173 { color: var(--fl); }
 .drill-body { margin-top: 26px; min-height: 430px; }
 .drill-lead { max-width: 56ch; font-size: 19px; line-height: 1.5; color: var(--fl); }
-.drill-rules { margin: 26px 0 30px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 28px; }
-.drill-rules li { display: grid; gap: 8px; align-content: start; padding: 14px 0; border-top: 2px solid rgb(230 240 220 / 0.3); font-size: 16px; line-height: 1.45; color: var(--fl); }
-.drill-rules b { font: 800 34px/1 var(--f-stencil); color: #ec8a72; }
-.drill-rules li.is-hot { border-top-color: var(--fl); }
-.drill-rules li.is-hot b { color: var(--fl); }
-.drill[data-phase='done'] .drill-rules li:not(.is-hot) { color: var(--fl-2); }
+.drill-rule { margin: 26px 0 30px; display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px; align-items: center; max-width: 60ch; padding: 14px 0; border-top: 2px solid var(--fl); font-size: 18px; line-height: 1.45; color: var(--fl); }
+.drill-rule b { font: 800 34px/1 var(--f-stencil); color: #ec8a72; }
+.drill[data-phase='idle'] .drill-go { margin-top: 24px; }
 .drill-q { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: start; }
 .drill-case { max-width: 34ch; font: 700 clamp(22px, 2.5vw, 32px)/1.25 var(--f-body); font-stretch: 88%; color: var(--fl); text-wrap: pretty; }
 .drill-case:focus, .drill-out:focus { outline: none; }
@@ -559,8 +556,6 @@ html.calm .cam-load path { animation: none; }
 .drill .drill-sheet .rep-h { font-size: 14px; } .drill .drill-sheet .rep-sum { padding-top: 14px; margin-top: 0; border-top: 2px solid #1d1b18; font-size: 16px; }
 .drill-ours { margin-top: 30px; max-width: 70ch; font-size: 14px; color: var(--fl-2); }
 @media (max-width: 720px) {
-  .drill-rules { grid-template-columns: 1fr; }
-  .drill-rules li { grid-template-columns: 34px 1fr; }
   .drill-opts { grid-template-columns: 1fr; }
   .drill-q { gap: 14px; }
   .drill-clock b { font-size: 46px; }

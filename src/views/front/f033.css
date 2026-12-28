@@ -1,0 +1,6 @@
+/* No straight corner, no two sides in the same direction and no two of the same length, as he needs it. */
+.sfr.fr-033.is-card .fr-pic { transform: rotate(0.6deg); }
+.sfr.fr-033.is-card .fr-pic::before { content: ''; position: absolute; inset: -2.6% -2%; background: #fffaf0; clip-path: polygon(3% 1%, 38% 3.6%, 95.5% 8%, 97.2% 41%, 99.6% 88.5%, 61% 93.5%, 0.5% 99.5%, 2.2% 52%); }
+.sfr.fr-033.is-card .fr-pic img { box-shadow: none; clip-path: polygon(4% 0%, 40% 3.8%, 94.5% 9%, 96.8% 43%, 99.4% 87%, 60% 91.8%, 0.8% 99%, 2.7% 50%); }
+.sfr.fr-033.is-card .fr-go { padding: 16px 40px 18px 26px; clip-path: polygon(1% 4%, 97% 0, 100% 86%, 0 100%); }
+.sfr.fr-033.is-card .fr-go:focus-visible { outline: 3px solid #fff; outline-offset: -9px; }

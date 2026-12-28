@@ -26,44 +26,48 @@ const dist = (a: { x: number; z: number }, x: number, z: number) => Math.hypot(a
 const to = (ax: number, az: number, bx: number, bz: number) => Math.atan2(-(bx - ax), -(bz - az))
 const TABLE = { x: -70, z: -56 }
 /** The three free chairs. n: on the side of the north wall. */
-const SEATS: Record<Seat, { x: number; z: number }> = { yara: { x: -70, z: -56.8 }, rui: { x: -69, z: -56.8 }, caio: { x: -70, z: -55.2 } }
-const PLACE: Record<string, [number, number, number]> = { yara: [-71, -56.8, 0], caio: [-71, -55.2, Math.PI], nair: [-72.1, -56, Q], rui: [-67.9, -56, -Q] }
-const BENCH = { x: -60.96, z: -54.15 }
+export const SEATS: Record<Seat, { x: number; z: number }> = { yara: { x: -70, z: -56.8 }, rui: { x: -69, z: -56.8 }, caio: { x: -70, z: -55.2 } }
+export const PLACE: Record<string, [number, number, number]> = { yara: [-71, -56.8, 0], caio: [-71, -55.2, Math.PI], nair: [-72.1, -56, Q], rui: [-67.9, -56, -Q] }
+export const BENCH = { x: -60.96, z: -54.15 }
 const COT = { x: -66.5, z: -50.7 }
-const CHALK = { x: -61.16, z: -49.72 }
+export const CHALK = { x: -61.16, z: -49.72 }
 const BOX = { x: -63.2, z: -59.3 }
 const INN = { x: -66.7, z: -57.9 }
-const OUTB = { x: -58, z: -54.2 }
+export const OUTB = { x: -58, z: -54.2 }
 /** Where each one stands at night. Never in front of the middle of a piece: that place is for whoever comes to help,
  * and from there the whole town has to be seen. */
 const POST: Record<'yara' | 'caio' | 'rui', [number, number]> = { yara: [-61.4, -62.2], caio: [-61.4, -49.8], rui: [-61.4, -57] }
 /** Nearer than this and a body fills the picture. Whoever leans on a wall, arms out, takes more of it. */
 const ROOM = (pose: Pose) => (pose === 'lean' ? 1.7 : 1.15)
 /** Where he sat, beside his clock. */
-const SPOT = { x: BENCH.x - 0.04, y: 0.47, z: BENCH.z + 0.24 }
+export const SPOT = { x: BENCH.x - 0.04, y: 0.47, z: BENCH.z + 0.24 }
 /** Nobody of ours goes past this line: the gate is for Rui. */
-const LINE = -60.68
+export const LINE = -60.68
 
 export interface EveUi extends Ui {
   /** Stays until it was done: who asked, and what the hand does for it. */
   hold(who: Who, text: string, how: string): void
   close(e: Eve): void
+  /** The last page of W.'s notebook. Closes by itself if nobody touches it. */
+  page(done: () => void): void
 }
 
 export class Evening extends Game {
   eve: Eve = { at: 0 }
   /** Fingers were used last: set by the page. */
   touch = false
-  private eui: EveUi
+  protected eui: EveUi
+  /** How far out you may go. */
+  protected line = LINE
   private seat: { x: number; z: number } | null = null
   private chair: Block | null = null
-  private wants: { k: Say; how: How } | null = null
+  protected wants: { k: Say; how: How } | null = null
   private shown = false
   private rested = 0 // seconds since anybody touched anything
   private asleep: Folk | null = null
   private rui!: Folk
-  private cot!: Block
-  private box: Block | null = null
+  protected cot!: Block
+  protected box: Block | null = null
   private mine: Block | null = null
   private force = 0
   private ends = false
@@ -88,26 +92,27 @@ export class Evening extends Game {
     this.heave = this.toWall = null
     this.told = false
     this.eye = EYE
+    this.line = LINE
     this.porch = true
     super.begin({ ...s, cp: 'n2', loose: [], fed: true, caught: 0 })
   }
   snap(): Save {
     return { cp: 'n2', loose: [], fed: true, folded: 0, caught: 0, eve: { ...this.eve } }
   }
-  private mark(at: number) {
+  protected mark(at: number) {
     this.eve.at = at
     this.ui.save(this.snap())
   }
 
   // ------------------------------------------------------------------ asking
   /** Said once, and then it stays on the screen until it was done. */
-  private ask(k: Say, how: How) {
+  protected ask(k: Say, how: How) {
     this.wants = { k, how }
     this.shown = false
     this.rested = 0
     this.say(k)
   }
-  private did() {
+  protected did() {
     this.wants = null
     if (this.shown) this.ui.hush()
     this.shown = false
@@ -131,7 +136,7 @@ export class Evening extends Game {
       this.shownAt = this.t
     }
   }
-  private *tell(...ks: Say[]): Script {
+  protected *tell(...ks: Say[]): Script {
     for (const k of ks) {
       this.say(k)
       yield () => this.quiet
@@ -139,17 +144,17 @@ export class Evening extends Game {
     }
   }
   /** True once nobody has touched anything for so long. Whoever is doing something is never hurried. */
-  private idle(secs: number) {
+  protected idle(secs: number) {
     return this.rested > secs
   }
   /** The same, counted from when the question could be read. */
-  private waited(secs: number) {
+  protected waited(secs: number) {
     return this.shown && this.t - this.shownAt > secs && this.idle(secs * 0.4)
   }
-  private glance(x: number, y: number, z: number, t = 2.6) {
+  protected glance(x: number, y: number, z: number, t = 2.6) {
     if (this.rested > 1.2) this.lookAt = { x, y, z, t }
   }
-  private put1(k: Parameters<typeof piece>[0], x: number, z: number, ry: number, town: string, c: RGB = P.cream, y = 0) {
+  protected put1(k: Parameters<typeof piece>[0], x: number, z: number, ry: number, town: string, c: RGB = P.cream, y = 0) {
     return this.shop.add(piece(k, x, z, ry, c, y), { town })
   }
   /** One thing becomes another in the same place: a plate that was eaten, a box that was opened. */
@@ -222,7 +227,7 @@ export class Evening extends Game {
     if (this.box) this.shop.drop(this.box)
     this.box = this.put1(k, at.x, at.z, where === 'in' ? 0.2 : Q, 'caixa')
   }
-  private body(id: string, x: number, z: number, yaw: number, pose: Pose): Folk {
+  protected body(id: string, x: number, z: number, yaw: number, pose: Pose): Folk {
     const b = new Body(this.shop, this.geoOf, { who: id })
     this.scene.add(b.root)
     const f: Folk = { ...walker(x, z, yaw), id, b, pose, to: null, v: 1.5, look: true, y: pose === 'sit' ? -0.02 : 0 }
@@ -258,10 +263,10 @@ export class Evening extends Game {
     this.body('vem2', SEATS.rui.x, SEATS.rui.z, 0, 'sit').eye = TABLE
   }
   /** A wall where nobody of the two of you put their hands is still pushed in by day, with what fell off it. */
-  private crooked(town: string) {
+  protected crooked(town: string) {
     return !this.calm && !(this.eve.held ?? []).includes(town)
   }
-  private bent() {
+  protected bent() {
     if (this.crooked('n')) {
       this.put1('caixas', -62.3, -60.1, 0.5, 'caiu')
       for (const [i, [x, z]] of ([[-61.7, -61.2], [-62.4, -61.6], [-61.9, -62.2]] as const).entries()) this.put1('caderno', x, z, i * 1.7, `caiu${i}`)
@@ -463,7 +468,7 @@ export class Evening extends Game {
     yield () => this.quiet
     this.mark(3)
   }
-  private rustle(vol = 1) {
+  protected rustle(vol = 1) {
     for (let i = 0; i < 3; i++) hush({ f: 1500 + i * 260, to: 620, q: 0.9, dur: 0.08, vol: 0.055 * vol, at: i * 0.09 })
     cap(DCC.rustle)
   }
@@ -835,8 +840,8 @@ export class Evening extends Game {
     if (this.seat) return void Object.assign(this.me, { ...this.seat, vx: 0, vz: 0 })
     super.walkMe(dt)
     const m = this.me
-    if (m.x > LINE) m.x = LINE
-    if (this.carry) {
+    if (m.x > this.line) m.x = this.line
+    if (this.carry && this.heft === 1) {
       this.paces += Math.hypot(m.vx, m.vz) * dt + Math.hypot(this.hand.x, this.hand.y) * 3
       if (this.paces > 1.7) (this.paces = 0), this.rustle(0.8)
     }

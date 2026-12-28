@@ -51,6 +51,12 @@ export class Game {
   hand: Step = { x: 0, y: 0, moving: false, run: false }
   /** How far from the crosshair a thing may be and still answer, in radians. Fingers and bare keys get more. */
   reach = 0.5
+  /** What the feet and the eyes make of a load: how fast, how far apart the steps, how much the head dips. 1 changes nothing. */
+  protected heft = 1
+  protected stride = 1.55
+  protected sway = 1
+  /** What the staff who stand still turn to, when it is not you. */
+  protected gaze: { x: number; z: number } | null = null
   /** How high the eyes are: lower on a chair. */
   eye = EYE
   /** The lamp somebody keeps on outside the gate. */
@@ -109,7 +115,7 @@ export class Game {
   private gateT = 0 // how long it has been held open for somebody
   private door = 0 // how closed the white door is
   private seenT = 0
-  private exit = false
+  protected exit = false
   private gone = 0
   private marksOn: [number, number][] = []
   protected lookAt: { x: number; y: number; z: number; t: number } | null = null
@@ -1092,7 +1098,7 @@ export class Game {
     q.poke = 0
     q.stand = null
   }
-  private put(q: Staff, x: number, z: number, yaw: number) {
+  protected put(q: Staff, x: number, z: number, yaw: number) {
     this.off(q)
     const p = this.feet.nearest(x, z) ?? [x, z]
     Object.assign(q, { x: p[0], z: p[1], yaw, trail: [], held: 0, again: 0, idle: 0, mode: 'still', t: this.t, say: this.t + 4 + Math.random() * 5 })
@@ -1242,7 +1248,8 @@ export class Game {
         else if (d < 2.4) q.b.look = clamp(turn(q.yaw, Math.atan2(m.x - q.x, m.z - q.z)), -1.1, 1.1)
         if ((q.mode as Staff['mode']) === 'off') continue
       } else if (q.mode === 'still' || q.mode === 'rest') {
-        const a = Math.atan2(m.x - q.x, m.z - q.z)
+        const e = this.gaze ?? m
+        const a = Math.atan2(e.x - q.x, e.z - q.z)
         q.b.look = clamp(turn(q.yaw, a), -1.3, 1.3)
         q.b.nod = q.b.tall > 2 ? 0.18 : 0
         if (q.mode === 'still' && this.night) {
@@ -1731,7 +1738,7 @@ export class Game {
       this.settle = 0
     }
     const weight = this.carry ? 1 - Math.min(0.34, (model(this.carry.k).grip ?? 0.3) * 0.2) : 1
-    const top = 3.2 * weight * (this.night ? 1.06 : 1)
+    const top = 3.2 * weight * (this.night ? 1.06 : 1) * this.heft
     const ox = m.x
     const oz = m.z
     let wx = 0
@@ -1794,9 +1801,9 @@ export class Game {
     } else this.block = 0
     this.pace3 = dt > 0 ? near(this.pace3, went / dt, 12, dt) : 0
     m.steps += went
-    if (m.steps > 1.55) {
+    if (m.steps > this.stride) {
       m.steps = 0
-      A.step(!this.night)
+      this.footfall()
     }
     m.bob += went * 2.03
     // leaning is standing against a piece on your side of it, facing it
@@ -1824,6 +1831,9 @@ export class Game {
     }
     const want = b && (b.hits || b.push > 0.05) ? 1 : 0
     this.lean = near(this.lean, want, 7, dt)
+  }
+  protected footfall() {
+    A.step(!this.night)
   }
   private block = 0
   private pace3 = 0 // metres a second, really walked
@@ -1990,7 +2000,7 @@ export class Game {
     const calm = this.calm
     // the head only goes up and down with the steps, and not at all in calm mode: nothing sways by itself
     this.gait = near(this.gait, calm ? 0 : Math.min(1, this.pace3 / 2.5), 8, dt)
-    const bob = Math.sin(m.bob * Math.PI) * 0.018 * this.gait
+    const bob = Math.sin(m.bob * Math.PI) * 0.018 * this.gait * this.sway
     const lb = this.lean * this.back
     const shove = this.on && !calm ? this.on.shake * this.lean * 0.022 : 0
     cam.position.set(m.x + Math.sin(m.yaw) * (lb + shove), this.eye + bob - this.lean * 0.1, m.z + Math.cos(m.yaw) * (lb + shove))

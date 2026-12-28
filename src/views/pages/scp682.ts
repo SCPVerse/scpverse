@@ -13,7 +13,7 @@ import { hasSfx, sfx, voice } from '../../audio/samples'
 import type { Lang } from '../../i18n'
 import { clock, tank, type Tank } from './scp682-art'
 import { EXITS, SCENES, type Exit, type Scars, type Scene, type Test } from './scp682-scenes'
-import { DEPTS, IDEAS, NOIDEA, NUDGE, OUT, TESTS, TWICE, type Dept } from './scp682-lines'
+import { DEPTS, IDEAS, LEAVING, NOIDEA, NUDGE, OUT, TESTS, TWICE, type Dept } from './scp682-lines'
 import { CORRIDOR, CRACK, SHADOW, SMASH, SKY, THING } from './scp682-room'
 
 const x = (en: string, pt: string): Text => ({ en, 'pt-BR': pt })
@@ -22,7 +22,7 @@ const T = {
     pic: 'A huge rotting reptile standing in a tank of yellow-green acid, seen through a window. Ribs show through its side. It is looking at you.',
     form: 'Test request', again: 'Same item, second time', item: 'Item', piece: 'Tissue sample', test: 'Test', obs: 'Notes', slip: 'Incident report', sigs: 'Signatures', none: 'It is all on the bench.', bench: 'The bench', used: ' (tried)', quit: '{x} crossed out the signature.', said: 'It said: ',
     denied: 'Denied', nobody: 'Nobody signs any more.', day: 'Day', his: 'Scratched on the back of the form:', next: 'Bring me the next idea.',
-    note: 'Recaptured, and back in the acid. It takes a few weeks to forget what it learned. So, does anybody have another idea?', idea: 'Next idea', hand: 'Hand it in', take: 'Take this form', card: 'It learned from you', fresh: 'Same chamber, more boards. We signed again. Do not ask why.',
+    note: 'Recaptured. In all six escapes in the file, people died. The body is already different. What it still remembers, we do not know. Does anybody have another idea?', idea: 'Next idea', hand: 'Hand it in', take: 'Take this form', card: 'It learned from you', fresh: 'Same chamber, more boards. We signed again. Do not ask why.',
     old: 'Earlier sheets', oldX: 'Back to this sheet', waking: 'The window is fogged. Wait a moment.',
     src: 'The tests come from <a>Experiment Log T-98816-OC108/682</a>, written by many people on the SCP Wiki, under CC BY-SA 3.0.',
   },
@@ -30,7 +30,7 @@ const T = {
     pic: 'Um réptil enorme, meio apodrecido, de pé num tanque de ácido verde-amarelo, visto por uma janela. As costelas aparecem na lateral do corpo. Ele está olhando para você.',
     form: 'Pedido de teste', again: 'O mesmo item, segunda vez', item: 'Item', piece: 'Amostra de tecido', test: 'Teste', obs: 'Observações', slip: 'Aviso de incidente', sigs: 'Assinaturas', none: 'Está tudo na bancada.', bench: 'A bancada', used: ' (já testado)', quit: '{x}: assinatura riscada.', said: 'Ele disse: ',
     denied: 'Negado', nobody: 'Ninguém mais assina.', day: 'Dia', his: 'Riscado no verso do formulário:', next: 'Tragam a próxima ideia.',
-    note: 'Recapturado e de volta ao ácido. Leva umas semanas para ele esquecer o que aprendeu. Então: alguém tem outra ideia?', idea: 'Próxima ideia', hand: 'Entregar', take: 'Levar este formulário', card: 'Ele aprendeu com você', fresh: 'Mesma câmara, mais tábuas. Assinamos de novo. Não perguntem por quê.',
+    note: 'Recapturado. Nas seis fugas da ficha, morreu gente. O corpo já é outro. O que ele ainda lembra, não sabemos. Alguém tem outra ideia?', idea: 'Próxima ideia', hand: 'Entregar', take: 'Levar este formulário', card: 'Ele aprendeu com você', fresh: 'Mesma câmara, mais tábuas. Assinamos de novo. Não perguntem por quê.',
     old: 'Folhas anteriores', oldX: 'Voltar a esta folha', waking: 'A janela está embaçada. Espere um instante.',
     src: 'Os testes vêm do <a>Experiment Log T-98816-OC108/682</a>, escrito por muita gente na SCP Wiki, sob CC BY-SA 3.0.',
   },
@@ -198,11 +198,16 @@ function mount(ctx: PageCtx) {
       ${full && q.why ? `<p class="rz-mg">${esc(q.why)}<span>${q.quit ? dept(q.quit).name[L] : ''}</span></p>` : ''}`
   }
   const now = () => visit.sheets[0]
+  /** The note in the margin: on top of a sheet still to be filled, under a report, which it must not push away. */
+  const tip = () => (visit.margin ? `<p class="rz-mg rz-tip">${esc(visit.margin[L])}</p>` : '')
   const paint = () => {
     root.dataset.step = step
     const q = now()
+    const done = step !== 'run' && step !== 'over' && !!q?.done && visit.round.length > 0
+    stopRoll()
+    if (!done) root.style.removeProperty('--more')
     if (step !== 'over')
-      sheet.innerHTML = `<header><h2>${s.form}</h2></header>${visit.margin ? `<p class="rz-mg">${esc(visit.margin[L])}</p>` : ''}${q && visit.round.length ? page(q) : `<div class="rz-row"><h3>${s.item}</h3><p class="rz-wait">${s.none}</p></div><div class="rz-row rz-blank"><h3>${s.test}</h3><p></p></div><div class="rz-row rz-blank"><h3>${s.obs}</h3><p></p></div>`}`
+      sheet.innerHTML = `<header><h2>${s.form}</h2></header>${done ? '' : tip()}${q && visit.round.length ? page(q) : `<div class="rz-row"><h3>${s.item}</h3><p class="rz-wait">${s.none}</p></div><div class="rz-row rz-blank"><h3>${s.test}</h3><p></p></div><div class="rz-row rz-blank"><h3>${s.obs}</h3><p></p></div>`}${done ? tip() : ''}`
     $('.rz-old').hidden = visit.sheets.length < 2 || step === 'over' || step === 'breach'
     // what is broken stays broken
     cor.dataset.has = visit.broken.join(' ')
@@ -231,17 +236,54 @@ function mount(ctx: PageCtx) {
     paper.scrollTo({ top: Math.max(0, Math.min(end, start) - paper.offsetTop - paper.clientHeight), behavior: reduced ? 'instant' : 'smooth' })
   }
 
+  // a finished sheet is rolled to its end, without hurry: the incident report and why the name was crossed out
+  let roll = 0
+  const stopRoll = () => cancelAnimationFrame(roll)
+  for (const k of ['pointerdown', 'wheel']) paper.addEventListener(k, stopRoll, { passive: true })
+  const reveal = () => {
+    stopRoll()
+    const from = sheet.querySelector<HTMLElement>('.rz-slip') ?? sheet.querySelector<HTMLElement>('.rz-obs')
+    const last = sheet.lastElementChild as HTMLElement | null
+    if (!from || !last) return
+    const y = (el: Element) => el.getBoundingClientRect().top - paper.getBoundingClientRect().top + paper.scrollTop
+    // the item row stays on top of the paper and covers that much of it
+    const held = sheet.querySelector<HTMLElement>('.rz-item')!.offsetHeight
+    root.style.removeProperty('--more')
+    const end = y(last) + last.offsetHeight + 10
+    // on a phone the paper is too short for it, and takes what is missing from the window (--more)
+    const short = end - y(from) + held - paper.clientHeight
+    if (short > 0) root.style.setProperty('--more', `${Math.min(short, Math.max(0, win.offsetHeight - 112))}px`)
+    // where it still does not fit, the report wins over what comes after it
+    const to = Math.max(0, Math.min(end - paper.clientHeight, y(from.querySelector('p')!) - held))
+    const at = paper.scrollTop
+    if (reduced) return void (paper.scrollTop = to)
+    const ms = Math.min(2600, 500 + Math.abs(to - at) * 6)
+    let t0 = 0
+    const tick = (t: number) => {
+      t0 ||= t
+      const k = Math.min(1, (t - t0) / ms)
+      paper.scrollTop = at + (to - at) * k * k * (3 - 2 * k)
+      if (k < 1) roll = requestAnimationFrame(tick)
+    }
+    roll = requestAnimationFrame(tick)
+  }
+
   // ---- it speaks
   let mute = 0
-  const speak = async (id: Test, again: boolean) => {
-    const t = (again ? TESTS[id].say2 : TESTS[id].say)[L]
+  const rest = (ms: number) => new Promise<void>((done) => void ctx.later(ms, done))
+  /** Puts the words over the acid, and answers how long they should stay. */
+  const tell = async (t: string, key: string) => {
     say.textContent = t
     say.classList.add('is-on')
-    growl(0.35)
     clearTimeout(mute)
-    const v = await voice(`682.${id}${again ? '2' : ''}`)
-    if (!alive) return v.stop()
-    mute = ctx.later(Math.max(4200, v.on ? v.seconds * 1000 + 1200 : 2200 + t.length * 60), () => say.classList.remove('is-on'))
+    const v = await voice(key)
+    if (!alive) v.stop()
+    return Math.max(4200, v.on ? v.seconds * 1000 + 1200 : 2200 + t.length * 60)
+  }
+  const speak = async (id: Test, again: boolean) => {
+    growl(0.35)
+    const ms = await tell((again ? TESTS[id].say2 : TESTS[id].say)[L], `682.${id}${again ? '2' : ''}`)
+    if (alive) mute = ctx.later(ms, () => say.classList.remove('is-on'))
   }
 
   // ---- the sky, while it is away
@@ -344,6 +386,8 @@ function mount(ctx: PageCtx) {
     const nuts = id === 'peanut' && again
     win.classList.toggle('is-cold', id === 'heat' && !again)
     await view.play(SCENES[id][again ? 1 : 0], grown ? spec(grown) : null, beat(id, again))
+    // people died: its words go, and the room stays still for a moment before anybody writes
+    if (id === 'heat' && !again) await rest(4800)
     if (!alive) return
     unhush?.()
     unhush = null
@@ -359,7 +403,8 @@ function mount(ctx: PageCtx) {
       const by = !again && e.by && visit.signs.includes(e.by) ? e.by : visit.signs[0]
       if (by && !nuts) {
         q.quit = by
-        q.why = again ? TWICE[L] : (by === e.by ? e.quit! : dept(by).quit)[L]
+        // after the deaths in the heat, whoever is left says the same thing: the stock lines are jokes
+        q.why = again ? TWICE[L] : (by === e.by || id === 'heat' ? e.quit! : dept(by).quit)[L]
         visit.signs = visit.signs.filter((d) => d !== by)
         pen(6)
       }
@@ -367,7 +412,7 @@ function mount(ctx: PageCtx) {
     const end = nuts || !visit.signs.length
     step = end ? 'breach' : 'idle'
     paint()
-    showNew('.rz-obs')
+    reveal()
     live.textContent = [e.grows && !again ? e.grows[L] : '', !again ? `${s.slip}: ${e.slip[L]}` : '', q.quit ? `${s.quit.replace('{x}', dept(q.quit).name[L])} “${q.why}”` : ''].filter(Boolean).join(' ')
     if (nuts) return ctx.later(reduced ? 1200 : 2400, () => over('nuts'))
     if (end) ctx.later(reduced ? 2600 : 4200, breach)
@@ -381,8 +426,15 @@ function mount(ctx: PageCtx) {
     say.classList.remove('is-on')
     sheet.insertAdjacentHTML('beforeend', `<p class="rz-st">${s.nobody}</p>`)
     live.textContent = s.nobody
-    showNew('.rz-st')
+    reveal()
+    // one sentence, with no growl under it; then the alarm
+    const ms = await tell(LEAVING[L], '682.leaving')
+    if (!alive) return
+    await rest(ms)
+    say.classList.remove('is-on')
     root.classList.add('is-alarm')
+    // it leaves through the whole window
+    root.style.removeProperty('--more')
     const sc: Scene = EXITS[last]
     await view!.play(sc, null, (n) => {
       SOUND[n]?.()
@@ -483,8 +535,15 @@ function mount(ctx: PageCtx) {
   const help = stuck(() => {
     visit.margin = NUDGE[!visit.round.length ? 'first' : now()?.again ? 'again' : 'more']
     if (step === 'idle') {
-      paint()
-      paper.scrollTo({ top: 0, behavior: reduced ? 'instant' : 'smooth' })
+      // a report on the paper stays where it is: the note goes under it
+      if (sheet.querySelector('.rz-obs')) {
+        sheet.querySelector('.rz-tip')?.remove()
+        sheet.insertAdjacentHTML('beforeend', tip())
+        reveal()
+      } else {
+        paint()
+        paper.scrollTo({ top: 0, behavior: reduced ? 'instant' : 'smooth' })
+      }
       live.textContent = visit.margin[L]
       pen(4)
     }
@@ -525,6 +584,7 @@ function mount(ctx: PageCtx) {
   })
   ctx.onEnd(() => {
     alive = false
+    stopRoll()
     unhush?.()
     // a test that was cut short never happened
     if (now() && !now().done) {
@@ -603,5 +663,5 @@ const page = () =>
         x('Nobody may talk to it. There is no town within fifty kilometres. The file counts 17 attempts to escape, and 6 of them worked.', 'Ninguém pode falar com ele. Não há cidade num raio de cinquenta quilômetros. A ficha conta 17 tentativas de fuga, e 6 deram certo.'),
       ],
     },
-    ours: x('The ten tests, the tissue samples and what each test did come from the log, and so does the second round of peanuts. What is ours: this drawing, the button you press, the light going off for SCP-173 (in the log, the staff blinded it), the second try of everything else, what remains on its body and what breaks in the building when the log does not say, the corridor and its fog, the departments and their signatures, the ways out, and everything it says, except the line about the broom. In the file the acid covers the whole animal; here we lowered it so that you can see.', 'Os dez testes, as amostras de tecido e o que cada teste fez vêm do registro, e a segunda rodada de amendoim também. É criação nossa: este desenho, o botão que você aperta, a luz que apaga para o SCP-173 (no registro, a equipe cegou ele), a segunda tentativa de todo o resto, o que fica no corpo dele e o que quebra no prédio quando o registro não diz, o corredor e a neblina, os setores e as assinaturas, as saídas e tudo que ele fala, menos a frase da vassoura. Na ficha, o ácido cobre o bicho inteiro. Aqui baixamos o nível para você enxergar.'),
+    ours: x('The ten tests, the tissue samples and what each test did come from the log, and so does the second round of peanuts. The exception is the toaster: in the log the request for SCP-426 was denied, and its scene at the window is an SCPVerse creation. What is also ours: this drawing, the button you press, the light going off for SCP-173 (in the log, the staff blinded it), the second try of everything else, what remains on its body and what breaks in the building when the log does not say, the corridor and its fog, the departments and their signatures, the ways out, and everything it says, except the line about the broom. In the file the acid covers the whole animal; here we lowered it so that you can see.', 'Os dez testes, as amostras de tecido e o que cada teste fez vêm do registro, e a segunda rodada de amendoim também. A exceção é a torradeira: no registro, o pedido do SCP-426 foi negado, e a cena dela na janela é invenção do SCPVerse. Também é criação nossa: este desenho, o botão que você aperta, a luz que apaga para o SCP-173 (no registro, a equipe cegou ele), a segunda tentativa de todo o resto, o que fica no corpo dele e o que quebra no prédio quando o registro não diz, o corredor e a neblina, os setores e as assinaturas, as saídas e tudo que ele fala, menos a frase da vassoura. Na ficha, o ácido cobre o bicho inteiro. Aqui baixamos o nível para você enxergar.'),
   })

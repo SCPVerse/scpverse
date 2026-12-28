@@ -90,7 +90,7 @@ export function drawBox(g: G, p: Pose) {
           g.fillStyle = '#c8452e'; g.fillRect(-0.3, -0.18, 0.6, 0.045)
           g.scale(1 / 400, 1 / 400); g.fillStyle = '#27406b'; g.textAlign = 'center'; g.textBaseline = 'middle'
           let f = 44
-          do { g.font = `600 ${f}px 'Segoe Print','Bradley Hand','Chalkboard SE',cursive`; f -= 2 } while (g.measureText(p.note).width > 210 && f > 14)
+          do { g.font = `600 ${f}px 'Segoe Print','Patrick Hand','Bradley Hand','Chalkboard SE',cursive`; f -= 2 } while (g.measureText(p.note).width > 210 && f > 14)
           g.fillText(p.note, 0, 10, 220); g.restore()
         }
       } else {

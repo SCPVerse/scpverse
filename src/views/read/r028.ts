@@ -14,9 +14,9 @@ import { bolt, book, breath, cell, engine, family, fresh, front, heap, ice, keys
 const x = (en: string, pt: string): Text => ({ en, 'pt-BR': pt })
 const T = {
   h: [x('I know', 'Eu sei'), x('all about', 'tudo sobre'), x('them', 'eles')],
-  what: x('SCP-028 is an invisible spot in an abandoned yard in northern Michigan. Whoever steps into it knows everything about one subject within 3 to 6 seconds. The subject is picked at random.', 'O SCP-028 é um ponto invisível num pátio abandonado, no norte de Michigan. Quem entra nele passa a saber tudo sobre um assunto, em 3 a 6 segundos. O assunto é sorteado.'),
+  what: x('I never studied mole-rats. I walked into an empty spot in an abandoned yard in northern Michigan, and within 3 to 6 seconds the whole subject was in my head. There the subject is drawn at random.', 'Nunca estudei ratos-toupeira. Entrei num ponto vazio de um pátio abandonado, no norte de Michigan, e em 3 a 6 segundos o assunto inteiro estava na minha cabeça. Ali o tema sai por sorteio.'),
   me: [
-    x('I work for the SCP Foundation, which looks after that spot. I stepped in and came out knowing how to take care of mole-rats. They got me a colony. Here it is.', 'Trabalho na Fundação SCP, que toma conta desse ponto. Entrei e saí sabendo cuidar de ratos-toupeira. Arranjaram uma colônia para mim. É esta.'),
+    x('They got me a colony. It is this one, behind the glass.', 'Arranjaram uma colônia para mim. É esta, atrás do vidro.'),
     x('I named each chamber after a subject somebody brought back from there. Come down slowly. You can put your finger on the glass: they come to look.', 'Dei a cada câmara o nome de um assunto que alguém trouxe de lá. Desça com calma. Pode encostar o dedo no vidro: eles vêm ver.'),
   ],
 }
@@ -34,7 +34,7 @@ const CH: Ch[] = [
     x('The history of the Blackthorn family, of London. The report only says that much.', 'A história da família Blackthorn, de Londres. O relatório só diz isso.'),
     x('I had to fill the frames with what I had here.', 'Tive de encher as molduras com o que eu tinha aqui.')] },
   { k: 'niches', art: niches, h: x('Twelve objects', 'Doze objetos'), t: [
-    x('An SCP object is any impossible thing the Foundation keeps locked up. One person came out knowing the origin and the history of twelve of them.', 'Objeto SCP é cada coisa impossível que a Fundação guarda. Uma pessoa saiu sabendo a origem e a história de doze.'),
+    x('An SCP object is an impossible thing, the kind that is kept locked up. One person came out knowing the origin and the history of twelve of them.', 'Um objeto SCP é uma coisa impossível, dessas que ficam trancadas. Uma pessoa saiu sabendo a origem e a história de doze.'),
     x('The note beside it has been cut, so I do not know which twelve. I left them covered.', 'A nota ao lado foi cortada, e eu não sei quais são. Deixei cobertos.')] },
   { k: 'ice', art: ice, h: x('Under Greenland', 'Debaixo da Groenlândia'), t: [
     x('Another brought back what there is under the ground in Greenland. There are several unknown caves down there, and one more thing, which was cut from the report.', 'Outra trouxe o que há debaixo da terra na Groenlândia. São várias cavernas desconhecidas e mais uma coisa, que cortaram do relatório.'),
@@ -47,7 +47,7 @@ const CH: Ch[] = [
     x('That is how the spot was found. The Foundation kept the design and used it.', 'Foi assim que acharam o ponto. A Fundação ficou com o projeto e usou.')] },
   { k: 'breath', art: breath, h: x('The breath', 'O fôlego'), t: [
     x('One man learned to recycle the carbon dioxide inside his own body. Others tried to learn it from him, and could not.', 'Um homem aprendeu a reciclar o gás carbônico dentro do próprio corpo. Outras pessoas tentaram aprender com ele, e não deu.'),
-    x('Later the Foundation executed him, opened the body and looked for an organ that was different. There was none. The researcher wrote: “Seriously, how the hell did he do that?”', 'Depois a Fundação o executou e procurou nele algum órgão diferente. Não havia. O pesquisador anotou: “Sério, como diabos ele fazia isso?”')] },
+    x('Later the Foundation executed him and searched his body for an organ that was different. There was none. The researcher wrote: “Seriously, how the hell did he do that?”', 'Depois a Fundação o executou e procurou no corpo dele algum órgão diferente. Não havia. O pesquisador anotou: “Sério, como diabos ele fazia isso?”')] },
   { k: 'bare', art: () => '', h: x('This one has no name', 'Esta não tem nome'), t: [
     x('One came out crying and gave no answer for days. Then came the words “this is not life”, and death soon after. They wrote down shock. What the subject was, nobody knows.', 'Um saiu chorando e ficou dias sem responder. Depois disse que isto não é vida, e morreu pouco depois. Anotaram: choque. O assunto, ninguém sabe qual foi.'),
     x('An agent went in by accident, came out knowing secrets of the Foundation itself, and killed two colleagues.', 'Um agente entrou sem querer, saiu sabendo segredos da própria Fundação e matou dois colegas.'),
@@ -99,7 +99,7 @@ export const view = () => readPage({
     <div class="t-dig">
       <div class="t-earth" aria-hidden="true"></div>
       <div class="t-air" aria-hidden="true">${side({ hue: 2, cls: 'is-air1' })}${side({ fat: 1.3, cls: 'is-air2' })}</div>
-      <header class="t-top"><h1>${T.h.map((w) => `<span>${t(w)}</span>`).join(' ')}</h1><i class="t-hole is-h1" aria-hidden="true">${front()}</i></header>
+      <header class="t-top"><p class="t-tag">SCP-028</p><h1>${T.h.map((w) => `<span>${t(w)}</span>`).join(' ')}</h1><i class="t-hole is-h1" aria-hidden="true">${front()}</i></header>
       <section class="t-ch is-first" data-b><div class="t-say"><p class="t-what">${t(T.what)}</p>${ps(T.me)}</div></section>
       ${CH.map((c) => `<section class="t-ch is-${c.k}" data-b><div class="t-say"><h2>${t(c.h)}</h2>${ps(c.t)}</div>${c.art() ? `<div class="t-pic">${c.art()}</div>` : ''}${c.k === 'cell' ? p.bar : ''}${(NOOKS[c.k] ?? []).map(([k, d]) => nook(k, d())).join('')}</section>`).join('')}
       <div class="t-floor" aria-hidden="true"></div>

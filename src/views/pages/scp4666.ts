@@ -51,10 +51,6 @@ const T = {
     canvas: 'View from a dark house. Move the lantern with the mouse, a finger or the arrow keys.',
     how: 'Move the light. He does not like it.',
     wait: 'That night has not come yet.',
-    warnT: 'Before you go in',
-    warn: 'This file is about families being stalked, and about violence against children. This page keeps to footsteps, snow and a diary, with nothing graphic. The original article is graphic.',
-    go: 'Continue',
-    leave: 'Back to the monitor',
   },
   'pt-BR': {
     title: 'O Homem do Natal',
@@ -81,10 +77,6 @@ const T = {
     canvas: 'Vista de dentro de uma casa escura. Mova a lanterna com o mouse, o dedo ou as setas.',
     how: 'Mova a luz. Ele não gosta dela.',
     wait: 'Essa noite ainda não chegou.',
-    warnT: 'Antes de entrar',
-    warn: 'Esta ficha fala de famílias perseguidas e de violência contra crianças. Aqui ficam só passos, neve e um diário, sem nada explícito. O artigo original é explícito.',
-    go: 'Continuar',
-    leave: 'Voltar ao monitor',
   },
 }
 
@@ -95,8 +87,6 @@ const rnd = (i: number) => {
 }
 
 function scene(cv: HTMLCanvasElement, ctx: PageCtx, getNight: () => number, month: number, play: ReturnType<typeof sounds>['play']) {
-  /** Nobody walks before the visitor has read the warning. */
-  const quiet = () => !!cv.parentElement!.querySelector('.y-warn')
   const g = cv.getContext('2d')!
   let W = 0
   let H = 0
@@ -273,7 +263,7 @@ function scene(cv: HTMLCanvasElement, ctx: PageCtx, getNight: () => number, mont
         if (Math.abs(man.x - light.x) < 0.25) man.x = (man.x + 0.45) % 0.9
         man.lit = 0
         // three slow steps in the snow, barely there on the first night, going where he will be
-        if (!quiet()) for (let i = 0; i < 3; i++) play('passo-neve', { vol: 0.04 + near * 0.35, rate: 0.8, at: 0.2 + i * 0.62, pan: (from + ((man.x - from) * i) / 2) * 1.6 - 0.8 })
+        for (let i = 0; i < 3; i++) play('passo-neve', { vol: 0.04 + near * 0.35, rate: 0.8, at: 0.2 + i * 0.62, pan: (from + ((man.x - from) * i) / 2) * 1.6 - 0.8 })
       }
       figure(man.x * W, foot, h, Math.min(1, man.seen))
     }
@@ -368,7 +358,7 @@ function scene(cv: HTMLCanvasElement, ctx: PageCtx, getNight: () => number, mont
         step.k = 1
         step.next = now + 1050 + Math.random() * 500
         const pan = step.x * 1.6 - 0.8
-        if (!quiet()) {
+        {
           note({ f: 74, to: 41, dur: 0.22, vol: 0.2, pan })
           hush({ f: 260, type: 'lowpass', dur: 0.12, vol: 0.12, pan })
           hush({ f: 900, to: 620, q: 9, dur: 0.35, vol: 0.02, at: 0.12, pan })
@@ -442,7 +432,7 @@ function scene(cv: HTMLCanvasElement, ctx: PageCtx, getNight: () => number, mont
     }
     if (!ctx.reduced && now > step.next && el > 3 && el < 19 && !(el > 10 && el < 14)) {
       step.next = now + 1150
-      if (!quiet()) {
+      {
         const pan = Math.max(-1, Math.min(1, px - 0.2))
         note({ f: 70, to: 40, dur: 0.24, vol: 0.22, pan })
         hush({ f: 700, to: 480, q: 8, dur: 0.4, vol: 0.02, at: 0.1 })
@@ -586,11 +576,6 @@ export const view = () => {
           <p class="y-wait" role="status"></p>
           <p class="y-note">${tonight ? `${tonight === 12 ? s.last : s.tonight} ${s.keep}` : `${s.diary}. ${had >= 12 ? s.every : had ? s.some.replace('{n}', String(had)) : s.none}`}</p>
         </div>
-        ${
-          getNote('4666.ok', false)
-            ? ''
-            : `<div class="y-warn"><h2>${s.warnT}</h2><p>${s.warn}</p><div><button type="button" class="y-b is-main y-go">${s.go}</button><a class="y-b" href="/">${s.leave}</a></div></div>`
-        }
       </section>`
     },
     mount(ctx) {
@@ -667,10 +652,6 @@ export const view = () => {
           play('papel', { vol: 0.16 })
           // the night the hatch was bolted from below
           if (shown === 10) play('trinco', { vol: 0.2, rate: 0.8, at: 0.5 })
-        } else if (b?.matches('.y-go')) {
-          setNote('4666.ok', true)
-          $('.y-warn')?.remove()
-          $('canvas')?.focus({ preventScroll: true })
         }
       })
     },

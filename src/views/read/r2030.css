@@ -8,6 +8,8 @@
 .rd-2030 .u-top { position: relative; width: min(1200px, 100vw - 48px); margin: 0 auto; padding: 92px 0 0; text-align: center; }
 .rd-2030 .u-warn { display: inline-block; padding: 7px 18px 8px; border: 2px dashed #f7f6ee; font-size: 17px; font-weight: 600; }
 .rd-2030 h1 { margin: 26px 0 0; font: 800 clamp(66px, 12.200vw, 172px)/0.98 'Big Shoulders Stencil', sans-serif; letter-spacing: -0.005em; text-transform: uppercase; color: #fff; -webkit-mask: var(--rub); mask: var(--rub); } .rd-2030 h1 span { display: block; } .rd-2030 h1 span + span { margin-top: 0.13em; }
+.rd-2030 .u-no { margin: 24px 0 0; font: 800 27px/1 'Big Shoulders Stencil', sans-serif; letter-spacing: 0.08em; text-transform: uppercase; }
+.rd-2030 .u-lead { max-width: 840px; margin: 10px auto 0; font-size: 25px; line-height: 1.34; font-weight: 600; text-wrap: balance; }
 
 /* one piece: the paper with its printed net, the cutting line, the seam, and pencil */
 .rd-2030 .u-table { width: min(1220px, 100vw - 40px); margin: 0 auto; } .rd-2030 .u-row { position: relative; display: grid; }
@@ -58,7 +60,7 @@
   .rd-2030 .u-foot { width: min(680px, 100vw - 40px); grid-template-columns: minmax(0, 1fr); gap: 44px; } .rd-2030 .u-label { max-width: 420px; width: 100%; margin: 0 auto; }
 }
 @media (max-width: 560px) {
-  .rd-2030 { font-size: 19px; } .rd-2030 h1 { font-size: 14.500vw; white-space: nowrap; } .rd-2030 .u-top { padding-top: 84px; }
+  .rd-2030 { font-size: 19px; } .rd-2030 h1 { font-size: 14.500vw; white-space: nowrap; } .rd-2030 .u-top { padding-top: 84px; } .rd-2030 .u-top { padding-top: 72px; } .rd-2030 h1 { margin-top: 16px; } .rd-2030 .u-no { margin-top: 12px; font-size: 22px; } .rd-2030 .u-lead { margin-top: 6px; font-size: 20px; line-height: 1.28; }
   .rd-2030 .u-row .u-c.u-c { width: 100%; rotate: none; } .rd-2030 .is-left .u-t { font-size: 21px; padding: 104px 44px 64px 62px; } .rd-2030 .is-right .u-t { padding: 104px 62px 64px 34px; }
   .rd-2030 :is(.is-left, .is-right) .u-gap { height: 172px; margin-top: -30px; }
   .rd-2030 .is-sleeve .u-t { padding: 92px 54px 56px 60px; } .rd-2030 .is-vest .u-t { padding: 160px 34px 76px; } .rd-2030 .is-pocket .u-t { padding: 34px 32px 44px; } .rd-2030 .is-legA .u-t { padding: 40px 56px 54px 64px; } .rd-2030 .is-legB .u-t { padding: 40px 60px 54px 66px; } .rd-2030 .is-lining .u-t { padding: 40px 28px 44px; } .rd-2030 .is-shoes .u-t { padding: 30px 28px 36px; }

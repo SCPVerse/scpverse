@@ -17,6 +17,7 @@
 
 .rd-6001 h1 { position: relative; width: max-content; max-width: 100%; font: 900 clamp(104px, 15.500vw, 196px)/0.86 'Sofia Sans', sans-serif; letter-spacing: 0; color: #8a4313; } .rd-6001 h1 span { display: block; width: max-content; }
 .rd-6001 h1 canvas { position: absolute; pointer-events: none; } .rd-6001.has-fur h1 { color: transparent; }
+.rd-6001 .k-no { position: absolute; top: 40px; right: 44px; font-size: 23px; font-weight: 600; color: var(--pen); rotate: -3.700deg; }
 .rd-6001 .is-top { padding-top: 92px; } .rd-6001 .k-what { margin-top: 40px; font-size: 25px; line-height: 1.36; font-weight: 500; }
 .rd-6001 .k-me { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 44px; margin-top: 30px; }
 .rd-6001 .is-file > p { max-width: 30ch; margin-bottom: 22px; font-size: 25px; line-height: 1.3; font-weight: 500; }
@@ -59,7 +60,7 @@
 @media (max-width: 680px) {
   .rd-6001 { font-size: 19px; --w: calc(100vw - 20px); } .rd-6001 .k-run { padding-top: 80px; }
   .rd-6001 .k-strip { clip-path: polygon(0 26px, 100% 0, 100% 100%, 0 100%); } .rd-6001 .k-turn { padding: 54px 20px 66px; }
-  .rd-6001 h1 { font-size: 24vw; } .rd-6001 .is-top { padding-top: 56px; } .rd-6001 .k-what { margin-top: 26px; font-size: 22px; } .rd-6001 .k-me { grid-template-columns: minmax(0, 1fr); margin-top: 22px; } .rd-6001 .is-file > p { font-size: 22px; }
+  .rd-6001 h1 { font-size: 24vw; } .rd-6001 .k-no { top: 24px; right: 18px; font-size: 19px; } .rd-6001 .is-top { padding-top: 56px; } .rd-6001 .k-what { margin-top: 26px; font-size: 22px; } .rd-6001 .k-me { grid-template-columns: minmax(0, 1fr); margin-top: 22px; } .rd-6001 .is-file > p { font-size: 22px; }
   .rd-6001 .k-turn.k-turn:not(.is-top, .is-file, .is-last) { grid-template-columns: minmax(0, 1fr); gap: 14px; } .rd-6001 .k-bit.k-bit { order: 0; width: 210px; } .rd-6001 :is(.is-none, .is-earth, .is-salt) .k-bit { margin-left: auto; }
   .rd-6001 .k-turn .k-art { scale: 1.08; } .rd-6001 .is-last .k-bit { width: 100%; margin: 44px 0 36px; } .rd-6001 .is-last { padding-bottom: 100px; } .rd-6001 .k-keep { font-size: 24px; }
   .rd-6001 .k-roll { --d: calc(30px + (1 - var(--gone)) * 22px); height: 52px; margin-top: -52px; width: calc(100vw - 14px); } .rd-6001 :is(.k-arm, .k-to) { display: none; } .rd-6001 .k-strays svg { width: 26px; }

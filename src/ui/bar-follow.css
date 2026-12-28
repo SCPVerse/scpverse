@@ -1,0 +1,29 @@
+/* The bar of an SCP page once its top is out of sight (followBar in topbar.ts puts data-bar on the root of the page).
+   No data-bar: the bar is where the page put it, untouched. "hid": waiting above the window, but Tab still reaches it.
+   "on": small, on the page's own paper. The two colours are read at the root, so a bar that a page paints for its
+   opening scene does not carry that ink to the middle of the text. */
+.sp { --bf-b: var(--pg); --bf-i: var(--pi); }
+.p173 { --bf-b: var(--cell); --bf-i: var(--fl); }
+/* this page paints its paper without --pg */
+.sp.sp-5000 { --bf-b: #ccd2ca; --bf-i: #1c2529; }
+.sp.sp-3000 { --bf-b: #050c11; --bf-i: #f3ead8; }
+[data-bar] > :is(.sp-top, .p173-top) {
+  position: fixed !important; inset: 0 0 auto !important; z-index: 40 !important; height: auto !important; min-height: 0 !important;
+  padding: calc(4px + env(safe-area-inset-top, 0px)) clamp(12px, 4vw, 48px) 4px !important;
+  background: var(--bf-b) !important; color: var(--bf-i) !important; opacity: 1 !important; pointer-events: auto !important;
+  border: 0 !important; border-bottom: 1px solid color-mix(in srgb, var(--bf-i) 30%, transparent) !important; box-shadow: none !important; transition: none !important;
+}
+[data-bar='hid'] > :is(.sp-top, .p173-top) { translate: 0 -110%; }
+/* over the end of the scene, but never over the open panel of the menu */
+[data-bar] > :is(.sp-top, .p173-top):has(.mn-p:not([hidden])) { z-index: 44 !important; }
+[data-bar] > :is(.sp-top, .p173-top) :is(.sp-back, .p173-back, .sound-b, .mn-b):not(.mn-p *) {
+  min-height: 44px !important; min-width: 44px; color: var(--bf-i) !important; background: transparent !important;
+  border: 0 !important; border-radius: 0 !important; box-shadow: none !important; rotate: none !important; translate: none !important;
+}
+[data-bar] > :is(.sp-top, .p173-top) .mn-b[aria-expanded='true'] { background: var(--bf-i) !important; color: var(--bf-b) !important; }
+@media (hover: hover) { [data-bar] > :is(.sp-top, .p173-top) :is(.sp-back, .p173-back, .sound-b, .mn-b):not(.mn-p *):hover { background: var(--bf-i) !important; color: var(--bf-b) !important; } }
+[data-bar] > :is(.sp-top, .p173-top) :is(.sp-back, .p173-back, .sound-b, .mn-b):not(.mn-p *):focus-visible { outline: 3px solid var(--bf-i) !important; outline-offset: -4px !important; }
+[data-bar] > :is(.sp-top, .p173-top) .tpc { display: none; }
+[data-bar] > .skip { position: fixed; }
+@media (max-width: 720px) { [data-bar] > :is(.sp-top, .p173-top) :is(.is-home, .fav-b, .fav-slot):not(.mn-p *) { display: none; } }
+@media print { [data-bar] > :is(.sp-top, .p173-top) { display: none !important; } }

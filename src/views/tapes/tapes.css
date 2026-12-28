@@ -1,7 +1,7 @@
 /* P17: the projection room. Bottle-green wall, a white screen on a roller, a walnut shelf, a machine the colour of old plastic.
    The root of this page is .tp itself, so nothing here may start with a second class of the root.
    --room is the height left between the bars of the site (index.ts, settle): screen, machine and shelf always fit in it. */
-.tp { --hand: 'Segoe Print', 'Bradley Hand', 'Chalkboard SE', 'Fredoka', cursive; --thin: 'Sofia Sans Extra Condensed', sans-serif; --ink: #c4391f; position: relative; background: #2b5f50; color: #f8f1dd; font: 400 17px/1.5 'Archivo', system-ui, sans-serif; overflow-x: clip; }
+.tp { --hand: 'Segoe Print', 'Patrick Hand', 'Bradley Hand', 'Chalkboard SE', 'Fredoka', cursive; --thin: 'Sofia Sans Extra Condensed', sans-serif; --ink: #c4391f; position: relative; background: #2b5f50; color: #f8f1dd; font: 400 17px/1.5 'Archivo', system-ui, sans-serif; overflow-x: clip; }
 .tp .topbar { position: relative; z-index: 3; background: #16312a; }
 .tp main { --room: calc(100dvh - 58px); position: relative; display: grid; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr) clamp(380px, 39vw, 680px); height: max(var(--room), 590px); background: linear-gradient(#2b5f50 0 calc(100% - 150px), #1c4037 calc(100% - 150px) calc(100% - 142px), #6d4326 calc(100% - 142px)); }
 .tp main:focus { outline: none; }

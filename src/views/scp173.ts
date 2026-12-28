@@ -7,6 +7,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
 import { applyI18n, fill, getLang, onLang, t } from '../i18n'
 import { controls, bindTopbar } from '../ui/topbar'
+import { playing } from '../address'
 import { backTo } from '../ui/history'
 import { homeLink } from '../ui/scp-page'
 import { icons } from '../ui/icons'
@@ -82,7 +83,7 @@ export function scp173View(): View {
     root.innerHTML = `
     <a class="skip" href="#main" data-i18n="common.skip"></a>
     <header class="p173-top">
-      <a class="p173-back" href="${backTo('/scp/173')?.href ?? '/'}">${icons.back}<span class="p173-bl"></span></a>${backTo('/scp/173') ? homeLink('p173-back') : ''}${cassetteFor('173')}
+      <a class="p173-back" href="${playing() ? '/scp/173' : backTo('/scp/173')?.href ?? '/'}">${icons.back}<span class="p173-bl"></span></a>${!playing() && backTo('/scp/173') ? homeLink('p173-back') : ''}${cassetteFor('173')}
       <div class="p173-ctl"><span class="fav-slot"></span>${controls()}</div>
     </header>
     <main id="main" tabindex="-1">
@@ -273,6 +274,9 @@ export function scp173View(): View {
       q('.pl-a').setAttribute('transform', `translate(${a.x} ${a.y})`)
       q('.pl-b').setAttribute('transform', `translate(${b.x} ${b.y})`)
       q('.pl-c').setAttribute('transform', `translate(${c.x} ${c.y})`)
+      // at the door the three stand on one another: one name is enough there
+      const apart = Math.min(enter, 1 - exit) > 0.62
+      q('.pl-name-a').style.opacity = q('.pl-name-b').style.opacity = q('.pl-name-c').style.opacity = apart ? '1' : '0'
       const watching = look * (1 - clamp((p - 0.93) / 0.05))
       cone(q('.pl-cone-a'), a, blinkA ? 0 : watching)
       cone(q('.pl-cone-b'), b, watching)
@@ -312,7 +316,7 @@ export function scp173View(): View {
     const s = d()
     applyI18n(root)
     $('.p173-top .tpc').outerHTML = cassetteFor('173')
-    $('.p173-bl').textContent = backTo('/scp/173')?.label ?? s.back
+    $('.p173-bl').textContent = playing() ? 'SCP-173' : backTo('/scp/173')?.label ?? s.back
     root.querySelectorAll('.what-text > p:not(.src)').forEach((p, i) => (p.textContent = s.what[i]))
     root.querySelectorAll('.rules-steps li > span:last-child').forEach((p, i) => (p.textContent = s.rulesSteps[i]))
     const sheet = $('.sheet-173')

@@ -1,0 +1,7 @@
+/* The picture goes down in thirteen steps, as many as there are in each flight. */
+.sfr.fr-087.is-left .fr-go { color: #eef2ea; }
+.sfr.fr-087.is-left { --fr-r: 8fr; }
+.sfr.fr-087.is-left .fr-pic { clip-path: polygon(0 0, 46% 0, 46% 7.7%, 50.5% 7.7%, 50.5% 15.4%, 55% 15.4%, 55% 23.1%, 59.5% 23.1%, 59.5% 30.8%, 64% 30.8%, 64% 38.5%, 68.5% 38.5%, 68.5% 46.2%, 73% 46.2%, 73% 53.8%, 77.5% 53.8%, 77.5% 61.5%, 82% 61.5%, 82% 69.2%, 86.5% 69.2%, 86.5% 76.9%, 91% 76.9%, 91% 84.6%, 95.5% 84.6%, 95.5% 92.3%, 100% 92.3%, 100% 100%, 0 100%); }
+.sfr.fr-087.is-left .fr-t { padding-left: 0; }
+.sfr.fr-087.is-left .sp-l a { background: #11140f; color: #eef2ea; }
+@media (max-width: 860px) { .sfr.fr-087.is-left .fr-pic { clip-path: polygon(0 0, 100% 0, 100% 100%, 92.3% 100%, 92.3% 97.4%, 84.6% 97.4%, 84.6% 94.8%, 76.9% 94.8%, 76.9% 92.2%, 69.2% 92.2%, 69.2% 89.6%, 61.5% 89.6%, 61.5% 87%, 53.8% 87%, 53.8% 84.4%, 46.2% 84.4%, 46.2% 81.8%, 38.5% 81.8%, 38.5% 79.2%, 30.8% 79.2%, 30.8% 76.6%, 23.1% 76.6%, 23.1% 74%, 15.4% 74%, 15.4% 71.4%, 7.7% 71.4%, 7.7% 68.8%, 0% 68.8%); } .sfr.fr-087.is-left .fr-t { padding-left: 18px; } .sfr.fr-087.is-left .sp-ctl > *, .sfr.fr-087.is-left .sp-ctl > * > button { background-color: #11140f; color: #eef2ea; } }

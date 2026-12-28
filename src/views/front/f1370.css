@@ -1,0 +1,4 @@
+/* His name on the red plate he speaks with: he announces himself in capitals, whatever they call him. */
+.sfr.sfr.fr-1370 .fr-t h1 { justify-self: start; padding: 0.16em 0.22em 0.14em; background: var(--pr); color: #fff; font-size: clamp(2.3rem, 4.9vw, 5.2rem); font-weight: 900; text-transform: uppercase; }
+.sfr.sfr.fr-1370 .fr-t h1 small { margin-bottom: 0.4em; color: #ffe3d8; text-transform: none; }
+@media (max-width: 860px) { .sfr.sfr.fr-1370 .fr-t h1 { font-size: clamp(2.1rem, 10.5vw, 3.4rem); } }

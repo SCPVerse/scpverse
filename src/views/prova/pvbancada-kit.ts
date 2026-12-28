@@ -198,7 +198,7 @@ export function tape(word: string, w = 0.9): THREE.Mesh {
       c.fillStyle = '#f2e6b8'
       c.fillRect(0, 0, 512, 144)
       c.fillStyle = '#1c2733'
-      c.font = '700 84px "Segoe Print", "Bradley Hand", Fredoka, cursive'
+      c.font = '700 84px "Segoe Print", "Patrick Hand", "Bradley Hand", Fredoka, cursive'
       c.textAlign = 'center'
       c.textBaseline = 'middle'
       c.fillText(word, 256, 78, 480)

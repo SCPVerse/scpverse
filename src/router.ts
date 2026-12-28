@@ -1,5 +1,5 @@
 // Router: / monitor, /scp/173, /credits.
-import { pageAt } from './address'
+import { routeAt } from './address'
 import { tab } from './store'
 import { visited } from './ui/history'
 import { setHere } from './ui/here'
@@ -7,6 +7,7 @@ import { setScene } from './audio/sound'
 import { leavePage } from './audio/samples'
 import { dawn } from './ui/dawn'
 import { brokenView } from './ui/broken'
+import { letters } from './ui/letters'
 export interface View {
   el: HTMLElement
   title: () => string
@@ -17,12 +18,12 @@ export interface View {
 /** A route ending in /* gets the rest of the path. */
 type Factory = (param: string) => View | Promise<View>
 
-export function createRouter(outlet: HTMLElement, routes: Record<string, Factory>, home: string, lost: Factory, onLeave: (path: string, y: number) => void = () => {}) {
+export function createRouter(outlet: HTMLElement, routes: Record<string, Factory>, home: string, lost: Factory, onLeave: (path: string, y: number) => void = () => {}, /** Something that stands in front of an address, for now. */ before: (path: string) => Factory | undefined = () => undefined) {
   let current: View | null = null
   let currentPath = ''
 
   const path = () => {
-    return pageAt()
+    return routeAt()
   }
 
   const render = (y = 0) => {
@@ -31,7 +32,7 @@ export function createRouter(outlet: HTMLElement, routes: Record<string, Factory
     const first = current === null
     const cut = p.lastIndexOf('/')
     const wild = routes[p] ? undefined : routes[`${p.slice(0, cut)}/*`]
-    const factory = routes[p] ?? wild ?? (p === '/' ? routes[home] : lost)
+    const factory = before(p) ?? routes[p] ?? wild ?? (p === '/' ? routes[home] : lost)
     if (currentPath) onLeave(currentPath, window.scrollY)
     currentPath = p
     visited(p)
@@ -72,7 +73,7 @@ export function createRouter(outlet: HTMLElement, routes: Record<string, Factory
       location.reload()
     }
     const made = factory(arg)
-    if (made instanceof Promise) void made.then((v) => { tab.del(again); show(v) }, failed)
+    if (made instanceof Promise) void Promise.all([made, letters(p.replace(/^\/play\//, '/scp/'))]).then(([v]) => { tab.del(again); show(v) }, failed)
     else show(made)
   }
 

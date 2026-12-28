@@ -408,7 +408,7 @@ export class House {
     for (const n of this.def.notes) {
       const a = clamp(1.3 - Math.hypot(n.x - this.me.ax, (n.y - this.me.ay) * 0.8) / 150) * this.me.lum
       if (a < 0.02) continue
-      g.save(); g.translate(n.x, n.y); g.rotate(-0.05); g.transform(1, 0, 0.16, 1, 0, 0); g.globalAlpha = clamp(a); g.fillStyle = '#3a2350'; g.textAlign = 'center'; g.font = "700 27px 'Segoe Print','Bradley Hand','Noteworthy',cursive"
+      g.save(); g.translate(n.x, n.y); g.rotate(-0.05); g.transform(1, 0, 0.16, 1, 0, 0); g.globalAlpha = clamp(a); g.fillStyle = '#3a2350'; g.textAlign = 'center'; g.font = "700 27px 'Segoe Print','Patrick Hand','Bradley Hand','Noteworthy',cursive"
       WALL[n.k][1][this.L].split('\n').forEach((q, i) => g.fillText(q, 0, i * 34)); g.restore()
     }
   }

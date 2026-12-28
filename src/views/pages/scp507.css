@@ -1,5 +1,5 @@
 /* SCP-507: a lilac cafeteria, an orange chair, blue trays and a yellow form */
-.sp-507 { --pg: #23264a; --pi: #f6f0ff; --pi2: #c9c1e6; --pa: #ffb36b; --pl: rgb(246 240 255 / 0.3); --ph: 'Sofia Sans', system-ui, sans-serif; --wall: #cfc3ea; --ink: #23264a; --shirt: #2f8a86; --shirt2: #23706d; --hand: 'Segoe Print', 'Bradley Hand', 'Chalkboard SE', 'Fredoka', cursive; }
+.sp-507 { --pg: #23264a; --pi: #f6f0ff; --pi2: #c9c1e6; --pa: #ffb36b; --pl: rgb(246 240 255 / 0.3); --ph: 'Sofia Sans', system-ui, sans-serif; --wall: #cfc3ea; --ink: #23264a; --shirt: #2f8a86; --shirt2: #23706d; --hand: 'Segoe Print', 'Patrick Hand', 'Bradley Hand', 'Chalkboard SE', 'Fredoka', cursive; }
 .sp-507 .sp-top { --pi: #23264a; --pg: #efe9fb; --pa: #a8430f; --pl: rgb(35 38 74 / 0.42); color: var(--pi); }
 .k { position: relative; }
 .k-stage { position: relative; height: 100dvh; min-height: 540px; overflow: clip; background: var(--wall); user-select: none; -webkit-user-select: none; outline: none; }

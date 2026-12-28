@@ -1,0 +1,7 @@
+/* The button is the hatch in the iron door. It opens a little more under the hand. */
+.sfr.fr-5031.is-left .fr-go { min-height: 92px; padding: 12px 40px 30px 34px; border: 4px solid #0d171d; background: radial-gradient(circle at 14px 14px, #9db1b8 0 4px, transparent 5px), radial-gradient(circle at calc(100% - 14px) 14px, #9db1b8 0 4px, transparent 5px), #3d535f; color: #fff6e6; box-shadow: inset 0 -16px 0 #0d171d; }
+.sfr.fr-5031.is-left .fr-go:hover { background: radial-gradient(circle at 14px 14px, #9db1b8 0 4px, transparent 5px), radial-gradient(circle at calc(100% - 14px) 14px, #9db1b8 0 4px, transparent 5px), #3d535f; box-shadow: inset 0 -26px 0 #0d171d; }
+@media (prefers-reduced-motion: no-preference) { html:not(.calm) .sfr.fr-5031.is-left .fr-go { transition: box-shadow 400ms ease-out; } }
+/* the bar lies over the picture */
+.sfr.fr-5031.is-left :is(.sp-back, .sp-ctl > button, .mn-b) { background: #26363f; color: #fff6e6; border-color: #8fa3ab; }
+.sfr.fr-5031.is-left .sp-top .sp-back { padding: 0 12px; }

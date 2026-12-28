@@ -1,6 +1,6 @@
 /* SCP-738: a bare concrete cell in daylight colours, and in the middle of it a cardinal's furniture. Royal purple, mahogany,
    brass and one long sheet of parchment. The velvet is a variable because it can be sold. */
-.sp-738 { --pg: #cbc6bb; --pi: #2a1636; --pi2: #554463; --pa: #5a2183; --pl: rgb(42 22 54 / 0.36); --ph: 'Palatino Linotype', Palatino, 'Book Antiqua', 'Noto Serif', Georgia, serif; --pb: 'Sofia Sans', system-ui, sans-serif; --v: #5f2a8c; --vl: #8a55b8; --vd: #3f1863; --skin: #f6ebcd; --ink: #2a1636; }
+.sp-738 { --pg: #cbc6bb; --pi: #2a1636; --pi2: #554463; --pa: #5a2183; --pl: rgb(42 22 54 / 0.36); --ph: 'Palatino Linotype', Palatino, 'Book Antiqua', 'EB Garamond', 'Noto Serif', Georgia, serif; --pb: 'Sofia Sans', system-ui, sans-serif; --v: #5f2a8c; --vl: #8a55b8; --vd: #3f1863; --skin: #f6ebcd; --ink: #2a1636; }
 .sp-738.no-purple { --v: #8b8883; --vl: #aeaba5; --vd: #64615d; --pa: #45413d; --pi: #2b2926; --pi2: #57534e; --ink: #2b2926; }
 .sp-738 .sp-back, .sp-738 .sp-top { color: var(--pi); }
 .dd { position: relative; height: 100dvh; min-height: 600px; overflow: hidden; color: var(--pi); font-family: var(--pb); background: #cbc6bb; user-select: none; -webkit-user-select: none; --edge: 56%; --sw: min(640px, 100% - 20px); }

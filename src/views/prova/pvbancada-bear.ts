@@ -313,7 +313,7 @@ export const teddy: Trial = {
       g.strokeRect(7, 7, 498, 234)
       g.fillStyle = '#1b3f8c'
       g.textAlign = 'center'
-      g.font = '700 74px "Segoe Print", "Bradley Hand", Fredoka, cursive'
+      g.font = '700 74px "Segoe Print", "Patrick Hand", "Bradley Hand", Fredoka, cursive'
       g.fillText(L === 'en' ? (d.v === 'toy' ? 'ordinary' : 'SCP-1048') : d.v === 'toy' ? 'comum' : 'SCP-1048', 256, 150, 450)
     }) }), 0.04, 1.18, 0.24)
     tag.rotation.set(-0.12, 0, -0.06)

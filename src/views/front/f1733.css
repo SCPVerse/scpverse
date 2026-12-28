@@ -1,0 +1,7 @@
+/* Two showings of the same second, side by side under the line the archive uses to compare them. */
+.sfr.sfr.fr-1733 .fr-pic { aspect-ratio: 1.7778; overflow: hidden; border: 12px solid #0d1218; border-radius: 10px; }
+.sfr.sfr.fr-1733 .fr-pic img { box-shadow: none; transform: none !important; }
+.sfr.sfr.fr-1733 .fr-pic::before { content: ''; position: absolute; z-index: 1; inset: 0 0 0 72%; background: url(/capa/1733-b.webp) 100% 50% / 357.143% auto; }
+.sfr.sfr.fr-1733:lang(en) .fr-pic::before { background-image: url(/capa/1733-b-en.webp); }
+.sfr.sfr.fr-1733 .fr-pic::after { content: ''; position: absolute; z-index: 2; left: calc(72% - 3px); top: 0; bottom: 0; width: 6px; background: var(--hot); }
+@media (max-width: 860px) { .sfr.sfr.fr-1733 .fr-h { grid-template-rows: auto auto; } .sfr.sfr.fr-1733 .fr-pic { margin: 76px 18px 8px; border-width: 8px; aspect-ratio: 1.7778; } }

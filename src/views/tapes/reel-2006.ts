@@ -192,7 +192,7 @@ export const reel2006: Reel = {
       for (let i = 0; i < 9; i++) oval(g, 'rgb(255 255 255 / 0.03)', rnd(i) * w, rnd(i + 9) * h, 150, 40, rnd(i + 4))
       g.textBaseline = 'alphabetic'
       g.fillStyle = '#f2f1e6'
-      const f = (n: number) => `600 ${h * n}px 'Fredoka', 'Segoe Print', cursive`
+      const f = (n: number) => `600 ${h * n}px 'Fredoka', 'Segoe Print', 'Patrick Hand', cursive`
       g.font = f(0.072)
       g.fillText(TX('What scares people', 'O que assusta gente')[s.L], w * 0.15, h * 0.15)
       g.font = f(0.06)

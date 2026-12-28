@@ -48,7 +48,7 @@
 .gd-box:active i::after, .gd-box:focus-visible i::after { content: ''; position: absolute; left: 4px; top: -7px; width: 11px; height: 21px; border: solid #35589b; border-width: 0 5px 5px 0; rotate: 38deg; }
 .gd-box small { display: block; font-size: 16px; font-weight: 500; color: var(--pi2); }
 .is-welsh { width: min(400px, 100%); background: #fdf3da; text-align: center; }
-.gd-w { font-family: 'Segoe Print', 'Bradley Hand', 'Noteworthy', 'Ink Free', cursive; color: #35356b; }
+.gd-w { font-family: 'Segoe Print', 'Patrick Hand', 'Bradley Hand', 'Noteworthy', 'Ink Free', cursive; color: #35356b; }
 .gd-w .is-old { padding: 8px 0 26px; font-size: 22px; line-height: 1.7; opacity: 0.84; }
 .gd-w .is-tiny { padding-top: 22px; border-top: 2px dashed rgb(53 53 107 / 0.35); font-size: 21px; font-weight: 700; rotate: -1.5deg; }
 .is-draw { width: min(520px, 100%); background: #fdf3da; text-align: center; } .gd-pie svg { display: block; width: 100%; }

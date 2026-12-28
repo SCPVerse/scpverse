@@ -1,5 +1,5 @@
 /* SCP-990: posters in four inks. --p paper, --i dark ink, --a and --b the two colours of the night; every dream sets its own */
-.sp-990 { --p: #f6e8c6; --i: #10182f; --a: #efa53c; --b: #3c5c91; --pg: #10182f; --pi: #f6e8c6; --pi2: #b9c3dc; --pa: #ffc265; --pl: rgb(246 232 198 / 0.28); --pb: 'Sofia Sans', system-ui, sans-serif; --hand: 'Segoe Print', 'Bradley Hand', 'Noteworthy', 'Ink Free', cursive; font-size: 18px; }
+.sp-990 { --p: #f6e8c6; --i: #10182f; --a: #efa53c; --b: #3c5c91; --pg: #10182f; --pi: #f6e8c6; --pi2: #b9c3dc; --pa: #ffc265; --pl: rgb(246 232 198 / 0.28); --pb: 'Sofia Sans', system-ui, sans-serif; --hand: 'Segoe Print', 'Patrick Hand', 'Bradley Hand', 'Noteworthy', 'Ink Free', cursive; font-size: 18px; }
 .sp-990 .sp-top { z-index: 7; }
 .sp-990 .sp-top :is(.sp-back, .sp-ctl > .sound-b, .mn-b) { min-height: 44px; padding-inline: 12px; background: var(--i); color: var(--p); border: 2px solid var(--i); transition: background 1s; }
 .sp-990 .sp-top :is(.sp-back, .sp-ctl > .sound-b, .mn-b):hover { background: var(--p); color: var(--i); }

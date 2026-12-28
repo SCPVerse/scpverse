@@ -1,0 +1,5 @@
+/* Seen through the keyhole that the key on the tray is for. */
+.sfr.fr-005.is-side .fr-pic { place-self: center; width: auto; height: min(78svh, 760px); aspect-ratio: 100 / 118; margin-top: 60px; overflow: visible; }
+.sfr.fr-005.is-side .fr-pic img, .sfr.fr-005.is-side .fr-pic::before { -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 118'%3E%3Cpath d='M50 2A40 40 0 0 1 66 78.600L77 117Q77.5 118 76 118H24Q22.5 118 23 117L34 78.600A40 40 0 0 1 50 2Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 118'%3E%3Cpath d='M50 2A40 40 0 0 1 66 78.600L77 117Q77.5 118 76 118H24Q22.5 118 23 117L34 78.600A40 40 0 0 1 50 2Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; }
+.sfr.fr-005.is-side .fr-pic::before { content: ''; position: absolute; inset: -3.4%; background: #a87a22; }
+@media (max-width: 860px) { .sfr.fr-005.is-side .fr-h { grid-template-rows: auto auto; } .sfr.fr-005.is-side .fr-pic { height: min(38svh, 380px); margin: 76px 0 4px; } }

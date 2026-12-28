@@ -66,7 +66,7 @@ function tank(L: string, level: number): { o: THREE.Group; body: THREE.Mesh; set
       c.bezierCurveTo(200, y(INSIDE) - 6, 420, y(INSIDE) + 7, 640, y(INSIDE) - 2)
       c.stroke()
       c.textAlign = 'left'
-      c.font = '700 104px "Segoe Print", "Bradley Hand", Fredoka, cursive'
+      c.font = '700 104px "Segoe Print", "Patrick Hand", "Bradley Hand", Fredoka, cursive'
       c.lineWidth = 12
       c.strokeStyle = 'rgb(255 255 255 / .85)'
       c.strokeText(L === 'en' ? '2.8 L' : '2,8 L', 40, y(INSIDE) - 72)

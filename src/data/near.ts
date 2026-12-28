@@ -21,7 +21,7 @@ const flat = (s: string) => plain(s).replace(/[^a-z0-9]+/g, ' ').trim()
 /** Doors that are not rooms, and words people use for some that are. */
 const ALSO: [string, string[]][] = [
   ['/', ['monitor', 'home', 'inicio', 'globo', 'globe', 'index', 'index html']], ['/rooms', ['rooms', 'salas', 'sitio', 'o sitio', 'site', 'jogos', 'games', 'game', 'jogo']], ['/mine', ['mine', 'pasta', 'minha pasta', 'folder', 'my folder', 'conta', 'account', 'login']],
-  ['/credits', ['credits', 'creditos']], ['/support', ['support', 'apoio', 'apoiar', 'doacao', 'donate', 'contas']], ['/contact', ['contact', 'contato', 'portaria']], ['/coverage', ['coverage']], ['/notice', ['notice', 'aviso']],
+  ['/foundation', ['foundation', 'fundacao', 'o que e', 'sobre', 'about']], ['/credits', ['credits', 'creditos']], ['/support', ['support', 'apoio', 'apoiar', 'doacao', 'donate', 'contas']], ['/contact', ['contact', 'contato', 'portaria']], ['/coverage', ['coverage']], ['/notice', ['notice', 'aviso']],
   ['/privacy', ['privacy', 'privacidade']], ['/terms', ['terms', 'termos']], ['/files', ['files', 'fichas', 'fichario', 'arquivo', 'scps', 'scp', 'file', 'search', 'busca']], ['/daily', ['case', 'caso', 'mesa']], ['/tapes', ['fitas', 'fita', 'tape']], ['/cameras', ['camera', 'cams']], ['/mtf', ['equipes', 'forcas tarefa', 'forca tarefa']], ['/factions', ['faccoes', 'faccao', 'faction']],
 ]
 export async function nearest(hash: string, L: Lang): Promise<Near | null> {

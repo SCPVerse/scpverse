@@ -1,0 +1,6 @@
+/* A park sign on two posts: from outside, nothing here says what is underneath. */
+.sfr.sfr.fr-2000 .fr-t { position: relative; align-self: center; margin-bottom: 120px; padding: 34px 38px 36px; border-radius: 16px; background: #5a3417; color: #fbf0cf; box-shadow: inset 0 0 0 8px #5a3417, inset 0 0 0 11px #f0d58a; }
+.sfr.sfr.fr-2000 .fr-t::before, .sfr.sfr.fr-2000 .fr-t::after { content: ''; position: absolute; top: calc(100% - 1px); width: 30px; height: 100vh; background: #43250f; } .sfr.sfr.fr-2000 .fr-t::before { left: 70px; } .sfr.sfr.fr-2000 .fr-t::after { right: 70px; }
+.sfr.sfr.fr-2000 .fr-h { overflow: hidden; } .sfr.sfr.fr-2000 .fr-t h1 small, .sfr.sfr.fr-2000 .fr-l { color: #f0d58a; }
+.sfr.sfr.fr-2000 .fr-go { background: #f0d58a; color: #33190a; } .sfr.sfr.fr-2000 .fr-go:hover { background: #fffbee; } .sfr.sfr.fr-2000 .fr-tp:hover { color: #f0d58a; }
+@media (max-width: 860px) { .sfr.sfr.fr-2000 .fr-t { margin: -26px 10px 40px; padding: 26px 22px 28px; } }

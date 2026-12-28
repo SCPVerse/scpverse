@@ -9,7 +9,7 @@
 // ekhi, a country or anywhere on Earth; amida, the end of the world, with no way left to stop it.
 // Risk asks what happens to whoever is near: warning, usually nothing and sometimes serious; danger, serious harm is
 // the usual result; critical, death is.
-// A value that the file gives no ground for is left out (SCP-055 and SCP-2317 have no risk).
+// A value that the file gives no ground for is left out (SCP-055 and SCP-2317 have no risk; the owner chose the plain sentence of 055).
 //   fields    SCP-1296, SCP-1867 and SCP-2602 use labels of their own. The page shows those and nothing of ours: Disruption and
 //             Risk belong to a system these files are not in.
 import type { AcsEntry, Text } from '../ui/acs-bar'
@@ -49,6 +49,7 @@ export const ACS: Record<string, AcsEntry> = {
     id: '055', contain: 'keter', disrupt: 'keneq', origin: 'ours',
     why: {
       disrupt: x('A whole Site works around it, and the people there will tell you it does not exist.', 'Um Sítio inteiro trabalha em volta dele, e as pessoas de lá dizem que ele não existe.'),
+      risk: x('Whoever goes in sees everything and forgets it soon after. The confusion wears off. If something worse happens, nobody will know.', 'Quem entra vê tudo e logo esquece. A confusão passa com o tempo. Se acontecer coisa pior, ninguém vai saber.'),
     },
   },
   // Only level 3 and above may know that it exists. The reason speaks as the toaster, like the page does.
@@ -470,6 +471,13 @@ export const ACS: Record<string, AcsEntry> = {
     why: {
       disrupt: x('Loose and cold, it does not stop growing, and it changes whatever it reaches. Heat still makes it go back.', 'Solta e no frio, ela não para de crescer e transforma o que alcança. O calor ainda a faz voltar.'),
       risk: x('The nine people it wrapped itself around came out with no injury to the body, but badly shaken.', 'As nove pessoas que ela envolveu saíram sem ferimento no corpo, mas muito abaladas.'),
+    },
+  },
+  '002': {
+    id: '002', contain: 'euclid', origin: 'ours',
+    why: {
+      disrupt: x('From about twenty metres, it can already confuse what a person perceives.', 'A uns vinte metros, já pode confundir o que a pessoa percebe.'),
+      risk: x('Whoever goes in may vanish, and then the room has new furniture.', 'Quem entra pode sumir, e depois a sala tem móveis novos.'),
     },
   },
   // The file writes this word where the class goes and never says which one was meant. The page swaps one word in each reason, on purpose.

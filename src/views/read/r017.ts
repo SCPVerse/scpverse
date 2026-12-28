@@ -10,8 +10,8 @@ import { develop, type Shot } from './r017-film'
 const x = (en: string, pt: string): Text => ({ en, 'pt-BR': pt })
 const T = {
   h: x('The light never goes out', 'Aqui a luz não apaga'),
-  what: x('SCP-017 is a figure made of smoke, shaped like a person and about 80 centimetres tall. If something casts a shadow on it, it leaps at that thing and covers it completely. Then it goes back to its usual size, and the thing is gone.', 'O SCP-017 é um vulto de fumaça, com forma de gente e uns 80 centímetros de altura. Se alguma coisa faz sombra nele, ele salta em cima dessa coisa e a cobre inteira. Depois volta ao tamanho de sempre, e a coisa some.'),
-  me: x('It is kept locked up by the Foundation, which puts away what science cannot explain. There is a camera on the wall of the cell, and I develop the film. This is my table: it lights up from below, so that the photos can be seen. I have never been in the cell.', 'Quem o mantém preso é a Fundação, que guarda o que a ciência não explica. Há uma câmera na parede da cela, e eu revelo o filme. Esta é a minha mesa: ela acende por baixo, para dar para ver as fotos. Na cela eu nunca entrei.'),
+  what: x('What I develop on this film is about 80 centimetres tall. It is a figure of smoke shaped like a person, and no shadow may fall on it. If anything shades it, it leaps on top, covers it whole and goes back to its usual size. Whatever was covered is gone.', 'O que aparece nestas fotos tem uns 80 centímetros de altura. É um vulto de fumaça com forma de gente, e nenhuma sombra pode cair nele. Se algo lhe faz sombra, ele pula em cima, cobre inteiro e volta ao tamanho de antes. O que foi coberto some.'),
+  me: x('There is a camera on the wall of the cell, and I develop what it records. This is my table: it lights up from below, so that the photos can be seen. I have never been in the cell.', 'Há uma câmera na parede da cela, e eu revelo o que ela grava. Esta é a minha mesa: ela acende por baixo, para dar para ver as fotos. Na cela eu nunca entrei.'),
   neg: x('This is a negative: whatever was bright comes out black, and whatever was dark comes out clear.', 'Isto é um negativo: o que era claro sai preto, e o que era escuro sai claro.'),
   pos: x('The same photo with light and dark in their places. There is no dark corner in the room.', 'A mesma foto, com o claro e o escuro no lugar. Não há canto escuro na sala.'),
   lamps: x('The discs are floodlights, on the walls, the ceiling and the floor. The light comes from every side.', 'Os discos são holofotes, nas paredes, no teto e no chão. A luz vem de todos os lados.'),
@@ -56,7 +56,7 @@ export const view = () => readPage({
     const t = (k: Text) => esc(k[L])
     const words = (k: Text) => t(k).replace('SCP-017', '<span class="k-nb">SCP-017</span>')
     return `
-    <div class="k-lead k-film"><h1>${t(T.h)}</h1></div>
+    <div class="k-lead k-film">${edge('SCP-017')}<h1>${t(T.h)}</h1></div>
     <p class="k-what">${words(T.what)}</p><p class="k-me">${t(T.me)}</p>
     <section class="k-one">
       <div class="k-big k-film">${edge('SCP-017')}<div class="k-f">${shot('still', 3, t(T.a))}${shot('still', 3, t(T.aPos), 'data-pos="1" class="k-pos"')}</div>${edge('1')}</div>

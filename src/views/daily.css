@@ -14,7 +14,7 @@
 .day-ph { position: absolute; z-index: 1; left: 12%; width: 76%; bottom: 4%; padding: 8px 8px 14px; background: #fffaf0; rotate: 2deg; transition: transform 900ms cubic-bezier(0.2, 0.9, 0.3, 1); } .day-ph:empty { display: none; } .day-ph svg { display: block; width: 100%; height: auto; aspect-ratio: 2 / 3; }
 .day-env { --up: 0px; } .day-ph { bottom: auto; top: 0; transform: translateY(calc(8px - var(--up))); height: 190px; overflow: hidden; } .day-env[data-out='1'] { --up: 30px; } .day-env[data-out='2'] { --up: 48px; } .day-env[data-out='3'] { --up: 64px; } .day-env[data-out='4'] { --up: 70px; }
 /* notes */
-.day-nt { position: relative; margin-top: 20px; padding: 15px 17px; background: #fff3a8; color: #2b1a08; rotate: 0.8deg; box-shadow: 0 8px 14px rgb(2 20 18 / 0.4); font: 600 16px/1.42 'Segoe Print', 'Bradley Hand', 'Chalkboard SE', 'Fredoka', cursive; }
+.day-nt { position: relative; margin-top: 20px; padding: 15px 17px; background: #fff3a8; color: #2b1a08; rotate: 0.8deg; box-shadow: 0 8px 14px rgb(2 20 18 / 0.4); font: 600 16px/1.42 'Segoe Print', 'Patrick Hand', 'Bradley Hand', 'Chalkboard SE', 'Fredoka', cursive; }
 .day-nt ul { display: grid; gap: 7px; margin: 10px 0 0; padding: 0; list-style: none; } .day-nt li { display: flex; align-items: center; gap: 14px; line-height: 1.15; } .day-nt li .day-v { min-width: 62px; justify-content: center; }
 .day-nt.is-slip { background: #f6ead2; } .day-nt h2 { font: 700 16px/1.2 'Sofia Sans', sans-serif; color: #96190f; } .day-nt.is-slip p { margin-top: 7px; font: 700 18px/1.38 'Courier Prime', monospace; }
 .day-nt button { min-height: 44px; margin-top: 4px; color: #1b4f9c; font: 700 16px/1.2 'Sofia Sans', sans-serif; text-decoration: underline; text-underline-offset: 4px; }

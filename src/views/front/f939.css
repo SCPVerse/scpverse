@@ -1,0 +1,10 @@
+/* The corridor of the security camera, empty for now. Two pulse monitors for each person: if both stop, whoever is talking is not that person any more. */
+.sfr.fr-939.is-full .fr-w::after { content: ''; display: block; height: 74px; margin-top: 22px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 74'%3E%3Cg fill='none' stroke='%23ff9c84' stroke-width='2.5' stroke-linejoin='round'%3E%3Cpath d='M0 24H34L40 18L46 24L52 4L60 34L65 24H112L118 18L124 24L130 4L138 34L143 24H190L196 18L202 24L208 4L216 34L221 24H420'/%3E%3Cpath d='M0 60H44L50 54L56 60L62 40L70 70L75 60H122L128 54L134 60L140 40L148 70L153 60H200L206 54L212 60L218 40L226 70L231 60H420'/%3E%3C/g%3E%3C/svg%3E") left center / auto 100% no-repeat; }
+@media (max-width: 860px) { .sfr.fr-939.is-full .fr-w::after { height: 48px; margin-top: 12px; } }
+@media (min-width: 861px) {
+  .sfr.fr-939.is-full .fr-t { background: none; }
+  .sfr.fr-939.is-full .fr-pic::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, var(--pg) 0 36%, transparent 66%), radial-gradient(circle at 74% 48%, transparent 0 24%, var(--pg) 78%); }
+  .sfr.fr-939.is-full .fr-pic img { left: 34%; width: 66%; }
+}
+
+@media (max-width: 860px) { .sfr.fr-939 .sp-back { background: var(--pg); } }

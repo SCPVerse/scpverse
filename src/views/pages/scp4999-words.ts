@@ -16,12 +16,8 @@ export const MEM: { say: Text; seen: Text }[] = [
 export const T = {
   region: x('Room 9, at night', 'Quarto 9, à noite'),
   noteT: x('Before you come in', 'Antes de entrar'),
-  note1: x('This room is about the end of a life. There is an old woman, a hospital at night, and somebody who sits down beside her.', 'Este quarto fala do fim de uma vida. Tem uma senhora, um hospital à noite e alguém que se senta ao lado dela.'),
-  note2: x('She is not in pain. It is slow and quiet, and you can take your time.', 'Ela não sente dor. É devagar, é quieto, e dá para ficar o tempo que quiser.'),
-  note3: x('If today is not the day for it, that is fine. The door stays here.', 'Se hoje não for um bom dia para isso, tudo bem. A porta continua aqui.'),
+  note2: x('She is an old woman, and she is not in pain. It is slow and quiet, and you can take your time.', 'Ela é uma senhora de idade e não sente dor. É devagar, é quieto, e dá para ficar o tempo que quiser.'),
   enter: x('Come in, softly', 'Entrar devagar'),
-  other: x('Visit SCP-999 instead. It is orange and it hugs', 'Prefiro visitar o SCP-999. Ele é laranja e abraça'),
-  help: x('If you are the one who needs company today, findahelpline.com lists free lines in your country.', 'Se hoje é você quem precisa de companhia, o CVV atende de graça, a qualquer hora, no 188.'),
   open: x('Room 9. She is awake, looking at the window. Nobody came to visit today.', 'Quarto 9. Ela está acordada, olhando a janela. Hoje não veio ninguém.'),
   sit: x('Sit down beside her', 'Sentar ao lado dela'),
   out: x('Leave, and close the door gently', 'Sair e encostar a porta'),

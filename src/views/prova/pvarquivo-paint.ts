@@ -2,7 +2,7 @@
 import * as THREE from 'three'
 import type { Lang } from '../../i18n'
 
-export const HAND = "'Segoe Print', 'Bradley Hand', 'Chalkboard SE', 'Fredoka', cursive"
+export const HAND = "'Segoe Print', 'Patrick Hand', 'Bradley Hand', 'Chalkboard SE', 'Fredoka', cursive"
 export const UI = "'Archivo', system-ui, sans-serif"
 export const TYPE = "'Courier Prime', monospace"
 type G = CanvasRenderingContext2D

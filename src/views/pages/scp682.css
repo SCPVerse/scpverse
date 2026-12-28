@@ -1,10 +1,12 @@
 /* SCP-682: the room beside the tank. Oxblood walls, a steel window with coral light behind it, a corridor that
    falls apart, a bench with ten things and a clipboard that runs out of signatures */
-.sp-682 { --pg: #f5b3a0; --pi: #3a0f16; --pi2: #57272a; --pa: #7d1712; --pl: rgb(58 15 22 / 0.42); --pb: 'Archivo', system-ui, sans-serif; --hand: 'Segoe Print', 'Bradley Hand', 'Noteworthy', 'Ink Free', cursive; }
+.sp-682 { --pg: #f5b3a0; --pi: #3a0f16; --pi2: #57272a; --pa: #7d1712; --pl: rgb(58 15 22 / 0.42); --pb: 'Archivo', system-ui, sans-serif; --hand: 'Segoe Print', 'Patrick Hand', 'Bradley Hand', 'Noteworthy', 'Ink Free', cursive; }
 .sp-682 .sp-top :is(.sp-back, .sp-ctl > .sound-b, .mn-b) { min-height: 44px; padding-inline: 12px; background: #fff1e2; color: #3a0f16; border: 2px solid #3a0f16; }
 .sp-682 .sp-top :is(.sp-back, .sp-ctl > .sound-b, .mn-b):hover { background: #3a0f16; color: #fff1e2; }
 .rz { position: relative; display: grid; grid-template: 74px minmax(0, 1fr) auto / minmax(0, 1fr) clamp(130px, 14.5vw, 214px) clamp(320px, 27vw, 400px); height: 100dvh; min-height: 640px; max-height: 1200px; padding: 0 clamp(14px, 3.4vw, 48px) 16px; overflow: hidden; color: #3a0f16; background: linear-gradient(#742d28 0 74%, #54191d 74% calc(74% + 6px), #652522 calc(74% + 6px)); }
 .rz button { touch-action: manipulation; }
+/* calm mode gives every box a 1 ms transition: this one is measured right after its rows change (--more), so none */
+.rz { transition-property: none; }
 
 /* ---- the window */
 .rz-w { grid-area: 2 / 1; position: relative; overflow: hidden; border: 11px solid #cfd3ca; border-radius: 14px 0 0 14px; background: #f08e78; box-shadow: 0 0 0 3px #3a0f16, 0 16px 0 -4px #4b161a; }
@@ -144,7 +146,7 @@
 
 /* ---- a phone or a tablet held upright */
 @media (max-width: 860px), (max-width: 1000px) and (orientation: portrait) {
-  .rz { grid-template: 66px minmax(0, 1fr) auto minmax(218px, 31%) / minmax(0, 1fr) clamp(78px, 22vw, 170px); min-height: 600px; padding: 0 8px; }
+  .rz { grid-template: 66px minmax(0, 1fr) auto minmax(calc(218px + var(--more, 0px)), calc(31% + var(--more, 0px))) / minmax(0, 1fr) clamp(78px, 22vw, 170px); min-height: 600px; padding: 0 8px; }
   .rz-w, .rz-cor { border-width: 7px; } .rz-cor { border-left-width: 0; }
   .rz-bench { grid-area: 3 / 1 / 4 / 3; grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: 8px; padding: 0; row-gap: 2px; }
   .rz-bench::before { height: 25px; border-width: 2px; background: #d9a878; } .rz-bench::after { content: ''; position: absolute; z-index: 0; inset: auto 0 calc(50% + 1px); height: 25px; border: 2px solid #3a0f16; border-radius: 5px; background: #d9a878; }

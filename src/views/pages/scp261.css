@@ -1,5 +1,5 @@
 /* SCP-261: a black machine with no window, in a break room as pink as bubble gum. The colour belongs to the room and the packets. */
-.sp-261 { --pg: #3b1029; --pi: #fff1e4; --pi2: #f3bfd0; --pa: #ffd86b; --pl: rgb(255 241 228 / 0.3); --ph: 'Sofia Sans Extra Condensed', 'Archivo', sans-serif; --ink: #35091f; --hand: 'Segoe Print', 'Bradley Hand', 'Chalkboard SE', 'Fredoka', cursive; }
+.sp-261 { --pg: #3b1029; --pi: #fff1e4; --pi2: #f3bfd0; --pa: #ffd86b; --pl: rgb(255 241 228 / 0.3); --ph: 'Sofia Sans Extra Condensed', 'Archivo', sans-serif; --ink: #35091f; --hand: 'Segoe Print', 'Patrick Hand', 'Bradley Hand', 'Chalkboard SE', 'Fredoka', cursive; }
 .sp-261 .sp-top { --pi: #35091f; --pg: #ffe3ec; --pa: #8a0f45; --pl: rgb(53 9 31 / 0.42); color: var(--pi); }
 .sp-261 .sp-file h2, .sp-261 .sp-next h2 { font-weight: 900; font-size: clamp(40px, 5vw, 64px); line-height: 0.92; }
 .sp-261 .nf-id { font-weight: 900; }

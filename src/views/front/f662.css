@@ -1,0 +1,7 @@
+/* The button is the bell: the handle on top, the silver opening out below. */
+.sfr.fr-662.is-card .fr-a { align-items: end; }
+.sfr.fr-662.is-card .fr-go { width: auto; min-height: 128px; padding: 66px 52px 16px 44px; background: linear-gradient(#aebdc2 0 0) 0 100% / 100% 9px no-repeat, #dfe8ea; color: #16302a; clip-path: polygon(45.5% 0, 54.5% 0, 55.5% 5px, 53.8% 40px, 60% 44px, 74% 52px, 83% 66px, 89% 88px, 94% 106px, 100% 118px, 100% 100%, 0 100%, 0 118px, 6% 106px, 11% 88px, 17% 66px, 26% 52px, 40% 44px, 46.2% 40px, 44.5% 5px); }
+.sfr.fr-662.is-card .fr-go:hover { background-color: #fff; }
+.sfr.fr-662.is-card .fr-tp { min-height: 60px; }
+.sfr.fr-662.is-card .fr-pic img { box-shadow: 0 0 0 10px #dfe8ea; }
+.sfr.fr-662 .sp-top { --pi: #fff3e6; --pg: #5e0c1c; --pa: #ffdba3; --pl: rgb(255 235 215 / 0.4); color: #fff3e6; }

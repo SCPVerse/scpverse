@@ -1,5 +1,5 @@
 /* SCP-049, the visit: a hand-coloured engraving seen from the chair. Candle gold, sepia ink, madder, verdigris, lavender */
-.pv-049 { --pg: #efcf8c; --pi: #241729; --pi2: #523a45; --pa: #8f2a1b; --pl: rgb(36 23 41 / 0.42); --ph: Georgia, 'Times New Roman', serif; --pb: Georgia, 'Times New Roman', serif; --hand: 'Segoe Print', 'Bradley Hand', Noteworthy, cursive; font-size: 18px; }
+.pv-049 { --pg: #efcf8c; --pi: #241729; --pi2: #523a45; --pa: #8f2a1b; --pl: rgb(36 23 41 / 0.42); --ph: Georgia, 'Times New Roman', serif; --pb: Georgia, 'Times New Roman', serif; --hand: 'Segoe Print', 'Patrick Hand', 'Bradley Hand', Noteworthy, cursive; font-size: 18px; }
 .pv-049 .sp-top { z-index: 8; }
 .pv-049 .sp-top :is(.sp-back, .sp-ctl > .sound-b, .mn-b) { padding-inline: 12px; background: #f8e7bb; color: #241729; border: 2px solid #241729; min-height: 44px; }
 .pv-049 .sp-top :is(.sp-back, .sp-ctl > .sound-b, .mn-b):hover { background: #7c2418; color: #fdf0cd; }

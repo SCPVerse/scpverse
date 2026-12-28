@@ -1,5 +1,5 @@
 /* SCP-105: a beige visiting room, the white of an instant photo, and the blue of a sea that is not here */
-.sp-105 { --pg: #123c4e; --pi: #fbf1dc; --pi2: #c3d3d2; --pa: #ffc978; --pl: rgb(251 241 220 / 0.3); --ph: 'Archivo', sans-serif; --pb: 'Sofia Sans', system-ui, sans-serif; --hand: 'Segoe Print', 'Bradley Hand', 'Chalkboard SE', 'Sofia Sans', cursive; }
+.sp-105 { --pg: #123c4e; --pi: #fbf1dc; --pi2: #c3d3d2; --pa: #ffc978; --pl: rgb(251 241 220 / 0.3); --ph: 'Archivo', sans-serif; --pb: 'Sofia Sans', system-ui, sans-serif; --hand: 'Segoe Print', 'Patrick Hand', 'Bradley Hand', 'Chalkboard SE', 'Sofia Sans', cursive; }
 /* the bar sits on a beige wall, and in the other room on a dark finder */
 .sp-105 .sp-top { color: #2b1f14; --pg: #f3e4c3; --pi: #2b1f14; --pi2: #5a452e; --pa: #8c2f1a; --pl: rgb(43 31 20 / 0.42); }
 .sp-105.is-room .sp-top { color: #fffaf0; --pg: #1c140d; --pi: #fffaf0; --pi2: #e6d8bc; --pa: #ffc978; --pl: rgb(255 250 240 / 0.5); }

@@ -1,0 +1,7 @@
+/* The button is a fingernail, which is what the board is made of. */
+.sfr.fr-003.is-full .fr-t { width: min(28.5vw, 520px); padding-inline: 0; margin-left: clamp(18px, 4vw, 64px); background: none; }
+.sfr.fr-003.is-full .fr-t h1 { font-size: clamp(2.6rem, 4.5vw, 5.2rem); }
+.sfr.fr-003.is-full .fr-go { flex-direction: column; justify-content: center; gap: 6px; width: 172px; min-height: 206px; padding: 34px 16px 40px; border-radius: 50% 50% 42% 42% / 38% 38% 16% 16%; color: #3a1a14;
+  background: radial-gradient(ellipse 40% 17% at 50% 101%, #f8d6c6 97%, transparent), radial-gradient(ellipse 82% 91% at 50% 104%, #eeb6a0 99%, transparent), #fff6ea; text-align: center; }
+.sfr.fr-003.is-full .fr-go:hover { background: radial-gradient(ellipse 40% 17% at 50% 101%, #ffe9de 97%, transparent), radial-gradient(ellipse 82% 91% at 50% 104%, #f7cab7 99%, transparent), #fff; }
+@media (max-width: 860px) { .sfr.fr-003.is-full .fr-t { width: auto; margin: 0; padding-inline: 18px; } .sfr.fr-003.is-full .fr-go { width: 148px; min-height: 158px; margin-inline: auto; padding: 26px 12px 30px; } .sfr.fr-003.is-full .fr-a { justify-content: center; } }

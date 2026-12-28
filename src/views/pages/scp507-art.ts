@@ -27,7 +27,7 @@ export const thing = (i: Item, name: string) => `<g class="k-it" data-i="${i}" r
 // ------------------------------------------------------------------ him
 /** Text squeezed to fit the label. */
 const fit = (t: string, w: number, s: number) => `font-size="${s}"${t.length * s * 0.58 > w ? ` textLength="${w}" lengthAdjust="spacingAndGlyphs"` : ''}`
-export const label = (my: string, nick: string) => `<rect x="-60" y="-38" width="120" height="76" rx="9" fill="#fffdf6"/><path d="M-60-12v-17q0-9 9-9H51q9 0 9 9v17z" fill="#2f63b8"/><text y="-19" text-anchor="middle" font-family="Sofia Sans" font-weight="800" font-size="14.5" fill="#fff">${my}</text><text y="22" text-anchor="middle" font-family="'Segoe Print','Bradley Hand','Chalkboard SE','Fredoka',cursive" font-weight="700" fill="#23264a" ${fit(nick, 100, 25)}>${nick}</text>`
+export const label = (my: string, nick: string) => `<rect x="-60" y="-38" width="120" height="76" rx="9" fill="#fffdf6"/><path d="M-60-12v-17q0-9 9-9H51q9 0 9 9v17z" fill="#2f63b8"/><text y="-19" text-anchor="middle" font-family="Sofia Sans" font-weight="800" font-size="14.5" fill="#fff">${my}</text><text y="22" text-anchor="middle" font-family="'Segoe Print','Patrick Hand','Bradley Hand','Chalkboard SE','Fredoka',cursive" font-weight="700" fill="#23264a" ${fit(nick, 100, 25)}>${nick}</text>`
 const leg = `<g class="k-legs"><path d="M-112-20h224l-14 262H18L0 60l-18 182h-80z" fill="#4a5174"/><path d="M-104 236h92v26h-108q0-20 16-26zM104 236H12v26h108q0-20-16-26z" fill="#f4efe2"/><path d="M-120 262h108v9h-108zM120 262H12v9h108z" fill="#c9b9a4"/></g>`
 const plaid = (d: string) => `<path d="${d}" fill="#c43a4b"/>`
 export const him = (my: string, nick: string) => `${leg}

@@ -1,0 +1,81 @@
+/* SCP-076 to read: a slab of the cube's stone. --x is where the cut runs, --w how wide it is. The cut is pure black and flat;
+   everything else on the stone takes light. A smooth place (.s-no) is stone laid over the cut, so the cut stops there by itself. */
+.rd-076 { --pg: #434e51; --pi: #f3f1e4; --pi2: #d5d9d2; --pa: #d8dccb; --pl: rgb(243 241 228 / 0.45); --ph: 'Big Shoulders Stencil', sans-serif; --pb: 'Archivo', sans-serif; --x: 62%; --w: 46px; background: #10292f; color: #f3f1e4; font: 560 25px/38px 'Archivo', sans-serif; }
+.rd-076 :is(p, h1) { margin: 0; } .rd-076 .s-slab { position: relative; background: var(--carve) 50% 0 / 700px, var(--speck), #48545a; background-color: #4a565a; overflow: clip; }
+.rd-076 .s-slab::before { content: ""; position: absolute; inset: 0 0 auto; height: 70px; background: var(--speck), #48545a; border-bottom: 3px solid #1c2224; }
+.rd-076 .s-cut.is-whole { clip-path: none; }
+.rd-076 .s-way { position: relative; } .rd-076 .s-way > section { position: relative; }
+
+.rd-076 .s-cut { position: absolute; z-index: 1; left: calc(var(--x) - var(--w) / 2); top: 482px; bottom: 0; width: var(--w); background: #000; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 34px), 50% 100%, 0 calc(100% - 34px)); }
+/* a stretch of writing: the carved patterns were rubbed flat for it, one line cut under each line of words */
+.rd-076 .s-say { position: relative; z-index: 2; width: min(520px, calc(62vw - 23px - 48px - 7vw)); margin-left: 7vw; padding: 20px 26px 22px; background: linear-gradient(#0000 36px, #252e31 36px 37.400px, #7e8b8d 37.400px 38px) 0 0 / 100% 38px content-box, var(--speck), #48545a; box-shadow: inset 2px 3px 0 #1d2527, inset -2px -2px 0 #87949680; text-shadow: 0 1.500px 0 #1a2123; text-wrap: pretty; }
+
+.rd-076 .s-door { min-height: 900px; } .rd-076 .s-face { position: absolute; z-index: 0; left: calc(var(--x) - 200px); top: 84px; width: 400px; background: var(--speck), #59666a; } .rd-076 .s-face svg { display: block; }
+.rd-076 h1 { position: absolute; left: 100%; top: 0; margin-left: 26px; padding: 4px 16px 8px; background: var(--speck), #48545a; font: 800 64px/0.95 'Big Shoulders Stencil', sans-serif; color: #f0c64a; } .rd-076 h1 span { display: block; font-size: 44px; white-space: nowrap; }
+.rd-076 .s-first { position: absolute; top: 84px; width: min(560px, calc(62vw - 200px - 30px - 5vw)); margin-left: 5vw; font-size: 36px; line-height: 46px; font-weight: 640; background: linear-gradient(#0000 44px, #252e31 44px 45.400px, #7e8b8d 45.400px 46px) 0 0 / 100% 46px content-box, var(--speck), #48545a; }
+.rd-076 .s-what { position: absolute; left: calc(var(--x) + 60px); top: 506px; width: min(430px, 38vw - 84px); margin: 0; padding-block: 14px 16px; font-size: 22px; line-height: 32px; background: var(--speck), #48545a; }
+.rd-076 .s-dog { position: absolute; z-index: 2; right: calc(100% - var(--x) + 40px); top: 520px; width: 300px; }
+
+.rd-076 .s-gull { height: 520px; } .rd-076 .s-gull svg { position: absolute; z-index: 2; left: calc(var(--x) + 34px); top: 90px; width: 330px; } .rd-076 .s-gull .s-say { top: 170px; width: 430px; margin-left: 16vw; }
+.rd-076 .s-steel { height: 330px; background: radial-gradient(circle, #e9eeee 0 5px, #59666a 6px 8px, #0000 9px) 18px 14px / 74px 302px, linear-gradient(100deg, #0000 40%, rgb(255 255 255 / 0.3) 52%, #0000 63%), repeating-linear-gradient(90deg, #a5b1b3 0 3px, #aeb9bb 3px 7px, #a0acae 7px 9px); border-block: 8px solid #263033; }
+.rd-076 .s-lip { position: absolute; left: calc(var(--x) - var(--w) / 2 - 22px); width: calc(var(--w) + 44px); inset-block: -8px; background: #e6ecec; -webkit-mask: linear-gradient(#000 0 0) 0 0 / 100% var(--h, 100%) no-repeat; mask: linear-gradient(#000 0 0) 0 0 / 100% var(--h, 100%) no-repeat; clip-path: polygon(18% 0, 82% 0, 94% 12%, 80% 22%, 100% 37%, 82% 50%, 95% 64%, 80% 78%, 92% 90%, 82% 100%, 18% 100%, 6% 88%, 20% 77%, 0 60%, 19% 48%, 5% 35%, 20% 20%, 8% 9%); }
+.rd-076 .s-steel .s-say { top: 88px; width: 460px; color: #11181a; background: #cdd6d7; text-shadow: 0 1px 0 #fff; box-shadow: inset 0 0 0 3px #263033; }
+.rd-076 .s-run { height: 1240px; } .rd-076 .s-marks { position: absolute; z-index: 1; left: calc(var(--x) + var(--w) / 2 + 14px); top: 50px; width: 64px; height: 1152px; padding: 0 12px; box-sizing: content-box; background: repeating-linear-gradient(#f3f1e4 0 3px, #0000 3px 18px) content-box, var(--speck), #48545a; } .rd-076 .s-run .s-say { top: 470px; }
+
+.rd-076 .s-no { position: absolute; z-index: 1; left: calc(var(--x) - var(--l, 0px)); translate: -50% 0; width: var(--s, 300px); height: calc(var(--s, 300px) * 0.94); border-radius: 38% 62% 45% 55% / 57% 40% 60% 43%; background: linear-gradient(170deg, #707d80, #849194 55%, #79868a); box-shadow: inset 3px 4px 0 #1f282b, inset -2px -3px 0 #c2cccb; }
+.rd-076 .s-no:nth-of-type(3n + 2) { border-radius: 60% 40% 52% 48% / 44% 58% 42% 56%; } .rd-076 .s-no:nth-of-type(3n) { border-radius: 46% 54% 36% 64% / 60% 46% 54% 40%; }
+.rd-076 .s-one { height: 560px; } .rd-076 .s-one .s-no { top: 110px; --s: 340px; } .rd-076 .s-one .s-say { top: 220px; width: 330px; margin-left: 14vw; }
+.rd-076 .s-blade { height: 500px; } .rd-076 .s-blade::before { content: ''; position: absolute; inset: -60px 0; background: linear-gradient(#0000, rgb(255 250 226 / 0.34) 32% 66%, #0000); clip-path: polygon(0 34%, 100% 0, 100% 66%, 0 100%); } .rd-076 .s-blade .s-say { position: absolute; left: calc(var(--x) + 60px); top: 150px; margin: 0; width: min(430px, 38vw - 84px); }
+.rd-076 .s-three { height: 640px; } .rd-076 .s-three .s-no { top: 70px; --s: 250px; } .rd-076 .s-three .s-no:nth-of-type(2) { top: 350px; --l: 50px; --s: 230px; } .rd-076 .s-three .s-no:nth-of-type(3) { top: 300px; --l: -200px; --s: 240px; } .rd-076 .s-three .s-say { top: 240px; width: 250px; margin-left: 20vw; }
+.rd-076 .s-sea { height: 520px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='52'%3E%3Cpath d='M0 26C20 10 40 10 80 26S140 42 160 26' fill='none' stroke='%2398c9c6' stroke-width='2.5' stroke-opacity='.5'/%3E%3C/svg%3E"), linear-gradient(#1f5c62, #133f47); border-top: 4px solid #a9d6d2; } .rd-076 .s-sea .s-say { top: 190px; width: 420px; margin-left: 10vw; background: #133f47; box-shadow: none; text-shadow: none; }
+.rd-076 .s-many { height: 820px; } .rd-076 .s-many .s-no { --s: 210px; top: 60px; } .rd-076 .s-many .s-no:nth-of-type(2) { top: 40px; --l: 270px; --s: 190px; } .rd-076 .s-many .s-no:nth-of-type(3) { top: 110px; --l: -250px; } .rd-076 .s-many .s-no:nth-of-type(4) { top: 290px; --l: 20px; --s: 230px; } .rd-076 .s-many .s-no:nth-of-type(5) { top: 330px; --l: -230px; --s: 200px; } .rd-076 .s-many .s-no:nth-of-type(6) { top: 260px; --l: 300px; --s: 220px; } .rd-076 .s-many .s-no:nth-of-type(7) { top: 555px; --l: 10px; --s: 225px; } .rd-076 .s-many .s-no:nth-of-type(8) { top: 540px; --l: 290px; --s: 200px; } .rd-076 .s-many .s-no:nth-of-type(9) { top: 560px; --l: -270px; --s: 190px; }
+
+/* the last stretch comes out of the stone, and stops a finger from the edge of the window */
+.rd-076 .s-you { height: 190vh; height: 190svh; } .rd-076 .s-hold { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: clip; }
+.rd-076 .s-wide { position: absolute; inset: 0 0 46px; background: #000; --end: min(var(--h, 100%), 20% + 80% * var(--k, 1)); clip-path: polygon(calc(var(--x) - var(--w) / 2) 0, calc(var(--x) + var(--w) / 2) 0, calc(var(--x) + var(--w) / 2 + 26% * var(--k, 1)) var(--end), calc(var(--x) - var(--w) / 2 - 44% * var(--k, 1)) var(--end)); }
+.rd-076 .s-hold .s-say { top: 90px; width: min(500px, 34vw); margin-left: 5vw; font-size: 44px; line-height: 54px; font-weight: 700; background: linear-gradient(#0000 52px, #252e31 52px 53.400px, #7e8b8d 53.400px 54px) 0 0 / 100% 54px content-box, var(--speck), #48545a; }
+
+.rd-076 .s-end { position: relative; height: 700px; margin-top: -46px; background: linear-gradient(#0000, #4a565a 60px); } .rd-076 .s-dust { position: absolute; left: calc(var(--x) - 700px); top: 0; width: 1400px; height: 640px; }
+.rd-076 .s-end .s-say { top: 330px; width: min(560px, 60vw); }
+.rd-076 .s-lock { position: relative; display: grid; grid-template-columns: minmax(0, 520px) minmax(0, 560px); gap: 60px; justify-content: center; align-items: center; padding: 40px 5vw 130px; } .rd-076 .s-lock svg { display: block; width: 100%; } .rd-076 .s-lock .s-say { width: auto; margin: 0; } .rd-076 .s-lock .s-say + .s-say { margin: 34px 0 0 70px; }
+
+/* under the sea: no more patterns, and the stone goes darker with the depth */
+.rd-076 .s-deep { position: relative; padding: 130px 7vw 110px; background: linear-gradient(#a9d6d2 0 4px, #0000 4px), linear-gradient(rgb(31 92 98 / 0.94), rgb(16 41 47 / 0.97) 900px), var(--speck), #10292f; }
+.rd-076 .s-90 { display: grid; grid-template-columns: repeat(12, 1fr); gap: 80px 0; } .rd-076 .s-90 p { grid-column: 1 / 7; } .rd-076 .s-90 .s-big { grid-column: 2 / 13; max-width: 980px; font-size: 42px; line-height: 54px; font-weight: 680; } .rd-076 .s-90 p:last-child { grid-column: 7 / 13; }
+.rd-076 .s-letter { max-width: 640px; margin: 120px 0 0 4vw; padding: 50px 54px 60px; background: linear-gradient(174deg, #e9e6d2, #cfd6c8); color: #17282b; font: 400 23px/36px 'Courier Prime', monospace; rotate: -3deg; clip-path: polygon(0 1%, 34% 0, 100% 2%, 99% 60%, 100% 96%, 71% 100%, 24% 98%, 1% 100%); }
+.rd-076 .s-class { max-width: 860px; margin: 120px 0 0 auto; }
+.rd-076 .s-foot { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 40px 80px; align-items: start; margin-top: 90px; font: 450 17px/1.55 'Archivo', sans-serif; } .rd-076 .s-foot p + p { margin-top: 12px; } .rd-076 .s-li .rp-a { margin-right: 26px; }
+.rd-076 .rp-next { display: grid; gap: 6px; padding: 26px 28px 30px; background: var(--speck), #4a565a; box-shadow: inset 0 0 0 5px #1d2527, inset 0 0 0 7px #8f9c9d; text-decoration: none; } .rd-076 .rp-next b { font: 800 48px/1 'Big Shoulders Stencil', sans-serif; color: #f0c64a; } .rd-076 .rp-nn { font-size: 20px; font-weight: 700; line-height: 1.25; } .rd-076 .rp-next:hover .rp-nn { text-decoration: underline; }
+.calm .rd-076 .s-you { height: 100vh; height: 100svh; }
+
+@media (min-width: 700px) and (max-width: 1199px) {
+  .rd-076 { --w: 35px; }  .rd-076 .s-hold .s-say { width: 38vw; margin-left: 3vw; font-size: 34px; line-height: 54px; }
+  .rd-076 .s-face { width: 300px; left: calc(var(--x) - 150px); } .rd-076 .s-cut { top: 382px; } .rd-076 h1 { font-size: 44px; margin-left: 10px; padding-inline: 8px; } .rd-076 h1 span { font-size: 30px; }
+  .rd-076 .s-first { width: calc(62vw - 150px - 24px - 3vw); margin-left: 3vw; font-size: 27px; line-height: 36px; background: var(--speck), #48545a; padding: 16px; }
+  .rd-076 .s-what { left: 3vw; top: 350px; width: calc(62vw - 60px - 3vw); } .rd-076 .s-dog { top: 640px; width: 220px; } .rd-076 .s-gull svg { width: 220px; } .rd-076 .s-gull .s-say { width: calc(62vw - 80px - 4vw); margin-left: 4vw; }
+  .rd-076 .s-blade .s-say { left: 5vw; width: calc(62vw - 60px - 5vw); } .rd-076 .s-steel .s-say, .rd-076 .s-sea .s-say { width: calc(62vw - 70px - 5vw); margin-left: 4vw; } .rd-076 .s-one .s-say { margin-left: 3vw; width: 230px; } .rd-076 .s-three .s-say { margin-left: 2vw; width: 210px; }
+  .rd-076 .s-one .s-no { --s: 280px; } .rd-076 .s-foot { grid-template-columns: minmax(0, 1fr) 280px; gap: 40px; }
+}
+@media (max-width: 699px) {
+  .rd-076 { --x: calc(100% - 44px); --w: 24px; font-size: 21px; line-height: 32px; }
+  .rd-076 .s-say { width: calc(100% - 92px); margin-left: 14px; padding: 14px 14px 16px; background: linear-gradient(#0000 30px, #252e31 30px 31.200px, #7e8b8d 31.200px 32px) 0 0 / 100% 32px content-box, var(--speck), #48545a; }
+  .rd-076 .s-door { min-height: 0; padding: 84px 0 1px; } .rd-076 .s-face { left: auto; right: -56px; top: 84px; width: 200px; } .rd-076 .s-cut { top: 270px; }
+  .rd-076 h1 { left: auto; right: 100%; margin: 0 10px 0 0; padding: 4px 12px 8px; font-size: 62px; } .rd-076 h1 span { font-size: 40px; }
+  .rd-076 .s-door .s-first { position: relative; top: 0; margin-top: 212px; font-size: 25px; line-height: 32px; width: calc(100% - 92px); margin-left: 14px; background: linear-gradient(#0000 30px, #252e31 30px 31.200px, #7e8b8d 31.200px 32px) 0 0 / 100% 32px content-box, var(--speck), #48545a; }
+  .rd-076 .s-door .s-what { position: relative; left: 0; top: 0; margin: 12px 0 0 14px; width: calc(100% - 92px); font-size: 19px; line-height: 27px; background: var(--speck), #48545a; } .rd-076 .s-dog { position: relative; right: auto; top: 0; margin: 40px 74px 0 auto; width: 210px; }
+  .rd-076 .s-gull { height: 440px; } .rd-076 .s-gull svg { left: auto; right: 72px; top: 50px; width: 200px; scale: -1 1; } .rd-076 .s-gull .s-say { top: 250px; width: calc(100% - 92px); margin-left: 14px; }
+  .rd-076 .s-steel { height: 280px; } .rd-076 .s-steel .s-say { top: 70px; width: calc(100% - 118px); }
+  .rd-076 .s-steel { background-size: 74px 252px, auto, auto; }
+  .rd-076 .s-run { height: 1010px; } .rd-076 .s-marks { left: auto; right: 66px; top: 50px; width: 26px; height: 896px; padding: 0 5px; background: repeating-linear-gradient(#f3f1e4 0 3px, #0000 3px 14px) content-box, var(--speck), #48545a; } .rd-076 .s-run .s-say { top: 330px; width: calc(100% - 128px); }
+  .rd-076 .s-one { height: 470px; } .rd-076 .s-one .s-no { --s: 250px; --l: 30px; top: 40px; } .rd-076 .s-one .s-say { top: 330px; margin-left: 14px; width: calc(100% - 92px); }
+  .rd-076 .s-blade { height: 380px; } .rd-076 .s-blade .s-say { left: 14px; top: 100px; width: calc(100% - 92px); }
+  .rd-076 .s-three { height: 540px; } .rd-076 .s-three .s-no { --s: 160px; top: 40px; --l: 0px; } .rd-076 .s-three .s-no:nth-of-type(2) { --s: 170px; --l: 150px; top: 170px; } .rd-076 .s-three .s-no:nth-of-type(3) { --s: 150px; --l: -10px; top: 270px; } .rd-076 .s-three .s-say { top: 440px; margin-left: 14px; width: 200px; }
+  .rd-076 .s-sea { height: 340px; } .rd-076 .s-sea .s-say { top: 110px; margin-left: 14px; width: calc(100% - 92px); }
+  .rd-076 .s-many { height: 760px; } .rd-076 .s-many .s-no { --s: 130px; --l: 0px; top: 30px; } .rd-076 .s-many .s-no:nth-of-type(2) { --s: 120px; --l: 150px; top: 60px; } .rd-076 .s-many .s-no:nth-of-type(3) { --s: 118px; --l: 280px; top: 20px; } .rd-076 .s-many .s-no:nth-of-type(4) { --s: 140px; --l: 70px; top: 210px; } .rd-076 .s-many .s-no:nth-of-type(5) { --s: 125px; --l: 225px; top: 230px; } .rd-076 .s-many .s-no:nth-of-type(6) { --s: 130px; --l: 10px; top: 390px; } .rd-076 .s-many .s-no:nth-of-type(7) { --s: 125px; --l: 160px; top: 410px; } .rd-076 .s-many .s-no:nth-of-type(8) { --s: 120px; --l: 290px; top: 400px; } .rd-076 .s-many .s-no:nth-of-type(9) { --s: 140px; --l: 90px; top: 575px; }
+  .rd-076 .s-wide { clip-path: polygon(calc(var(--x) - var(--w) / 2) 0, calc(var(--x) + var(--w) / 2) 0, calc(var(--x) + var(--w) / 2 + 30% * var(--k, 1)) var(--end), calc(var(--x) - var(--w) / 2 - 54% * var(--k, 1)) var(--end)); }
+  .rd-076 .s-hold .s-say { top: 80px; width: min(242px, 100vw - 148px); margin-left: 12px; padding: 14px 10px 16px 14px; font-size: 32px; line-height: 40px; background: var(--speck), #48545a; }
+  .rd-076 .s-end { height: 620px; } .rd-076 .s-dust { left: -260px; width: 900px; height: 420px; } .rd-076 .s-end .s-say { top: 240px; width: calc(100% - 28px); }
+  .rd-076 .s-lock { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 20px 14px 90px; } .rd-076 .s-lock .s-say + .s-say { margin: 18px 0 0; }
+  .rd-076 .s-deep { padding: 80px 20px 120px; } .rd-076 .s-90 { display: block; } .rd-076 .s-90 .s-big { margin: 50px 0; font-size: 29px; line-height: 38px; } .rd-076 .s-letter { margin: 70px -4px 0; padding: 34px 26px 42px; font-size: 20px; line-height: 30px; rotate: -2deg; } .rd-076 .s-class { margin-top: 80px; } .rd-076 .s-foot { grid-template-columns: minmax(0, 1fr); gap: 30px; margin-top: 60px; } .rd-076 .rp-next { order: -1; }
+}
+@media (max-width: 379px) { .rd-076 .s-hold .s-say { font-size: 27px; line-height: 34px; } }

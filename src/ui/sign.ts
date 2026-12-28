@@ -62,7 +62,7 @@ function show(words: string, go: string, act: () => void): void {
 export function bindSign(): void {
   if (!online()) return
   document.addEventListener('click', (e) => {
-    if ((e.target as HTMLElement).closest('[data-sign]')) void openSign()
+    if ((e.target as HTMLElement).closest('.wr-get[data-sign]')) void openSign()
   })
   // back from Google on the page they left: say it worked, once
   if (tab.get(HERE)) {

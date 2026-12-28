@@ -1,5 +1,5 @@
 /* SCP-701: the prompter's box. Above, a slot full of boots; below, a book, a pencil and a torch. */
-.pv-701 { --pg: #1a0c10; --pi: #f7ecd9; --pi2: #cfbba6; --pa: #ffbb61; --pl: rgb(247 236 217 / 0.26); --pb: 'Sofia Sans', system-ui, sans-serif; --serif: 'Palatino Linotype', 'Book Antiqua', Palatino, 'Iowan Old Style', Georgia, serif; --paper: #ecdfc3; --ink: #2b2019; --brass: #e0b458; }
+.pv-701 { --pg: #1a0c10; --pi: #f7ecd9; --pi2: #cfbba6; --pa: #ffbb61; --pl: rgb(247 236 217 / 0.26); --pb: 'Sofia Sans', system-ui, sans-serif; --serif: 'Palatino Linotype', 'Book Antiqua', Palatino, 'EB Garamond', 'Iowan Old Style', Georgia, serif; --paper: #ecdfc3; --ink: #2b2019; --brass: #e0b458; }
 .pt { position: relative; display: grid; grid-template-rows: minmax(0, 47fr) 54px minmax(0, 50fr); height: 100dvh; min-height: 560px; overflow: hidden; background: #150a0c; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
 .pt [hidden] { display: none !important; }
 .pt button { font-family: var(--pb); }

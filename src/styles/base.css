@@ -17,6 +17,18 @@
 @font-face { font-family: 'Fredoka'; font-weight: 300 700; font-display: swap; src: url('/fonts/fredoka-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: 'Fredoka'; font-weight: 300 700; font-display: swap; src: url('/fonts/fredoka-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C4, U+2C60-2C7F, U+A720-A7FF; }
 
+/* Stand-ins for letters that only Windows has (Segoe Print, Comic Sans, Monotype Corsiva, Ink Free, Palatino): each is asked for right after the one it replaces,
+   so Windows never downloads them. size-adjust brings each to the size of the original, always a little narrower, so nothing overflows. */
+@font-face { font-family: 'Patrick Hand'; font-style: normal; font-weight: 1 1000; font-display: swap; size-adjust: 118%; src: url('/fonts/patrick-hand-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Comic Neue'; font-style: normal; font-weight: 1 500; font-display: swap; size-adjust: 108%; src: url('/fonts/comic-neue-400-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Comic Neue'; font-style: normal; font-weight: 501 1000; font-display: swap; size-adjust: 110%; src: url('/fonts/comic-neue-700-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Fondamento'; font-style: normal; font-weight: 1 1000; font-display: swap; size-adjust: 84%; src: url('/fonts/fondamento-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Fondamento'; font-style: italic; font-weight: 1 1000; font-display: swap; size-adjust: 84%; src: url('/fonts/fondamento-italic-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Caveat'; font-style: normal; font-weight: 1 1000; font-display: swap; size-adjust: 122%; src: url('/fonts/caveat-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'EB Garamond'; font-style: normal; font-weight: 1 550; font-display: swap; size-adjust: 110%; src: url('/fonts/eb-garamond-400-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'EB Garamond'; font-style: normal; font-weight: 551 1000; font-display: swap; size-adjust: 107%; src: url('/fonts/eb-garamond-700-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'EB Garamond'; font-style: italic; font-weight: 1 1000; font-display: swap; size-adjust: 107%; src: url('/fonts/eb-garamond-italic-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
 :root {
   --bg: #0b0a08;
   --bg-2: #120f0b;
@@ -97,37 +109,6 @@ ol, ul { padding: 0; list-style: none; }
 .sound-b { display: inline-flex; align-items: center; gap: 8px; min-height: 34px; padding: 0 10px; border: 1px solid var(--line); color: var(--text-2); font: 500 14px/1 var(--f-ui); transition: color 160ms, border-color 160ms; }
 .sound-b:hover, .sound-b.is-on { color: var(--amber); border-color: var(--line-2); }
 
-/* Entry gate */
-.gate {
-  position: fixed; inset: 0; z-index: 40;
-  overflow-y: auto; overscroll-behavior: contain;
-  display: grid; grid-template-rows: auto 1fr auto;
-  padding: 20px clamp(20px, 6vw, 96px);
-  /* The monitor stays faintly visible behind, on the globe side only. */
-  background:
-    linear-gradient(180deg, rgb(11 10 8 / 0.9) 0 72px, rgb(11 10 8 / 0) 160px),
-    linear-gradient(90deg, rgb(11 10 8 / 0.97) 0 38%, rgb(11 10 8 / 0.8) 62%, rgb(11 10 8 / 0.9)),
-    rgb(11 10 8 / 0.2);
-}
-@media (max-width: 720px) {
-  .gate { background: rgb(11 10 8 / 0.95); }
-}
-.gate-top { display: flex; justify-content: flex-end; gap: 10px; }
-.gate-inner { align-self: center; max-width: 560px; }
-.gate-word {
-  font: 800 clamp(3.6rem, 10vw, 6rem)/0.86 var(--f-cond);
-  letter-spacing: -0.01em; text-transform: uppercase; color: var(--amber);
-}
-.gate-lines { margin: 28px 0 0; font: 400 12px/1.9 var(--f-mono); color: var(--text-2); max-width: 420px; }
-.gate-lines li { display: flex; justify-content: space-between; gap: 16px; border-bottom: 1px dashed var(--line); }
-.gate-lines .gl-ok { color: var(--amber); }
-.gate-lead { margin-top: 26px; font: 400 clamp(17px, 1.6vw, 20px)/1.45 var(--f-ui); color: var(--text); max-width: 30ch; text-wrap: balance; }
-.gate-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-.gate-hint { margin-top: 14px; font-size: 13px; color: var(--text-2); }
-.gate-first { margin-top: 18px; }
-.gate-first a { display: inline-block; padding: 10px 0; font-weight: 600; }
-.gate-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; font: 400 15px/1.5 var(--f-ui); color: var(--text-2); }
-.gate-foot a { display: inline-block; padding: 6px 0; color: var(--text); font-weight: 600; }
 /* the places wait behind the door: on a phone their bar used to cover the end of this screen */
 .gate-open .tabs { visibility: hidden; }
 
@@ -201,7 +182,6 @@ html.calm .cell-grain { animation: none !important; }
 .ins-logo path { fill: var(--ins-d, currentColor); }
 
 /* I2 gate: the logo sits above the name */
-.gate-logo { width: clamp(54px, 7vw, 72px); aspect-ratio: 1; margin-bottom: 18px; --ins-d: var(--amber); filter: drop-shadow(0 0 14px rgb(255 181 71 / 0.25)); }
 
 /* I2 boot: the logo draws itself beside the rows */
 .boot-logo {
@@ -214,10 +194,6 @@ html.calm .cell-grain { animation: none !important; }
   .boot-logo { right: 50%; translate: 50% 0; top: auto; bottom: 12vh; width: 42vw; }
 }
 /* I10: in Portuguese the gate shows the Lusophone branch logo (SCP-PT-BR, by Dr_Grom after Silvacrest), in its own colours */
-.gate-logo .logo-pt { display: none; width: 100%; height: 100%; }
-html[lang^='pt'] .gate-logo .logo-pt { display: block; }
-html[lang^='pt'] .gate-logo .ins { display: none; }
-html[lang^='pt'] .gate-logo { filter: drop-shadow(0 0 14px rgb(254 223 0 / 0.18)); }
 /* phones: one language button, the one that changes something; it makes room for the radio */
 @media (max-width: 720px) { .lang-b.is-on { display: none; } .lang-b { min-width: 42px; } }
 @media (max-width: 380px) { .topbar .brand > span:last-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }

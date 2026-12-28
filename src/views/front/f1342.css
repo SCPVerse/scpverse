@@ -1,0 +1,6 @@
+/* The record that came back, turning by itself. */
+.sfr.fr-1342.is-card .fr-pic { width: min(100% - 60px, 80svh); aspect-ratio: 1; justify-self: center; margin: 76px 40px 44px 0; border-radius: 50%; }
+.sfr.fr-1342.is-card .fr-pic img { border-radius: 50%; clip-path: circle(49.2%); box-shadow: none; }
+@media (max-width: 860px) { .sfr.fr-1342.is-card .fr-h { grid-template-rows: auto auto; } .sfr.fr-1342.is-card .fr-pic { width: min(80vw, 40svh); aspect-ratio: 1; margin: 72px auto 8px; } }
+@media (prefers-reduced-motion: no-preference) { html:not(.calm) .sfr.fr-1342.is-card .fr-pic img { animation: fr1342-turn 48s linear infinite; } }
+@keyframes fr1342-turn { to { rotate: 360deg; } }

@@ -21,7 +21,7 @@ const r = (floor: Floor, href: string, act: Text, name: Text, line: Text): Room 
 
 export const rooms: Room[] = [
   r('ops', '/', x('Watch the globe', 'Fique de olho no globo'), x('Operations room', 'Sala de operações'), x('A live globe. Wait a moment and an SCP alert goes off', 'Um globo ao vivo. Espere um pouco e um alerta de SCP dispara')),
-  r('ops', '/first', x('Never read a file? Start here', 'Nunca leu uma ficha? Comece aqui'), x('Orientation', 'Orientação'), x('Never read an SCP file? Five slides explain everything', 'Nunca leu uma ficha SCP? Cinco slides explicam tudo')),
+  r('ops', '/first', x('Never read a file? Start here', 'Nunca leu uma ficha? Comece aqui'), x('First day', 'Primeiro dia'), x('Never read an SCP file? Take the badge and learn by doing the job', 'Nunca leu uma ficha SCP? Pegue o crachá e aprenda fazendo')),
   r('ops', '/dispatch', x('Answer the phone', 'Atenda o telefone'), x('Dispatch room', 'Sala de despacho'), x('The phone rings and you choose which task force goes', 'O telefone toca e você escolhe qual equipe vai')),
   r('ops', '/cameras', x('Watch six cells', 'Vigie seis celas'), x('Camera wall', 'Parede de câmeras'), x('Six cells on screen. Something in one of them changes', 'Seis celas na tela. Alguma coisa muda numa delas')),
   r('ops', '/shift', x('Keep the building lit until six', 'Mantenha o prédio aceso até as seis'), x('The night shift', 'Plantão da noite'), x('One night at the Foundation: phone, cameras, a cell and your report', 'Uma noite na Fundação: telefone, câmeras, uma cela e o seu relatório')),
@@ -137,6 +137,7 @@ const made: Record<string, ReturnType<typeof S>> = {
   '1689': S('near', x('Fetch a kilo of potatoes', 'Busque um quilo de batata'), x('A 45-kilo sack the kitchen uses every day, and it is always just as heavy', 'Um saco de 45 quilos que a cozinha usa todo dia e continua pesado')),
   '003': S('far', x('Take off the glove', 'Tire a luva'), x('The heating went out, and the thing on the table must not get cold', 'O aquecimento apagou, e a coisa na mesa não pode esfriar')),
   '586': S('near', x('Write one line of the inventory', 'Escreva uma linha do inventário'), x('A storeroom at four in the afternoon, and a sheet where the words come out wrong', 'Um depósito às quatro da tarde e uma folha em que as palavras saem trocadas')),
+  '002': S('far', x('Compare the photographs of the room', 'Compare as fotos da sala'), x('A lump of flesh the size of a room, with an iron hatch open and a lit flat inside', 'Um caroço de carne do tamanho de um quarto, com uma escotilha de ferro aberta e um apartamento aceso lá dentro')),
   '015': S('far', x('Put your hand on a pipe and listen', 'Encoste a mão num cano e escute'), x('A warehouse full of pipes that grow while no one is looking', 'Um galpão cheio de canos que crescem quando ninguém olha')),
   '2399': S('far', x('Stand in front of the message', 'Fique na frente da mensagem'), x('A watch at Jupiter, keeping an order from reaching a machine', 'Um plantão em Júpiter, para uma ordem não chegar a uma máquina')),
   '063': S('near', x('Brush through the bathroom wall', 'Escove a parede do banheiro'), x('A doctor stuck outside, and a toothbrush that has to be used every day', 'Um doutor preso do lado de fora e uma escova que precisa ser usada todo dia')),
@@ -160,7 +161,7 @@ const made: Record<string, ReturnType<typeof S>> = {
   '920': S('near', x('Walk Mr. Lost to Hall 4', 'Leve o Sr. Perdido à Ala 4'), x('A friendly man who never arrives, and a corridor that goes straight ahead', 'Um homem simpático que nunca chega, e um corredor que vai reto')),
 }
 /** The order of the doors along each corridor. */
-const DOORS = ['999', '2800', '2295', '529', '2952', '131', '120', '650', '005', '348', '458', '109', '018', '871', '1689', '1032', '1762', '066', '914', '500', '714', '038', '085', '294', '504', '063', '261', '330', '507', '527', '920', '662', '1867', '105', '978', '073', '343', '1370', '1313', '033', '168', '1296', '079', '1171', '1057', '426', '2950', '1025', '586', '1230', '1193', '1733', '423', '1437', '1440', '173', '087', '1983', '049', '3008', '701', '2264', '184', '015', '096', '895', '3001', '093', '1499', '003', '1678', '5000', '2000', '1342', '2602', '3309', '2256', '169', '179', '1281', '2399', '3355', '106', '682', '2317', '1295', '055', '2521', '4000', '860', '143', '939', '5031', '1609', '2006', '3740', '738', '035', '2337', '1000', '990', '3000', '4999', '4666']
+const DOORS = ['999', '2800', '2295', '529', '2952', '131', '120', '650', '005', '348', '458', '109', '018', '871', '1689', '1032', '1762', '066', '914', '500', '714', '038', '085', '294', '504', '063', '261', '330', '507', '527', '920', '662', '1867', '105', '978', '073', '343', '1370', '1313', '033', '168', '1296', '079', '1171', '1057', '426', '2950', '1025', '586', '1230', '1193', '1733', '423', '1437', '1440', '173', '087', '1983', '049', '3008', '701', '2264', '184', '015', '096', '895', '3001', '093', '1499', '003', '1678', '5000', '2000', '1342', '2602', '3309', '2256', '169', '179', '1281', '2399', '3355', '002', '106', '682', '2317', '1295', '055', '2521', '4000', '860', '143', '939', '5031', '1609', '2006', '3740', '738', '035', '2337', '1000', '990', '3000', '4999', '4666']
 for (const s of [...scps].sort((a, b) => DOORS.indexOf(a.id) - DOORS.indexOf(b.id))) {
   const m = made[s.id]
   if (s.route && m) rooms.push({ floor: m.floor, act: m.act, href: s.route, name: x(`SCP-${s.id}, ${s.name.en}`, `SCP-${s.id}, ${s.name['pt-BR']}`), line: m.line })
@@ -170,9 +171,10 @@ export const slug = (href: string) => href.replace(/^\//, '').replace(/\//g, '-'
 
 /** The name of any path of the site, for "back" and for the visitor's archive. */
 export function placeName(path: string, L: Lang): string | null {
+  path = path.replace(/^\/play\//, '/scp/')
   const hit = rooms.find((m) => m.href === path)
   if (hit) return hit.href.startsWith('/scp/') ? `SCP-${path.split('/').pop()}` : hit.name[L]
-  const own: Record<string, Text> = { '/rooms': x('the Site', 'o Sítio'), '/mine': x('My folder', 'Minha pasta'), '/credits': x('Credits', 'Créditos'), '/coverage': x('What is already here', 'O que já tem no site'), '/support': x('Site accounts', 'Contabilidade do Sítio'), '/contact': x('Gatehouse', 'Portaria'), '/notice': x('Content warnings', 'Avisos de conteúdo') }
+  const own: Record<string, Text> = { '/rooms': x('the Site', 'o Sítio'), '/foundation': x('What the Foundation is', 'O que é a Fundação'), '/mine': x('My folder', 'Minha pasta'), '/clock-out': x('End of the day', 'Fim do expediente'), '/credits': x('Credits', 'Créditos'), '/coverage': x('What is already here', 'O que já tem no site'), '/support': x('Site accounts', 'Contabilidade do Sítio'), '/contact': x('Gatehouse', 'Portaria'), '/notice': x('Content warnings', 'Avisos de conteúdo') }
   if (own[path]) return own[path][L]
   const m = path.match(/^\/(scp|file)\/(.+)$/)
   if (m) return `SCP-${m[2]}`

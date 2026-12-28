@@ -25,29 +25,29 @@ const M = { bw: 0.15, bh: 0.21, sw: 0.21, sh: 0.297 } // metres
 function mount(ctx: PageCtx) {
   const { root, main, L, reduced } = ctx
   const $ = <E extends HTMLElement>(q: string) => main.querySelector<E>(q)!
-  const stage = $('.fr')
-  const sayEl = $('.fr-say')
-  const news = $('.fr-news')
-  const table = $('.fr-table')
-  const mini = $<HTMLButtonElement>('.fr-mini')
-  const msheet = $('.fr-msheet')
-  const tape = $('.fr-tape')
-  const gapEl = $('.fr-gap')
-  const sheet = $('.fr-sheet')
-  const body = $('.fr-body')
-  const tool = $<HTMLButtonElement>('.fr-tool')
-  const tray = $('.fr-tray')
-  const book = $('.fr-book')
-  const log = $('.fr-log')
-  const form = $<HTMLFormElement>('.fr-form')
-  const inp = $<HTMLInputElement>('.fr-in')
-  const give = $<HTMLButtonElement>('.fr-give')
-  const shut = $<HTMLButtonElement>('.fr-shut')
-  const lamp = $<HTMLButtonElement>('.fr-lamp')
-  const endEl = $('.fr-end')
-  const ear = $<HTMLButtonElement>('.fr-ear')
-  const again = $<HTMLButtonElement>('.fr-again')
-  const cv = $<HTMLCanvasElement>('.fr-ink')
+  const stage = $('.jn')
+  const sayEl = $('.jn-say')
+  const news = $('.jn-news')
+  const table = $('.jn-table')
+  const mini = $<HTMLButtonElement>('.jn-mini')
+  const msheet = $('.jn-msheet')
+  const tape = $('.jn-tape')
+  const gapEl = $('.jn-gap')
+  const sheet = $('.jn-sheet')
+  const body = $('.jn-body')
+  const tool = $<HTMLButtonElement>('.jn-tool')
+  const tray = $('.jn-tray')
+  const book = $('.jn-book')
+  const log = $('.jn-log')
+  const form = $<HTMLFormElement>('.jn-form')
+  const inp = $<HTMLInputElement>('.jn-in')
+  const give = $<HTMLButtonElement>('.jn-give')
+  const shut = $<HTMLButtonElement>('.jn-shut')
+  const lamp = $<HTMLButtonElement>('.jn-lamp')
+  const endEl = $('.jn-end')
+  const ear = $<HTMLButtonElement>('.jn-ear')
+  const again = $<HTMLButtonElement>('.jn-again')
+  const cv = $<HTMLCanvasElement>('.jn-ink')
   const g = cv.getContext('2d')!
   const mouse = matchMedia('(hover: hover)').matches
   const put = (q: string, o: Record<string, string>) => q.replace(/\{(\w+)\}/g, (_, k: string) => o[k])
@@ -195,12 +195,12 @@ function mount(ctx: PageCtx) {
       if (!p || r.p) body.append((p = document.createElement('p')))
       else p.append(' ')
       const s = document.createElement('span')
-      s.className = 'fr-s'
+      s.className = 'jn-s'
       s.dataset.k = r.k
       if (loose) for (const [i, w] of r.t.split(' ').entries()) {
         if (i) s.append(' ')
         const b = document.createElement('i')
-        b.className = 'fr-w'
+        b.className = 'jn-w'
         b.textContent = w
         s.append(b)
       }
@@ -224,12 +224,12 @@ function mount(ctx: PageCtx) {
     entry = way = null
     got = new Set()
     rows = plainRows()
-    sheet.className = `fr-sheet is-${id}`
+    sheet.className = `jn-sheet is-${id}`
     sheet.style.setProperty('--k', '1')
-    $('.fr-h').textContent = id === 'own' ? T.ownT[L] : P(id).title[L]
-    $('.fr-pic').hidden = id !== 'moon'
-    $('.fr-own').hidden = true
-    msheet.className = `fr-msheet is-${id}`
+    $('.jn-h').textContent = id === 'own' ? T.ownT[L] : P(id).title[L]
+    $('.jn-pic').hidden = id !== 'moon'
+    $('.jn-own').hidden = true
+    msheet.className = `jn-msheet is-${id}`
     lay(false)
   }
   const read = (id: PaperId) => {
@@ -238,7 +238,7 @@ function mount(ctx: PageCtx) {
     turn('read')
     sfx('papel', { vol: 0.4 })
     void once('read')
-    focusEnd($('.fr-h'))
+    focusEnd($('.jn-h'))
   }
 
   // ------------------------------------------------ one metre
@@ -299,9 +299,9 @@ function mount(ctx: PageCtx) {
     }
     tape.innerHTML = `<svg width="${wide ? len * u : 46}" height="${wide ? 34 : len * u}" aria-hidden="true"><path d="${d}"/>${t}</svg>`
     tape.style.transform = wide ? `translate(${at.x - len * u}px, ${at.y + (M.sh + 0.05) * u}px)` : `translate(10px, ${at.y + M.sh * u}px)`
-    const c = $('.fr-chalk')
+    const c = $('.jn-chalk')
     c.style.cssText = wide ? `width:3px;height:${(M.sh + 0.12) * u}px;transform:translate(${at.x - u - 1}px,${at.y - 0.07 * u}px)` : `height:3px;width:${W - 74}px;transform:translate(58px,${at.y + (M.sh + 1) * u}px)`
-    const wt = $('.fr-watch')
+    const wt = $('.jn-watch')
     wt.style.transform = wide ? `translate(${at.x + M.sw * u * 0.5 - 32}px, ${at.y - 92}px)` : `translate(${W - 74}px, ${at.y + 6}px)`
     if (!crossing) {
       pos = wide ? { x: 0, y: at.y + 0.045 * u } : { x: (W - M.bw * u) / 2 + 14, y: 0 }
@@ -341,7 +341,7 @@ function mount(ctx: PageCtx) {
       lay(true)
       setTool(T.book[L], () => void back())
       turn('hunt')
-      focusEnd($('.fr-h'))
+      focusEnd($('.jn-h'))
       return void say('none')
     }
     if (paper === 'own') {
@@ -369,18 +369,18 @@ function mount(ctx: PageCtx) {
     const far = () => ({ x: () => (Math.random() - 0.5) * 70, y: () => (Math.random() - 0.5) * 16, rotation: () => (Math.random() - 0.5) * 24 })
     sand(1.9, 0.9)
     if (reduced) await gsap.to(body, { opacity: 0, duration: 0.4 })
-    else await gsap.to(body.querySelectorAll('.fr-w'), { ...far(), opacity: 0.15, duration: 0.75, ease: 'sine.in', stagger: { amount: 0.35, from: 'random' } })
+    else await gsap.to(body.querySelectorAll('.jn-w'), { ...far(), opacity: 0.15, duration: 0.75, ease: 'sine.in', stagger: { amount: 0.35, from: 'random' } })
     if (!alive) return never
     if (entry) rows = withHim(entry)
     lay(false, true)
     shrink()
     if (reduced) await gsap.to(body, { opacity: 1, duration: 0.5 })
-    else await gsap.from(body.querySelectorAll('.fr-w'), { ...far(), opacity: 0.15, duration: 0.85, ease: 'power2.out', stagger: { amount: 0.4, from: 'random' } })
+    else await gsap.from(body.querySelectorAll('.jn-w'), { ...far(), opacity: 0.15, duration: 0.85, ease: 'power2.out', stagger: { amount: 0.4, from: 'random' } })
     if (!alive) return never
     sheet.classList.remove('is-stir')
     tool.disabled = false
     lay(true)
-    if (mouse) body.querySelector<HTMLElement>('.fr-s')?.focus({ preventScroll: true })
+    if (mouse) body.querySelector<HTMLElement>('.jn-s')?.focus({ preventScroll: true })
   }
 
   // ------------------------------------------------ the hunt
@@ -437,7 +437,7 @@ function mount(ctx: PageCtx) {
   const nearest = (x: number, y: number) => {
     let hit: HTMLElement | null = null
     let far = 16
-    for (const s of body.querySelectorAll<HTMLElement>('.fr-s[role]'))
+    for (const s of body.querySelectorAll<HTMLElement>('.jn-s[role]'))
       for (const r of s.getClientRects()) {
         const d = Math.hypot(Math.max(r.left - x, 0, x - r.right), Math.max(r.top - y, 0, y - r.bottom))
         if (d < far) (far = d), (hit = s)
@@ -445,11 +445,11 @@ function mount(ctx: PageCtx) {
     return hit
   }
   body.addEventListener('click', (e) => {
-    const s = (e.target as HTMLElement).closest<HTMLElement>('.fr-s[role]') ?? nearest(e.clientX, e.clientY)
+    const s = (e.target as HTMLElement).closest<HTMLElement>('.jn-s[role]') ?? nearest(e.clientX, e.clientY)
     if (s) touch(s)
   })
   body.addEventListener('keydown', (e) => {
-    const s = (e.target as HTMLElement).closest<HTMLElement>('.fr-s[role]')
+    const s = (e.target as HTMLElement).closest<HTMLElement>('.jn-s[role]')
     if (s && (e.key === 'Enter' || e.key === ' ')) e.preventDefault(), touch(s)
   })
   tool.addEventListener('click', () => toolDo())
@@ -465,7 +465,7 @@ function mount(ctx: PageCtx) {
     if (!inp.clientWidth) return
     pen.font = getComputedStyle(inp).font
     form.classList.toggle('is-long', pen.measureText(inp.placeholder).width > inp.clientWidth - 8)
-    $('.fr-ghost').textContent = inp.placeholder
+    $('.jn-ghost').textContent = inp.placeholder
   }
   const line = () => {
     inp.placeholder = ghost().q[L]
@@ -484,7 +484,7 @@ function mount(ctx: PageCtx) {
   const me = (t: string) => {
     old()
     const p = document.createElement('p')
-    p.className = 'fr-me'
+    p.className = 'jn-me'
     p.textContent = t
     log.append(p)
     leaf()
@@ -492,10 +492,10 @@ function mount(ctx: PageCtx) {
   }
   const he = async (t: string) => {
     const p = document.createElement('p')
-    p.className = 'fr-he'
+    p.className = 'jn-he'
     const a = document.createElement('span')
     const b = document.createElement('span')
-    b.className = 'fr-wait'
+    b.className = 'jn-wait'
     b.textContent = t
     p.append(a, b)
     log.append(p)
@@ -520,7 +520,7 @@ function mount(ctx: PageCtx) {
   /** Somebody clicked while he was writing: the line is finished at once. */
   let rush = false
   const drain = () => {
-    const mineNow = [...log.querySelectorAll('.fr-he')]
+    const mineNow = [...log.querySelectorAll('.jn-he')]
     if (!mineNow.length) return
     mineNow.forEach((p) => p.remove())
     log.classList.add('is-left')
@@ -538,7 +538,7 @@ function mount(ctx: PageCtx) {
   const arrive = async () => {
     busy = true
     book.classList.add('is-busy')
-    const b = box($('.fr-page'))
+    const b = box($('.jn-page'))
     sand(1.3, 0.8)
     await ink({ x: W - 10, y: b.y + b.h * 0.2, w: 60, h: b.h * 0.5 }, { x: b.x + 20, y: b.y + 30, w: b.w * 0.7, h: b.h * 0.4 }, 1500)
   }
@@ -609,12 +609,12 @@ function mount(ctx: PageCtx) {
     e.preventDefault()
     void send()
   })
-  $('.fr-page').addEventListener('click', () => busy && ((rush = true), hurry()))
+  $('.jn-page').addEventListener('click', () => busy && ((rush = true), hurry()))
 
   // ------------------------------------------------ the folder
   const fillTray = () => {
     const tick = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 6L21 4"/></svg><span class="sr-only">, ${T.was[L]}</span>`
-    $('.fr-papers').innerHTML = PAPERS.map((p) => `<li><button type="button" class="is-${p.id}" data-p="${p.id}"><b>${esc(p.title[L])}</b><span aria-hidden="true">${esc(fill(p.lines[0].t[L]))}</span>${visits[p.id] ? tick : ''}</button></li>`).join('')
+    $('.jn-papers').innerHTML = PAPERS.map((p) => `<li><button type="button" class="is-${p.id}" data-p="${p.id}"><b>${esc(p.title[L])}</b><span aria-hidden="true">${esc(fill(p.lines[0].t[L]))}</span>${visits[p.id] ? tick : ''}</button></li>`).join('')
       + `<li><button type="button" class="is-own" data-p="own"><b>${(mine.own ? T.ownT : T.blank)[L]}</b>${visits.own ? tick : ''}</button></li>`
   }
   const openTray = () => {
@@ -623,7 +623,7 @@ function mount(ctx: PageCtx) {
     turn('tray')
     sfx('papel-grande', { vol: 0.3 })
     sayEl.textContent = ''
-    focusEnd($('.fr-tray h2'))
+    focusEnd($('.jn-tray h2'))
   }
   give.addEventListener('click', () => {
     if (busy) return void ((rush = true), hurry())
@@ -637,11 +637,11 @@ function mount(ctx: PageCtx) {
     read(b.dataset.p as PaperId)
   })
   // ------------------------------------------------ a sheet of theirs
-  const ta = $<HTMLTextAreaElement>('.fr-ta')
+  const ta = $<HTMLTextAreaElement>('.jn-ta')
   const write = () => {
     open('own')
     body.replaceChildren()
-    $('.fr-own').hidden = false
+    $('.jn-own').hidden = false
     ta.value = mine.own
     setTool(T.ownGo[L], () => {
       mine.own = ta.value.trim()
@@ -676,7 +676,7 @@ function mount(ctx: PageCtx) {
     line()
     inp.placeholder = ''
     fitGhost()
-    log.querySelectorAll('.fr-he').forEach((p) => p.remove())
+    log.querySelectorAll('.jn-he').forEach((p) => p.remove())
     news.textContent = T.gone[L]
     await say('night')
     if (scene !== 'night') return
@@ -702,7 +702,7 @@ function mount(ctx: PageCtx) {
     turn('hunt')
     s.scrollIntoView({ block: 'nearest' })
     void say('where')
-    focusEnd($('.fr-h'))
+    focusEnd($('.jn-h'))
   }
   lamp.addEventListener('click', () => void dusk())
   const coming = async () => {
@@ -840,7 +840,7 @@ function mount(ctx: PageCtx) {
     help.stop()
     hum?.stop()
     evening?.stop()
-    gsap.killTweensOf([auto, sayEl, body, ...body.querySelectorAll('.fr-w')])
+    gsap.killTweensOf([auto, sayEl, body, ...body.querySelectorAll('.jn-w')])
     root.classList.remove('is-dark')
     delete root.dataset.v
   })
@@ -849,7 +849,7 @@ function mount(ctx: PageCtx) {
 /** Three cats on a roof. It stays three, whatever the text says. */
 const cats = (alt: string) => {
   const cat = (cx: number, c: string, k = 1) => `<g transform="translate(${cx} 78) scale(${k} 1)"><path d="M-13 0Q-16 -22 -6 -27L-8 -41L-1 -35H6L12 -41L11 -27Q17 -14 15 0z" fill="${c}"/><path d="M14 -3Q30 -4 27 -21" fill="none" stroke="${c}" stroke-width="5" stroke-linecap="round"/></g>`
-  return `<svg class="fr-pic" viewBox="0 0 440 104" role="img" aria-label="${alt}" hidden><rect width="440" height="104" fill="#33456f"/><circle cx="352" cy="32" r="21" fill="#f6ecc8"/><path d="M0 104V84L70 76H440V104z" fill="#8f4a35"/><path d="M0 90L70 82H440" stroke="#6d3526" stroke-width="3" fill="none"/>${cat(130, '#f3ede0')}${cat(196, '#d98a3d', -1)}${cat(286, '#8b93a3')}<path d="M400 78V26M386 34h28M390 44h20" stroke="#1d2744" stroke-width="3"/></svg>`
+  return `<svg class="jn-pic" viewBox="0 0 440 104" role="img" aria-label="${alt}" hidden><rect width="440" height="104" fill="#33456f"/><circle cx="352" cy="32" r="21" fill="#f6ecc8"/><path d="M0 104V84L70 76H440V104z" fill="#8f4a35"/><path d="M0 90L70 82H440" stroke="#6d3526" stroke-width="3" fill="none"/>${cat(130, '#f3ede0')}${cat(196, '#d98a3d', -1)}${cat(286, '#8b93a3')}<path d="M400 78V26M386 34h28M390 44h20" stroke="#1d2744" stroke-width="3"/></svg>`
 }
 const lampSvg = `<svg viewBox="0 0 170 84" aria-hidden="true"><path d="M85 46V8" stroke="#a98545" stroke-width="9" stroke-linecap="round"/><circle cx="85" cy="9" r="8" fill="#c9a25c"/><rect x="6" y="22" width="158" height="50" rx="25" fill="#1d6a4b"/><rect x="16" y="29" width="138" height="15" rx="7.500" fill="#57a883" opacity=".75"/><path d="M128 72v9" stroke="#c9a25c" stroke-width="3"/><circle cx="128" cy="80" r="3.600" fill="#c9a25c"/></svg>`
 
@@ -857,20 +857,20 @@ export const view = () => {
   setHere(...HERE)
   return scpPage({
     id: '423',
-    body: (L) => `<section class="fr" aria-labelledby="fr-t">
-      <div class="fr-top"><h1 id="fr-t">SCP-423<small>${T.name[L]}</small></h1><p class="fr-say" role="status"></p></div>
-      <p class="fr-news sr-only" role="status"></p>
-      <div class="fr-table" role="group" aria-label="${T.desk[L]}" hidden><div class="fr-chalk" aria-hidden="true"></div><div class="fr-tape"></div><div class="fr-msheet" aria-hidden="true"><i></i></div>
-        <svg class="fr-watch" viewBox="0 0 64 64" width="60" height="60" aria-hidden="true"><path d="M32 8V2M26 2h12" stroke="#8a6a35" stroke-width="5"/><circle cx="32" cy="35" r="26" fill="#c9a25c"/><circle cx="32" cy="35" r="21" fill="#fdf8ea"/><path d="M32 17v4M32 49v4M14 35h4M46 35h4" stroke="#3b2c1a" stroke-width="2.500"/><path class="fr-hand" d="M32 37V19" stroke="#b5382a" stroke-width="3" stroke-linecap="round"/></svg>
-        <button type="button" class="fr-mini"><i></i><b>423</b></button><output class="fr-gap" aria-hidden="true"></output></div>
-      <article class="fr-sheet" hidden><div class="fr-paper"><h2 class="fr-h"></h2>${cats(T.cat[L])}<div class="fr-body"></div><div class="fr-own" hidden><label for="fr-ta" class="sr-only">${T.ownL[L]}</label><textarea id="fr-ta" class="fr-ta" maxlength="900" autocomplete="off" spellcheck="false" placeholder="${T.ownP[L]}"></textarea><p>${T.keep[L]}</p></div></div><button type="button" class="fr-tool"></button></article>
-      <div class="fr-tray" hidden><h2>${T.tray[L]}</h2><ul class="fr-papers"></ul><button type="button" class="fr-tool is-low">${T.close[L]}</button></div>
-      <div class="fr-book" role="group" aria-label="${T.journal[L]}"><div class="fr-left" aria-hidden="true"><p><b>423</b>${T.rules[L].split('|').map((t) => `<span>${t}</span>`).join('')}</p></div>
-        <div class="fr-page"><div class="fr-log"></div><form class="fr-form"><label for="fr-in" class="sr-only">${T.line[L]}</label><input id="fr-in" class="fr-in" maxlength="220" autocomplete="off" autocapitalize="sentences" spellcheck="false" enterkeyhint="send"><p class="fr-ghost" aria-hidden="true"></p><button type="submit">${T.send[L]}</button></form></div>
-        <button type="button" class="fr-tool fr-give" hidden>${T.give[L]}</button><button type="button" class="fr-tool fr-shut" hidden>${T.shut[L]}</button></div>
-      <div class="fr-end" hidden><button type="button" class="fr-ear" aria-label="${T.ear[L]}"><b>423</b><em>${'fredfredfredfred'.split('').map((c, i) => `<i style="--i:${i}">${c}</i>`).join('')}</em><span>${T.ear[L]}</span></button><button type="button" class="fr-tool fr-again" hidden>${T.again[L]}</button></div>
-      <button type="button" class="fr-lamp" hidden>${lampSvg}<span>${T.lamp[L]}</span></button>
-      <canvas class="fr-ink" aria-hidden="true"></canvas>
+    body: (L) => `<section class="jn" aria-labelledby="jn-t">
+      <div class="jn-top"><h1 id="jn-t">SCP-423<small>${T.name[L]}</small></h1><p class="jn-say" role="status"></p></div>
+      <p class="jn-news sr-only" role="status"></p>
+      <div class="jn-table" role="group" aria-label="${T.desk[L]}" hidden><div class="jn-chalk" aria-hidden="true"></div><div class="jn-tape"></div><div class="jn-msheet" aria-hidden="true"><i></i></div>
+        <svg class="jn-watch" viewBox="0 0 64 64" width="60" height="60" aria-hidden="true"><path d="M32 8V2M26 2h12" stroke="#8a6a35" stroke-width="5"/><circle cx="32" cy="35" r="26" fill="#c9a25c"/><circle cx="32" cy="35" r="21" fill="#fdf8ea"/><path d="M32 17v4M32 49v4M14 35h4M46 35h4" stroke="#3b2c1a" stroke-width="2.500"/><path class="jn-hand" d="M32 37V19" stroke="#b5382a" stroke-width="3" stroke-linecap="round"/></svg>
+        <button type="button" class="jn-mini"><i></i><b>423</b></button><output class="jn-gap" aria-hidden="true"></output></div>
+      <article class="jn-sheet" hidden><div class="jn-paper"><h2 class="jn-h"></h2>${cats(T.cat[L])}<div class="jn-body"></div><div class="jn-own" hidden><label for="jn-ta" class="sr-only">${T.ownL[L]}</label><textarea id="jn-ta" class="jn-ta" maxlength="900" autocomplete="off" spellcheck="false" placeholder="${T.ownP[L]}"></textarea><p>${T.keep[L]}</p></div></div><button type="button" class="jn-tool"></button></article>
+      <div class="jn-tray" hidden><h2>${T.tray[L]}</h2><ul class="jn-papers"></ul><button type="button" class="jn-tool is-low">${T.close[L]}</button></div>
+      <div class="jn-book" role="group" aria-label="${T.journal[L]}"><div class="jn-left" aria-hidden="true"><p><b>423</b>${T.rules[L].split('|').map((t) => `<span>${t}</span>`).join('')}</p></div>
+        <div class="jn-page"><div class="jn-log"></div><form class="jn-form"><label for="jn-in" class="sr-only">${T.line[L]}</label><input id="jn-in" class="jn-in" maxlength="220" autocomplete="off" autocapitalize="sentences" spellcheck="false" enterkeyhint="send"><p class="jn-ghost" aria-hidden="true"></p><button type="submit">${T.send[L]}</button></form></div>
+        <button type="button" class="jn-tool jn-give" hidden>${T.give[L]}</button><button type="button" class="jn-tool jn-shut" hidden>${T.shut[L]}</button></div>
+      <div class="jn-end" hidden><button type="button" class="jn-ear" aria-label="${T.ear[L]}"><b>423</b><em>${'fredfredfredfred'.split('').map((c, i) => `<i style="--i:${i}">${c}</i>`).join('')}</em><span>${T.ear[L]}</span></button><button type="button" class="jn-tool jn-again" hidden>${T.again[L]}</button></div>
+      <button type="button" class="jn-lamp" hidden>${lampSvg}<span>${T.lamp[L]}</span></button>
+      <canvas class="jn-ink" aria-hidden="true"></canvas>
     </section>`,
     mount,
     file: {

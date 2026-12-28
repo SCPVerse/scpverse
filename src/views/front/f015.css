@@ -1,0 +1,6 @@
+/* The button is one more pipe, bolted at both ends. */
+.sfr.fr-015.is-wide .fr-go { position: relative; min-height: 62px; margin-inline: 14px; padding: 10px 34px 10px 28px; color: #16211f; background: linear-gradient(#22312e 0 3px, #d3e0e2 3px 14px, #a9c1c7 14px 72%, #8eaab2 72% calc(100% - 3px), #22312e 0); }
+.sfr.fr-015.is-wide .fr-go:hover { background: linear-gradient(#22312e 0 3px, #eaf3f4 3px 14px, #c4d8dc 14px 72%, #a9c1c7 72% calc(100% - 3px), #22312e 0); }
+.sfr.fr-015.is-wide .fr-go::before, .sfr.fr-015.is-wide .fr-go::after { content: ''; position: absolute; top: -9px; bottom: -9px; width: 20px; border: 3px solid #22312e; background: radial-gradient(circle at 50% 50%, #22312e 3px, transparent 3.5px) 50% 2px / 14px 19px repeat-y, #7c98a1; }
+.sfr.fr-015.is-wide .fr-go::before { left: -14px; } .sfr.fr-015.is-wide .fr-go::after { right: -14px; }
+@media (max-width: 860px) { .sfr.fr-015.is-wide .fr-go { width: calc(100% - 28px); } }

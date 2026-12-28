@@ -11,6 +11,7 @@ import { sfx } from '../../audio/samples'
 import { reader } from '../scp173/reader'
 import type { Lang } from '../../i18n'
 import { strain } from './scp055-not'
+import { under } from './scp055-end'
 
 const x = (en: string, pt: string): Text => ({ en, 'pt-BR': pt })
 /**
@@ -73,6 +74,7 @@ function ink(el: HTMLElement, text: string, w: number, rule: number, h = 13) {
 }
 
 function mount(ctx: PageCtx) {
+  under(ctx)
   const { main, L, reduced } = ctx
   const s = T[L]
   const $ = <E extends HTMLElement>(q: string) => main.querySelector<E>(q)!
@@ -305,7 +307,7 @@ export const view = () => {
       return `<section class="an is-gone" aria-labelledby="an-h"><div class="an-f"><h1 id="an-h"><span>SCP-0</span><span class="an-5" aria-hidden="true">55</span><span class="sr-only">55</span></h1><p class="an-lead">${s.lead}</p>
           <p class="an-x" role="status"></p><button type="button" class="an-r">${s.read}</button></div>
         <aside class="an-p" aria-labelledby="an-p"><h2 id="an-p" class="an-t">${s.notes}</h2><p class="an-k" hidden></p><ul class="an-l"></ul><p class="an-m" role="status" hidden></p>
-          <form><label for="an-i">${s.ask}</label><div><input id="an-i" maxlength="90" autocomplete="off" placeholder="${s.ph}" /><button>${s.keep}</button></div><p class="an-s" role="status"></p></form>
+          <form><label for="an-i">${s.ask}</label><div><input id="an-i" maxlength="90" autocomplete="off" spellcheck="false" placeholder="${s.ph}" /><button>${s.keep}</button></div><p class="an-s" role="status"></p></form>
           <button type="button" class="an-w" hidden>${s.wipe}</button></aside></section>`
     },
     mount,
@@ -336,6 +338,6 @@ export const view = () => {
         x('No guards at the door. People working nearby keep at least fifty metres away.', 'Nada de guardas na porta. Quem trabalha por perto fica a pelo menos cinquenta metros.'),
       ],
     },
-    ours: x('From the article: it is not round, it is not invisible, it can be photographed, the tired guards, the room, and the not knowing who brought it, who had the room built and how many it has killed. The words of the passages, the drawer, the form, the attached list and the pad in your handwriting are SCPVerse creations. What you write stays in your browser.', 'Vêm do artigo: ele não é redondo, não é invisível, dá para fotografar, o cansaço de quem vigia, a sala, e ninguém saber quem trouxe, quem mandou construir a sala e quantos ele matou. O texto dos trechos, a gaveta, o formulário, a lista anexada e o bloco com a sua letra são criação do SCPVerse. O que você escreve fica no seu navegador.'),
+    ours: x('From the article: it is not round, it is not invisible, it can be photographed, the tired guards, the room, and the not knowing who brought it, who had the room built and how many it may have killed. The words of the passages, the drawer, the form, the attached list and the pad in your handwriting are SCPVerse creations. What you write stays in your browser.', 'Vêm do artigo: ele não é redondo, não é invisível, dá para fotografar, o cansaço de quem vigia, a sala, e ninguém saber quem trouxe, quem mandou construir a sala e quantos ele pode ter matado. O texto dos trechos, a gaveta, o formulário, a lista anexada e o bloco com a sua letra são criação do SCPVerse. O que você escreve fica no seu navegador.'),
   })
 }

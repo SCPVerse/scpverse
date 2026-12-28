@@ -70,7 +70,7 @@ const pad = (s: Shot, k: number) => {
   poly(g, '#f8f4e6', [-134, -118, 134, -118, 134, 214, -134, 214])
   poly(g, '#aab5b0', [-46, -156, 46, -156, 46, -116, -46, -116])
   g.textAlign = 'left'
-  g.font = "italic 700 92px 'Segoe Print', 'Bradley Hand', cursive"
+  g.font = "italic 700 92px 'Segoe Print', 'Patrick Hand', 'Bradley Hand', cursive"
   g.fillStyle = '#1c3fae'
   g.fillText('1', -104, -14)
   if (k > 0.24) stroke(g, '#a8281c', 9, [-112, -20, -40, -76])
@@ -78,7 +78,7 @@ const pad = (s: Shot, k: number) => {
   if (k > 0.32) g.fillText('4', 6, -14)
   if (k > 0.46) stroke(g, '#a8281c', 9, [0, -20, 84, -76])
   if (k > 0.54) {
-    g.font = "italic 700 64px 'Segoe Print', 'Bradley Hand', cursive"
+    g.font = "italic 700 64px 'Segoe Print', 'Patrick Hand', 'Bradley Hand', cursive"
     const t = s.L === 'en' ? 'A LOT' : 'MUITAS'
     g.fillText(t.slice(0, Math.ceil(span(k, 0.54, 0.68) * t.length)), -112, 110, 224)
   }

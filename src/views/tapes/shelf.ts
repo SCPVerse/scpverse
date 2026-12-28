@@ -85,7 +85,7 @@ function lines(text: string, font: string, long: number, n: number): { html: str
 
 const GAP = 3
 const ARTICLE = /^(an?|the|os?|as?|uma?) /i
-const HAND = "'Segoe Print','Bradley Hand','Chalkboard SE','Fredoka',cursive"
+const HAND = "'Segoe Print','Patrick Hand','Bradley Hand','Chalkboard SE','Fredoka',cursive"
 const THIN = "'Sofia Sans Extra Condensed',sans-serif"
 /**
  * Makes the tapes as large as the cabinet allows: wide and few to a board while there are twenty, narrow when there

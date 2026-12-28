@@ -1,0 +1,4 @@
+/* The button is a sign for a hall, hung by its two rods, and it points back the way he came. */
+.sfr.fr-920.is-wide .fr-go { position: relative; min-height: 96px; margin-top: -12px; padding: 40px 28px 10px 46px; clip-path: polygon(30px 30px, 25% 30px, 25% 0, calc(25% + 6px) 0, calc(25% + 6px) 30px, 78% 30px, 78% 0, calc(78% + 6px) 0, calc(78% + 6px) 30px, 100% 30px, 100% 100%, 30px 100%, 0 calc(50% + 15px)); }
+.sfr.fr-920.is-wide .fr-go svg { transform: scaleX(-1); }
+@media (max-width: 860px) { .fr-920 .fr-pic img { object-position: 38% 50% !important; } }

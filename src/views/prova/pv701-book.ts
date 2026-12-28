@@ -10,7 +10,7 @@ export interface Marks { pen: Record<string, Pen>; cut: Record<string, number[][
 export interface Box { row: string; pen: boolean; i: number; t: string; x: number; y: number; w: number; h: number }
 type Task = { k: 'strike'; row: string; from: number; to: number; done: () => void } | { k: 'write'; row: string; t: string; done: () => void }
 const cl = (v: number, a = 0, b = 1) => Math.max(a, Math.min(b, v))
-export const SERIF = "'Palatino Linotype', 'Book Antiqua', Palatino, 'Iowan Old Style', Georgia, serif"
+export const SERIF = "'Palatino Linotype', 'Book Antiqua', Palatino, 'EB Garamond', 'Iowan Old Style', Georgia, serif"
 const seedOf = (s: string) => [...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 997, 7)
 
 export class Book {

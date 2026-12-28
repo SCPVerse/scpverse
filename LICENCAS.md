@@ -35,6 +35,11 @@ Aprovadas pelo dono em 2026-12-17. Todas sob SIL Open Font License 1.1 (https://
 | Archivo | Texto da página do SCP-173 e títulos do dossiê | https://fonts.google.com/specimen/Archivo |
 | Courier Prime | Corpo do dossiê de papel | https://fonts.google.com/specimen/Courier+Prime |
 | Fredoka | Página do SCP-999 (baixada em 2026-12-23) | https://fonts.google.com/specimen/Fredoka |
+| Patrick Hand | Letra de mão, onde não há Segoe Print (baixada em 2026-12-27, com o OK do dono, de cdn.jsdelivr.net/fontsource) | https://fontsource.org/fonts/patrick-hand |
+| Comic Neue | SCP-3108, onde não há Comic Sans (baixada em 2026-12-27, com o OK do dono, de cdn.jsdelivr.net/fontsource) | https://fontsource.org/fonts/comic-neue |
+| Fondamento | SCP-067, onde não há Monotype Corsiva (baixada em 2026-12-27, com o OK do dono, de cdn.jsdelivr.net/fontsource) | https://fontsource.org/fonts/fondamento |
+| Caveat | SCP-1893, onde não há Ink Free (baixada em 2026-12-27, com o OK do dono, de cdn.jsdelivr.net/fontsource) | https://fontsource.org/fonts/caveat |
+| EB Garamond | Letra de livro, onde não há Palatino (baixada em 2026-12-27, com o OK do dono, de cdn.jsdelivr.net/fontsource) | https://fontsource.org/fonts/eb-garamond |
 
 ## Sons
 

@@ -1,0 +1,5 @@
+/* A petal went through the picture: one clean cut, and the piece slipped. */
+.sfr.sfr.fr-143 .fr-pic { background: var(--pg); }
+.sfr.sfr.fr-143 .fr-pic img { clip-path: polygon(0 0, 71% 0, 58% 100%, 0 100%); transform: none !important; }
+.sfr.sfr.fr-143 .fr-pic::after { content: ''; position: absolute; inset: 0; background: url(/capa/143.webp) 50% 50% / cover; clip-path: polygon(71% 0, 100% 0, 100% 100%, 58% 100%); transform: translate(7px, 26px); }
+.sfr.sfr.fr-143 :is(.sp-back, .sp-ctl > *) { background-color: var(--pg); }

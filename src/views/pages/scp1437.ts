@@ -26,8 +26,8 @@ interface Keep {
   at: number
   phase: Phase
   side: 0 | 1
-  /** Where the red dot is, once it is in the right place. */
-  dot: [0 | 1, number, number] | null
+  /** Where the red dot is, once it is in the right place. The last one: it rests beside the place, not on it. */
+  dot: [0 | 1, number, number, boolean?] | null
   miss: number
   turned: boolean
   rows: Row[]
@@ -141,7 +141,7 @@ function mount(ctx: PageCtx, k: Keep) {
   }
   const dot = () => {
     card.querySelector('.r-dot')?.remove()
-    if (k.dot) card.children[k.dot[0]].insertAdjacentHTML('beforeend', `<i class="r-dot" style="left:${k.dot[1]}%;top:${k.dot[2]}%"></i>`)
+    if (k.dot) card.children[k.dot[0]].insertAdjacentHTML('beforeend', `<i class="r-dot${k.dot[3] ? ' is-beside' : ''}" style="left:${k.dot[1]}%;top:${k.dot[2]}%"></i>`)
   }
   const turn = () => {
     k.side = k.side ? 0 : 1
@@ -189,8 +189,11 @@ function mount(ctx: PageCtx, k: Keep) {
   const stick = (s: Spot, px: number, py: number) => {
     // a dot that stays is in the right place, and its label is on the way
     if (k.phase !== 'hold' || k.dot) return
-    k.dot = [s[0], px, py]
+    // one that stays rests against the left edge of the place, level with the finger, so what was found can still be read
+    k.dot = [s[0], s[6] ? px : s[1] / 4, py, !s[6]]
     dot()
+    // the one in the hand has been stuck down: left there, it would cover what it was aimed at
+    stage.classList.remove('is-aim')
     note({ f: 210, to: 150, dur: 0.06, vol: 0.08 })
     sfx('papel', { vol: 0.2, rate: 1.4 })
     if (!s[6]) {
@@ -445,7 +448,7 @@ function mount(ctx: PageCtx, k: Keep) {
       const b = stage.getBoundingClientRect()
       stage.style.setProperty('--mx', `${e.clientX - b.left}px`)
       stage.style.setProperty('--my', `${e.clientY - b.top}px`)
-      stage.classList.toggle('is-aim', k.phase === 'hold' && !!(e.target as Element).closest?.('.r-card'))
+      stage.classList.toggle('is-aim', k.phase === 'hold' && !k.dot && !!(e.target as Element).closest?.('.r-card'))
     }
     if (!drag || e.pointerId !== drag.id) return
     drag.moved = e.clientX - drag.x

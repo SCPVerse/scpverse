@@ -2,7 +2,7 @@
 // a: the picture collapses to a line and a dot, then the new channel opens (CRT)
 // b: a burst of static covers the cut
 // c: the eyelid blink (the first slice's transition)
-import { goPage, pageAt } from '../address'
+import { goPage, routeAt } from '../address'
 import { reducedMotion } from './calm'
 import { gsap } from 'gsap'
 import { crtOff, staticBurst } from '../audio/sound'
@@ -61,7 +61,7 @@ export function channelTo(hash: string, style: 'a' | 'b' | 'c' = CHANNEL): void 
     want = hash
     return
   }
-  if (pageAt() === hash) return
+  if (routeAt() === hash) return
   if (reduced()) {
     goPage(hash)
     return

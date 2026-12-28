@@ -1,0 +1,26 @@
+/* The page that opens a game (front.ts). Colours, letters and their weight come from the page itself (--pg --pi --pi2 --pa --ph
+   --pb and its rules for h1); size and place come from here. Each page dresses its own in src/views/front/fNNN.css. */
+.sfr { --fr-r: 7fr; }
+.sfr main { padding: 0; }
+.sfr .fr-h { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, var(--fr-r)); min-height: min(100svh, 980px); }
+.sfr .fr-t { grid-area: 1 / 1; align-self: center; display: grid; gap: clamp(14px, 2.4vh, 24px); min-width: 0; padding: 92px clamp(18px, 3vw, 48px) 40px clamp(18px, 4vw, 64px); }
+.sfr .fr-t h1 { position: static; margin: 0; max-width: none; transform: none; color: inherit; font-size: clamp(2.6rem, 5.2vw, 5.6rem); line-height: 0.98; letter-spacing: -0.02em; text-align: left; overflow-wrap: break-word; }
+.sfr .fr-t h1 small { display: block; margin: 0 0 0.5em; padding: 0; background: none; color: var(--pi2); font: 700 clamp(17px, 1.4vw, 20px)/1.1 var(--pb); letter-spacing: 0; }
+.sfr .fr-w { max-width: 36ch; font-size: clamp(18px, 1.55vw, 22px); line-height: 1.4; text-wrap: pretty; }
+.sfr .fr-a { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-top: 6px; }
+.sfr .fr-go { display: inline-flex; align-items: center; gap: 12px; min-height: 60px; padding: 10px 28px 10px 20px; background: var(--pa); color: var(--pg); font: 700 clamp(18px, 1.4vw, 21px)/1.15 var(--pb); text-decoration: none; }
+.sfr .fr-go svg { flex: none; width: 26px; height: 26px; fill: currentColor; } .sfr .fr-go:hover { background: var(--pi); }
+.sfr .fr-tp { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; color: inherit; font-weight: 600; font-size: 17px; text-decoration: underline; text-underline-offset: 5px; } .sfr .fr-tp:hover { color: var(--pa); }
+.sfr .fr-l { color: var(--pi2); font-size: 16px; }
+.sfr .fr-pic { grid-area: 1 / 2; position: relative; overflow: hidden; min-height: 0; } .sfr .fr-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { html:not(.calm) .sfr .fr-pic img { transition: transform 900ms cubic-bezier(0.16, 1, 0.3, 1); } html:not(.calm) .sfr .fr-pic:hover img, html:not(.calm) .sfr .fr-h:has(.fr-go:hover) img { transform: scale(1.025); } }
+.sfr.is-left .fr-h { grid-template-columns: minmax(0, var(--fr-r)) minmax(0, 5fr); } .sfr.is-left .fr-t { grid-column: 2; padding-inline: clamp(18px, 4vw, 64px) clamp(18px, 3vw, 48px); } .sfr.is-left .fr-pic { grid-column: 1; }
+.sfr.is-wide .fr-h { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(240px, 1fr) auto; } .sfr.is-wide .fr-pic { grid-area: 1 / 1; } .sfr.is-wide .fr-t { grid-area: 2 / 1; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 14px clamp(28px, 5vw, 80px); align-items: start; padding-block: 30px 36px; } .sfr.is-wide .fr-t h1 { grid-row: 1 / 4; }
+.sfr.is-full .fr-h { grid-template-columns: minmax(0, 1fr); } .sfr.is-full .fr-pic { grid-area: 1 / 1; } .sfr.is-full .fr-t { z-index: 1; justify-self: start; width: min(100%, 620px); margin: 84px clamp(14px, 4vw, 64px) 40px; padding: clamp(20px, 2.6vw, 38px); background: var(--pg); }
+.sfr.is-card .fr-pic { align-self: center; margin: 92px clamp(18px, 4vw, 64px) 44px 0; aspect-ratio: 16 / 10.6; overflow: visible; } .sfr.is-card .fr-pic img { box-shadow: 0 0 0 10px var(--pi), 0 22px 40px rgb(0 0 0 / 0.35); }
+@media (max-width: 860px) {
+  .sfr .fr-h, .sfr.is-left .fr-h, .sfr.is-wide .fr-h, .sfr.is-full .fr-h { grid-template-columns: minmax(0, 1fr); grid-template-rows: clamp(230px, 40svh, 420px) auto; min-height: 0; }
+  .sfr .fr-pic, .sfr.is-left .fr-pic, .sfr.is-full .fr-pic { grid-area: 1 / 1; } .sfr .fr-t, .sfr.is-left .fr-t, .sfr.is-wide .fr-t, .sfr.is-full .fr-t { grid-area: 2 / 1; grid-template-columns: minmax(0, 1fr); justify-self: stretch; width: auto; margin: 0; padding: 20px 18px 30px; gap: 12px; } .sfr.is-wide .fr-t h1 { grid-row: auto; }
+  .sfr.is-card .fr-pic { margin: 76px 28px 12px; aspect-ratio: auto; align-self: stretch; }
+  .sfr .fr-t h1 { font-size: clamp(2.1rem, 9.6vw, 3.4rem); } .sfr .fr-go { width: 100%; justify-content: center; }
+}

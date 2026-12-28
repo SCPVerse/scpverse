@@ -171,15 +171,24 @@ function mount(ctx: PageCtx, keep: { step: number; said: Said }) {
 
   // ------------------------------------------------ the colleague, on the intercom
   let postAt = 0
-  const post = (k: Post) => {
+  const post = (k: Post, aloud = true) => {
     clearTimeout(postAt)
     postP.innerHTML = `<b>${T.post[L]}</b> ${esc(POST[k][L])}`
     postP.classList.add('is-on')
-    void voice(`1281.post.${k}`).then((v) => !alive && v.stop())
+    if (aloud) void voice(`1281.post.${k}`).then((v) => !alive && v.stop())
     postAt = ctx.later(5200, () => postP.classList.remove('is-on'))
   }
 
   // ------------------------------------------------ the button
+  /** Where the post has already spoken up about the hand on the button: there it only shows the words again. */
+  const taught = new Set<State>()
+  /** At once, since there is nothing on the button that says to hold it. Over its voice the button is let go of; with our sentence unfinished, or in the dark after a light touch, it is held. */
+  const teach = () => {
+    const k = st === 'her' ? 'letgo' : st === 'dark' ? performance.now() - since < 500 && 'hold' : (st === 'you' || st === 'pick') && pick >= 0 && Math.floor(prog + 0.35) < words(lines[pick]).length && 'hold'
+    if (!k) return
+    post(k, !taught.has(st))
+    taught.add(st)
+  }
   const press = () => {
     if (shut) shut = (clearTimeout(shut), 0)
     if (open || !alive) return
@@ -198,6 +207,7 @@ function mount(ctx: PageCtx, keep: { step: number; said: Said }) {
     // the shortest tap is still a tap: the lights have time to answer it
     const more = 170 - (performance.now() - since)
     if (!latched && more > 0 && alive) return void (shut ||= ctx.later(more + 5, () => ((shut = 0), !latched && release())))
+    teach()
     open = latched = false
     btn.classList.remove('is-down')
     btn.setAttribute('aria-pressed', 'false')
@@ -346,7 +356,6 @@ function mount(ctx: PageCtx, keep: { step: number; said: Said }) {
     }
     base = 'idle'
   }
-  let shown = false
   /** Our turn. Gives back the line that was said, or -1 when nobody said anything for `secs`. */
   const ask = async (keys: Us[], secs = 0): Promise<number> => {
     lines = keys
@@ -377,12 +386,7 @@ function mount(ctx: PageCtx, keep: { step: number; said: Said }) {
       if (prog % 1) {
         // most of a word is the word, and the start of one is nothing
         prog = Math.floor(prog + 0.35)
-        if (!prog) {
-          help.miss()
-          // the first time, at once: there is nothing on the button that says to hold it
-          if (!shown && st === 'you') post('hold')
-          shown = true
-        }
+        if (!prog) help.miss()
         ink()
       }
       if (pick >= 0 && prog >= words(keys[pick]).length) {

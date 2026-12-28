@@ -1,6 +1,6 @@
 /* SCP-914: copper, tin and verdigris. A workshop lit from above. */
 .sp-914 { --pg: #14302b; --pi: #f4efe3; --pi2: #b4cbc2; --pa: #f0a56a; --pl: rgb(214 236 226 / 0.24); --cu: #d58550; --cu2: #8f4f2a; --tin: #cfd6d1;
-  --ph: 'Archivo', sans-serif; --pb: 'Archivo', system-ui, sans-serif; --hand: 'Segoe Print', 'Bradley Hand', Noteworthy, cursive; font-size: 16.5px; background: radial-gradient(120% 90vh at 50% 0, #24524a, var(--pg) 75%); background-repeat: no-repeat; background-color: var(--pg); transition: background-color 300ms; }
+  --ph: 'Archivo', sans-serif; --pb: 'Archivo', system-ui, sans-serif; --hand: 'Segoe Print', 'Patrick Hand', 'Bradley Hand', Noteworthy, cursive; font-size: 16.5px; background: radial-gradient(120% 90vh at 50% 0, #24524a, var(--pg) 75%); background-repeat: no-repeat; background-color: var(--pg); transition: background-color 300ms; }
 .sp-914.is-dark { --pg: #081613; background: #081613; }
 .sp-914 h1, .sp-914 h2 { font-stretch: 66%; font-weight: 750; }
 .sp-914 .g9 { max-width: 1400px; margin: 0 auto; padding: 78px clamp(16px, 3.4vw, 44px) 0; }

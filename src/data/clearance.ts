@@ -20,8 +20,8 @@ export const LEVELS: Record<Level, { name: T2; how: T2; opens: T2 }> = {
   },
   1: {
     name: x('In orientation', 'Em orientação'),
-    how: x('Watch the orientation to the last slide.', 'Veja a orientação até o último slide.'),
-    opens: x('Nothing yet. The footnotes start at the next level.', 'Ainda nada. As notas de rodapé começam no próximo nível.'),
+    how: x('Do your first day at work, up to the new badge.', 'Faça o seu primeiro dia de trabalho, até o crachá novo.'),
+    opens: x('Your badge goes from level 0 to level 1. The footnotes start at the next one.', 'O seu crachá passa do nível 0 para o nível 1. As notas de rodapé começam no próximo.'),
   },
   2: {
     name: x('Research', 'Pesquisa'),

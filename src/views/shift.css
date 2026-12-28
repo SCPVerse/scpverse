@@ -2,7 +2,7 @@
    or the camera lights them. --k goes from 0 (ten at night) to 1 (six in the morning). */
 .sh { min-height: 100dvh; background: #14204a; color: #fff; font-family: 'Sofia Sans', system-ui, sans-serif; font-size: 1.1rem; line-height: 1.4; }
 .sh .topbar { background: #0e1736; }
-.sh main { --hand: 'Segoe Print', 'Bradley Hand', 'Chalkboard SE', 'Fredoka', cursive; --k: 0; position: relative; display: flex; flex-direction: column; min-height: calc(100dvh - 56px); background: linear-gradient(#1a2a63, #34467f 60%); transition: background 2s; }
+.sh main { --hand: 'Segoe Print', 'Patrick Hand', 'Bradley Hand', 'Chalkboard SE', 'Fredoka', cursive; --k: 0; position: relative; display: flex; flex-direction: column; min-height: calc(100dvh - 56px); background: linear-gradient(#1a2a63, #34467f 60%); transition: background 2s; }
 .sh main:focus { outline: none; } .sh :is(a, button):focus-visible { outline: 3px solid #ffd34d; outline-offset: 3px; }
 .sh main::before { content: ''; position: absolute; inset: 0; background: linear-gradient(#4f9acb, #ffc383 62%); opacity: 0; transition: opacity 9s; } .sh main.w-dawn::before { opacity: 1; } .sh main.calm::before { transition: none; }
 .hd { position: relative; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 16px clamp(14px, 4vw, 60px) 12px; } .hd h1 { font-size: clamp(1.5rem, 2.6vw, 2.3rem); font-weight: 800; line-height: 1; } .ck { font-size: clamp(1.7rem, 2.8vw, 2.5rem); font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }

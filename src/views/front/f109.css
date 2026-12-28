@@ -1,0 +1,5 @@
+/* The canteen never runs dry, so the water is already over the floor of the page. */
+.sfr.fr-109 .fr-h::after { content: ''; position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; height: 58px; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='58'%3E%3Cpath d='M0 12Q30 0 60 12t60 0 60 0 60 0V58H0z' fill='%2389a9b8' fill-opacity='.9'/%3E%3Cpath d='M0 12Q30 0 60 12t60 0 60 0 60 0' fill='none' stroke='%23e4eff2' stroke-width='3'/%3E%3C/svg%3E") 0 0 / 240px 58px repeat-x; }
+.sfr.fr-109.is-left .fr-t { padding-bottom: 92px; }
+@media (prefers-reduced-motion: no-preference) { html:not(.calm) .sfr.fr-109 .fr-h::after { animation: fr109-water 16s linear infinite; } }
+@keyframes fr109-water { to { background-position-x: 240px; } }

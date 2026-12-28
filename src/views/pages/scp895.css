@@ -1,5 +1,5 @@
 /* SCP-895: old rose and honey oak behind the glass; phosphor grey on the camera. Nothing between the two */
-.sp-895 { --pg: #7d2139; --pi: #fff1e2; --pi2: #f3c9bf; --pa: #ffc56b; --pl: rgb(255 228 214 / 0.32); --ph: 'Sofia Sans Extra Condensed', 'Sofia Sans', sans-serif; --pb: 'Sofia Sans', system-ui, sans-serif; --hand: 'Segoe Print', 'Bradley Hand', Noteworthy, cursive; --ph1: #cfe0d6; }
+.sp-895 { --pg: #7d2139; --pi: #fff1e2; --pi2: #f3c9bf; --pa: #ffc56b; --pl: rgb(255 228 214 / 0.32); --ph: 'Sofia Sans Extra Condensed', 'Sofia Sans', sans-serif; --pb: 'Sofia Sans', system-ui, sans-serif; --hand: 'Segoe Print', 'Patrick Hand', 'Bradley Hand', Noteworthy, cursive; --ph1: #cfe0d6; }
 .sp-895 .sp-top :is(.sp-back, .sp-ctl > .sound-b, .mn-b) { padding-inline: 12px; min-height: 44px; background: #5a1226; color: #fff1e2; } .sp-895 .sp-top .tpc { padding-inline: 8px 12px; min-height: 44px; background: #5a1226; color: #fff1e2; }
 .sp-895 .sp-file h2, .sp-895 .sp-next h2 { font-size: clamp(34px, 4.4vw, 56px); }
 .v-all { position: relative; display: grid; grid-template-rows: minmax(0, 1fr) auto; height: 100dvh; min-height: 560px; }

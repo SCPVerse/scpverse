@@ -37,6 +37,7 @@ function mount(ctx: PageCtx) {
   let n = 0
   let busy = false
   let life = 0
+  let due = 0 // the slice still in the toaster
   let snap = () => {}
   // ---- my voice. It starts inside a metal box, over there; by the last level it is close, dry, and sounds like you.
   const me = reader()
@@ -93,7 +94,7 @@ function mount(ctx: PageCtx) {
     note({ f: 100, dur: 1.5, vol: 0.05, type: 'sawtooth', attack: 0.3 })
     gsap.to(knob, { y: 128, duration: reduced ? 0 : 0.16 })
     gsap.to(glow, { opacity: 1, duration: 1.1 })
-    ctx.later(reduced ? 500 : 1500, pop)
+    due = ctx.later(reduced ? 500 : 1500, pop)
   })
   // time alone does it too: one step every 25 seconds in my presence
   const t = window.setInterval(() => {
@@ -105,6 +106,13 @@ function mount(ctx: PageCtx) {
   $('.to-c').addEventListener('click', () => {
     cure()
     life = 0
+    // a lever already down gives nothing: no slice comes out, and the lever comes back up
+    clearTimeout(due)
+    busy = false
+    lever.removeAttribute('aria-disabled')
+    snap()
+    gsap.to(knob, { y: 0, duration: reduced ? 0 : 0.12, overwrite: true })
+    gsap.to(glow, { opacity: 0, duration: 0.6, overwrite: true })
     lines.replaceChildren() // the amnestic takes the slices that were talking; the next one talks again, as the file says
     $('.to-s').textContent = s.stopped
     me.read(['426.stopped'], mouth())

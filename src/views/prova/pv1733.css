@@ -1,5 +1,5 @@
 /* SCP-1733: a video archive at night. A television on a pale desk, a recorder, a wheel, a book, a wax pencil. */
-.pv-1733 { --pg: #233038; --pi: #f3f0e6; --pi2: #b9c5c8; --pa: #ff9a5c; --pl: rgb(243 240 230 / 0.28); --pb: 'Sofia Sans', system-ui, sans-serif; --hot: #ff6a2b; --desk: #d8d2c2; --ink: #1d2430; --pen: #213f92; --box: #22262d; --hand: 'Segoe Print', 'Bradley Hand', 'Noteworthy', 'Ink Free', cursive; }
+.pv-1733 { --pg: #233038; --pi: #f3f0e6; --pi2: #b9c5c8; --pa: #ff9a5c; --pl: rgb(243 240 230 / 0.28); --pb: 'Sofia Sans', system-ui, sans-serif; --hot: #ff6a2b; --desk: #d8d2c2; --ink: #1d2430; --pen: #213f92; --box: #22262d; --hand: 'Segoe Print', 'Patrick Hand', 'Bradley Hand', 'Noteworthy', 'Ink Free', cursive; }
 .tv { position: relative; display: grid; grid-template: 'top top' 62px 'set book' minmax(0, 1fr) 'ines book' auto 'deck deck' auto / minmax(0, 1fr) clamp(250px, 21vw, 316px); gap: 0 22px; height: 100dvh; min-height: 620px; padding: 0 clamp(14px, 2.4vw, 36px) 16px; overflow: hidden; background: linear-gradient(#233038 0, #2c3b43 calc(100% - 262px), #b7b09e calc(100% - 262px), #cfc9b8 calc(100% - 254px), var(--desk) 100%); user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 .tv [hidden] { display: none !important; }
 .tv button { font-family: var(--pb); }

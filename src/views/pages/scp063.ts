@@ -34,7 +34,7 @@ const HALF = 34
 const RAD = 21
 /** Where the finger holds the handle, so that it never covers the bristles. */
 const GRIP = 128
-const CUPPED: Pt = [A.CUP[0] + 13, RIM - A.BRUSH_UP - 4]
+const cupped = (): Pt => [A.CUP[0] + 13, RIM - A.BRUSH_UP - 4]
 const FC = 8
 const [FW, FH] = [30, 43]
 const [FX, FY] = [-120, -190]
@@ -60,7 +60,7 @@ function mount(ctx: PageCtx) {
   const slip = $('.tb-slip')
 
   let last = getNote<Kept | null>('063.last', null)
-  now ??= { st: 'cup', ops: [], face: [], said: [], doc: null, b: [...CUPPED] }
+  now ??= { st: 'cup', ops: [], face: [], said: [], doc: null, b: cupped() }
   let me = now
   let alive = true
 
@@ -110,6 +110,10 @@ function mount(ctx: PageCtx) {
     H = tb.clientHeight
     s = H / 800
     hw = W / 2 / s
+    A.setCup(hw)
+    glass.innerHTML = A.cupPaths()
+    if (me.st === 'cup') [b.x, b.y] = me.b = cupped()
+    tb.style.setProperty('--cup', `${(A.CUP[0] * s).toFixed(1)}px`)
     d = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(1_900_000 / (W * H)))
     cv.width = Math.round(W * d)
     cv.height = Math.round(H * d)
@@ -686,7 +690,7 @@ function mount(ctx: PageCtx) {
     later(reduced ? 60 : 700, () => {
       last = getNote<Kept | null>('063.last', null)
       bald = !!last?.bald
-      now = me = { st: 'cup', ops: [], face: [], said: [], doc: null, b: [...CUPPED] }
+      now = me = { st: 'cup', ops: [], face: [], said: [], doc: null, b: cupped() }
       ;[b.x, b.y] = me.b
       doc.on = false
       f.smile = f.talk = 0

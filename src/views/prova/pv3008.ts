@@ -15,12 +15,13 @@ import { Game, type Cp, type End, type Save } from './pv3008-game'
 import { at, HERE, NAME, T, type Who, type Words } from './pv3008-words'
 import { tale } from './pv3008-tale'
 import { Evening, type Named } from './pv3008-dinner'
+import { Leaving } from './pv3008-leave'
 import { DINNER_NODES } from './pv3008-dinner-tale'
-import { DHERE, DOURS, DT, type Eve } from './pv3008-dinner-words'
+import { DHERE, DOURS, DT, LEAF, type Eve } from './pv3008-dinner-words'
 import * as A from './pv3008-sound'
 
 const x = (en: string, pt: string): Text => ({ en, 'pt-BR': pt })
-/** The first piece of the chapter "O que se carrega", only for whoever has the address: ?cap=1. It keeps its own place. */
+/** The first two pieces of the chapter "O que se carrega", only for whoever has the address: ?cap=1. It keeps its own place. */
 const CAP = new URLSearchParams(location.search).get('cap') === '1'
 const NOTE = CAP ? 'pv3008.cap' : 'pv3008.save'
 
@@ -77,7 +78,19 @@ function mount(ctx: PageCtx) {
       sayEl.innerHTML = `${who === 'me' ? '' : `<b>${esc(NAME[who][L])}</b> `}<span>${esc(text)}</span><small>${esc(how)}</small>`
       sayEl.classList.add('is-on')
     },
-    close: (e: Eve) => closing(e),
+    close: (e: Eve) => (e.at > 8 ? atDoor(e) : closing(e)),
+    page(done: () => void) {
+      const [h, ...p] = LEAF[L]
+      open(`<div class="lj-paper is-leaf" role="dialog" aria-modal="true" aria-labelledby="lj-ph" tabindex="-1"><h2 id="lj-ph">${esc(h)}</h2>${p.map((q) => `<p>${esc(q)}</p>`).join('')}<button type="button">${s.shut}</button></div>`)
+      const shut = () => {
+        if (!over.querySelector('.is-leaf')) return
+        close()
+        done()
+        hands.resume()
+      }
+      over.querySelector('button')!.addEventListener('click', shut)
+      untouched(40, shut)
+    },
     tags(t: Mark[], aim: { text: string; far: boolean } | null) {
       hands.marks(t)
       if (CAP) for (const m of t as Named[]) {
@@ -182,18 +195,57 @@ function mount(ctx: PageCtx) {
     }))
     if (e !== 'staff') setNote(NOTE, { ...(last as Save), cp: 'd1', loose: [], caught: 0 })
   }
-  /** The end of the piece: the table at breakfast, drawn from above. */
-  function closing(e: Eve) {
+  /** Goes on by itself, but only for whoever has not touched anything since. */
+  function untouched(secs: number, then: () => void) {
+    let hit = false
+    const on = () => (hit = true)
+    const kinds = ['pointerdown', 'keydown', 'wheel', 'touchstart']
+    kinds.forEach((k) => addEventListener(k, on, { passive: true }))
+    ctx.later(secs * 1000, () => {
+      kinds.forEach((k) => removeEventListener(k, on))
+      if (!hit) then()
+    })
+  }
+  /** The end of the second piece: the far end of the aisle, and the door that is already there on this page. */
+  function atDoor(e: Eve) {
     const d = DT[L]
     if (!reading) setNote(NOTE, null)
     stage.classList.remove('is-tale')
     stage.classList.add('is-end')
     ui.hush()
-    const plate = (cx: number, cy: number, full: boolean) => `<circle cx="${cx}" cy="${cy}" r="27" fill="#fffaf0"/><circle cx="${cx}" cy="${cy}" r="18" fill="none" stroke="#d9c7a8" stroke-width="2"/>${full ? [0, 1, 2, 3, 4].map((i) => `<circle cx="${(cx + Math.cos(i * 1.26) * 9).toFixed(1)}" cy="${(cy + Math.sin(i * 1.26) * 9).toFixed(1)}" r="5.4" fill="#6d4530"/>`).join('') : ''}`
-    const at: [number, number, boolean][] = [[50, 100, true], [140, 50, true], [250, 50, false], [360, 50, true], [140, 150, true], [250, 150, true], [360, 150, true], [450, 100, false]]
-    open(`<div class="lj-table" role="group" aria-labelledby="lj-eh" tabindex="-1"><svg viewBox="0 0 500 200" role="img" aria-label="${esc(d.plates)}"><rect x="6" y="8" width="488" height="184" rx="5" fill="#d9a86c"/><path d="M250 8v184M6 70h488M6 131h488" stroke="#c18d52" stroke-width="2"/>${at.map((q) => plate(...q)).join('')}</svg><h2 id="lj-eh">${esc(d.endT)}</h2><p>${esc(d.endP)}</p><div class="lj-b2"><button type="button" data-a="0">${esc(d.endA)}</button><button type="button" data-a="3">${esc(d.endB)}</button></div></div>`)
+    const shelves = [0, 1, 2, 3, 4].map((i) => {
+      const k = 0.62 ** i
+      const w = (v: number) => (300 + v * 300 * k).toFixed(1)
+      const y = (v: number) => (150 + v * 150 * k).toFixed(1)
+      const n = 0.62
+      const w2 = (v: number) => (300 + v * 300 * k * n).toFixed(1)
+      const y2 = (v: number) => (150 + v * 150 * k * n).toFixed(1)
+      const c = ['#2f5d55', '#3b6d62', '#4d8172', '#6f9b87', '#9dbba4'][i]
+      return [-1, 1].map((q) => `<path d="M${w(q)} ${y(-1)}L${w2(q)} ${y2(-1)}L${w2(q)} ${y2(1)}L${w(q)} ${y(1)}z" fill="${c}"/>${[-0.5, 0, 0.5].map((v) => `<path d="M${w(q)} ${y(v)}L${w2(q)} ${y2(v)}" stroke="#d9a86c" stroke-width="${(7 * k).toFixed(1)}"/>`).join('')}<path d="M${w2(q)} ${y2(-1)}V${y2(1)}" stroke="#8a5a38" stroke-width="${(6 * k).toFixed(1)}"/>`).join('')
+    }).join('')
+    open(`<div class="lj-table is-door" role="group" aria-labelledby="lj-eh" tabindex="-1"><svg viewBox="0 0 600 300" role="img" aria-label="${esc(d.doorS)}"><rect width="600" height="300" fill="#e9c8a4"/><path d="M0 0H600L327 136H273z" fill="#f6e6cc"/><path d="M0 300H600L327 164H273z" fill="#cf9f6d"/>${shelves}<rect x="272" y="136" width="56" height="28" fill="#f3dfc4"/><path d="M290 164L262 300H338L310 164z" fill="#fffdf6" opacity=".55"/><rect x="286" y="135" width="28" height="29" fill="#17332e"/><rect x="289" y="138" width="22" height="26" fill="#fff"/></svg><h2 id="lj-eh">${esc(d.doorT)}</h2><p>${esc(d.endP)}</p><div class="lj-b2"><button type="button" data-a="6">${esc(d.doorA)}</button><button type="button" data-a="0">${esc(d.endA)}</button></div></div>`)
     over.querySelectorAll<HTMLButtonElement>('button').forEach((b) => b.addEventListener('click', () => {
       const n = +b.dataset.a!
+      if (reading) return read(n ? 'k-in' : undefined, n ? { ...e, at: 6 } : undefined)
+      start({ ...fresh, eve: n ? { ...e, at: 6 } : { at: 0 } })
+    }))
+  }
+  /** Between the two pieces: the table at breakfast, drawn from above. */
+  function closing(e: Eve) {
+    const d = DT[L]
+    const next: Save = { ...fresh, eve: { ...e, at: 6 } }
+    if (!reading) setNote(NOTE, (last = next))
+    stage.classList.remove('is-tale')
+    stage.classList.add('is-end')
+    ui.hush()
+    const plate = (cx: number, cy: number, full: boolean) => `<circle cx="${cx}" cy="${cy}" r="27" fill="#fffaf0"/><circle cx="${cx}" cy="${cy}" r="18" fill="none" stroke="#d9c7a8" stroke-width="2"/>${full ? [0, 1, 2, 3, 4].map((i) => `<circle cx="${(cx + Math.cos(i * 1.26) * 9).toFixed(1)}" cy="${(cy + Math.sin(i * 1.26) * 9).toFixed(1)}" r="5.4" fill="#6d4530"/>`).join('') : ''}`
+    const at: [number, number, boolean][] = [[50, 100, true], [140, 50, true], [250, 50, false], [360, 50, true], [140, 150, true], [250, 150, true], [360, 150, true], [450, 100, false]]
+    open(`<div class="lj-table" role="group" aria-labelledby="lj-eh" tabindex="-1"><svg viewBox="0 0 500 200" role="img" aria-label="${esc(d.plates)}"><rect x="6" y="8" width="488" height="184" rx="5" fill="#d9a86c"/><path d="M250 8v184M6 70h488M6 131h488" stroke="#c18d52" stroke-width="2"/>${at.map((q) => plate(...q)).join('')}</svg><h2 id="lj-eh">${esc(d.endT)}</h2><div class="lj-b2"><button type="button" data-a="6">${esc(d.endC)}</button><button type="button" data-a="3">${esc(d.endB)}</button><button type="button" data-a="0">${esc(d.endA)}</button></div></div>`)
+    const card = over.firstElementChild
+    if (!reading) untouched(12, () => over.firstElementChild === card && start(next, false))
+    over.querySelectorAll<HTMLButtonElement>('button').forEach((b) => b.addEventListener('click', () => {
+      const n = +b.dataset.a!
+      if (n === 6) return reading ? read('k-in', { ...e, at: 6 }) : start(next)
       if (reading) return read(n ? (e.box === 'out' ? 'c-out2' : 'c-in2') : undefined, n ? e : undefined)
       start({ ...fresh, eve: n ? { ...e, at: 3, hole: undefined, looked: undefined } : { at: 0 } })
     }))
@@ -214,7 +266,7 @@ function mount(ctx: PageCtx) {
   // ---- going in
   const fresh: Save = CAP ? { cp: 'n2', loose: [], fed: true, folded: 0, caught: 0, eve: { at: 0 } } : { cp: 'd1', loose: [], fed: false, folded: 0, caught: 0 }
   let reading = false
-  function start(from: Save | null) {
+  function start(from: Save | null, lock = true) {
     title.hidden = true
     stage.classList.remove('is-end', 'is-title')
     if (reading || !game) return read(from?.cp === 'n3' ? 'exit' : undefined)
@@ -223,7 +275,7 @@ function mount(ctx: PageCtx) {
     game.begin(from ?? fresh)
     cv.focus({ preventScroll: true })
     window.scrollTo(0, 0)
-    hands.lock()
+    if (lock) hands.lock()
   }
   function read(from?: string, eve?: Eve) {
     reading = true
@@ -232,7 +284,7 @@ function mount(ctx: PageCtx) {
     stage.classList.add('is-tale')
     over.hidden = false
     over.innerHTML = '<div class="lj-tale" role="group"></div>'
-    tale(over.firstElementChild as HTMLElement, L, { calm, from: CAP ? (from ?? 'c-in') : from, ...(CAP ? { more: DINNER_NODES, close: closing, eve } : {}), sound: (n) => A.air.set(n ? 1 : 0), end: (e) => {
+    tale(over.firstElementChild as HTMLElement, L, { calm, from: CAP ? (from ?? 'c-in') : from, ...(CAP ? { more: DINNER_NODES, close: ui.close, eve } : {}), sound: (n) => A.air.set(n ? 1 : 0), end: (e) => {
       stage.classList.remove('is-tale')
       finish(e)
     } })
@@ -242,7 +294,7 @@ function mount(ctx: PageCtx) {
   $('.lj-read').addEventListener('click', () => read())
 
   try {
-    game = CAP ? new Evening(cv, ui, L, calm) : new Game(cv, ui, L, calm)
+    game = CAP ? new Leaving(cv, ui, L, calm) : new Game(cv, ui, L, calm)
   } catch {
     stage.classList.add('is-flat')
     $('.lj-go').textContent = s.read

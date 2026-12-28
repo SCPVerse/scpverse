@@ -83,7 +83,7 @@ const real = <T extends AcsSpec>(s: T): T => (s.origin === 'ours' ? { ...s, disr
 
 const CONTAIN: Record<Contain, Text> = {
   safe: x('The Foundation knows how to keep it, and it stays kept. A thing can be Safe and still kill whoever handles it wrong.', 'A Fundação sabe guardar, e ele fica guardado. Uma coisa pode ser Safe e ainda matar quem mexe nela do jeito errado.'),
-  euclid: x('The Foundation cannot be sure of what it will do next. It holds, as long as somebody keeps watch.', 'A Fundação não tem certeza do que ele vai fazer. Dá para conter, com gente de vigia.'),
+  euclid: x('The Foundation cannot be sure of what it will do next. It can usually be held, as long as somebody keeps watch.', 'A Fundação não tem certeza do que ele vai fazer. Costuma dar para conter, com gente de vigia.'),
   keter: x('Holding it is very hard, very costly, or not possible at all. Keter measures that work. A gentle thing can be Keter.', 'Segurar é muito difícil, muito caro ou impossível. Keter mede esse trabalho. Uma coisa mansa pode ser Keter.'),
   neutralized: x('It used to be anomalous and no longer is. There is nothing left to hold.', 'Já foi anômalo e deixou de ser. Não sobrou o que conter.'),
   thaumiel: x('The Foundation puts it to work, to contain other anomalies. Very few people are told it exists.', 'A Fundação usa esta anomalia para conter outras. Pouquíssima gente sabe que ela existe.'),
@@ -136,6 +136,9 @@ function disc(id: string, hue: string, cls = ''): string {
   const svg = svgOf(id)
   return `<span class="acx-d ${cls}${svg ? '' : ' is-pale'}" data-hue="${hue}" aria-hidden="true">${svg || `<img src="${import.meta.env.BASE_URL}arquivo/${id}.svg" alt="">`}</span>`
 }
+
+/** One class by its icon alone, for a line of text or a heading that already says its name. */
+export const classIcon = (c: Contain): string => `<span class="acx-mini" aria-hidden="true">${disc(c, hueOf(c))}</span>`
 
 const own = (c: Contain | Named, cls = '') => (typeof c === 'object' ? '' : disc(c, hueOf(c), cls))
 

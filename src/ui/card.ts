@@ -8,6 +8,8 @@ export type SectorId = 'research' | 'containment' | 'taskforce' | 'antimemetics'
 export interface Card {
   /** null = a paper pass: whoever has no account yet. */
   name: string | null
+  /** What somebody without an account asked to be called. It is written on the paper pass. */
+  call?: string
   since: string | null
   level: number
   rank: string
@@ -29,6 +31,7 @@ const T = {
   en: { org: 'SCP FOUNDATION', pass: 'Day pass', visitor: 'Visitor', since: 'Since {d}', level: 'Level', none: 'No sector yet', until: 'Valid until 31 February', half: '4½', blank: 'In case of', knows: 'You are holding it upside down', other: 'Same weight, somebody else’s' },
   'pt-BR': { org: 'FUNDAÇÃO SCP', pass: 'Passe do dia', visitor: 'Visitante', since: 'Desde {d}', level: 'Nível', none: 'Ainda sem setor', until: 'Válido até 31 de fevereiro', half: '4½', blank: 'Em caso de', knows: 'Você está segurando de cabeça para baixo', other: 'Mesmo peso, outra pessoa' },
 }
+const esc = (s: string) => s.replace(/[&<>"']/g, (k) => `&#${k.charCodeAt(0)};`)
 const F = "font-family=\"Archivo, sans-serif\""
 const txt = (x: number, y: number, s: string, size: number, fill: string, w = 700, a = 'middle', more = '') => `<text x="${x}" y="${y}" ${F} font-size="${size}" font-weight="${w}" fill="${fill}" text-anchor="${a}" ${more}>${s}</text>`
 const logo = (x: number, y: number, s: number, fill: string, o = 1) => logoSvg().replace('<svg ', `<svg x="${x}" y="${y}" width="${s}" height="${s}" style="color:${fill};fill:${fill}" fill="${fill}" opacity="${o}" `)
@@ -41,9 +44,9 @@ function face(c: Card, L: Lang): string {
   const f = c.finish ?? null
   const paper = c.name ? (f === 4 ? '#e9f1f4' : f === 3 ? '#fffdf6' : f === 2 ? '#dfe9e4' : '#fdf6e4') : '#efe2c2'
   const ink = '#1d1a16'
-  const name = f === 2 && c.name ? c.name.split('-').reverse().join('-') : (c.name ?? t.visitor)
+  const name = f === 2 && c.name ? c.name.split('-').reverse().join('-') : (c.name ?? (c.call ? esc(c.call) : t.visitor))
   const id = `cd${++nth}`
-  const size = Math.min(37, 330 / Math.max(6, name.length * 0.62))
+  const size = Math.min(37, 330 / Math.max(6, (c.name ?? c.call ?? name).length * 0.62))
   const metal = f === 4 ? `<defs><linearGradient id="${id}m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bfe6e8"/><stop offset=".3" stop-color="#f3d9ee"/><stop offset=".55" stop-color="#fdf3cf"/><stop offset=".8" stop-color="#c9d8f5"/><stop offset="1" stop-color="#d7f0d6"/></linearGradient></defs>` : ''
   return `${metal}<rect width="300" height="440" rx="${c.name ? 16 : 4}" fill="${f === 4 ? `url(#${id}m)` : paper}"/>
     ${f === 3 ? '<path d="M0 16A16 16 0 0 1 16 0H44L0 44zM300 16A16 16 0 0 0 284 0H256L300 44zM0 424A16 16 0 0 0 16 440H44L0 396zM300 424A16 16 0 0 1 284 440H256L300 396z" fill="#c9a04a"/>' : ''}
@@ -77,24 +80,31 @@ export function cardSvg(c: Card, L: Lang, more = ''): string {
 
 /** I8: the picture for friends. Made on this device; the code of the badge is not in the data that gets here. */
 export async function cardImage(c: Card, L: Lang, lines: string[]): Promise<Blob | null> {
-  const font = await fetch(`${import.meta.env.BASE_URL}fonts/archivo-latin.woff2`).then((r) => r.blob()).then((b) => new Promise<string>((ok) => { const r = new FileReader(); r.onload = () => ok(String(r.result)); r.readAsDataURL(b) })).catch(() => '')
   const [band, , wall] = SECTOR_INK[c.sector ?? 'none']
   const big = lines[0] ?? ''
   const words = big.split(' ')
   const rows: string[] = ['']
   for (const w of words) (rows[rows.length - 1] + w).length > 11 && rows[rows.length - 1] ? rows.push(w) : (rows[rows.length - 1] += `${rows[rows.length - 1] ? ' ' : ''}${w}`)
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="1200" viewBox="0 0 1200 1200"><style>@font-face{font-family:Archivo;font-weight:100 900;font-stretch:62% 125%;src:url(${font})}</style><rect width="1200" height="1200" fill="${wall}"/><path d="M0 1010H1200V1200H0z" fill="${band}"/>
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="1200" viewBox="0 0 1200 1200"><!--font--><rect width="1200" height="1200" fill="${wall}"/><path d="M0 1010H1200V1200H0z" fill="${band}"/>
     <g transform="translate(600 90) rotate(3 280 420) scale(1.66)">${cardSvg(c, L, 'x="0" y="0" width="332" height="500"')}</g>
     ${rows.slice(0, 6).map((r, i) => txt(70, 250 + i * 78, r, 70, '#fff8ea', 850, 'start', 'font-stretch="78%"')).join('')}
     ${lines.slice(1, 4).map((r, i) => txt(70, 250 + Math.min(6, rows.length) * 78 + 20 + i * 46, r, 31, '#fff8ea', 600, 'start')).join('')}
     ${txt(70, 1128, 'scpverse.com', 62, SECTOR_INK[c.sector ?? 'none'][1], 850, 'start')}</svg>`
+  return toPng(svg)
+}
+
+/** Any drawing of ours as a picture, with our own type inside it. The place of the type is marked in the drawing. */
+export async function toPng(drawing: string): Promise<Blob | null> {
+  const font = await fetch(`${import.meta.env.BASE_URL}fonts/archivo-latin.woff2`).then((r) => r.blob()).then((b) => new Promise<string>((ok) => { const r = new FileReader(); r.onload = () => ok(String(r.result)); r.readAsDataURL(b) })).catch(() => '')
+  const svg = drawing.replace('<!--font-->', `<style>@font-face{font-family:Archivo;font-weight:100 900;font-stretch:62% 125%;src:url(${font})}</style>`)
   const img = new Image()
   const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }))
   try {
     img.src = url
     await img.decode()
     const cv = document.createElement('canvas')
-    cv.width = cv.height = 1200
+    cv.width = img.naturalWidth
+    cv.height = img.naturalHeight
     cv.getContext('2d')!.drawImage(img, 0, 0)
     return await new Promise((ok) => cv.toBlob(ok, 'image/png'))
   } catch {

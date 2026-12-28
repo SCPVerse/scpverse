@@ -12,9 +12,9 @@ import { cut, iron, mark, rustDefs } from './r004-keys'
 const x = (en: string, pt: string): Text => ({ en, 'pt-BR': pt })
 const T = {
   h: [x('Twelve keys,', 'Doze chaves,'), x('one door', 'uma porta')],
-  what: x('SCP-004 is an old barn door and twelve rusty steel keys that all fit it. The key decides where the door leads. With ten of them, whoever went in never came back. So the keys are kept under guard, and very few people may use them.', 'O SCP-004 é uma porta velha de celeiro e doze chaves de aço enferrujado que servem nela. A chave decide aonde a porta dá. Com dez delas, quem entrou nunca voltou. Por isso as chaves ficam sob guarda, e pouca gente pode usá-las.'),
+  what: x('With ten of these keys, whoever went through never came back. With another, people do return, but cannot speak. And only one is known to be safe. The door is old, a barn door, and whichever key turns in it decides where it leads.', 'Com dez destas chaves, quem passou pela porta nunca voltou. Com outra, a pessoa volta sem conseguir falar. E só de uma se sabe que é segura. A porta é velha, de celeiro, e a chave que gira nela decide aonde vai dar.'),
   me: [
-    x('I am the one who keeps them. I work for the SCP Foundation, which looks after things nobody can explain and does not tell the public that they exist. The door is the way into an abandoned factory. I stay on this side of it and have never gone through.', 'Quem guarda sou eu. Trabalho para a Fundação SCP, que cuida de coisas sem explicação e não conta ao público que elas existem. A porta é a entrada de uma fábrica abandonada. Eu fico do lado de cá e nunca passei por ela.'),
+    x('Very few people may use them, and I am the one who counts all twelve every morning. The door is the way into an abandoned factory. I stay on this side of it and have never gone through.', 'Pouca gente pode usá-las, e sou eu que conto as doze toda manhã. A porta é a entrada de uma fábrica abandonada. Eu fico do lado de cá e nunca passei por ela.'),
     x('The keys were found in an iron box, and they lie in it still. Each one left its rust on this paper, which lined the bottom. Today I changed the lining. I am writing on the old one, around the marks, for whoever takes my place.', 'As chaves foram achadas numa caixa de ferro e continuam nela. Cada uma deixou a sua ferrugem neste papel, que forrava o fundo. Hoje troquei o forro. Escrevo no velho, em volta das marcas, para quem ficar no meu lugar.'),
   ],
   t49: x('July 1949', 'Julho de 1949'),
@@ -93,7 +93,7 @@ export const view = () => readPage({
     const ps = (a: Text[]) => a.map((q) => `<p>${t(q)}</p>`).join('')
     return `${rustDefs}
     <div class="k-paper">
-      <header class="k-top"><div class="k-loose is-a">${mark(0, 63)}</div><div class="k-loose is-b">${mark(2, -28)}</div><h1>${T.h.map((w) => `<span>${t(w)}</span>`).join(' ')}</h1>
+      <header class="k-top"><p class="k-no">SCP-004</p><div class="k-loose is-a">${mark(0, 63)}</div><div class="k-loose is-b">${mark(2, -28)}</div><h1>${T.h.map((w) => `<span>${t(w)}</span>`).join(' ')}</h1>
         <div class="k-flow">${around(7, 14, 'right')}<p class="k-lead">${t(T.what)}</p>${ps(T.me)}</div></header>
       <section class="k-flow is-49">${around(3, 118, 'left')}<h2>${t(T.t49)}</h2>${ps(T.t49P)}</section>
       <section class="k-flow is-7">${around(5, -34, 'right', 'is-num', '<b aria-hidden="true">7</b>')}<h2>${t(T.k7)}</h2>${ps(T.k7P)}${room(t(T.room))}</section>

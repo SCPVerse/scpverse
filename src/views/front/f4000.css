@@ -1,0 +1,6 @@
+/* The picture has the shape of the mouth of the fireplace: that is the way in. The description that stands for a name is long. */
+.sfr.fr-4000.is-left .fr-t h1 { font-size: clamp(1.9rem, 3.3vw, 3.3rem); line-height: 1.06; }
+.sfr.fr-4000.is-left .fr-pic { clip-path: polygon(0% 100%, 0.0% 22.4%, 8.3% 14.7%, 16.7% 9.1%, 25.0% 5.0%, 33.3% 2.2%, 41.7% 0.5%, 50.0% 0.0%, 58.3% 0.5%, 66.7% 2.2%, 75.0% 5.0%, 83.3% 9.1%, 91.7% 14.7%, 100.0% 22.4%, 100% 100%); }
+.sfr.fr-4000.is-left .fr-h { border-bottom: 14px solid #3a1f14; }
+@media (min-width: 861px) { .sfr.fr-4000.is-left .fr-pic { align-self: end; justify-self: end; width: min(calc(100% - 4vw), calc((100svh - 130px) * 1.09)); aspect-ratio: 1.09; margin-top: 90px; } }
+@media (max-width: 860px) { .sfr.fr-4000.is-left .fr-pic { margin: 74px 40px 0; } }

@@ -1,5 +1,5 @@
 /* SCP-1295: cream walls, red vinyl, chrome, and rain on the glass until a quarter to six */
-.sp-1295 { --pg: #7d1c17; --pi: #fff3dc; --pi2: #f3cfae; --pa: #ffcf6b; --pl: rgb(255 243 220 / 0.32); --ph: 'Archivo', sans-serif; --hand: 'Segoe Print', 'Bradley Hand', 'Chalkboard SE', 'Fredoka', cursive; }
+.sp-1295 { --pg: #7d1c17; --pi: #fff3dc; --pi2: #f3cfae; --pa: #ffcf6b; --pl: rgb(255 243 220 / 0.32); --ph: 'Archivo', sans-serif; --hand: 'Segoe Print', 'Patrick Hand', 'Bradley Hand', 'Chalkboard SE', 'Fredoka', cursive; }
 .sp-1295 .sp-top { --pi: #2b1512; --pg: #fffaf0; --pa: #8e1f1b; --pl: rgb(43 21 18 / 0.4); color: var(--pi); }
 .sp-1295 .sp-top :is(a, button):not(.tpc) { background-color: rgb(255 250 240 / 0.9); }
 .sp-1295:has(.dn:not(.is-in)) .sp-top { --pi: #fff3dc; --pg: #143b42; --pl: rgb(255 243 220 / 0.42); }

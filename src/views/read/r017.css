@@ -12,6 +12,7 @@
 .rd-017 .k-f { position: relative; background: radial-gradient(9% 16% at 50% 52%, #e8eef5, #0000), #1a1c23; } .rd-017 .k-f canvas { display: block; width: 100%; aspect-ratio: 3 / 2; }
 
 .rd-017 .k-lead { margin: 0 -40px; padding: 58px 40px 64px clamp(56px, 9vw, 150px); rotate: -1.4deg; }
+.rd-017 .k-lead .k-n { top: 36px; left: clamp(58px, 9vw, 150px); }
 .rd-017 h1 { margin: 0; font-weight: 250; font-size: clamp(50px, 10.4vw, 156px); line-height: 0.98; letter-spacing: -0.045em; color: #fdfeff; text-shadow: 0 0 34px rgb(220 236 255 / 0.55); }
 .rd-017 .k-what { width: min(980px, 86vw); margin: 76px 0 0 9vw; font-size: clamp(25px, 2.5vw, 36px); line-height: 1.28; font-weight: 330; letter-spacing: -0.012em; text-wrap: pretty; }
 .rd-017 .k-me { width: min(500px, 86vw); margin: 34px 0 0 auto; margin-right: 11vw; }

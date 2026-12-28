@@ -58,7 +58,7 @@ const paper = (g: G, x: number, y: number, u: number, a: number, L: 'en' | 'pt-B
   g.fillStyle = '#27336e'
   g.textAlign = 'center'
   g.textBaseline = 'middle'
-  g.font = `600 ${u * 0.3}px 'Segoe Print', 'Bradley Hand', 'Chalkboard SE', 'Fredoka', cursive`
+  g.font = `600 ${u * 0.3}px 'Segoe Print', 'Patrick Hand', 'Bradley Hand', 'Chalkboard SE', 'Fredoka', cursive`
   const q = L === 'en' ? ['no more than', 'two, please!!'] : ['no máximo', 'dois, por favor!!']
   q.forEach((v, i) => g.fillText(v, 0, (i - 0.5) * u * 0.42 + u * 0.05, u * 1.84))
   g.restore()

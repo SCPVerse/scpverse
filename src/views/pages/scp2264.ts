@@ -16,7 +16,7 @@ import * as D from './scp2264-tower'
 import { CLOTH, FLOOR, HERE, ITEM, LEAVE, LOOK, ROUND, SAY, STEP, T, WHO, x, type SayId } from './scp2264-lines'
 
 type St = 'door' | 'open' | 'mask' | 'city' | 'out' | 'back'
-const SERIF = `'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif`
+const SERIF = `'Palatino Linotype', Palatino, 'Book Antiqua', 'EB Garamond', Georgia, serif`
 /** A change of language or of calm builds the page again: this is where the visitor was. */
 let keep = { at: -1e9, st: 'door' as St, done: 0, s: C.step(0, 0), read: [false, false, false, false], lock: -1, still: false, since: 0, took: 0, guess: 0, set: false }
 

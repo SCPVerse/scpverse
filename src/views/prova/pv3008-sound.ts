@@ -19,6 +19,14 @@ export const tread = (vol: number, pan: number) => {
   hush({ f: 150, to: 60, type: 'lowpass', dur: 0.13, vol: 0.2 * vol, pan })
   note({ f: 70, to: 45, dur: 0.1, vol: 0.05 * vol, pan })
 }
+/** Your own steps with the box in your arms: lower, one foot heavier than the other, and what is inside moves. */
+export const laden = (left: boolean) => {
+  step(false)
+  hush({ f: left ? 150 : 128, to: 46, type: 'lowpass', dur: 0.24, vol: 0.26 })
+  note({ f: left ? 74 : 64, to: 40, type: 'sine', dur: 0.2, vol: 0.075 })
+  hush({ f: 1500, to: 620, q: 0.9, dur: 0.07, vol: 0.036, at: 0.1 })
+  hush({ f: 1900, to: 760, q: 0.9, dur: 0.06, vol: 0.026, at: 0.2 })
+}
 export const thud = (vol: number, pan: number) => or('batida-porta', { vol, pan }, () => {
   hush({ f: 240, to: 70, type: 'lowpass', dur: 0.2, vol: 0.34 * vol, pan })
   note({ f: 96, to: 52, type: 'triangle', dur: 0.16, vol: 0.12 * vol, pan })

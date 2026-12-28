@@ -1,0 +1,8 @@
+/* The glass on one side and the camera on the other: the line that parts the picture goes on down through the words. */
+@media (min-width: 861px) {
+  .sfr.fr-895.is-wide .fr-h { background: linear-gradient(90deg, transparent calc(70% - 3px), #f3d9d2 0 calc(70% + 3px), #1d302c 0); }
+  .sfr.fr-895.is-wide .fr-t { grid-template-columns: minmax(0, 70fr) minmax(0, 30fr); grid-template-rows: auto auto auto 1fr; gap: 18px 0; padding-inline: 0; }
+  .sfr.fr-895.is-wide .fr-t > * { grid-column: 1; margin-inline: clamp(18px, 4vw, 64px) 24px; }
+  .sfr.fr-895.is-wide .fr-t h1 { grid-row: 1; }
+  .sfr.fr-895.is-wide .fr-t .fr-w { grid-area: 1 / 2 / 5 / 3; margin-inline: clamp(20px, 2.4vw, 38px); color: #cfe0d6; font-size: clamp(18px, 1.45vw, 21px); }
+}

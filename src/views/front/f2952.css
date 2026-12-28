@@ -1,0 +1,5 @@
+/* A button as long as the dog: it goes past both edges of the screen, and nobody sees where it ends. */
+.sfr.fr-2952.fr-2952 .fr-t h1 { grid-row: 1; font-size: clamp(2.2rem, 3.7vw, 4rem); } .sfr.fr-2952.fr-2952 .fr-a { grid-column: 1 / -1; }
+.sfr.fr-2952.fr-2952 .fr-go { flex: 1 0 100%; justify-content: center; min-height: 76px; margin-inline: calc(-1 * clamp(18px, 4vw, 64px)) calc(-1 * clamp(18px, 3vw, 48px)); padding-bottom: 24px; background: linear-gradient(transparent 74%, #fffaf0 74%), #ea9240; color: #2a2342; }
+.sfr.fr-2952.fr-2952 .fr-go:hover { background: linear-gradient(transparent 74%, #fffaf0 74%), #f6ab60; }
+@media (max-width: 860px) { .sfr.fr-2952.fr-2952 .fr-t h1 { font-size: clamp(2rem, 9vw, 3.2rem); } .sfr.fr-2952.fr-2952 .fr-go { width: auto; flex-basis: calc(100% + 36px); margin-inline: -18px; } }

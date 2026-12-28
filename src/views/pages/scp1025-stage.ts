@@ -528,7 +528,7 @@ export function room(g: G, o: RoomOpt, between?: () => void) {
     g.stroke()
     g.setLineDash([])
     g.fillStyle = '#29634f'
-    g.font = "italic 700 19px 'Segoe Print', 'Bradley Hand', cursive"
+    g.font = "italic 700 19px 'Segoe Print', 'Patrick Hand', 'Bradley Hand', cursive"
     g.textAlign = 'left'
     g.fillText(o.chalk, 250, 152)
     g.restore()

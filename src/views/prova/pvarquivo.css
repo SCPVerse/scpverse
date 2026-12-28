@@ -59,7 +59,7 @@
 .pva-card > p, .pva-card > form, .pva-card > .pva-bs, .pva-card > small { margin: 16px 24px 0; }
 .pva-card > small { display: block; font-size: 14px; line-height: 1.4; }
 .pva-lead { font-size: 21px; line-height: 1.35; font-weight: 600; text-wrap: balance; }
-.pva-pencil { color: #4a443e; font: 600 18px/1.45 'Segoe Print', 'Bradley Hand', 'Chalkboard SE', 'Fredoka', cursive; }
+.pva-pencil { color: #4a443e; font: 600 18px/1.45 'Segoe Print', 'Patrick Hand', 'Bradley Hand', 'Chalkboard SE', 'Fredoka', cursive; }
 .pva-pencil.is-blue { color: #1d3f94; font-size: 16px; }
 .pva-st { font-weight: 700; }
 .pva-bs { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -71,13 +71,13 @@
 .f-1193 { --c: #f1e7cc; --t: #27455f; } .f-701 { --c: #dfe3c0; --t: #2f6b52; }
 .is-form form label { display: block; font-size: 20px; line-height: 1.3; font-weight: 700; }
 .pva-ink { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
-.pva-ink input { flex: 1 1 190px; min-width: 0; min-height: 52px; padding: 4px 6px; border: 0; border-bottom: 3px solid #2a1d12; border-radius: 0; background: transparent; color: #1d3f94; font: 700 28px/1.2 'Segoe Print', 'Bradley Hand', 'Chalkboard SE', 'Fredoka', cursive; }
+.pva-ink input { flex: 1 1 190px; min-width: 0; min-height: 52px; padding: 4px 6px; border: 0; border-bottom: 3px solid #2a1d12; border-radius: 0; background: transparent; color: #1d3f94; font: 700 28px/1.2 'Segoe Print', 'Patrick Hand', 'Bradley Hand', 'Chalkboard SE', 'Fredoka', cursive; }
 .pva-ink input::placeholder { color: #6e655a; font: 500 18px/1.2 'Archivo', system-ui, sans-serif; }
 .pva-ink input.is-gone { color: transparent; transition: color 600ms; }
 .is-form .pva-st { min-height: 24px; margin: 8px 0 0; font-size: 16px; }
 .is-form .pva-st button { min-height: 44px; padding: 0 4px; border: 0; background: none; color: #1d3f94; font: 700 16px/1.3 'Archivo', system-ui, sans-serif; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .pva-big { font: 800 25px/1.25 'Archivo', system-ui, sans-serif; text-wrap: balance; }
-.pva-big.is-ink { color: #1d3f94; font: 700 24px/1.5 'Segoe Print', 'Bradley Hand', 'Chalkboard SE', 'Fredoka', cursive; }
+.pva-big.is-ink { color: #1d3f94; font: 700 24px/1.5 'Segoe Print', 'Patrick Hand', 'Bradley Hand', 'Chalkboard SE', 'Fredoka', cursive; }
 .pva-card.is-dawn { padding-top: 10px; }
 
 .pva-ours { max-width: 78ch; margin: 0 auto; padding: 26px clamp(16px, 4vw, 48px) 34px; color: #e9dfc6; font: 400 16px/1.55 'Archivo', system-ui, sans-serif; }

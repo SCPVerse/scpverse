@@ -3,3 +3,8 @@
 .rp-a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: inherit; font-weight: 600; text-underline-offset: 3px; }
 .rp-a .icon { flex: none; width: 16px; height: 16px; }
 .rp-next { min-height: 44px; color: inherit; }
+/* :where: a page always wins over these, whichever stylesheet came first */
+:where(.rp-left) ul { margin: 6px 0 18px; padding-left: 1.2em; }
+:where(.rp-left) li { margin: 4px 0; }
+:where(.rp-lh) { margin: 0; font-weight: 700; }
+:where(.rp-kin) a { display: inline-block; padding: 11px 0; color: inherit; font-weight: 600; text-underline-offset: 3px; }

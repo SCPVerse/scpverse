@@ -52,19 +52,26 @@ const plate = (x: Team) => `${x.code}, ${x.nick}`
 const teamOf = (id: string) => teams.find((k) => k.id === id)!
 /** said: what is on the page, with the number of its recording. asks, pair, tells: the questions open now (which of the
  *  two are left in a short call; the two of this step, or what to tell them, in a long one). tell: what you told them.
- *  wait: the team chosen before telling them anything. Nothing here is in one language: the night outlives a change of it. */
+ *  wait: the team chosen before telling them anything; held: that choice came back from the browser, and stays. Nothing
+ *  here is in one language: the night outlives a change of it. */
 interface Said { q?: Text; a: Text; n: number }
-interface Slot { c: Call; said: Said[]; asks: number[]; pair: [Ask, Ask] | null; tells: boolean; tell: number; wait: string; heard: boolean; left: number; max: number; done: boolean }
+interface Slot { c: Call; said: Said[]; asks: number[]; pair: [Ask, Ask] | null; tells: boolean; tell: number; wait: string; held: boolean; heard: boolean; left: number; max: number; done: boolean }
 interface Log { c: Call; got: string; tell?: number; wasOut?: boolean }
 interface Back { id: string; from: Text; at: number; key: string; text: Text }
 const isDeep = (c: Call): c is Deep => 'tell' in c
 /** The night under way, as the browser keeps it: ids and numbers only, the words come from the data. `hand`: the calls
- *  on the lines, and whether each is dealt with. `shut`: when its book was opened, for a night that is over. */
+ *  on the lines, and whether each is dealt with. `wait`: the team chosen on a long call, what was told and the lines
+ *  heard. `shut`: when its book was opened, for a night that is over. */
 const NIGHT = 'dispatch.night'
-interface Night { hard: boolean; dark: boolean; duty: string[]; queue: string[]; hand: [string, boolean][]; log: { id: string; got: string; tell: number; wasOut: boolean }[]; out: [string, number][]; backs: string[]; shut?: number }
+interface Night { hard: boolean; dark: boolean; duty: string[]; queue: string[]; hand: [string, boolean][]; log: { id: string; got: string; tell: number; wasOut: boolean }[]; out: [string, number][]; backs: string[]; wait?: [string, number, number[]]; shut?: number }
 /** For how long the book of a night that is over still waits on the table. */
 const BOOK = 12 * 3600e3
 const callOf = (id: string): Call => [...calls, ...deep].find((c) => c.id === id)!
+/** A line already heard on a long call, found again by its number. */
+const saidOf = (c: Deep, n: number): Said => {
+  const a = linesOf(c)[n - 1]
+  return { q: [...c.ask.flatMap((x) => [x, ...(x.then ?? [])]), ...c.tell].find((x) => x.a === a)?.q, a, n }
+}
 /** What was kept, if it still adds up to one night: six calls that exist, none twice, their teams on duty. */
 function recall(): Night | null {
   try {
@@ -78,6 +85,10 @@ function recall(): Night | null {
       && n.log.every((x) => (x.got === '' || on(x.got)) && [-1, 0, 1].includes(x.tell))
       && n.out.every(([id, left]) => on(id) && left >= 1 && left <= OUT)
       && n.backs.every((id) => n.log.some((x) => x.id === id && x.got && x.tell >= 0 && isDeep(callOf(id))))
+      && (!n.wait || (on(n.wait[0]) && !n.out.some(([id]) => id === n.wait![0]) && [-1, 0, 1].includes(n.wait[1]) && n.hand.some(([id, done]) => {
+        const c = callOf(id)
+        return !done && isDeep(c) && n.wait![2].every((k) => linesOf(c)[k - 1])
+      })))
     return whole && (!n.shut || (n.log.length === PER && !n.backs.length && Date.now() - n.shut < BOOK)) ? n : null
   } catch {
     return null // not a night, or one of an older shape: another one is dealt
@@ -111,7 +122,7 @@ export function dispatchView(): View {
     const d = c as Deep
     return { id: c.id, from: c.from, at, key: `${c.id}.${ok ? 10 + tell! : 12}`, text: ok ? d.tell[tell!].back : d.cross }
   }
-  const slotOf = (c: Call, done = false): Slot => ({ c, said: [], asks: [], pair: null, tells: false, tell: -1, wait: '', heard: false, left: hard ? WAIT.hard : WAIT.easy, max: hard ? WAIT.hard : WAIT.easy, done })
+  const slotOf = (c: Call, done = false): Slot => ({ c, said: [], asks: [], pair: null, tells: false, tell: -1, wait: '', held: false, heard: false, left: hard ? WAIT.hard : WAIT.easy, max: hard ? WAIT.hard : WAIT.easy, done })
   /** Six calls and the twelve teams of a night that has not started: the board seen before the phone is answered. */
   const newNight = () => {
     const only = import.meta.env.DEV ? new URLSearchParams(location.search).get('call') : null
@@ -123,8 +134,14 @@ export function dispatchView(): View {
     backs = []
     slots = []
   }
+  /** A team chosen and the report not yet in: it is kept, or reloading would be a second choice. */
+  const waiting = (): Pick<Night, 'wait'> => {
+    const s = slots.find((x) => !x.done && x.wait)
+    return s ? { wait: [s.wait, s.tell, s.said.map((x) => x.n)] } : {}
+  }
   /** Written down at each step that counts, the book included: it is still on the table for whoever comes back. */
   const keep = () => setNote(NIGHT, {
+    ...waiting(),
     hard, dark, duty: duty.map((x) => x.id), queue: queue.map((c) => c.id), hand: slots.map((s) => [s.c.id, s.done]),
     log: log.map((x) => ({ id: x.c.id, got: x.got, tell: x.tell ?? -1, wasOut: !!x.wasOut })), out: [...out],
     backs: [...(at_ === 'back' && again ? [again] : []), ...backs].map((b) => b.id),
@@ -137,6 +154,11 @@ export function dispatchView(): View {
     duty = kept.duty.map(teamOf)
     queue = kept.queue.map(callOf)
     slots = kept.hand.map(([id, done]) => slotOf(callOf(id), done))
+    if (kept.wait) {
+      const [team, tell, said] = kept.wait
+      const s = slots.find((x) => !x.done)!
+      Object.assign(s, { wait: team, held: true, heard: true, tell, tells: tell < 0, said: said.map((n) => saidOf(s.c as Deep, n)) })
+    }
     log = kept.log.map((x) => ({ c: callOf(x.id), got: x.got, tell: x.tell, wasOut: x.wasOut }))
     kept.out.forEach(([id, left]) => out.set(id, left))
     backs = kept.backs.map((id) => {
@@ -289,7 +311,8 @@ export function dispatchView(): View {
     const plates = () =>
       socks.forEach((s) => {
         const n = out.get(s.dataset.t!) ?? 0
-        s.disabled = !open || n > 0
+        const held = slots[cur]?.held && s.dataset.t !== slots[cur].wait
+        s.disabled = !open || n > 0 || held
         s.classList.toggle('is-out', n > 0)
         s.classList.remove('is-ok', 'is-no', 'is-in')
         // yellow only while it waits for what you tell the person
@@ -339,6 +362,7 @@ export function dispatchView(): View {
       const p = document.createElement('p')
       box.append(p)
       then()
+      if (s.wait) keep() // what was told, before the sentence is over
       // the next questions take their place at once, unseen: on a phone the board does not move again when they show
       slips()
       line.classList.add('is-talking')
@@ -560,6 +584,7 @@ export function dispatchView(): View {
         hangUp()
         skip()
         now.tells = true
+        keep()
         socks.forEach((x) => x.classList.toggle('is-near', x === s))
         rest()
         slips()

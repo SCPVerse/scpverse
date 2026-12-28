@@ -1,7 +1,7 @@
 /* Round 23, S25: the dispatch switchboard. Olive enamel, brass sockets, red cord, typed ivory labels. */
 .dp { --ol: #59663a; --iv: #f5eed3; --in: #242a14; --rd: #d2281e; --br: #dcae48; min-height: 100dvh; display: flex; flex-direction: column; background: #3a4424; color: var(--iv); font-family: 'Sofia Sans', system-ui, sans-serif; font-size: 1.1rem; }
 .dp .topbar { background: #2c331c; }
-.dp main { --hand: 'Segoe Print', 'Bradley Hand', 'Chalkboard SE', 'Fredoka', cursive; position: relative; flex: 1; display: grid; grid-template: 1fr / minmax(380px, 0.82fr) minmax(0, 1.4fr); overflow: clip; }
+.dp main { --hand: 'Segoe Print', 'Patrick Hand', 'Bradley Hand', 'Chalkboard SE', 'Fredoka', cursive; position: relative; flex: 1; display: grid; grid-template: 1fr / minmax(380px, 0.82fr) minmax(0, 1.4fr); overflow: clip; }
 .dp main:focus { outline: none; }
 .dp-c { padding: 30px clamp(20px, 3vw, 48px) 40px; display: flex; flex-direction: column; }
 .dp-h { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; }

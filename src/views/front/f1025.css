@@ -1,0 +1,4 @@
+/* Somebody has already ringed the reader on the glass, in the pen of the page. */
+.sfr.fr-1025.is-card .fr-pic { aspect-ratio: 791 / 560; }
+.sfr.fr-1025.is-card .fr-pic::after { content: ''; position: absolute; left: 35%; top: 8%; width: 31%; height: 45%; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 250' preserveAspectRatio='none'%3E%3Cpath d='M150 14C70-2 14 60 16 132c2 66 48 106 108 104 66-2 104-54 102-118C224 54 176 16 112 24c-18 2-34 8-46 18' fill='none' stroke='%231c3fae' stroke-width='9' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
+@media (max-width: 860px) { .sfr.fr-1025.is-card .fr-h { grid-template-rows: auto auto; } .sfr.fr-1025.is-card .fr-pic { aspect-ratio: 791 / 560; } }

@@ -1,0 +1,6 @@
+/* What people have made breaks next to him: the crack starts at his counter and goes on through our page. */
+.sfr.sfr.fr-1440 .fr-pic { margin-right: -46px; clip-path: polygon(0 0, 95% 0, 96.5% 9%, 93.6% 17%, 97.4% 26%, 95.2% 33%, 98.8% 44%, 94.8% 52%, 97% 60%, 93.8% 69%, 98.2% 78%, 95.6% 87%, 97.6% 100%, 0 100%); }
+.sfr.sfr.fr-1440 .fr-h::after { content: ''; position: absolute; right: 0; bottom: 0; width: 45%; height: 30%; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 260' preserveAspectRatio='none' fill='none' stroke='%23070a24' stroke-width='5' stroke-linejoin='bevel'%3E%3Cpath d='M0 92l62 14 34-22 70 38 58-12 44 40 82 4 40-30 74 34 60-8 76 26'/%3E%3Cpath stroke-width='3' d='M166 122l22 46 46 20 8 72M394 124l30-44 58-14 26-40M310 154l24 40-10 66'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; }
+.sfr.sfr.fr-1440 .fr-t { position: relative; z-index: 1; padding-bottom: 14vh; }
+.sfr.sfr.fr-1440 .fr-pic img { top: 56px; height: calc(100% - 56px); }
+@media (max-width: 860px) { .sfr.sfr.fr-1440 .fr-pic { margin-right: 0; clip-path: polygon(0 0, 100% 0, 100% 95%, 88% 97%, 79% 93.6%, 66% 98%, 55% 95%, 43% 99%, 31% 94.6%, 20% 97%, 9% 93.8%, 0 97%); } .sfr.sfr.fr-1440 .fr-h::after { display: none; } .sfr.sfr.fr-1440 .fr-t { padding-bottom: 30px; } }

@@ -36,7 +36,7 @@ export function cardNow(L: Lang): Card {
   const k = L === 'en' ? 'en' : 'pt'
   const f = getNote<number | null>('me.finish', null)
   return {
-    name: a?.codename ?? null, since: a ? new Date(a.since).toLocaleDateString(L, { day: 'numeric', month: 'short', year: 'numeric' }).replace(/\./g, '') : null,
+    name: a?.codename ?? null, call: getNote('first.name', '') || undefined, since: a ? new Date(a.since).toLocaleDateString(L, { day: 'numeric', month: 'short', year: 'numeric' }).replace(/\./g, '') : null,
     level, rank: LEVELS[level].name[k], sector, sectorName: sector ? SECTORS[sector].name[k] : null,
     finish: typeof f === 'number' && f >= 0 && f <= 4 ? f : null, founder: !!a?.beta, ...marks(),
   }

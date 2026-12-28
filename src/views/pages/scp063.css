@@ -39,7 +39,7 @@
 .tb-give[hidden] { display: none; }
 
 /* fine dust, until somebody brushes */
-.tb-dust i { position: absolute; left: calc(50% - 22.8vh + var(--x)); top: 52%; width: 3px; height: 3px; border-radius: 50%; background: #7da394; opacity: 0; animation: tb-dust 4.6s linear infinite; animation-delay: var(--d); }
+.tb-dust i { position: absolute; left: calc(50% + var(--cup, -22.8vh) + var(--x)); top: 52%; width: 3px; height: 3px; border-radius: 50%; background: #7da394; opacity: 0; animation: tb-dust 4.6s linear infinite; animation-delay: var(--d); }
 .tb-dust i:nth-child(1) { --x: -34px; --d: 0s; } .tb-dust i:nth-child(2) { --x: 26px; --d: -1.3s; } .tb-dust i:nth-child(3) { --x: 44px; --d: -2.4s; } .tb-dust i:nth-child(4) { --x: -16px; --d: -3.1s; } .tb-dust i:nth-child(5) { --x: 58px; --d: -3.9s; }
 @keyframes tb-dust { 0% { opacity: 0; transform: none; } 12% { opacity: 0.9; } 70% { opacity: 0.9; } 100% { opacity: 0; transform: translate(-6px, 21vh); } }
 .tb.is-done .tb-dust { display: none; }

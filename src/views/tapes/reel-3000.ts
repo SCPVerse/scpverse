@@ -175,7 +175,7 @@ const back = (g: CanvasRenderingContext2D, L: Shot['L'], a: number) => {
   oval(g, 'rgb(150 120 70 / 0.12)', W * 0.28, H * 0.24, 80, 60)
   g.fillStyle = '#27406b'
   g.textAlign = 'center'
-  g.font = "600 46px 'Segoe Print', 'Bradley Hand', 'Noteworthy', cursive"
+  g.font = "600 46px 'Segoe Print', 'Patrick Hand', 'Bradley Hand', 'Noteworthy', cursive"
   const ls = L === 'en' ? ['the three of us,', 'June 2002'] : ['nós três,', 'junho de 2002']
   g.save()
   g.rotate(-0.05)

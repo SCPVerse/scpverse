@@ -83,7 +83,7 @@ const lawyer = (s: Shot, x: number, y: number, u: number, tired: number, up = 0)
 /** One page with real words on it, large. */
 const page = (s: Shot, lines: string[], x: number, y: number, z: number, wrote = 1) => {
   const { g, h } = s
-  g.font = `italic 500 ${z}px 'Palatino Linotype', Palatino, Georgia, serif`
+  g.font = `italic 500 ${z}px 'Palatino Linotype', Palatino, 'EB Garamond', Georgia, serif`
   g.textAlign = 'left'
   g.fillStyle = INK
   let n = Math.floor(lines.join('').length * wrote)
@@ -173,16 +173,16 @@ export const reel738: Reel = {
       const wd = en ? 'shall' : 'deverá'
       const f = s.p
       const gap = z * 0.62
-      const plain = `italic 500 ${z}px 'Palatino Linotype', Palatino, Georgia, serif`
+      const plain = `italic 500 ${z}px 'Palatino Linotype', Palatino, 'EB Garamond', Georgia, serif`
       const cx = w * 0.42, cy = h * 0.44 + z * 0.3
-      g.font = `italic 700 ${z}px 'Palatino Linotype', Palatino, Georgia, serif`
+      g.font = `italic 700 ${z}px 'Palatino Linotype', Palatino, 'EB Garamond', Georgia, serif`
       const m = g.measureText(wd).width
       g.font = plain
       const x0 = cx - m / 2 - gap - g.measureText(pre).width
       page(s, li, x0, cy - z * 1.45 * 2, z)
       g.fillText(pre, x0, cy)
       g.fillText(post, cx + m / 2 + gap, cy)
-      g.font = `italic 700 ${z * mix(1, 1.18, ease(f))}px 'Palatino Linotype', Palatino, Georgia, serif`
+      g.font = `italic 700 ${z * mix(1, 1.18, ease(f))}px 'Palatino Linotype', Palatino, 'EB Garamond', Georgia, serif`
       g.textAlign = 'center'
       rect(g, `rgb(95 42 140 / ${0.12 + f * 0.88})`, cx - m / 2 - z * 0.24, cy - z * 0.86, m + z * 0.48, z * 1.18, z * 0.1)
       g.fillStyle = f > 0.5 ? '#fffaf0' : INK
