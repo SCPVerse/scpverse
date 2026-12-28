@@ -122,7 +122,8 @@ export function readPage(def: ReadDef): View {
   const build = () => {
     const L = getLang()
     // who was asked at the door has read it all; who turned the notice off reads it here
-    const care = CARES[def.id]?.stop && askNow() !== 'none' ? [] : lineOf(def.id)
+    const heavy = CARES[def.id]?.stop
+    const care = !heavy ? lineOf(def.id) : askNow() === 'none' && !CARES[def.id]?.hush ? heavy.slice(0, 2) : []
     const prev = backTo(def.trial ? `/prova/${def.trial}` : `/scp/${def.id}`)
     root.innerHTML = `
       <a class="skip" href="#main" data-i18n="common.skip"></a>
