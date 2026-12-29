@@ -33,6 +33,7 @@ import { whenEntered } from './gate'
 import { setHere } from './here'
 import { backTo } from './history'
 import { icons } from './icons'
+import { finder } from './menu'
 import { lineBack } from './line-back'
 import { esc, favButton, homeLink, newTab, type PageCtx, type Text } from './scp-page'
 import { bindTopbar, controls, keepLine } from './topbar'
@@ -129,7 +130,7 @@ export function readPage(def: ReadDef): View {
       <a class="skip" href="#main" data-i18n="common.skip"></a>
       <header class="sp-top">
         <div class="sp-l"><a class="sp-back" href="${prev?.href ?? '/'}">${icons.back}<span>${prev?.label ?? S.back[L]}</span></a>${prev ? homeLink() : ''}${care.length ? `<p class="rp-care">${S.care[L].replace('{x}', listed(care, L))}</p>` : ''}</div>
-        <div class="sp-ctl">${favButton(def.id)}${controls()}</div>
+        <div class="sp-ctl">${favButton(def.id)}${finder()}${controls()}</div>
       </header>
       <main id="main" tabindex="-1">${def.body(L, piecesOf(def, L))}</main>`
     applyI18n(root)
@@ -167,6 +168,7 @@ export function readPage(def: ReadDef): View {
   return {
     el: root,
     title: () => `SCP-${def.id} · ${def.name[getLang()]} · SCPVerse`,
+    line: () => def.hook[getLang()],
     mount() {
       root.addEventListener('click', onClick)
       build()

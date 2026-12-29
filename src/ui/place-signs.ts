@@ -1,5 +1,5 @@
 // The Foundation's own signs inside a drawing: the emblem, and the class of an object as a round plate (the owner asked for
-// them on 27/12/2026, for the first day and for "what the Foundation is"). The emblem is Dr_Grom's and anqxyr's and the class
+// them on 27/12/2026, for the cell of /cleaning and for "what the Foundation is"). The emblem is Dr_Grom's and anqxyr's and the class
 // icons are Woedenaz's, both from the SCP Wiki, CC BY-SA 3.0 (src/data/insignias.ts). On a page, use classIcon (acs-bar.ts).
 import { svgOf } from '../data/insignias'
 

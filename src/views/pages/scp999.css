@@ -1,7 +1,8 @@
 /* SCP-999: the breather. A pale playroom that turns warmer the more you play. */
 .sp-999 { --joy: 0; --pg: color-mix(in oklab, #ffdc9c calc(var(--joy) * 100%), #d5e4ea); --pi: #3a1a08; --pi2: #5d3a24; --pa: #a83800; --pl: rgb(90 40 10 / 0.28); --ph: 'Fredoka', sans-serif; --pb: 'Fredoka', system-ui, sans-serif; font-size: 18px; color-scheme: light; transition: background-color 600ms; }
 .sp-999 ::selection { background: #ff9b2f; color: #3a1a08; }
-.sp-999 .j-cv { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+.sp-999 .j-cv { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; transition: opacity 200ms; }
+.sp-999 .j-cv.is-read { opacity: 0; }
 .sp-999 .sp-top { z-index: 5; } .sp-999 main { z-index: 2; }
 .sp-999 main { position: relative; }
 .sp-999 .lang, .sp-999 .sound-b { border-radius: 999px; overflow: hidden; }
@@ -41,7 +42,7 @@
   .j-hero { gap: 16px; padding-bottom: 24px; } .j-row, .is-call .j-row { gap: 10px; margin-top: 18px; } .j-b { min-height: 48px; padding: 0 16px; font-size: 16px; } .j-call { margin-top: 4px; font-size: 18px; }
 }
 @media (max-height: 700px) and (max-width: 760px) { .w-cv { height: 34svh; min-height: 200px; } .w.is-pen .w-cv { height: 34svh; min-height: 210px; } .w.is-pen .w-t { font-size: 15px; line-height: 1.22; } .w.is-pen .w-t h2 { font-size: 19px; text-wrap: wrap; } .w.is-pen .w-t li { margin-top: 3px; } }
-@media (prefers-reduced-motion: reduce) { .j-call { animation: none; } .w-in, .w.is-pen .w-t li { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .j-call { animation: none; } .sp-999 .j-cv, .w-in, .w.is-pen .w-t li { transition: none; } }
 html.calm .j-call { animation: none; }
 /* 360 px: the offer of sound leaves the first control free */
 @media (max-width: 379px) { body:has(> #app > .sp-999) > .gate-offer { inset: 264px auto auto 18px; } body:has(> #app > .sp-999) > .gate-offer button { min-width: 44px; padding: 0 10px; gap: 8px; font-size: 15px; } }

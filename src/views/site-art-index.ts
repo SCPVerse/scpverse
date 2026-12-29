@@ -14,7 +14,7 @@ import { isScp, keyOf, plan, SHAPE } from './rooms-plan'
 
 /** wall, accent */
 const INK: Record<string, [string, string]> = {
-  monitor: ['#2a2019', '#ffb547'], first: ['#e9d9b8', '#c2412d'], dispatch: ['#6d7a3c', '#e23f2a'], cameras: ['#17212a', '#93b0a4'], shift: ['#2b3a63', '#ffcf5a'], daily: ['#1c5a53', '#e8c17e'], bench: ['#c9d4cf', '#c2603a'], taste: ['#a64b58', '#ffcf5a'],
+  monitor: ['#2a2019', '#ffb547'], cleaning: ['#e9d9b8', '#c2412d'], dispatch: ['#6d7a3c', '#e23f2a'], cameras: ['#17212a', '#93b0a4'], shift: ['#2b3a63', '#ffcf5a'], daily: ['#1c5a53', '#e8c17e'], bench: ['#c9d4cf', '#c2603a'], taste: ['#a64b58', '#ffcf5a'],
   files: ['#d99a34', '#6b3d1c'], tapes: ['#5a2338', '#c2412d'], board: ['#7a4a2c', '#d32a1e'], trails: ['#3b6e6a', '#ffcf5a'], second: ['#7d8f9c', '#e0702c'], compare: ['#e3c9a0', '#1f6d68'], create: ['#7a5a9a', '#ffcf5a'], night: ['#2c6a94', '#ffb547'], depot: ['#2a6a55', '#c2412d'], 'tale-bees': ['#d8a63a', '#1d1512'],
   mtf: ['#7f8d5c', '#23301f'], factions: ['#e9d6b4', '#c4141f'], seized: ['#c4b494', '#c2281a'], owners: ['#1f2a3a', '#c2281a'], 'site-43': ['#5b4038', '#e0a13a'], timeline: ['#f0d3a2', '#a83a26'], years: ['#8fb3a4', '#a83a26'], archive: ['#7d3f4c', '#e0a13a'],
   '914': ['#1f5148', '#c8743c'], '294': ['#1f8080', '#b3242f'], '999': ['#f6d3a8', '#f58a1f'], '079': ['#8a5130', '#d3c29c'], '426': ['#e8b7a0', '#aeb9bf'], '1171': ['#5f7fa3', '#cfe6ea'], '330': ['#efe2ef', '#d4627a'], '662': ['#2f5a48', '#dfe6ea'], '1762': ['#4d7fa0', '#c08a52'], '2295': ['#a9cfc0', '#c9905a'], '1230': ['#3a4f7a', '#6fb56a'], '1437': ['#c7b299', '#e0a13a'],

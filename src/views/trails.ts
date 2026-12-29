@@ -2,9 +2,11 @@
 // Every count here comes from data/trails.ts. A trail without a spot on the map gets a computed one, below the others.
 import '../styles/trails.css'
 import { minsOf, TRAILS, trailMins, type Trail } from '../data/trails'
+import { TALES, taleMins, type Tale } from '../data/tales'
 import { CARE, caresOf, CLASSES, hookOf, hrefOf, loadFiles, nameOf, titleOf, word, type Files, wikiOf } from '../data/files'
 import { scps } from '../data/scps'
 import { getNote, setNote } from '../store'
+import { sfx } from '../audio/samples'
 import { hush, note, playUi } from '../audio/sound'
 import type { Lang } from '../i18n'
 import type { View } from '../router'
@@ -26,6 +28,8 @@ const T = {
     left: ['You are at the viewpoint.', '1 file to go before the viewpoint.', '{n} files to go before the viewpoint.'], fog: 'The view is behind the fog. It clears a little with every file you read.',
     next: 'Another trail: {t}', again: 'Walk it again', by: 'Articles by {a}. Text on this page by SCPVerse, under CC BY-SA 3.0.', stamp: 'Trail walked',
     load: 'Unfolding the map…', err: 'The list of files did not load. Check your connection and open this page again.', none: 'There is no trail with this name. These are the ones we have.',
+    hut: 'Long stories', hutP: 'Trails have huts, for whoever wants to stop for longer. This one keeps five stories that are not files: they have characters, a beginning and an end. The thicker the book, the longer it takes.',
+    hutBy: 'By {a}', hutO: 'In English:', hutM: 'About {m} minutes.', hutB: 'Read first', hutN: 'Nothing. You can start here.', hutC: 'What is heavy in it', hutU: 'Read on the wiki', hutR: 'The stories are on the SCP Wiki, under CC BY-SA 3.0: {a}. The drawing and the reasons to read are an SCPVerse creation. All five are among the ones readers recommend to each other.',
   },
   'pt-BR': {
     h: 'Trilhas de leitura', lead: 'Cada percurso tem algumas fichas, numa certa ordem. Escolha pelo jeito que você quer estar no final.', you: 'Você está aqui',
@@ -37,6 +41,8 @@ const T = {
     left: ['Você chegou ao mirante.', 'Falta 1 ficha para o mirante.', 'Faltam {n} fichas para o mirante.'], fog: 'A vista está atrás da neblina. Ela abre um pouco a cada ficha lida.',
     next: 'Outra trilha: {t}', again: 'Fazer de novo', by: 'Artigos de {a}. Texto desta página: SCPVerse, sob CC BY-SA 3.0.', stamp: 'Trilha feita',
     load: 'Abrindo o mapa…', err: 'A lista de fichas não carregou. Confira a conexão e abra esta página de novo.', none: 'Não existe trilha com esse nome. Estas são as que temos.',
+    hut: 'Histórias longas', hutP: 'Toda trilha tem um abrigo, para quem quer parar por mais tempo. Este guarda cinco histórias que não são fichas: têm personagens, começo e fim. Quanto mais grosso o livro, mais tempo ele pede.',
+    hutBy: 'De {a}', hutO: 'No original:', hutM: 'Uns {m} minutos.', hutB: 'Leia antes', hutN: 'Nada. Dá para começar por aqui.', hutC: 'O que tem de pesado', hutU: 'Ler na wiki, em inglês', hutR: 'As histórias estão na SCP Wiki, sob CC BY-SA 3.0: {a}. O desenho e os motivos para ler são criação do SCPVerse. As cinco estão entre as que os leitores indicam uns aos outros.',
   },
 }
 /** What each trail is about, cut in the plate that marks its way. Whatever has no fill of its own is a hole: the colour of the trail. */
@@ -115,6 +121,24 @@ const readOf = (t: Trail) => {
   return t.steps.filter((s) => got.includes(s.id)).map((s) => s.id)
 }
 
+/** The book that lies open in the hut: the redraw of another language keeps it. */
+let reading = TALES[0].id
+const book = (t: Tale, i: number, L: Lang) => {
+  const s = T[L]
+  const ext = (u: string, text: string, q = '') => `<a class="tr-b${q}" href="${u}" target="_blank" rel="noopener noreferrer">${text}<span class="sr-only">${s.tab}</span>${icons.external}</a>`
+  const pt = L === 'pt-BR' ? t.pt : undefined
+  // a page of paper is thin: the height grows with the square root of the minutes, so the short ones can still be read and touched
+  return `<li style="--c:${t.cloth[0]};--on:${t.cloth[1]};--h:${Math.round(44 + Math.sqrt(taleMins(t)) * 7.4)}px;--i:${i};--w:${[100, 93, 97, 88, 91][i % 5]}%">
+    <h3><button type="button" class="tr-sb" data-tale="${t.id}" aria-expanded="false" aria-controls="tale-${t.id}"><b${pt ? '' : ' lang="en"'}>${pt?.title ?? t.title}</b><span>${t.mood[L]}</span></button></h3>
+    <div class="tr-pg" id="tale-${t.id}" hidden><p class="tr-pw">${t.why[L]}</p>
+      <p class="tr-pa">${put(s.hutBy, { a: t.author })}${pt ? `. ${s.hutO} <span lang="en">${t.title}</span>` : ''}</p>
+      <dl><dt>${put(s.hutM, { m: taleMins(t) })}</dt><dd>${t.parts[L]}</dd><dt>${s.hutB}</dt><dd>${t.before ? `<a href="${hrefOf(t.before.id)}">SCP-${t.before.id}</a>, ${t.before.why[L]}.` : s.hutN}</dd><dt>${s.hutC}</dt><dd>${t.mind[L][0].toUpperCase()}${t.mind[L].slice(1)}.</dd></dl>
+      <p class="tr-go">${pt ? ext(pt.url, s.pt) : ''}${ext(t.url, s.hutU, pt ? ' is-l' : '')}</p></div></li>`
+}
+const hut = (L: Lang) => `<section class="tr-hut" aria-labelledby="tr-hut"><svg class="tr-rf" viewBox="0 -16 1600 166" preserveAspectRatio="none" aria-hidden="true"><path d="M0 150V128L800 10l800 118v22z" fill="#4a2f1d"/><path d="M0 128 800 10l800 118v-24L800-14 0 104z" fill="#7b3a26"/></svg>
+  <div class="tr-hi"><div class="tr-hw"><h2 id="tr-hut">${T[L].hut}</h2><p>${T[L].hutP}</p></div><ol class="tr-bs">${TALES.map((t, i) => book(t, i, L)).join('')}</ol>
+  <p class="tr-hb">${put(T[L].hutR, { a: TALES.map((t) => `${t.title}, ${L === 'en' ? 'by' : 'de'} ${t.author}`).join('; ') })}</p></div></section>`
+
 export function trailsView(id = ''): View {
   const t = TRAILS.find((x) => x.id === id)
   if (t) return oneTrail(t)
@@ -129,7 +153,26 @@ export function trailsView(id = ''): View {
         <p class="tr-you">${s.you}</p>
         ${TRAILS.map((x) => `<a class="tr-sg" data-id="${x.id}" href="/trails/${x.id}" style="--c:${x.color}">
           <span class="tr-sn">${blaze(x)}<b>${x.name[L]}</b></span><span class="tr-sl">${x.line[L]}</span><span class="tr-sm">${put(s.n, { m: trailMins(x) })}</span><span class="tr-sp">${pips(x)}</span></a>`).join('')}</nav>
-      <section class="tr-how"><h2>${s.how}</h2><p>${s.how1}</p><p>${s.how2}</p><p>${s.how3}</p></section>`
+      <section class="tr-how"><h2>${s.how}</h2><p>${s.how1}</p><p>${s.how2}</p><p>${s.how3}</p></section>${hut(L)}`
+    const spines = [...main.querySelectorAll<HTMLButtonElement>('.tr-sb')]
+    const openBook = (k: string) => {
+      reading = k
+      spines.forEach((b) => {
+        const on = b.dataset.tale === k
+        b.setAttribute('aria-expanded', String(on))
+        b.closest('li')!.classList.toggle('is-on', on)
+        document.getElementById(b.getAttribute('aria-controls')!)!.hidden = !on
+      })
+    }
+    openBook(reading)
+    spines.forEach((b) => b.addEventListener('click', () => {
+      const again = b.getAttribute('aria-expanded') === 'true'
+      // on a narrow screen the page lies under its book and can be closed; beside the pile one of them is always open
+      openBook(again && innerWidth < 900 ? '' : b.dataset.tale!)
+      sfx('papel')
+      if (again || reducedMotion()) return
+      document.getElementById(b.getAttribute('aria-controls')!)!.animate([{ opacity: 0, transform: 'translateX(-14px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.2,.8,.3,1)' })
+    }))
     const map = main.querySelector<HTMLElement>('.tr-map')!
     const cv = map.querySelector('canvas')!
     const svg = map.querySelector<SVGSVGElement>('.tr-ways')!

@@ -1,6 +1,6 @@
 // A13: what the side-by-side page adds to the general file: the rules of the files that have a page of their own
 // (written from their containment procedures), what each class says about containing, and pairs worth a look.
-import { SHORT } from './short'
+import { shortIds, shortRule } from './short-text'
 import type { Lang } from '../i18n'
 
 type Two = [en: string, pt: string]
@@ -23,9 +23,9 @@ const RULES: Record<string, Two> = {
 /** One line on how to contain it, or nothing when we have not read that article. */
 export const howTo = (id: string, L: Lang): string => {
   const i = L === 'en' ? 0 : 1
-  return RULES[id]?.[i] ?? SHORT[id]?.[i + 2] ?? ''
+  return RULES[id]?.[i] ?? shortRule(id, L)
 }
-export const known = () => [...new Set([...Object.keys(RULES), ...Object.keys(SHORT)])]
+export const known = () => [...new Set([...Object.keys(RULES), ...shortIds()])]
 
 /** How hard to contain, by class. 0: nothing left to contain. Missing: the class does not say. */
 export const RANK: Record<number, number> = { 0: 1, 1: 2, 2: 3, 4: 4, 6: 0, 7: 0, 8: 0 }

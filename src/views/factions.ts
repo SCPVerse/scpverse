@@ -15,6 +15,7 @@ import { door } from './factions-doors'
 import type { End, L, World } from './factions-kit'
 import { cog, mcd, sar, won, awc } from './factions-a'
 import { cha, cir, fac, goc, ser } from './factions-b'
+import { sides } from '../ui/sides'
 
 const WORLDS: Record<string, World> = { mcd, won, cog, sar, awc, cha, goc, ser, cir, fac }
 const T = {
@@ -71,7 +72,7 @@ function hub(main: HTMLElement, l: L, end: End) {
   const calm = reducedMotion()
   const open = new Set(getNote<string[]>('fac.open', []))
   main.innerHTML = `<div class="fac fh">
-    <header class="fh-h"><h1>${t.h}</h1><div><p class="fh-lead">${t.lead}</p><p>${t.how}${open.size ? ` <span>${t.seen.replace('{n}', String(open.size))}</span>` : ''}</p></div></header>
+    <header class="fh-h">${sides(l, 'factions')}<h1>${t.h}</h1><div><p class="fh-lead">${t.lead}</p><p>${t.how}${open.size ? ` <span>${t.seen.replace('{n}', String(open.size))}</span>` : ''}</p></div></header>
     <ul class="fh-w">${FACTIONS.map((g) => `<li><a class="fd${open.has(g.id) ? ' is-seen' : ''}" href="/factions/${g.id}" data-id="${g.id}"><span class="fd-s"><b>${esc(g.name[l])}</b><span>${esc(g.sign[l])}</span></span>${door(g.id)}</a></li>`).join('')}</ul>
     <p class="fx-c">${t.src} ${out(GOI_PAGE, t.goi)}${t.src2.replace('escritas', 'escrita')}. <span class="nw">${t.lic}</span>. ${t.made}</p></div>`
   let go = false

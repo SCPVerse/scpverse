@@ -1,0 +1,53 @@
+/* SCP-6000: from wet forest to bare wood to a black ceiling, one light ink all the way. --u on a leaf: 0 is a leaf, 1 is a page. */
+.rd-6000 { --pg: #0f3429; --pi: #f3f5e2; --pi2: #dfe8cc; --pa: #ffd98a; --pl: rgb(243 245 226 / .35); --ph: 'Fondamento', 'EB Garamond', serif; --pb: 'Sofia Sans', sans-serif; color-scheme: dark; font: 480 21px/1.5 var(--pb); color: #f3f5e2; }
+.rd-6000 .g-wild { position: relative; isolation: isolate; overflow: clip; background: linear-gradient(#0f3429, #123b2c 9%, #1c3a25 24%, #2b301c 40%, #2f2416 54%, #281c12 calc(var(--sky, 74%) - 1000px), #0d0b0f calc(var(--sky, 74%) - 40px), #07080d calc(var(--sky, 74%) + 160px)); }
+.rd-6000 .g-tear { position: absolute; z-index: 0; top: 64px; left: 50%; width: max(100%, 1000px); height: 300px; translate: -50% 0; overflow: visible; }
+.rd-6000 .g-wood { position: absolute; z-index: 1; top: 0; left: 0; pointer-events: none; }
+.rd-6000 .g-col { position: relative; z-index: 2; width: min(660px, 100% - 60px); margin: 0 auto; }
+.rd-6000 .g-part, .rd-6000 .g-got { padding-top: 96px; }
+.rd-6000 .g-say > p + p { margin-top: .75em; } .rd-6000 .g-say > p { text-wrap: wrap; } /* pretty breaks beside a cut edge one way while measuring and another when painted */
+.rd-6000 .g-cut { display: block; float: left; width: 0; height: 0; pointer-events: none; } .rd-6000 .g-cut.is-r { float: right; }
+.rd-6000 .g-head.g-part { padding-top: 348px; }
+.rd-6000 .g-no { text-align: center; font-weight: 700; font-size: 17px; } .rd-6000 h1 { max-width: 440px; margin: 0 auto 26px; font: 400 25px/1.2 var(--ph); text-align: center; text-wrap: balance; }
+.rd-6000 .g-open { font: 400 38px/1.2 var(--ph); color: #fffbe4; }
+.rd-6000 .is-big { font-size: 29px; line-height: 1.32; }
+.rd-6000 .g-art { display: block; width: 100%; height: auto; margin: 0 auto 26px; overflow: visible; } .rd-6000 .g-say + .g-art { margin: 28px auto 0; }
+.rd-6000 .g-art.is-book { width: min(300px, 78%); } .rd-6000 .g-art text { font-family: 'EB Garamond', serif; font-weight: 700; }
+.rd-6000 .g-far { width: 150px; margin: 26px 0 0 auto; } .rd-6000 .g-far .g-art { margin: 0; }
+/* the voice: the only thing in the page with the colours of the tear */
+.rd-6000 .g-v { font: italic 400 34px/1.2 var(--ph); color: #b9f5e2; } .rd-6000 .g-leaf .g-v { color: #7a2a18; }
+
+/* what arrives in writing */
+.rd-6000 .g-top { margin: 0 0 16px; font-weight: 600; } .rd-6000 .g-leaf.is-talk > p:not([class]) { font-style: italic; }
+.rd-6000 .g-leaf { --r: calc((1 - var(--u)) * 120px + 3px); position: relative; padding: 40px 46px 42px; border-radius: 3px var(--r) 3px var(--r); background: color-mix(in oklab, #f2e9d1 calc(var(--u) * 100%), #c6d990); color: #1f2413; font: 400 21px/1.42 'EB Garamond', serif; box-shadow: 0 10px 26px rgb(0 0 0 / .35); }
+.rd-6000 .g-leaf.is-odd { border-radius: var(--r) 3px var(--r) 3px; }
+/* the midrib of the leaf, which ends up as the margin of a page */
+.rd-6000 .g-leaf > i { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; pointer-events: none; } .rd-6000 .g-leaf > i::before { content: ''; position: absolute; left: 22px; top: 0; bottom: 0; width: 2px; background: #5c7a45; opacity: .55; }
+.rd-6000 .g-leaf p { position: relative; text-wrap: pretty; } .rd-6000 .g-leaf p + p { margin-top: .62em; }
+.rd-6000 .g-d b { font-weight: 700; } .rd-6000 .g-leaf .is-m b { color: #8a2f16; } .rd-6000 .g-leaf .is-t b { color: #1c4f6b; } .rd-6000 .g-leaf .is-s b { color: #5b2b7a; } .rd-6000 .g-leaf .is-m, .rd-6000 .g-leaf .is-s { padding-left: 30px; }
+.rd-6000 .g-say .is-y b { color: #ffc89a; } .rd-6000 .g-say .is-t b { color: #a9dcf2; }
+.rd-6000 .g-map { display: block; width: 100%; margin-top: 18px; }
+
+.rd-6000 .g-row { height: 190px; margin-top: 40px; } .rd-6000 .g-row.is-hole { height: 210px; margin-top: 60px; }
+.rd-6000 .g-sky { height: 760px; padding-top: 150px; } .rd-6000 .g-sky p { max-width: 520px; margin: 0 auto; font: 400 30px/1.3 var(--ph); text-align: center; text-wrap: balance; }
+
+.rd-6000 .g-end { padding: 40px 0 110px; font-size: 18px; } .rd-6000 .g-box { padding-top: 62px; } .rd-6000 .g-box p + p { margin-top: 12px; } .rd-6000 .g-note { font: 400 21px/1.45 'EB Garamond', serif; } .rd-6000 .rp-kin span { display: block; } .rd-6000 .rp-kin a { padding: 11px 0 9px; } .rd-6000 .g-li .rp-a { margin-right: 22px; }
+.rd-6000 .rp-next { display: block; padding: 20px 26px; border-radius: 3px 10px 10px 3px; background: #8c3b2c; color: #fff4dc; text-decoration: none; box-shadow: inset 12px 0 0 rgb(0 0 0 / .25); } .rd-6000 .rp-next:hover { background: #a04736; } .rd-6000 .rp-nw { display: block; } .rd-6000 .rp-nn { font: 400 23px/1.2 var(--ph); }
+
+/* the leaves that fall, all from one side */
+.rd-6000 .g-fall i { position: absolute; z-index: 3; top: 300px; left: calc(50% - 480px); width: 26px; height: 13px; border-radius: 2px 26px 2px 26px; background: #4f8a52; opacity: 0; pointer-events: none; animation: g-fall 13s linear infinite; }
+.rd-6000 .g-fall i:nth-child(2) { margin-left: -70px; animation-delay: -2.200s; background: #3d7d4c; } .rd-6000 .g-fall i:nth-child(3) { margin-left: -150px; animation-delay: -4.500s; } .rd-6000 .g-fall i:nth-child(4) { margin-left: 30px; animation-delay: -6.700s; background: #86a657; } .rd-6000 .g-fall i:nth-child(5) { margin-left: -110px; animation-delay: -8.800s; background: #3d7d4c; } .rd-6000 .g-fall i:nth-child(6) { margin-left: -30px; animation-delay: -11s; }
+@keyframes g-fall { 0% { opacity: 0; transform: translate(0, 0) rotate(20deg); } 8% { opacity: .95; } 35% { transform: translate(calc(44px * var(--k, 1)), 190px) rotate(150deg); } 65% { transform: translate(calc(-18px * var(--k, 1)), 380px) rotate(230deg); } 90% { opacity: .9; } 100% { opacity: 0; transform: translate(calc(30px * var(--k, 1)), 600px) rotate(380deg); } }
+.rd-6000 .g-shine { animation: g-shine 9s ease-in-out infinite alternate; } @keyframes g-shine { from { opacity: 0; } to { opacity: 1; } }
+.calm .rd-6000 .g-fall i { animation: none; opacity: .95; transform: translate(10px, 200px) rotate(40deg); } .calm .rd-6000 .g-fall i:nth-child(even) { transform: translate(-10px, 420px) rotate(160deg); } .calm .rd-6000 .g-shine { animation: none; opacity: .5; }
+@media (prefers-reduced-motion: reduce) { .rd-6000 .g-fall i { animation: none; opacity: .95; transform: translate(10px, 200px) rotate(40deg); } .rd-6000 .g-shine { animation: none; opacity: .5; } }
+
+@media (max-width: 759px) {
+  .rd-6000 { font-size: 18.500px; line-height: 1.46; }
+  .rd-6000 .g-tear { top: 62px; height: 170px; width: 820px; } .rd-6000 .g-col { width: calc(100% - 52px); }
+  .rd-6000 .g-head.g-part { padding-top: 236px; } .rd-6000 h1 { font-size: 21px; margin-bottom: 18px; } .rd-6000 .g-no { font-size: 15px; } .rd-6000 .g-open { font-size: 28px; }
+  .rd-6000 .g-part, .rd-6000 .g-got { padding-top: 74px; } .rd-6000 .is-big { font-size: 24px; } .rd-6000 .g-v { font-size: 27px; }
+  .rd-6000 .g-leaf { --r: calc((1 - var(--u)) * 64px + 3px); padding: 28px 20px 28px 26px; font-size: 19px; } .rd-6000 .g-leaf > i::before { left: 12px; } .rd-6000 .g-leaf .is-m, .rd-6000 .g-leaf .is-s { padding-left: 14px; }
+  .rd-6000 .g-row { height: 130px; } .rd-6000 .g-row.is-hole { height: 150px; } .rd-6000 .g-sky { height: 600px; padding-top: 120px; } .rd-6000 .g-sky p { font-size: 24px; }
+  .rd-6000 .g-fall i { --k: .15; left: 3px; margin-left: 0 !important; width: 17px; height: 9px; } .calm .rd-6000 .g-fall i { translate: -6px 0; } .rd-6000 .g-fall i:nth-child(n + 4) { display: none; }
+}

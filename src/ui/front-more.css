@@ -1,0 +1,11 @@
+/* Under the button of a cover: whose story it is, what is ours, and whether another file should come first. */
+.sfr .fr-af { max-width: 42ch; font-size: 17px; line-height: 1.4; text-wrap: pretty; } .sfr .fr-af a { font-weight: 700; padding-block: 6px; }
+.sfr .fr-who { max-width: 46ch; font-size: 16px; line-height: 1.4; color: inherit; }
+.sfr .fr-who summary { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0 0.5em; min-height: 44px; cursor: pointer; list-style: none; } .sfr .fr-who summary::-webkit-details-marker { display: none; }
+.sfr .fr-who summary u { color: inherit; font-weight: 600; text-underline-offset: 3px; } .sfr .fr-who > p { padding: 4px 0 8px; }
+.sfr.fr-169 :is(.fr-who, .fr-af) { color: #d5dac6; }
+/* the lens took the room of the words beside the signs: on a tablet the bar stays in one line */
+@media (min-width: 721px) and (max-width: 900px) { .sfr > .sp-top .sp-ctl { flex-wrap: nowrap; } .sfr > .sp-top .sp-ctl > .sound-b > .sound-l { display: none; } }
+.sfr .fr-who summary:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+@media (hover: hover) { .sfr .fr-who summary:hover u { text-decoration-thickness: 2px; } }
+@media (orientation: landscape) and (max-height: 480px) { .sfr .fr-af { font-size: 16px; line-height: 1.3; } }

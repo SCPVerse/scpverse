@@ -1,4 +1,0 @@
-/* The button is a price tag from the shop. */
-.sfr.fr-3008.fr-3008 .fr-go { min-height: 84px; padding: 10px 34px 10px 74px; background: radial-gradient(circle at 42px 50%, var(--pg) 9px, #b93c17 9.6px 13px, transparent 13.6px), var(--pa); color: #1c2a27; clip-path: polygon(34px 0, 100% 0, 100% 100%, 34px 100%, 0 66%, 0 34%); }
-.sfr.fr-3008.fr-3008 .fr-go:is(:hover, :focus-visible) { background: radial-gradient(circle at 42px 50%, var(--pg) 9px, #b93c17 9.6px 13px, transparent 13.6px), var(--pi); }
-.sfr.fr-3008.fr-3008 .fr-go:focus-visible { outline: 3px solid #1c2a27; outline-offset: -9px; }

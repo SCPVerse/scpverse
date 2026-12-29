@@ -1,6 +1,5 @@
-/* The dullest cover of all, on purpose: a caption in one size of letter and a button with no colour. */
+/* The dullest cover of all, on purpose: a caption in one size of letter. */
 .sfr.fr-2950.fr-2950 .fr-t { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
 .sfr.fr-2950.fr-2950 .fr-t h1 { font-size: clamp(18px, 1.55vw, 22px); font-weight: 400; line-height: 1.4; letter-spacing: 0; } .sfr.fr-2950.fr-2950 .fr-t h1 small { margin: 0; font: inherit; color: inherit; }
-.sfr.fr-2950.fr-2950 .fr-go { min-height: 52px; background: none; border: 1.5px solid var(--pi); color: var(--pi); font-weight: 400; } .sfr.fr-2950.fr-2950 .fr-go:hover { background: var(--pi); color: var(--pg); }
 @media (max-width: 860px) { .sfr.fr-2950.fr-2950 .fr-t { grid-template-columns: minmax(0, 1fr); } }
 .sfr.fr-2950.fr-2950 .sp-top .sp-l a, .sfr.fr-2950.fr-2950 .sp-top .sp-ctl > * { background: rgb(20 17 10 / 0.66); } .sfr.fr-2950.fr-2950 .sp-top .sp-l a { padding-inline: 12px; }

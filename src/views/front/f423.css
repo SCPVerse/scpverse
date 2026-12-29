@@ -4,3 +4,5 @@
 .sfr.fr-423.is-card .fr-t h1 { font-size: clamp(2.4rem, 4vw, 4.2rem); }
 .sfr.fr-423.is-card .fr-w { --ln: calc(1em * 1.75); justify-self: start; max-width: 38ch; padding: 0 22px var(--ln) 46px; background: linear-gradient(90deg, transparent 32px, #d98f86 32px 34px, transparent 34px), repeating-linear-gradient(transparent 0 calc(var(--ln) - 1px), #b9c4dc calc(var(--ln) - 1px) var(--ln)), var(--page); color: var(--ink); font-family: var(--hand); font-weight: 400; font-size: clamp(17px, 1.35vw, 20px); line-height: 1.75; box-shadow: 0 10px 20px -14px rgb(43 28 16 / 0.7); }
 @media (max-width: 860px) { .sfr.fr-423.is-card .fr-pic { aspect-ratio: auto; } .sfr.fr-423.is-card .fr-w { font-size: 16.5px; --ln: calc(1em * 1.55); line-height: 1.55; } }
+@media (max-width: 480px) { .sfr.fr-423 .fr-t { gap: 7px; } }
+@media (orientation: landscape) and (max-height: 480px) { .sfr.fr-423.is-card .fr-w { --ln: calc(1em * 1.4); line-height: 1.4; } }

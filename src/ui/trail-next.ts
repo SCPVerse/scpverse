@@ -1,4 +1,4 @@
-// P5: whoever chose a door on the first day is on a reading trail. At the foot of each of its pages, the next stop.
+// P5: whoever chose one of the three doors is on a reading trail. At the foot of each of its pages, the next stop.
 import { goPage, pageAt } from '../address'
 import { getLang } from '../i18n'
 import { getNote, setNote } from '../store'

@@ -21,7 +21,7 @@ export function pages(): Plugin {
   return {
     name: 'scpverse-pages',
     apply: 'build',
-    transformIndexHtml: (h) => h.replace('</head>', `  ${tags('SCPVerse', 'Um portal de fã do universo SCP: fichas, jogos e histórias. Cada SCP tem um mundo próprio.', pic('home'), '')}\n  </head>`),
+    transformIndexHtml: (h) => h.replace('</head>', `  ${tags('SCPVerse: entre na Fundação SCP', 'Um lugar onde você entra nos SCPs, em vez de só ler sobre eles. Mais de 100 têm página própria, com jogo ou cena. Site de fã, de graça e sem anúncios.', pic('home'), '')}\n  </head>`),
     generateBundle(_, bundle) {
       // read without JavaScript: these two have to be real pages (Google asks for it, and so does whoever wants to print them)
       const papers = [['privacidade', privacy, 'pt-BR', 'privacy'], ['termos', terms, 'pt-BR', 'terms']] as const
@@ -81,7 +81,7 @@ export function pages(): Plugin {
         if (!name || !hook) throw new Error(`pages: src/views/read/${f} has no name or hook that can be read here`)
         write(`scp/${n}`, `SCP-${n}, ${name} · SCPVerse`, hook, pic(`scp-${n}`))
       }
-      const doors: [string, string][] = [['foundation', 'O que é a Fundação SCP, o que é uma ficha, o que as classes dizem e quem escreve tudo isso. Em uma página curta.'], ['rooms', 'Todas as salas do site: fichas, jogos, histórias e páginas de cada SCP.'], ['mtf', 'As Forças-Tarefa Móveis, uma a uma, com o brasão e a função de cada equipe.'], ['credits', 'Quem escreveu cada ficha, de onde vem cada som e o que é do SCPVerse.'], ['coverage', 'O que já tem página no site e o que ainda falta.'], ['support', 'As contas abertas do site e como apoiar.'], ['contact', 'Conte um problema, uma ideia ou um erro. Não precisa de conta.'], ['notice', 'O que tem de pesado no site e como ajustar antes de entrar.']]
+      const doors: [string, string][] = [['first', 'Nunca ouviu falar? Quatro frases curtas dizem o que é a Fundação SCP, e três portas mostram por onde começar.'], ['known', 'Jogo, vídeo ou filme: veja que SCPs você já conhece e o que o texto original conta de diferente.'], ['words', 'Keter, amnéstico, O5, cânone: o que cada palavra da Fundação SCP quer dizer, em uma frase cada.'], ['foundation', 'O que é a Fundação SCP, o que é uma ficha, o que as classes dizem e quem escreve tudo isso. Em uma página curta.'], ['rooms', 'Todas as salas do site: fichas, jogos, histórias e páginas de cada SCP.'], ['mtf', 'As Forças-Tarefa Móveis, uma a uma, com o brasão e a função de cada equipe.'], ['credits', 'Quem escreveu cada ficha, de onde vem cada som e o que é do SCPVerse.'], ['coverage', 'O que já tem página no site e o que ainda falta.'], ['support', 'As contas abertas do site e como apoiar.'], ['contact', 'Conte um problema, uma ideia ou um erro. Não precisa de conta.'], ['notice', 'O que tem de pesado no site e como ajustar antes de entrar.']]
       for (const [path, line] of doors) if (!existsSync(`${dir}/${path}.html`)) write(path, `${up(placeName(`/${path}`, 'pt-BR') ?? 'SCPVerse')} · SCPVerse`, line, pic(path))
       for (const [path, which] of [['privacy', privacy], ['terms', terms]] as const) write(path, `${which['pt-BR'].title} · SCPVerse`, which['pt-BR'].lead, pic('home'), `<noscript><main lang="en">${paperHtml(which.en, 'en')}</main></noscript>`)
     },

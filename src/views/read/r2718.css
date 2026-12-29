@@ -40,12 +40,35 @@
 .rd-2718 .n-in p + p { margin-top: 30px; } .rd-2718 .n-in h2 { margin-bottom: 64px; font-size: clamp(76px, 11vw, 160px); line-height: 0.95; font-weight: 200; letter-spacing: -0.045em; } .rd-2718 .n-in h2 small { display: block; margin-bottom: 14px; font-size: 26px; font-weight: 500; letter-spacing: 0; color: var(--olive); }
 .rd-2718 .n-desk { display: flex; align-items: flex-end; gap: 46px; margin-top: 90px; } .rd-2718 .n-desk .n-bot { width: 92px; filter: none; } .rd-2718 .n-pill { width: 92px; }
 
+/* the file's own warning, in its two tones: the empty line between them is the eighteen seconds */
+.rd-2718 .n-late { margin: 40px 0 0; padding: 0; font-size: clamp(27px, 2.3vw, 34px); line-height: 1.25; } .rd-2718 .n-late p + p { margin-top: 210px; font-weight: 650; }
+
+/* the recording. Miriam is cream and on the left; the technician is blue, smaller and on the right. She never loses a word: what breaks stays */
+.rd-2718 .n-rec { --m: min(660px, 84vw); padding-bottom: 170px; font-size: 25px; line-height: 1.46; font-weight: 330; } .rd-2718 .n-rec > * { width: var(--m); margin-inline: auto; }
+.rd-2718 .n-tape { padding-top: 60px; font: 400 20px/1.45 'Martian Mono', monospace; letter-spacing: -0.045em; color: var(--olive); }
+.rd-2718 .n-talk { display: grid; gap: 34px; margin-top: 64px; } .rd-2718 .n-talk p { max-width: 21em; } .rd-2718 .n-talk b { display: block; margin-bottom: 4px; font-size: 18px; font-weight: 700; color: var(--olive); }
+.rd-2718 .n-talk .is-t { justify-self: end; width: 74%; margin-right: -60px; font-size: 21px; font-weight: 500; color: #9fd0d8; } .rd-2718 .n-talk .is-t b { color: inherit; }
+.rd-2718 .n-m { margin-top: 190px; } .rd-2718 .n-m p + p { margin-top: 32px; }
+.rd-2718 .is-name p:first-child { width: max-content; max-width: 84vw; font-size: clamp(44px, 5.6vw, 82px); line-height: 1.02; font-weight: 200; letter-spacing: -0.035em; }
+.rd-2718 .is-signs p + p { margin-top: 76px; } .rd-2718 .is-signs p:nth-child(even) { margin-left: 90px; }
+.rd-2718 .n-roger { box-sizing: border-box; width: 100%; margin-top: 170px; padding: 130px calc(50% - var(--m) / 2); background: #071f27; font-size: clamp(28px, 2.7vw, 39px); line-height: 1.3; font-weight: 250; } .rd-2718 .n-roger p + p { margin-top: 44px; }
+.rd-2718 .n-roger + .n-m { margin-top: 130px; }
+/* the calm goes: every line is heavier than the last, and nearer to it */
+.rd-2718 .is-panic p:nth-child(2) { font-weight: 430; } .rd-2718 .is-panic p:nth-child(3) { margin-top: 26px; font-weight: 330; color: var(--olive); } .rd-2718 .is-panic p:nth-child(4) { margin-top: 22px; font-weight: 560; } .rd-2718 .is-panic p:nth-child(5) { margin-top: 14px; font-weight: 680; } .rd-2718 .is-panic.is-top { margin-top: 90px; font-size: 29px; line-height: 1.3; font-weight: 800; }
+.rd-2718 .n-broke { margin-top: 90px; font-size: clamp(36px, 4.4vw, 62px); line-height: 1.08; font-weight: 200; letter-spacing: -0.03em; } .rd-2718 .n-broke p + p { margin-top: 150px; text-align: right; }
+.rd-2718 .is-plea { font-size: 30px; line-height: 1.32; } .rd-2718 .is-plea p + p { margin-top: 70px; }
+.rd-2718 .n-mark { display: inline-block; width: 0.5em; height: 0.95em; margin-left: 0.28em; vertical-align: -0.12em; background: var(--pa); }
+/* the longest emptiness of the page, and then two dry sentences that nobody says */
+.rd-2718 .n-cut { margin-top: max(88vh, 700px); font-size: 22px; font-weight: 500; color: #b9cccc; } .rd-2718 .n-cut p + p { margin-top: 34px; } .rd-2718 .n-cut p:nth-child(2) { margin-top: 240px; } .rd-2718 .n-cut p:last-child { margin-top: 120px; }
+
 .rd-2718 .n-end { width: min(1080px, 88vw); margin: 0 auto; padding: 110px 0 100px; }
 .rd-2718 .n-end .n-code { margin-bottom: 74px; } .rd-2718 .n-stop { scroll-margin-top: 40px; font-size: clamp(38px, 4.4vw, 62px); line-height: 1.04; font-weight: 300; letter-spacing: -0.03em; outline: none; } .rd-2718 .n-stop ~ p { margin-top: 18px; max-width: 33em; }
 .rd-2718 .n-cls { margin: 72px 0 84px; } .rd-2718 .n-cls .acx-0 b { color: var(--red); }
 .rd-2718 .n-foot { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 60px; align-items: start; }
 .rd-2718 .rp-next { display: grid; gap: 6px; padding: 26px 28px 30px; color: #0b1c10; background: var(--pa); text-decoration: none; line-height: 1.32; border-radius: 4px; } .rd-2718 .rp-next b { font: 800 104px/0.8 'Sofia Sans Extra Condensed', sans-serif; padding: 6px 0 10px; white-space: nowrap; } .rd-2718 .rp-nn { font-weight: 800; } .rd-2718 .rp-next:hover { background: #ecf57d; } .rd-2718 .rp-next:focus-visible { outline: 3px solid var(--cream); outline-offset: 4px; }
 .rd-2718 .n-small { display: grid; gap: 16px; font-size: 18px; } .rd-2718 .n-li { display: flex; flex-wrap: wrap; gap: 0 28px; }
+
+.rd-2718 .rp-left { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr; grid-auto-flow: column; column-gap: 60px; margin-bottom: 64px; font-size: 19px; } .rd-2718 .rp-kin span { display: block; margin: -8px 0 10px; } .rd-2718 .n-proof { font-weight: 700; }
 
 @media (max-width: 1000px) { .rd-2718 { --lane: 0px; } .rd-2718 .n-run { grid-template-columns: 25vw minmax(0, 1fr); } .rd-2718 .n-col { font-size: min(17vh, 11.6vw); } .rd-2718 .n-foot { grid-template-columns: minmax(0, 1fr); } }
 /* on a phone the numbers lie on their side, like the spines of a shelf of files */
@@ -57,5 +80,11 @@
   .rd-2718 .n-text section { margin-top: 92px; } .rd-2718 .n-code { font-size: 17px; letter-spacing: -0.06em; } .rd-2718 .n-code .is-in { margin-left: 1.2em; }
   .rd-2718 .has-soda { grid-template-columns: minmax(0, 1fr); } .rd-2718 .has-soda .n-bot { width: 78px; margin: 34px 0 0 auto; }
   .rd-2718 .n-warn { padding-bottom: 58vh; } .rd-2718 .n-big { font-size: 58vw; } .rd-2718 .n-in { padding: 110px 0 90px; font-size: 21px; } .rd-2718 .n-in p + p { margin-top: 24px; } .rd-2718 .n-in h2 { margin-bottom: 40px; }
+  .rd-2718 .rp-left { display: block; }
+  .rd-2718 .n-late { font-size: 25px; } .rd-2718 .n-late p + p { margin-top: 170px; }
+  .rd-2718 .n-rec { font-size: 21px; padding-bottom: 110px; } .rd-2718 .n-tape { padding-top: 30px; font-size: 17px; } .rd-2718 .n-talk { gap: 28px; margin-top: 40px; } .rd-2718 .n-talk .is-t { width: 80%; margin-right: 0; font-size: 19px; }
+  .rd-2718 .n-m { margin-top: 130px; } .rd-2718 .n-m p + p { margin-top: 26px; } .rd-2718 .is-name p:first-child { font-size: 12.4vw; } .rd-2718 .is-signs p + p { margin-top: 56px; } .rd-2718 .is-signs p:nth-child(even) { margin-left: 34px; }
+  .rd-2718 .n-roger { margin-top: 120px; padding-block: 90px; font-size: 26px; } .rd-2718 .n-roger p + p { margin-top: 34px; } .rd-2718 .is-panic.is-top { font-size: 24px; margin-top: 70px; } .rd-2718 .n-broke { margin-top: 70px; } .rd-2718 .n-broke p + p { margin-top: 120px; }
+  .rd-2718 .is-plea { font-size: 25px; } .rd-2718 .is-plea p + p { margin-top: 56px; } .rd-2718 .n-cut { margin-top: 88vh; font-size: 20px; } .rd-2718 .n-cut p:nth-child(2) { margin-top: 190px; } .rd-2718 .n-cut p:last-child { margin-top: 90px; }
   .rd-2718 .n-end { padding: 70px 0 70px; } .rd-2718 .n-cls { margin: 56px 0; } .rd-2718 .n-foot { gap: 40px; } .rd-2718 .rp-next b { font-size: 88px; }
 }

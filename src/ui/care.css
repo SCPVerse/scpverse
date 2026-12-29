@@ -18,3 +18,14 @@ html[data-light='dark'] .cnt { background: #131a38; }
 /* the first-visit cards wait for the page itself */
 body:has(.cnt) :is(.gate-offer, .hello) { display: none; }
 @media (max-width: 560px) { .cnt main { padding: 76px 12px 90px; } .cw-t svg { width: 40px; height: 40px; } .cw-go { width: 100%; justify-content: center; } }
+/* a phone on its side: what it has on the left, the choice on the right, all on the first screen */
+@media (orientation: landscape) and (max-height: 480px) {
+  .cnt main { place-items: start center; min-height: 0; padding: 14px max(14px, env(safe-area-inset-right)) 14px max(14px, env(safe-area-inset-left)); }
+  .cw-s { display: grid; grid-template: repeat(3, auto) 1fr / minmax(0, 1.1fr) minmax(0, 1fr); column-gap: 28px; width: min(100%, 800px); padding: 16px 20px; }
+  .cw-t { grid-area: 1 / 1; gap: 10px; padding-bottom: 8px; border-width: 2px; } .cw-t svg { width: 34px; height: 34px; } .cw-t b { font-size: 17px; }
+  .cnt h1 { grid-area: 2 / 1; margin-top: 12px; font-size: 2.2rem; } .cw-p { grid-area: 3 / 1; margin-top: 8px; font-size: 17px; }
+  .cw-l { grid-area: 4 / 1; align-self: start; gap: 6px; margin-top: 6px; } .cw-l li { padding: 5px 10px; font-size: 16px; }
+  .cw-f { grid-area: 1 / 2 / 3 / 3; margin-top: 0; font-size: 16px; line-height: 1.35; } .cw-a { grid-area: 3 / 2 / 5 / 3; align-content: start; gap: 4px 20px; margin-top: 10px; } .cw-go { min-height: 48px; padding: 0 20px; font-size: 17px; }
+  .cw-f + .cw-f { grid-area: 3 / 2; margin-top: 8px; } .cw-f + .cw-f ~ .cw-a { grid-area: 4 / 2; }
+  .cw-w { grid-column: 1 / -1; margin-top: 8px; }
+}

@@ -7,6 +7,7 @@ export const icons = {
   gear: wrap('<path d="M2.5 6h7M14 6h3.5M2.5 14H6M10.5 14h7"/><circle cx="11.8" cy="6" r="2.2"/><circle cx="8.2" cy="14" r="2.2"/>'),
   file: wrap('<path d="M4.5 2.5h7l4 4v11h-11z"/><path d="M7.5 10h5M7.5 13h5"/>'),
   site: wrap('<path d="M3 17.5v-15h14v15zM3 7.5h14M3 12.5h14M8 2.5v5M12 7.5v5M8 12.5v5"/>'),
+  start: wrap('<path d="M5 17V3.5"/><path d="M5 4h10l-2.6 3.5L15 11H5z"/>'),
   shield: wrap('<path d="M10 2.5l6.5 2.3v5c0 4-3 6.5-6.5 7.7-3.5-1.2-6.5-3.7-6.5-7.7v-5z"/>'),
   folder: wrap('<path d="M2.5 5h5l2 2.5h8v9h-15z"/>'),
   soundOn: wrap('<path d="M3 8h3l4-3.5v11L6 12H3z"/><path d="M13 7.5c1 .7 1.5 1.5 1.5 2.5s-.5 1.8-1.5 2.5"/><path d="M15 5c1.8 1.3 2.7 3 2.7 5S16.8 13.7 15 15"/>'),

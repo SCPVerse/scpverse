@@ -1,4 +1,3 @@
-import './f330.css'
 import type { Front } from '../../ui/front'
 
 const x = (en: string, pt: string) => ({ en, 'pt-BR': pt })
@@ -7,6 +6,7 @@ export const front: Front = {
   lay: 'left',
   at: '45% 50%',
   words: true,
+  ours: x('The picture is from our game: the drawing of the sweets, the wrappers, the gloved hands, the napkin and the handwriting are SCPVerse creations. The steel bowl and the note taped to it are in the original.', 'A imagem é do nosso jogo: o desenho dos doces, dos papéis, das mãos de luva, do guardanapo e da letra é criação do SCPVerse. A tigela de aço e o bilhete colado nela estão no original.'),
   // the third sweet is what the game is about: its price is told there, and not here
   file: {
     about: [

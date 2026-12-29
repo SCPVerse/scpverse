@@ -1,0 +1,30 @@
+/* R22: a brown envelope on a green blotter. It sits in pages of every kind, so everything is said here and nothing is inherited. */
+.evl { position: relative; z-index: 1; margin: 28px 0 0; padding: clamp(26px, 5vw, 56px) clamp(14px, 4vw, 44px); background: #2f443c; color: #241a10; font: 400 18px/1.55 'Archivo', system-ui, sans-serif; letter-spacing: 0; text-align: left; text-transform: none; }
+.evl *, .evl ::before { box-sizing: border-box; }
+.evl-in { max-width: 1080px; margin: 0 auto; }
+.evl.evl h2 { margin: 0; padding: 0; font: inherit; letter-spacing: 0; text-transform: none; }
+.evl .evl-b { position: relative; display: block; width: min(100%, 560px); min-height: 268px; margin: 0 auto; padding: 0; background: none; border: 0; border-radius: 0; color: #241a10; font: inherit; text-align: left; cursor: pointer; perspective: 900px; isolation: isolate; }
+.evl-back { position: absolute; inset: 0; background: #a87a3f; box-shadow: 0 14px 26px rgb(10 20 16 / 0.4); }
+.evl-peek { position: absolute; inset: 0 22px 60px; } .evl-peek i { position: absolute; inset: 14px 0 0; background: #fffdf5; } .evl-peek i + i { inset: 22px 10px 0 6px; background: #fdf0a6; }
+.evl-front { position: relative; display: flex; flex-direction: column; align-items: flex-start; min-height: 268px; padding: 104px 28px 22px; background: #d3a566; clip-path: polygon(0 26px, 50% 84px, 100% 26px, 100% 100%, 0 100%); }
+.evl-n { font-size: 17px; font-weight: 700; } .evl-t { font: 800 clamp(1.8rem, 5vw, 2.4rem)/1.08 'Archivo', sans-serif; letter-spacing: -0.02em; } .evl-w { margin-top: 4px; }
+.evl-go { display: inline-flex; align-items: center; min-height: 44px; margin-top: auto; padding: 0 16px; background: #241a10; color: #fff6e2; font-weight: 700; font-size: 17px; }
+.evl-t + .evl-w { margin-bottom: 14px; }
+.evl-flap { position: absolute; z-index: 1; inset: 0 0 auto; height: 98px; background: linear-gradient(#c4934f, #dcb074); clip-path: polygon(0 0, 100% 0, 100% 8px, 54% 96px, 46% 96px, 0 8px); transform-origin: 50% 0; }
+.evl-tie { position: absolute; z-index: 2; top: 52px; left: calc(50% - 24px); width: 48px; } .evl-tie svg { display: block; width: 100%; } .evl-tie circle { fill: #a3321f; } .evl-tie circle:nth-of-type(even) { fill: #f2d9b0; } .evl-str { fill: none; stroke: #fff6e2; stroke-width: 3; stroke-dasharray: 100; }
+.evl .evl-b:hover .evl-go { background: #a3321f; } .evl-b:hover .evl-flap { transform: rotateX(14deg); }
+.evl.is-open .evl-b { min-height: 0; margin-top: 78px; } .evl.is-open .evl-flap { z-index: -1; transform: rotateX(180deg); } .evl.is-open .evl-tie { opacity: 0; }
+.evl.is-live .evl-flap { transition: transform 460ms 160ms cubic-bezier(.4, 0, .3, 1), z-index 0s 380ms; } .evl.is-live .evl-tie { transition: opacity 120ms 160ms; } .evl.is-live .evl-str { transition: stroke-dashoffset 220ms; } .evl.is-open .evl-str { stroke-dashoffset: 100; } .evl.is-live .evl-b { transition: margin-top 460ms 160ms; }
+.evl .evl-p[hidden] { display: none; }
+.evl .evl-p { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 26px clamp(20px, 3vw, 40px); align-items: start; margin-top: 30px; }
+.evl-s { padding: 26px clamp(20px, 3vw, 36px) 32px; background: #fffdf5; box-shadow: 0 10px 22px rgb(10 20 16 / 0.34); } .evl-f { rotate: -0.5deg; }
+.evl-r { margin-top: 34px; rotate: 0.6deg; background: #fdf0a6; border-radius: 0 0 26px 0; }
+.evl.evl h3 { margin: 0 0 14px; padding: 0; color: #241a10; font: 800 clamp(1.45rem, 2.6vw, 1.8rem)/1.12 'Archivo', sans-serif; letter-spacing: -0.015em; text-transform: none; outline: none; } .evl.evl .evl-r h3 { font: 400 clamp(1.8rem, 3.2vw, 2.25rem)/1.05 'Patrick Hand', 'Segoe Print', cursive; letter-spacing: 0; }
+.evl.evl p { max-width: 60ch; margin: 12px 0 0; padding: 0; color: #241a10; font: inherit; letter-spacing: 0; text-wrap: pretty; } .evl.evl .evl-c { margin-top: 0; padding-bottom: 12px; border-bottom: 2px dashed #8a6d14; font-weight: 700; }
+.evl-nb { white-space: nowrap; } .evl-e { grid-column: 1 / -1; } .evl.evl .evl-e p { max-width: 78ch; color: #f4ecd8; } .evl.evl .evl-k { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; max-width: none; } .evl-k b { flex: 1 0 100%; font-weight: 700; }
+.evl-k a { display: inline-flex; flex-direction: column; justify-content: center; min-height: 56px; padding: 9px 18px 10px; background: #f4ecd8; color: #241a10; font: 800 19px/1.2 'Archivo', sans-serif; text-decoration: none; } .evl-k a span { font-size: 16px; font-weight: 400; } .evl-k a:hover { background: #fdf0a6; }
+.evl .evl-l { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: #fdf0a6; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; } .evl-l svg { width: 18px; height: 18px; } .evl.evl .evl-by { font-size: 16px; } .evl-by a { display: inline-block; margin: -12px 0; padding: 12px 0; color: #fdf0a6; }
+.evl :focus-visible { outline: 3px solid #fdf0a6; outline-offset: 4px; }
+@media (max-width: 760px) { .evl .evl-p { grid-template-columns: minmax(0, 1fr); } .evl-r { margin-top: 0; } .evl-s { rotate: 0deg; } .evl-front { padding: 100px 20px 20px; } .evl-k a { flex: 1 1 100%; } }
+@media print { .evl { display: none; } }
+.evl a[href*='/forum/'] { min-height: 48px; }

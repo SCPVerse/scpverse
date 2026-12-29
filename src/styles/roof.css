@@ -104,21 +104,9 @@ html[data-light='dark'] .mon .wld-ours { background: linear-gradient(#131a38, #3
 .mon .fac-seg { margin: 12px 20px; border: 2px solid var(--text); }
 .mon .stats > div { padding: 10px 20px; } .mon .stats dt { font: 500 16px/1.2 'Archivo', sans-serif; } .mon .stats dd { font: 800 21px/1 'Archivo', sans-serif; }
 .mon-day1 { display: inline-flex; align-items: center; min-height: 46px; margin-top: 16px; padding: 0 16px; background: var(--text); color: var(--bg); font: 700 17px/1.1 'Archivo', sans-serif; text-decoration: none; } .mon-day1:hover { background: var(--amber); } .mon:is(.is-alert, .is-flat) .mon-day1 { display: none; }
-/* the intern on the roof: standing by the globe where there is room, a face and a line under the title where there is not */
-.mon-id { white-space: nowrap; }
-.mon-q { quotes: none; font: 600 17px/1.35 'Archivo', sans-serif; text-wrap: pretty; } .mon-new .mon-q { padding: 12px 15px; background: #fffaf0; color: #26150f; border: 3px solid #17110d; border-radius: 14px; }
-.mon-new { display: none; pointer-events: none; transition: translate 800ms cubic-bezier(.5,0,.9,.5), opacity 500ms 250ms; } .is-alone .mon-new { translate: 0 105%; opacity: 0; } .mon-say { transition: opacity 500ms; } .is-alone .mon-say { opacity: 0; } @media (prefers-reduced-motion: reduce) { .is-alone .mon-new { translate: none; } } .calm .is-alone .mon-new { translate: none; } .mon-new svg { display: block; flex: none; }
-.mon-say { display: none; align-items: center; gap: 12px; margin-top: 14px; } .mon-say svg { flex: none; width: 52px; }
-@media (min-width: 1181px) {
-  .mon:is(.is-green, .is-first):not(.is-flat) .mon-new { display: grid; justify-items: center; gap: 12px; position: absolute; z-index: 3; right: clamp(18px, 3vw, 44px); bottom: 0; width: 236px; }
-  .mon-new svg { height: min(300px, 34dvh); } .mon.is-green .roof-d { display: none; } .mon.is-green .mon-t p { display: block; } .mon.is-green.is-alert .mon-t p { display: none; }
-  .mon:not(.is-green, .is-first, .is-alert) .mon-say { display: flex; } .mon:not(.is-green, .is-first) .mon-t:has(.mon-say) p { display: none; }
-}
-@media (max-width: 720px) { .mon .mon-new { justify-content: flex-end; } .mon .mon-new .mon-q { padding: 8px 12px; } .mon-new svg { width: auto; max-width: 52%; height: 100%; } }
-@media (max-width: 1180px) { .mon:not(.is-first) .mon-say { display: flex; } .mon:not(.is-first) .mon-t:has(.mon-say) p.mon-p { display: none !important; } }
-@media (min-width: 721px) and (max-width: 1180px) { .mon.is-first .mon-say { display: flex; } .mon.is-first .mon-t p.mon-p, .mon.is-alert .mon-say { display: none; } }
+.mon-id { white-space: nowrap; } .mon.is-green.is-alert .mon-t p { display: none; }
 /* the first files: turning, rhythm and reality come with the third */
-.mon.is-green .stage-ui { display: none; } /* and, on a wide screen, the button of the rooms: he stands there, and the rooms are drawn right below */
+.mon.is-green .stage-ui { display: none; }
 /* the first time: the globe, one signal and one button */
 .mon.is-first :is(.stage-ui, .roof, .alert-send, .mon-cat) { display: none; } .mon.is-first .mon-stage { height: calc(100dvh - 56px); max-height: none; } .mon.is-first .alert-open { flex-basis: 100%; min-height: 56px; font-size: 19px !important; } .mon.is-first .mon-foot :is(.foot-coord, .foot-state) { display: none; }
 .mon .ln:hover, .mon .site-b.is-hot { background: var(--bg-3); }
@@ -146,7 +134,7 @@ html[data-light='dark'] .mon .wld-ours { background: linear-gradient(#131a38, #3
 }
 @media (max-width: 900px) and (min-width: 721px) { .mon .stage { top: 205px; } .mon .stage-ui .ghost-b { padding: 0; } .roof-f { gap: 26px 22px; } }
 @media (max-width: 720px) {
-  .mon.is-first .mon-stage { display: flex; flex-direction: column; height: auto; min-height: calc(100dvh - 116px); } .mon.is-first .stage { flex: none; } .mon.is-first:has(> .mon-stage > .alert[hidden]) .mon-new, .mon.is-first:has(.alert[hidden]) .mon-new { display: flex; align-items: center; gap: 10px; position: absolute; left: 14px; right: 14px; bottom: 0; height: min(26dvh, calc(100dvh - 116px - min(96vw, 52dvh) - 124px)); } .mon.is-first .mon-stage::after { content: ''; flex: 1; min-height: 40px; background: var(--wall); border-top: 9px solid var(--rim); } .mon.is-alert .mon-day1 { display: inline-flex; }
+  .mon.is-first .mon-stage { display: flex; flex-direction: column; height: auto; min-height: calc(100dvh - 116px); } .mon.is-first .stage { flex: none; } .mon.is-first .mon-stage::after { content: ''; flex: 1; min-height: 40px; background: var(--wall); border-top: 9px solid var(--rim); } .mon.is-alert .mon-day1 { display: inline-flex; }
   .mon-sky { height: 100dvh; }
   .mon .mon-stage { height: auto; min-height: 0; max-height: none; }
   .mon-t { position: static; width: auto; padding: 10px 18px 0; } .mon-t h1 { font-size: clamp(2.3rem, 11vw, 2.8rem); } .mon-t p { margin-top: 8px; font-size: 17px; } .mon.is-alert .mon-t p { display: block; }
@@ -163,3 +151,6 @@ html[data-light='dark'] .mon .wld-ours { background: linear-gradient(#131a38, #3
   .mon .mon-cat { bottom: auto; right: 4px; top: calc(min(96vw, 52dvh) + 52px); }
   .mon .sig[data-kind='silence'] { inset: auto 0 calc(58px + env(safe-area-inset-bottom, 0px)); } .mon .sil::before { background: linear-gradient(transparent, var(--m2) 24%); }
 }
+/* the file somebody left open, on the parapet under the words (src/ui/left-open.ts) */
+.mon-lo { margin-top: 26px; } .mon:is(.is-alert, .is-flat, .is-sig, .is-first) .mon-lo { display: none; }
+@media (max-width: 720px) { .mon-lo { margin-top: 16px; } .mon .mon-t:has(.mon-lo) .mon-p { display: none; } }

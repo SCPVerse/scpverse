@@ -1,6 +1,1 @@
-/* The button hangs from the tree like everything else that has touched it. */
 .sfr.fr-038.is-left { --fr-r: 7.6fr; }
-.sfr.fr-038.is-left .fr-a { margin-top: 44px; }
-.sfr.fr-038.is-left .fr-go { position: relative; min-height: 74px; padding: 14px 40px 14px 30px; border-radius: 40px 40px 46px 46px / 38px 38px 40px 40px; }
-.sfr.fr-038.is-left .fr-go::before { content: ''; position: absolute; left: calc(50% - 34px); bottom: calc(100% - 8px); width: 92px; height: 58px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 92 58'%3E%3Cpath d='M34 58C34 40 30 22 22 2' fill='none' stroke='%235a3323' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M33 40C40 16 62 6 90 12C82 36 58 48 33 40Z' fill='%232f5f3c'/%3E%3Cpath d='M35 39C50 30 66 21 84 15' fill='none' stroke='%238fbf7f' stroke-width='2'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; }
-@media (max-width: 860px) { .sfr.fr-038.is-left .fr-a { margin-top: 34px; } .sfr.fr-038.is-left .fr-go::before { bottom: calc(100% - 6px); width: 68px; height: 43px; } }

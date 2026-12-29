@@ -1,4 +1,0 @@
-/* The button is the pencil that goes with the pad. */
-.sfr.fr-343.is-left .fr-go { min-height: 64px; padding: 10px 92px 10px 34px; clip-path: polygon(0 0, calc(100% - 62px) 0, 100% 50%, calc(100% - 62px) 100%, 0 100%); background: linear-gradient(90deg, #d9a3a0 0 14px, #c9cfd0 14px 24px, #a83a26 24px calc(100% - 62px), #f1d5a4 calc(100% - 62px) calc(100% - 18px), #22333c 0); color: #fff6e2; }
-.sfr.fr-343.is-left .fr-go:hover { background: linear-gradient(90deg, #d9a3a0 0 14px, #c9cfd0 14px 24px, #8a2c1b 24px calc(100% - 62px), #f1d5a4 calc(100% - 62px) calc(100% - 18px), #22333c 0); }
-.sfr.fr-343.is-left .fr-go:focus-visible { outline: 3px solid #fff6e2; outline-offset: -8px; }

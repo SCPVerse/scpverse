@@ -11,7 +11,7 @@ import { teams } from '../data/dispatch'
 import { FORCES } from '../data/mtf'
 import { setWorld, worlds } from '../data/realities'
 import { scps } from '../data/scps'
-import { SHORT } from '../data/short'
+import { hasShort } from '../data/short-text'
 import { sites } from '../data/sites'
 import { tick } from '../audio/sound'
 import type { Lang } from '../i18n'
@@ -361,7 +361,7 @@ export function coverageView(): View {
       const all = new Set<string>()
       const n = [0, 0, 0, 0]
       for (const f of rows) {
-        const l: Drawer = own.has(f.id) ? 2 : toRead(f.id) ? 3 : SHORT[f.id] ? 1 : 0
+        const l: Drawer = own.has(f.id) ? 2 : toRead(f.id) ? 3 : hasShort(f.id) ? 1 : 0
         byNum[Number(f.id)] = f
         gone.delete(Number(f.id))
         lv[Number(f.id)] = l

@@ -22,6 +22,7 @@ const flat = (s: string) => plain(s).replace(/[^a-z0-9]+/g, ' ').trim()
 const ALSO: [string, string[]][] = [
   ['/', ['monitor', 'home', 'inicio', 'globo', 'globe', 'index', 'index html']], ['/rooms', ['rooms', 'salas', 'sitio', 'o sitio', 'site', 'jogos', 'games', 'game', 'jogo']], ['/mine', ['mine', 'pasta', 'minha pasta', 'folder', 'my folder', 'conta', 'account', 'login']],
   ['/foundation', ['foundation', 'fundacao', 'o que e', 'sobre', 'about']], ['/credits', ['credits', 'creditos']], ['/support', ['support', 'apoio', 'apoiar', 'doacao', 'donate', 'contas']], ['/contact', ['contact', 'contato', 'portaria']], ['/coverage', ['coverage']], ['/notice', ['notice', 'aviso']],
+  ['/known', ['known', 'de onde', 'de onde voce conhece', 'video', 'filme', 'movie', 'film']], ['/words', ['words', 'word', 'palavras', 'palavra', 'glossario', 'glossary', 'dicionario']],
   ['/privacy', ['privacy', 'privacidade']], ['/terms', ['terms', 'termos']], ['/files', ['files', 'fichas', 'fichario', 'arquivo', 'scps', 'scp', 'file', 'search', 'busca']], ['/daily', ['case', 'caso', 'mesa']], ['/tapes', ['fitas', 'fita', 'tape']], ['/cameras', ['camera', 'cams']], ['/mtf', ['equipes', 'forcas tarefa', 'forca tarefa']], ['/factions', ['faccoes', 'faccao', 'faction']],
 ]
 export async function nearest(hash: string, L: Lang): Promise<Near | null> {
@@ -49,6 +50,6 @@ export async function nearest(hash: string, L: Lang): Promise<Near | null> {
       if (near < best.far) best = { href, far: near }
     }
   if (!best.href) return null
-  const name = best.href === '/' ? (L === 'en' ? 'Monitor' : 'Monitor') : best.href === '/files' ? (L === 'en' ? 'The files' : 'Fichário') : (rooms.find((r) => r.href === best.href)?.name[L] ?? placeName(best.href, L) ?? best.href)
+  const name = best.href === '/' ? (L === 'en' ? 'Monitor' : 'Monitor') : best.href === '/files' ? (L === 'en' ? 'Files' : 'Fichas') : (rooms.find((r) => r.href === best.href)?.name[L] ?? placeName(best.href, L) ?? best.href)
   return { href: best.href, name: name[0].toUpperCase() + name.slice(1) }
 }

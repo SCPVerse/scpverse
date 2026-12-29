@@ -10,7 +10,7 @@ export type Theme =
   | 'suicide' | 'selfharm' | 'torture' | 'abuse' | 'child' | 'bodies' | 'massacre' | 'horror' | 'genocide' | 'dying' | 'animals' | 'racism' | 'sexual' | 'addiction'
   | 'rats' | 'insects' | 'heights' | 'closed' | 'deep' | 'needles' | 'dolls' | 'dark' | 'holes' | 'illness'
   | 'flashes' | 'loud' | 'chase'
-  | 'manipulation' | 'corpses' | 'trials' | 'mind' | 'death' | 'blood' | 'sad' | 'war'
+  | 'manipulation' | 'corpses' | 'trials' | 'mind' | 'death' | 'blood' | 'sad' | 'war' | 'violence'
 
 export interface Care { stop?: Theme[]; line?: Theme[]; hush?: true }
 
@@ -24,7 +24,7 @@ export const THEME: Record<Theme, Record<Lang, string>> = {
   holes: x('clustered holes', 'buracos juntos'), illness: x('illness', 'doença'),
   flashes: x('flashing light', 'luz que pisca'), loud: x('loud sounds', 'som alto de repente'), chase: x('being chased', 'perseguição'),
   manipulation: x('manipulation', 'manipulação'), corpses: x('dead bodies', 'corpos de mortos'), trials: x('experiments on people', 'experimento em gente'), mind: x('losing one’s mind', 'perder a razão'),
-  death: x('death', 'morte'), blood: x('a little blood', 'um pouco de sangue'), sad: x('a sad story', 'história triste'), war: x('war', 'guerra'),
+  death: x('death', 'morte'), blood: x('a little blood', 'um pouco de sangue'), sad: x('a sad story', 'história triste'), war: x('war', 'guerra'), violence: x('violence', 'violência'),
 }
 
 export const CARES: Record<string, Care> = {
@@ -32,6 +32,7 @@ export const CARES: Record<string, Care> = {
   '003': { stop: ['insects'] },
   '004': { line: ['death', 'dark'] },
   '005': {},
+  '008': { line: ['illness', 'death', 'corpses'] },
   '015': { line: ['rats', 'insects', 'death', 'closed'] },
   '017': {},
   '018': {},
@@ -54,7 +55,7 @@ export const CARES: Record<string, Care> = {
   '093': { stop: ['horror', 'closed'], line: ['chase'] },
   '096': { stop: ['chase', 'horror'], line: ['death'] },
   '105': {},
-  '106': { stop: ['horror', 'chase', 'dark', 'flashes'] },
+  '106': { stop: ['horror', 'chase', 'dark', 'flashes'], line: ['death'] },
   '109': {},
   '120': { line: ['death'] },
   '131': { line: ['dark'] },
@@ -91,6 +92,7 @@ export const CARES: Record<string, Care> = {
   '738': {},
   '860': { stop: ['dark', 'chase'] },
   '871': { line: ['death'] },
+  '882': { line: ['violence', 'mind', 'sad'] },
   '895': { stop: ['horror'], line: ['death'] },
   '914': { line: ['death'] },
   '920': {},
@@ -111,7 +113,7 @@ export const CARES: Record<string, Care> = {
   '1313': {},
   '1342': { stop: ['genocide'], hush: true, line: ['war', 'sad'] },
   '1370': {},
-  '1425': {},
+  '1425': { line: ['mind', 'manipulation', 'death'] },
   '1437': { line: ['death', 'heights'] },
   '1440': { line: ['sad'] },
   '1471': { stop: ['chase'] },
@@ -122,6 +124,7 @@ export const CARES: Record<string, Care> = {
   '1730': { line: ['death'] },
   '1733': { hush: true },
   '1762': { line: ['sad', 'war'] },
+  '1845': { line: ['war', 'death'] },
   '1867': {},
   '1893': { stop: ['chase', 'illness'], line: ['death'] },
   '1983': { stop: ['dark', 'horror'], line: ['death', 'sad'] },
@@ -138,26 +141,34 @@ export const CARES: Record<string, Care> = {
   '2521': {},
   '2602': {},
   '2662': {},
-  '2718': { stop: ['dying'] },
+  '2718': { stop: ['dying'], line: ['death'] },
+  '2719': {},
   '2747': {},
   '2800': {},
   '2950': { line: ['dark'] },
   '2952': { line: ['animals'] },
+  '2998': { line: ['death', 'trials', 'manipulation'] },
   '3000': { stop: ['deep', 'dark'], line: ['death'] },
   '3001': { stop: ['dying', 'dark'], line: ['sad'] },
+  '3002': { line: ['mind', 'sad'] },
   '3008': { stop: ['chase', 'dark'], line: ['death'] },
   '3108': { line: ['trials'] },
   '3309': {},
+  '3333': { stop: ['horror'], line: ['death', 'corpses', 'dark', 'closed'] },
   '3355': {},
   '3393': { hush: true },
   '3740': {},
   '4000': {},
-  '4001': { stop: ['closed'], line: ['sad', 'blood', 'illness'] },
+  '4001': { stop: ['closed'], line: ['trials', 'death', 'blood', 'illness'] },
+  '4205': { line: ['death', 'mind', 'sad'] },
   '4666': { stop: ['child', 'massacre', 'horror', 'chase'] },
   '4999': { stop: ['dying'], line: ['sad'] },
-  '5000': { stop: ['genocide'], line: ['death', 'war'] },
+  '5000': { stop: ['genocide'], line: ['death', 'war', 'animals'] },
   '5031': { line: ['horror'] },
   '5094': { line: ['sad'] },
   '5140': { stop: ['corpses', 'dying'], line: ['heights'] },
+  '6000': { line: ['insects'] },
   '6001': { line: ['sad'] },
+  '7179': { stop: ['suicide'], line: ['death', 'dying'] },
+  '7999': { line: ['insects', 'sad'] },
 }

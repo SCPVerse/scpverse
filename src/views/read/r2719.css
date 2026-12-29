@@ -1,0 +1,33 @@
+/* SCP-2719: outside is white paper; every opening is the same brick, one step deeper. Nothing here is a box: the column has no line around it.
+   --d is how many have opened since the first: 0 to 14, the last seven close together. */
+.rd-2719 { --pg: #a83f27; --pi: #fff4ea; --pi2: #ffe6d6; --pa: #fff4ea; --pl: rgb(255 244 234 / .4); --ph: 'EB Garamond', serif; --pb: 'EB Garamond', serif; color-scheme: light; background: linear-gradient(var(--pg) 0 200px, #fff 200px); color: #fff4ea; font: 400 34px/1.28 var(--pb); }
+.rd-2719 .q-open { --s: min(var(--d), 7); --e: max(var(--d) - 7, 0); --brick: hsl(11 62% calc(40.5% - var(--s) * 3.1% - var(--e) * 1.05%)); position: relative; background: linear-gradient(90deg, var(--brick) 78%, #fff 78%); }
+.rd-2719 .q-in { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 34px; align-items: center; width: 78%; min-height: 330px; padding: 40px 5vw 40px 4vw; }
+/* the first was open before anyone came: the white only shows from the second on, and the bar at the top sits on brick */
+.rd-2719 .q-open:first-child { background: linear-gradient(var(--brick), var(--brick)); } .rd-2719 .q-open:first-child .q-in { padding-top: 96px; }
+.rd-2719 .q-nb { white-space: nowrap; }
+.rd-2719 .q-pile { justify-self: end; height: 240px; width: calc(var(--w) * 1px); overflow: visible; } .rd-2719 .q-pile path { fill: #fff4ea; opacity: .38; } .rd-2719 .q-pile .is-new { opacity: 1; transition: transform .9s cubic-bezier(.2, .8, .2, 1); } .rd-2719 .q-pile.is-far .is-new { transform: translateX(-90px); }
+.rd-2719 .q-say p + p { margin-top: 14px; } .rd-2719 .is-o { font-size: 46px; line-height: 1.12; text-wrap: balance; }
+.rd-2719 .is-w { font-style: italic; font-size: 30px; }
+.rd-2719 h1 { margin-bottom: 20px; font: 700 84px/.95 var(--ph); } .rd-2719 h1 span { margin-left: 10px; font-size: 24px; font-weight: 400; white-space: nowrap; }
+/* outside: on the white, at the foot of what it was tried on */
+.rd-2719 .is-m { position: absolute; right: 0; bottom: 44px; width: 22%; padding: 0 24px; color: #7c2814; font-size: 29px; line-height: 1.2; }
+.rd-2719 .q-out { display: grid; gap: 230px; padding: 250px 24px 270px; color: #7c2814; text-align: center; font-size: 46px; line-height: 1.15; }
+
+.rd-2719 .q-foot { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 56px 80px; max-width: 1120px; margin: 0 auto; padding: 0 32px 120px; color: #4a1a0e; font-size: 19px; line-height: 1.5; }
+.rd-2719 .q-foot :is([data-rp="bar"], .rp-next) { grid-column: 1 / -1; } .rd-2719 .q-cred p + p { margin-top: 14px; } .rd-2719 .rp-kin span { display: block; } .rd-2719 .q-li .rp-a { margin-right: 22px; } .rd-2719 .rp-lh { font-size: 24px; }
+.rd-2719 .rp-next { color: #7c2814; font-size: 30px; line-height: 1.25; text-underline-offset: 6px; text-decoration-thickness: 1px; } .rd-2719 .rp-nw { display: block; font-size: 21px; }
+
+/* a phone: the pile stands over the text, and the text keeps the whole width */
+@media (max-width: 900px) {
+  .rd-2719 { font-size: 24px; }
+  .rd-2719 .q-open { background: linear-gradient(var(--brick), var(--brick)); }
+  .rd-2719 .q-in { display: block; width: auto; min-height: 0; padding: 26px 20px 34px; } .rd-2719 .q-open:first-child .q-in { padding-top: 76px; }
+  .rd-2719 .q-pile { display: block; justify-self: start; height: 118px; width: calc(var(--w) * .4917px); margin-bottom: 14px; } .rd-2719 .q-open:first-child .q-pile { float: left; height: 176px; width: 46px; margin: 0 14px 6px 0; } .rd-2719 .q-open:first-child p { margin-left: 60px; }
+  .rd-2719 .is-o { font-size: 32px; } .rd-2719 .is-w { font-size: 22px; } .rd-2719 .q-say p + p { margin-top: 10px; }
+  .rd-2719 h1 { margin-bottom: 18px; font-size: 54px; } .rd-2719 h1 span { font-size: 19px; }
+  .rd-2719 .is-m { position: static; width: auto; padding: 54px 20px 58px 38%; background: #fff; font-size: 25px; }
+  .rd-2719 .q-out { gap: 170px; padding: 180px 20px 200px; font-size: 32px; }
+  .rd-2719 .q-foot { grid-template-columns: minmax(0, 1fr); gap: 40px; padding: 0 20px 90px; } .rd-2719 .rp-next { font-size: 25px; }
+}
+@media (prefers-reduced-motion: reduce) { .rd-2719 .q-pile .is-new { transition: none; } }

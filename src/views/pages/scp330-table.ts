@@ -182,7 +182,8 @@ function mount(ctx: PageCtx) {
   /** Once you have your two, the best ones come up. */
   const tempt = () => {
     const pool = KINDS.map((_, i) => i).filter((i) => KINDS[i].late && !bits.some((b) => b.kind === i))
-    if (!pool.length || st.cut) return
+    // a wait set before the clock was moved must not bring them up on the new day
+    if (!pool.length || st.cut || st.mine.length < 2) return
     const tops = bits.filter((b) => b.z >= 1 && !KINDS[b.kind].late)
     const b = tops[Math.floor(r() * tops.length)]
     if (!b) return
@@ -275,6 +276,13 @@ function mount(ctx: PageCtx) {
   }
   let drop: { kind: number; x: number; y: number; i: number } | null = null
 
+  /** Which day this is, counted by the times the clock was moved. */
+  let day = 0
+  /** A wait that does not reach the day after. */
+  const today = (ms: number, fn: () => void) => {
+    const d = day
+    later(ms, () => d === day && fn())
+  }
   function cut(kind: number) {
     busy = true
     const [, , rot] = pose(me)
@@ -298,19 +306,18 @@ function mount(ctx: PageCtx) {
     const t = tl()
     t.to(mood, { settle: 1, duration: reduced ? 0.01 : 0.7, ease: 'power2.in' }, 0.25).to(mood, { hollow: 1, duration: reduced ? 0.01 : 1.1, ease: 'power2.inOut' }, 0.15).to(mood, { lamp: 0.99, duration: 1.2 }, 0)
     // the arm draws back, and what stayed is in plain view
-    later(1700, () => ((pointer = false), tl().to(me, { ...rest(), duration: reduced ? 0.01 : 1, ease: 'power2.inOut' })))
-    later(1500, () => say(s.cut[0]))
-    later(3300, () => say(s.cut[1]))
-    later(7600, () => say(s.cut[2]))
-    later(9000, () => {
+    today(1700, () => ((pointer = false), tl().to(me, { ...rest(), duration: reduced ? 0.01 : 1, ease: 'power2.inOut' })))
+    today(1500, () => say(s.cut[0]))
+    today(3300, () => say(s.cut[1]))
+    today(7600, () => say(s.cut[2]))
+    today(9000, () => {
       tl().to(mood, { card: 1, duration: reduced ? 0.01 : 1.6 })
       crinkle(0.5)
     })
-    later(12500, () => {
-      busy = false
-      finish()
-    })
-    later(45000, itch)
+    // the way on comes four seconds after "The third one.", while the rest is still being told; the other hand waits for it
+    today(5500, () => finish(true, 10200))
+    today(12500, () => (busy = false))
+    today(45000, itch)
     label()
   }
   /** With a made hand the third one takes nothing. It itches until the hand is off. */
@@ -362,14 +369,14 @@ function mount(ctx: PageCtx) {
     if (!reduced) tl().fromTo(mood, { itch: 1 }, { itch: 0, duration: 2.4, ease: 'none' })
   }
   /** How a round closes: with the hour the count starts again, and the clock to get there. */
-  const finish = (focus = true) => {
+  const finish = (focus = true, helpIn = 3200) => {
     const t = st.cut ? s.until : s.endB
     again.hidden = false
     const p = $('.k-when')
     p.textContent = t.replace('{t}', clock())
     p.hidden = false
     if (focus) focusEnd($('.k-words'))
-    if (st.cut && st.mine.some((m) => m.step === 'wrapped' || m.step === 'bare')) later(3200, help)
+    if (st.cut && st.mine.some((m) => m.step === 'wrapped' || m.step === 'bare')) today(helpIn, help)
   }
 
   // ------------------------------------------------------------- somebody else’s hand
@@ -689,6 +696,9 @@ function mount(ctx: PageCtx) {
     hover = null
     smell(null)
   }
+  // the focus the page moves to the words is ringed for the keyboard, not after a click
+  stage.addEventListener('keydown', () => root.classList.add('is-keys'))
+  stage.addEventListener('pointerdown', () => root.classList.remove('is-keys'))
   stage.addEventListener('pointermove', move)
   stage.addEventListener('pointerdown', down)
   stage.addEventListener('pointerup', (e) => { up(); if (e.pointerType !== 'mouse') leave() })
@@ -724,6 +734,7 @@ function mount(ctx: PageCtx) {
     takeAuto(b)
   })
   again.addEventListener('click', () => {
+    day++
     const h = again.querySelectorAll('i')
     if (!reduced) gsap.fromTo(h, { rotate: 0 }, { rotate: (i: number) => (i ? 8640 : 720), duration: 1.6 / PACE, ease: 'power2.inOut' })
     for (let i = 0; i < 12; i++) hush({ f: 2600, q: 5, dur: 0.03, vol: 0.08, at: i * 0.11 })

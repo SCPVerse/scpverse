@@ -10,6 +10,7 @@ import { loop, sfx } from '../../audio/samples'
 import { cap } from '../../ui/captions'
 import { at, CELL, makeWall, newField, stamp, step, type Field } from './scp106-wall'
 import type { Below, How } from './scp106-below'
+import { signs } from './scp106-end'
 
 const x = (en: string, pt: string): Text => ({ en, 'pt-BR': pt })
 const T = {
@@ -47,6 +48,8 @@ interface Keep {
 
 function mount(ctx: PageCtx, keep: Keep) {
   const { root, main, L, reduced } = ctx
+  // before anything else looks for the words of the page: the warnings under the game do not rust
+  signs(ctx)
   const s = T[L]
   const $ = <E extends HTMLElement>(q: string) => main.querySelector<E>(q)!
   const hero = $('.oh')
@@ -550,7 +553,7 @@ export const view = () => {
         x('Whoever he takes is counted as missing or dead, and nobody is sent after them. These are the third set of rules: the first two were dropped because he kept getting out.', 'Quem ele leva é dado como desaparecido ou morto, e ninguém vai buscar. Estas já são as terceiras regras: as duas primeiras foram abandonadas porque ele continuava saindo.'),
       ],
     },
-    ours: x('The wall, the letters that fall, the three doors, the bulbs, what the radio says and the ten kinds of corridor are SCPVerse creations, and so is the figure, drawn in code. In the file, sudden light drives him into that place; nobody says what it does inside. Here the rust on the file burns out in seconds, not hours.', 'A parede, as letras que caem, as três portas, as lâmpadas, o que o rádio diz e os dez tipos de corredor são criação do SCPVerse, e a figura também, desenhada em código. Na ficha, a luz repentina faz ele fugir para esse lugar; ninguém diz o que ela faz lá dentro. Aqui a ferrugem da ficha se apaga em segundos, não em horas.'),
+    ours: x('The wall, the letters that fall, the three doors, the bulbs, what the radio says and the ten kinds of corridor are SCPVerse creations, and so is the figure, drawn in code. In the file, sudden light drives him into that place; nobody says what it does inside. Below the wall, the rust you leave burns out in seconds, not hours.', 'A parede, as letras que caem, as três portas, as lâmpadas, o que o rádio diz e os dez tipos de corredor são criação do SCPVerse, e a figura também, desenhada em código. Na ficha, a luz repentina faz ele fugir para esse lugar; ninguém diz o que ela faz lá dentro. Embaixo da parede, a ferrugem que você deixa se apaga em segundos, não em horas.'),
     warn: x('The original describes torture, including of young people. This page leaves that out.', 'O original descreve tortura, inclusive de gente jovem. Esta página deixa isso de fora.'),
   })
 }

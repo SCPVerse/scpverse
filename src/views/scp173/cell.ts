@@ -88,6 +88,8 @@ export interface CellUi {
 export function mountCell(ui: CellUi, reduced: boolean, mode: Mode = 'mate') {
   const x = () => X[getLang()]
   const finePointer = matchMedia('(pointer: fine)').matches
+  /** The smallest phones, and phones on their side, have room for one sentence at a time. */
+  const small = matchMedia('(max-width: 359px), (orientation: landscape) and (max-height: 480px)').matches
   ui.scene.insertAdjacentHTML('afterbegin', cellSvg())
   const svg = ui.scene.querySelector('svg') as SVGSVGElement
   svg.insertAdjacentHTML('afterend', cleanerSvg())
@@ -227,6 +229,7 @@ export function mountCell(ui: CellUi, reduced: boolean, mode: Mode = 'mate') {
   }
 
   const say = (text: string, ms = 1700) => {
+    if (small) gsap.to(ui.rule, { opacity: 0, duration: 0.15, overwrite: true })
     msgUntil = performance.now() + ms
     ui.message.textContent = text
     // The live region carries the distance too, so each move reads differently.
@@ -676,12 +679,14 @@ export function mountCell(ui: CellUi, reduced: boolean, mode: Mode = 'mate') {
     cap(open ? { en: X.en.cc.unlock, 'pt-BR': X['pt-BR'].cc.unlock } : { en: X.en.cc.lock, 'pt-BR': X['pt-BR'].cc.lock })
   }
   /** Three go in and the door is locked behind them. */
-  const enter = (extra?: string) => {
+  const enter = (extra?: string, wait = 0) => {
     clean = 0
     toldFloor = 0
     bolt(false)
     steps(5, 0.9, 0.5, 0.12, -0.35, 0.86)
-    say(extra ?? (mode === 'two' ? x().enterTwo : x().enter), 4600)
+    const line = () => say(extra ?? (mode === 'two' ? x().enterTwo : x().enter), wait ? 3600 : 4600)
+    if (wait) at(wait, () => running && !ended && line())
+    else line()
     if (mode === 'mate') at(1100, () => running && tell('start', 0, 2600))
   }
 
@@ -1161,14 +1166,13 @@ export function mountCell(ui: CellUi, reduced: boolean, mode: Mode = 'mate') {
     },
     start() {
       running = true
-      if (saved && forced === null) {
-        if (walkedAlone) timers.push(window.setTimeout(() => say(t().scp173.whileGone), 5400))
-        else if (saved.step > 0) timers.push(window.setTimeout(() => say(t().scp173.whereLeft), 5200))
-      }
-      enter(mode === 'two' ? (finePointer ? x().taken : x().takenTouch) : undefined)
+      // the next sentence waits for the rule to go
+      const back = !saved || forced !== null ? null : walkedAlone ? t().scp173.whileGone : saved.step > 0 ? t().scp173.whereLeft : null
+      if (back) timers.push(window.setTimeout(() => say(back), small ? 7000 : walkedAlone ? 5400 : 5200))
+      enter(mode === 'two' ? (finePointer ? x().taken : x().takenTouch) : undefined, small ? 3300 : 0)
       scheduleLight()
       scheduleBeat()
-      gsap.to(ui.rule, { opacity: 0, y: -8, duration: 0.8, delay: 3.2, ease: 'power2.in' })
+      gsap.to(ui.rule, { opacity: 0, y: -8, duration: small ? 0.5 : 0.8, delay: small ? 2.7 : 3.2, ease: 'power2.in' })
     },
     refreshText() {
       render()

@@ -42,7 +42,7 @@ const T = {
       fail: ['Not delivered', 'The sheet came back', 'It did not go through, and nothing was lost. Try again in a while, or copy the text.'],
     } as Record<Road | 'fail', [string, string, string]>,
     noCopyH: 'Copy it from here', noCopy: 'The report has not been sent to anyone: the direct road is not connected yet, and the browser did not allow the copy. The text below is selected: copy it from there.', cut: 'The text was too long for the GitHub address and went there cut. The whole of it is below: paste it over.', text: 'Text of the report', ghAgain: 'GitHub did not open? Open it here', copy: 'Copy the text', copied: 'Copied', again: 'Back to the sheet', next: 'Fill in another sheet', trap: 'Leave this empty',
-    other: 'Other doors', gh: 'GitHub', ghP: 'Code and open tasks', dc: 'Discord', dcP: 'To talk to people', way: 'on its way', sup: 'Site accounts', supP: 'What the site costs and how to help',
+    other: 'Other doors', gh: 'GitHub', ghP: 'Code and open tasks', dc: 'Discord', dcP: 'To talk to people', way: 'on its way', sup: 'Site accounts', supP: 'How to help the site, if you want to',
     says: 'The porter says', ours: 'The porter and the gatehouse are SCPVerse creations. The site is a fan project, with no connection with the SCP Wiki.',
   },
   'pt-BR': {
@@ -62,7 +62,7 @@ const T = {
       fail: ['Não entregue', 'A folha voltou', 'O envio não funcionou, e nada se perdeu. Tente de novo daqui a pouco, ou copie o texto.'],
     } as Record<Road | 'fail', [string, string, string]>,
     noCopyH: 'Copie por aqui', noCopy: 'O relato não foi enviado para ninguém: o caminho direto ainda não está ligado, e o navegador não deixou copiar sozinho. O texto aqui embaixo está selecionado: copie dali.', cut: 'O texto não coube no endereço do GitHub e foi para lá cortado. Ele inteiro está aqui embaixo: cole por cima.', text: 'Texto do relato', ghAgain: 'O GitHub não abriu? Abra por aqui', copy: 'Copiar o texto', copied: 'Copiado', again: 'Voltar para a folha', next: 'Preencher outra folha', trap: 'Deixe em branco',
-    other: 'Outras portas', gh: 'GitHub', ghP: 'O código e as tarefas abertas', dc: 'Discord', dcP: 'Para conversar', way: 'a caminho', sup: 'Contabilidade do Sítio', supP: 'O que o site custa e como ajudar',
+    other: 'Outras portas', gh: 'GitHub', ghP: 'O código e as tarefas abertas', dc: 'Discord', dcP: 'Para conversar', way: 'a caminho', sup: 'Contabilidade do Sítio', supP: 'Como ajudar o site, se você quiser',
     says: 'O porteiro diz', ours: 'O porteiro e a portaria são criação do SCPVerse. O site é um projeto de fã, sem ligação com a SCP Wiki.',
   },
 }

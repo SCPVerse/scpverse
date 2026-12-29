@@ -54,7 +54,7 @@ function call(): [string, Text] {
   const hour = yuleNow().getHours()
   // now and then, not all day: one hour in four
   if (knocking() && hour % 4 === new Date(getNote('trace.087', 0)).getHours() % 4) return ['087', x('Somebody is knocking', 'Alguém está batendo')]
-  if (Object.keys(getNote('been', {})).length < 2 && !getNote('first.step', 0)) return ['first', x('Start here', 'Comece por aqui')]
+  if (Object.keys(getNote('been', {})).length < 2 && !getNote('first.step', 0)) return ['cleaning', x('Start with this one', 'Comece por esta')]
   if (!(new Date().toLocaleDateString('sv') in getNote<Record<string, number>>('daily.log', {}))) return ['daily', x('A new envelope came', 'Chegou um envelope novo')]
   return CALLS[hour % CALLS.length]
 }
@@ -91,7 +91,7 @@ function door({ room: r, key, slot }: Placed, L: Lang, on: [string, Text], kind:
   // at 1440 a letter is about 8 units; a second name that does not fit is left for when the visitor comes near
   const fits = kind === 'tall' || name.length * 8.7 + nick.length * 7.1 + 26 + (lit ? 18 : 0) < slot.w
   const small = slot.w < (kind === 'wide' ? 165 : 170)
-  return `<a class="rm k-${k} ${shape}${lit ? ' is-lit' : ''}${now ? ' is-now' : ''}${key === '087' && now ? ' is-knock' : ''}${small ? ' is-small' : ''}${key === 'site-43' ? ' is-two' : ''}" href="${r.href}" data-k="${key}" style="${place(slot)}">${art(drawOf(key))}${now ? `<em${slot.x + slot.w > (kind === 'wide' ? 1380 : 370) && slot.w < 300 ? ' class="to-r"' : ''}>${on[1][L]}</em>` : ''}<span class="rm-n"><b>${esc(name)}</b>${nick ? ` <i${fits ? '' : ' class="xt"'}>${esc(nick)}</i>` : ''}${act ? `<span class="rm-a"><span class="sr-only">. </span>${act}</span>` : ''}${lit ? `<span class="sr-only">. ${T[L].been}</span>` : ''}</span></a>`
+  return `<a class="rm k-${k} ${shape}${lit ? ' is-lit' : ''}${now ? ' is-now' : ''}${key === '087' && now ? ' is-knock' : ''}${small ? ' is-small' : ''}${k === 'room' && act.length * 7 + 18 > slot.w ? ' is-long' : ''}${key === 'site-43' ? ' is-two' : ''}" href="${r.href}" data-k="${key}" style="${place(slot)}">${art(drawOf(key))}${now ? `<em${slot.x + slot.w > (kind === 'wide' ? 1380 : 370) && slot.w < 300 ? ' class="to-r"' : ''}>${on[1][L]}</em>` : ''}<span class="rm-n"><b>${esc(name)}</b>${nick ? ` <i${fits ? '' : ' class="xt"'}>${esc(nick)}</i>` : ''}${act ? `<span class="rm-a"><span class="sr-only">. </span>${act}</span>` : ''}${lit ? `<span class="sr-only">. ${T[L].been}</span>` : ''}</span></a>`
 }
 
 const BOX = `<g transform="translate(-2 0)">${R(-6, -8, 26, 20, '#a9713c')}${S('M-6 2h26', '#7a4e26', 2)}</g>`
@@ -297,7 +297,7 @@ export function roomsView(): View {
     main.querySelector<HTMLElement>('.wks')?.addEventListener('click', (e) => { sfx('martelo', { vol: 0.2 }); openWorks(e.currentTarget as HTMLElement) })
 
     // ---- now and then a floor calls: rooms-calls.ts
-    stop.push(intercom({ main, bld, plan: p, L, calm, car: cab, quiet: on[0] === 'first' }))
+    stop.push(intercom({ main, bld, plan: p, L, calm, car: cab, quiet: on[0] === 'cleaning' }))
 
     // ---- the people in the halls
     if (!calm) {

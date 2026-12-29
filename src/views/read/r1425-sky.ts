@@ -31,11 +31,16 @@ const DOWN = [
 const STAR = [70, 24, 52, 82, 38, 64, 30, 47, 30, 0]
 const TOP = 330
 
-export function night(i: number, wish: string[], day: string, book: string): string {
-  const r = rnd(97 + i * 31), sx = STAR[i], sy = i ? 120 : 150, none = i === 9
-  // the first is a bow, as the wish says; every other night has another group of stars
+/** The stars around the one of the night: the first is a bow, as the wish says, and every other night has another group. The calendar draws the same ones. */
+function around(i: number) {
+  const r = rnd(97 + i * 31)
   const near = i ? Array.from({ length: 6 }, (_, k) => [40 + k * 48 + r() * 26, 30 + r() * 150]) : [[52, 34], [104, 22], [150, 46], [176, 98], [166, 152], [124, 190], [72, 196]]
-  const mid = i ? near[3] : [184, 104]
+  return { r, near, mid: i ? near[3] : [184, 104] }
+}
+
+export function night(i: number, wish: string[], day: string, book: string): string {
+  const sx = STAR[i], sy = i ? 120 : 150, none = i === 9
+  const { r, near, mid } = around(i)
   const group = `<svg class="n-group" viewBox="0 0 340 230" style="left:calc(${sx}% + ${40 - sx * 0.8 - mid[0]}px);top:${sy - mid[1]}px" aria-hidden="true"><path d="M${near.map((a) => a.map((v) => v.toFixed(0)).join(' ')).join('L')}"/>${near.map(([a, b]) => `<circle cx="${a.toFixed(0)}" cy="${b.toFixed(0)}" r="${(1.6 + r() * 1.6).toFixed(1)}"/>`).join('')}</svg>`
   const star = none ? '' : `${group}<i class="n-star" style="left:calc(${sx}% + ${40 - sx * 0.8}px);top:${sy}px;--z:${(1 + i * 0.16).toFixed(2)}" aria-hidden="true"></i>
     <svg class="n-look" viewBox="0 0 100 ${TOP + 200}" preserveAspectRatio="none" aria-hidden="true">${DOWN[i].map((d, k) => i > 5 && k > 2 ? '' : `<path d="M${sx} ${sy}L${k * 20 + 4} ${TOP + d + 6}" stroke="${k < 3 && i > 6 ? '#7be0ac' : LIGHT[k]}"/>`).join('')}</svg>`
@@ -45,10 +50,23 @@ export function night(i: number, wish: string[], day: string, book: string): str
   }).join('')}</ol></section>`
 }
 
-/** A month on the wall: a star in every day, and three weeks with nothing. The blank weeks hold the text. */
-export function month(days: string[]): string {
+/** The star of night i as it was over the windows, small enough for a day of the calendar. */
+const small = (i: number) => {
+  const { near, mid } = around(i)
+  return `<svg viewBox="-10 0 360 230" aria-hidden="true"><path d="M${near.map((a) => a.map((v) => v.toFixed(0)).join(' ')).join('L')}"/>${near.map(([a, b]) => `<circle cx="${a.toFixed(0)}" cy="${b.toFixed(0)}" r="4"/>`).join('')}<circle class="h" cx="${mid[0].toFixed(0)}" cy="${mid[1].toFixed(0)}" r="38"/><circle cx="${mid[0].toFixed(0)}" cy="${mid[1].toFixed(0)}" r="13"/></svg>`
+}
+
+/** A calendar on the wall. The week before and the week after are whole; the three in between were rubbed out, and what was written there
+    can still be read. say[d] is what the record has for day d + 1. The nights of the windows are days 8 to 12 and 15 to 19, each with its star. */
+export function month(days: string[], word: string, say: string[], blank: string): string {
   const r = rnd(512)
   const cell = () => `<i style="--a:${(20 + r() * 60).toFixed(0)}%;--b:${(24 + r() * 52).toFixed(0)}%;--r:${(3 + r() * 5).toFixed(1)}px"></i>`
   const week = () => `<div class="n-week" aria-hidden="true">${Array.from({ length: 7 }, cell).join('')}</div>`
-  return `<div class="n-heads" aria-hidden="true">${days.map((d) => `<span>${d}</span>`).join('')}</div>${week()}<div class="n-gone" aria-hidden="true"></div>${week()}`
+  const list = Array.from({ length: 21 }, (_, d) => {
+    const k = d > 6 && d < 12 ? d - 7 : d > 13 && d < 18 ? d - 9 : -1
+    const star = k >= 0 ? small(k) : d < 7 && !say[d] ? cell() : ''
+    if (!say[d] && d < 20) return `<li class="is-none" aria-hidden="true"><b>${d + 1}</b>${star}</li>`
+    return `<li class="${say[d] ? 'is-told' : 'is-blank'}"><p class="n-dn"><span class="n-dw">${word} </span><b>${d + 1}</b><span class="n-dw">, ${days[d % 7]}</span></p>${star}${say[d] ? `<p>${say[d]}</p>` : `<p class="sr-only">${blank}</p>`}</li>`
+  }).join('')
+  return `<div class="n-heads" aria-hidden="true">${days.map((d) => `<span>${d}</span>`).join('')}</div>${week()}<ol class="n-days">${list}</ol>${week()}`
 }

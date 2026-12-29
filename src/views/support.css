@@ -41,32 +41,15 @@
 .sup-b:active { translate: 0 3px; box-shadow: 0 1px 0 #7a4f12; }
 .sup-said { min-height: 3em; margin-top: 12px; max-width: 34ch; font-size: 18px; }
 
-/* the ledger */
-.sup-book { grid-area: b; align-self: start; display: grid; grid-template-columns: 1fr 1fr; padding: 12px 14px 16px; background: #2c4a35; border-radius: 6px 6px 8px 8px; box-shadow: 0 26px 30px rgb(30 4 4 / 0.5), inset 0 0 0 3px #1c3324; color: #14302b; }
-.sup-pg { position: relative; min-height: 610px; padding: 30px 30px 26px; background: repeating-linear-gradient(#0000 0 35px, #bfd3ae 35px 36px) 0 78px, #e7efd6; display: flex; flex-direction: column; }
-.sup-pg:first-child { box-shadow: inset -26px 0 26px -22px rgb(20 48 43 / 0.55); border-radius: 3px 0 0 3px; }
-.sup-pg:last-child { box-shadow: inset 26px 0 26px -22px rgb(20 48 43 / 0.55); border-radius: 0 3px 3px 0; }
-.sup-pg::before { content: ''; position: absolute; top: 0; bottom: 0; right: 148px; border-left: 2px solid #c65a4c; opacity: 0.55; }
-.sup-pg:last-child::before { right: auto; left: 18px; }
+/* the sheet */
+.sup-book { grid-area: b; align-self: start; display: grid; width: min(100%, 720px); padding: 12px 14px 16px; background: #2c4a35; border-radius: 6px 6px 8px 8px; box-shadow: 0 26px 30px rgb(30 4 4 / 0.5), inset 0 0 0 3px #1c3324; color: #14302b; }
+.sup-pg { position: relative; border-radius: 3px; padding: 30px 36px 34px 48px; background: repeating-linear-gradient(#0000 0 35px, #bfd3ae 35px 36px) 0 78px, #e7efd6; display: flex; flex-direction: column; }
+.sup-pg::before { content: ''; position: absolute; top: 0; bottom: 0; left: 22px; border-left: 2px solid #c65a4c; opacity: 0.55; }
 .sup-pg > * { position: relative; }
 .sup-pg h2 { font-size: 27px; line-height: 36px; margin-bottom: 12px; }
 .sup-pg p { line-height: 1.42; }
 .sup-pg > p + p { margin-top: 12px; }
-.sup-book table { width: 100%; border-collapse: collapse; }
-.sup-book thead th { padding: 0 0 6px; font-size: 16px; font-weight: 700; text-align: left; }
-.sup-book :is(thead th:last-child, td) { width: 118px; padding-left: 14px; text-align: left; }
-.sup-book tbody th, .sup-book td { padding-top: 10px; padding-bottom: 10px; border-top: 1px solid #8fae86; vertical-align: top; font-weight: 700; font-size: 18px; line-height: 1.25; text-align: left; }
-.sup-book small { display: block; margin-top: 3px; font-size: 16px; font-weight: 500; color: #2f4d43; }
-.sup-book tbody th { padding-right: 14px; }
-.sup-book .is-pencil td { font: 600 17px/1.3 'Segoe Print', 'Patrick Hand', 'Bradley Hand', 'Chalkboard SE', 'Fredoka', cursive; color: #46554f; }
-.sup-sum { margin-top: 2px; border-top: 3px double #14302b; padding-top: 10px; }
-.sup-sum div { display: flex; justify-content: space-between; gap: 12px; }
-.sup-sum :is(dt, dd) { font-weight: 800; font-size: 18px; }
-.sup-sum dd { width: 104px; }
-.sup-sum.is-none { font-weight: 700; }
-.sup-sm { margin-top: 12px; font-size: 16px; max-width: calc(100% - 118px); }
-.sup-sign { margin-top: auto !important; padding-top: 24px; font: 600 16px/1.4 'Segoe Print', 'Patrick Hand', 'Bradley Hand', 'Chalkboard SE', 'Fredoka', cursive; color: #2a3b8c; max-width: calc(100% - 118px); }
-.sup-n { font-weight: 800; font-size: 20px; }
+.sup-sm { margin-top: 12px; font-size: 16px; }
 .sup-rule { padding: 12px 14px; background: #fffdf0; box-shadow: 0 3px 6px rgb(20 48 43 / 0.3); rotate: -0.6deg; font-weight: 700; }
 .sup-give { display: inline-flex; align-items: center; align-self: flex-start; min-height: 56px; margin-top: 24px; padding: 0 24px; background: #b3261e; color: #fff; font-size: 20px; font-weight: 800; text-decoration: none; box-shadow: 0 5px 0 #6b100b; }
 .sup-give.is-2 { margin-top: 14px; background: #14302b; box-shadow: 0 5px 0 #06140f; }
@@ -148,7 +131,6 @@
   .sup-box { grid-row: 1 / 3; }
   .sup-b { justify-self: start; }
   .sup-said { align-self: start; }
-  .sup-pg { min-height: 520px; }
   .sup-wall { padding-inline: 34px; }
   .sup-ms { grid-template-columns: 1fr 1fr; }
   .sup-desk { grid-template-columns: 1fr; padding-inline: 24px; }
@@ -156,13 +138,8 @@
 @media (max-width: 720px) {
   .sup-room { padding: 22px 14px 40px; gap: 22px; }
   .sup-room > header p { font-size: 18px; margin-top: 8px; }
-  .sup-book { grid-template-columns: 1fr; padding: 8px; }
-  .sup-pg, .sup-pg:first-child, .sup-pg:last-child { min-height: 0; padding: 20px 16px 22px; box-shadow: none; }
-  .sup-pg:last-child { border-top: 3px solid #2c4a35; padding-left: 32px; }
-  .sup-pg::before { right: 122px; }
-  .sup-book :is(thead th:last-child, td) { width: 106px; padding-left: 10px; }
-  .sup-sum dd { width: 96px; }
-  .sup-sign { padding-top: 18px; }
+  .sup-book { padding: 8px; }
+  .sup-pg { padding: 20px 16px 22px 34px; }
   .sup-give { width: 100%; justify-content: center; }
   .sup-safe { display: block; }
   .sup-box { width: min(76%, 300px); margin: 0 auto; }

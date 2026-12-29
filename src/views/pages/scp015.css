@@ -11,6 +11,7 @@
 
 .pn-b { position: absolute; left: 0; top: 0; padding: 0; border: 0; border-radius: 14px; background: none; color: inherit; touch-action: none; }
 .pn-hand { pointer-events: none; border-radius: 50%; }
+.pn-rope { cursor: grab; }
 .pn :focus-visible { outline: 4px solid #a5321e; outline-offset: 2px; box-shadow: 0 0 0 9px #fdf6e2; }
 
 .pn-say { position: absolute; z-index: 5; right: clamp(14px, 3vw, 48px); bottom: 22px; width: max-content; max-width: min(520px, 42%); padding: 11px 20px 13px; border: 3px solid #1c2a27; border-radius: 18px 18px 18px 4px; background: #fdf6e2; font-size: 20px; font-weight: 500; line-height: 1.3; text-wrap: pretty; pointer-events: none; animation: pn-in 260ms ease-out; }
@@ -37,7 +38,7 @@
 
 @media (max-width: 720px) {
   .sp-back { padding: 0; } .sp-l { margin-left: 0; }
-  .pn-say { inset: 66px 12px auto; width: auto; max-width: none; padding: 8px 15px 10px; font-size: 18px; line-height: 1.26; }
+  .pn-say { inset: var(--say-top, 66px) 12px auto; width: auto; max-width: none; padding: 8px 15px 10px; font-size: 18px; line-height: 1.26; }
   .pn-feel { bottom: 26px; } .pn-feel.is-up { top: 76px; }
   .pn-tag { padding: 38px 17px 14px; } .pn-tag h2 { font-size: 20px; } .pn-tag p { font-size: 17px; line-height: 1.32; }
   .pn-again { margin-top: 8px; }

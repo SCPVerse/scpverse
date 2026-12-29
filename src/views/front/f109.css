@@ -3,3 +3,4 @@
 .sfr.fr-109.is-left .fr-t { padding-bottom: 92px; }
 @media (prefers-reduced-motion: no-preference) { html:not(.calm) .sfr.fr-109 .fr-h::after { animation: fr109-water 16s linear infinite; } }
 @keyframes fr109-water { to { background-position-x: 240px; } }
+@media (orientation: landscape) and (max-height: 480px) { .sfr.sfr.sfr.sfr.sfr.fr-109 .fr-t { padding-bottom: 26px; } .sfr.sfr.sfr.sfr.sfr.fr-109 .fr-h::after { height: 22px; } }

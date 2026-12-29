@@ -15,6 +15,7 @@ import { bindSign } from './ui/sign'
 import { bindTogether } from './ui/together'
 import { placeSlips } from './ui/slips'
 import { placeTrail } from './ui/trail-next'
+import { placeEnvelope } from './ui/envelope'
 import { bindGloss } from './ui/gloss'
 import { bindApp } from './ui/app'
 import { bindMicro } from './ui/micro'
@@ -23,12 +24,13 @@ import { bindDrag } from './ui/drag'
 import { bindCursor } from './ui/cursor'
 import { bindTrace } from './ui/trace'
 import { bindDelivery } from './views/pages/scp1296-stray'
-import { onLang, t } from './i18n'
+import { getLang, onLang, t } from './i18n'
 import { onCalm } from './ui/calm'
 import { setFavicon } from './ui/insignia'
 
 import { getNote, setNote, tab } from './store'
 import { READS } from './data/reads'
+import { rooms } from './data/rooms'
 import './ui/front.css'
 import { asks } from './ui/care-ask'
 import type { Front } from './ui/front'
@@ -129,10 +131,13 @@ const router = createRouter(
     '/scp/*': (n) => import('./views/files').then((m) => m.fileView(n)),
     '/files': () => import('./views/files').then((m) => m.indexView()),
     '/mine': () => import('./views/files').then((m) => m.mineView()),
-    '/first': () => import('./views/firstday').then((m) => m.firstDayView()),
+    '/first': () => import('./views/minute').then((m) => m.minuteView()),
+    '/cleaning': () => import('./views/cleaning').then((m) => m.cleaningView()),
     '/clock-out': () => import('./views/shift-end').then((m) => m.shiftEndView()),
     '/tapes': () => import('./views/tapes').then((m) => m.shelfView()),
     '/tape/*': tapeOf,
+    '/known': () => import('./views/known').then((m) => m.knownView()),
+    '/words': () => import('./views/words').then((m) => m.wordsView()),
     '/foundation': () => import('./views/foundation').then((m) => m.foundationView()),
     '/taste': () => import('./views/find').then((m) => m.tasteView()),
     '/board': () => import('./views/prova/pvfio2').then((m) => m.view()),
@@ -170,14 +175,29 @@ const router = createRouter(
   // a page with a heavy theme asks first (src/ui/care.ts): its cover, its game and its tape
   (p) => {
     const id = /^\/(?:scp|play|tape)\/(\d+)$/.exec(p)?.[1]
-    return id && asks(id) ? () => import('./ui/care').then((m) => m.careView(id, () => router.remount())) : undefined
+    return id && asks(id) ? () => import('./ui/care').then((m) => m.careView(id, () => {
+      // on a small screen the button is down the page: the file behind it still opens at the top
+      window.scrollTo(0, 0)
+      router.remount()
+    })) : undefined
   },
 )
 
+// Each page says what it is, as the file made at build does (tools/pages.ts): a search reads the page after the site has run.
 const setMeta = () => {
-  document.querySelector('meta[name="description"]')?.setAttribute('content', t().meta.description)
+  const at = pageAt().replace(/^\/play\//, '/scp/')
+  const line = at === '/' ? '' : (router.line() ?? rooms.find((r) => r.href === at)?.line[getLang()].concat('.'))
+  document.querySelector('meta[name="description"]')?.setAttribute('content', line || t().meta.description)
   router.refreshTitle()
 }
+window.addEventListener('scpverse:page', setMeta)
+// /words#keter opens at the word, also from inside the same page
+const toSpot = () => {
+  const id = location.hash.slice(1)
+  if (id && !id.startsWith('/')) window.setTimeout(() => document.getElementById(id)?.scrollIntoView({ block: 'start', behavior: 'instant' }))
+}
+window.addEventListener('scpverse:page', toSpot)
+window.addEventListener('scpverse:go', toSpot)
 onLang(setMeta)
 
 onCalm(() => router.remount())
@@ -199,8 +219,8 @@ showGate(params.get('gate') === 'off', params.get('gate') === 'on')
 bindSession(whenEntered())
 bindSign()
 bindTogether()
-window.addEventListener('scpverse:page', () => { void placeSlips(); void placeTrail() })
-onLang(() => window.setTimeout(() => { document.querySelector('.slp')?.remove(); void placeSlips(); void placeTrail() }))
+window.addEventListener('scpverse:page', () => { void placeSlips(); void placeTrail(); void placeEnvelope() })
+onLang(() => window.setTimeout(() => { document.querySelector('.slp')?.remove(); void placeSlips(); void placeTrail(); void placeEnvelope() }))
 // SCP-096 keeps coming after a reload; the module only loads when it is needed
 if (tab.get('scpverse.096')) void import('./ui/chase').then((m) => m.resumeChase())
 

@@ -79,7 +79,7 @@
 :root.calm .sp-294 :is(.v-k button, .v-u li, .v-n) { animation: none; } :root.calm .sp-294 .v { transition: none; rotate: none; }
 @media (prefers-reduced-motion: reduce) { .v-k button, .v-u li, .v-n { animation: none !important; } .sp-294 .v { transition: none; rotate: none; } }
 /* phones: the display is the text field, so cup, keys and button share one screen */
-@media (max-width: 860px) {
+@media (max-width: 860px), (orientation: landscape) and (max-height: 480px) {
   .sp-294 main { padding-top: 68px; }
   .v { grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 12px 10px 0; }
   .v h1 { font-size: 2.3rem; } .v-p { margin: 4px 0 10px; max-width: none; font-size: 1rem; }
@@ -101,8 +101,18 @@
 .v-care { display: inline-block; padding: 10px 4px; margin: -10px -4px; color: inherit; font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 379px) { body:has(> #app > .sp-294) > .gate-offer { inset: 66px 10px auto auto; } body:has(> #app > .sp-294) > .gate-offer button { min-width: 44px; padding: 0 10px; gap: 8px; font-size: 15px; } }
 /* phones: every key is a little wider, and no tap falls between two of them */
-@media (max-width: 560px) { .v { padding-inline: 5px; } .v-f { padding-inline: 5px; } .v-in { inset-inline: 5px; } .v-k { padding-inline: 0; } .v-k button { position: relative; } .v-k button::after { content: ''; position: absolute; inset: -2.5px -2px; } }
+@media (max-width: 560px) { .v { padding-inline: 2px; } .v h1, .v-p { margin-inline: 3px; } .v-f { padding-inline: 5px; } .v-in { inset-inline: 5px; } .v-k { margin-inline: -3px; } .v-k button { position: relative; } .v-k button::after { content: ''; position: absolute; inset: -2.5px -2px; } }
 /* a phone with the browser's bar showing: cup, keys, the button and the ideas in one screen */
 @media (min-width: 380px) and (max-width: 479px) and (max-height: 740px) { .v { padding-top: 4px; } .v-cup canvas { width: 18dvh; } .v-s { min-height: 2.8em; margin-top: 8px; } .v-go { min-height: 48px; } }
 /* ordinary phones: the offer of sound stands clear of the controls */
 @media (min-width: 380px) and (max-width: 479px) { body:has(> #app > .sp-294) > .gate-offer { inset: 66px 10px auto auto; } body:has(> #app > .sp-294) > .gate-offer button { min-width: 44px; min-height: 44px; padding: 0 10px; gap: 8px; font-size: 15px; } }
+/* a phone on its side: the cup on the left, the machine on the right, with the button beside the display */
+@media (orientation: landscape) and (max-height: 480px) {
+  .sp-294 > .sp-top { padding-block: 4px; } .sp-294 > .sp-top .sp-ctl { flex-wrap: nowrap; } .sp-294 > .sp-top .sp-ctl > .sound-b > .sound-l { display: none; }
+  .sp-294 main { padding-top: 52px; } .v { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); align-items: start; gap: 12px; padding: 0 max(10px, env(safe-area-inset-right)) 18px max(14px, env(safe-area-inset-left)); }
+  .sp-294 .tpc svg { width: 54px; } .v h1 { font-size: 1.7rem; } .v-p { display: none; } .v-cup canvas { width: min(100%, 100svh - 206px); max-height: none; } .v-cup::before { inset-inline: -14px -6px; }
+  .v-s { min-height: 3.9em; margin-top: 8px; font-size: 16px; line-height: 1.3; }
+  .v-f { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 8px; padding: 6px 8px; border-radius: 12px; } .v-led { padding: 13px 10px; height: 46px; } .v-led span { font-size: 16px; }
+  .v-in { grid-area: 1 / 1 / 2 / 2; inset: 0; } .v-in input { height: 46px; }
+  .v-go { grid-area: 1 / 2; min-height: 46px; padding: 0 16px; font-size: 18px; } .v-k, .v-i { grid-column: 1 / -1; } .v-k { gap: 4px; }
+}

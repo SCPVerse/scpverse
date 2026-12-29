@@ -26,4 +26,26 @@
 [data-bar] > :is(.sp-top, .p173-top) .tpc { display: none; }
 [data-bar] > .skip { position: fixed; }
 @media (max-width: 720px) { [data-bar] > :is(.sp-top, .p173-top) :is(.is-home, .fav-b, .fav-slot):not(.mn-p *) { display: none; } }
+/* On a page to read the invite (ui/hello.ts, ui/gate.ts) is one more thing in the row of the bar, put there by seat() in
+   gate.ts: it takes no room from the page, and goes and comes back with the bar. */
+.sp-ctl > .gate-offer { position: static; flex: none; box-shadow: none; animation: none; }
+.sp-ctl > .gate-offer button { min-height: 44px !important; min-width: 44px; }
+.sp-ctl:has(> .gate-offer) { flex: none; flex-wrap: nowrap; }
+.sp-top:has(.gate-offer) .sp-l { min-width: 0; }
+/* a narrower row has room for his two signs only */
+@media (max-width: 1100px) {
+  .sp-ctl > .gate-offer button { position: relative; gap: 0; padding: 0 12px; }
+  .sp-ctl > .gate-offer span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+/* narrower still, while he is there the way back is its arrow; on a phone the folder button waits too */
+@media (max-width: 860px) {
+  .sp-top:has(.gate-offer) .sp-back span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .sp-top:has(.gate-offer) .is-home { display: none; }
+}
+@media (max-width: 720px) {
+  .sp-top:has(.gate-offer) :is(.fav-b, .fav-slot):not(.mn-p *) { display: none; }
+  .sp-ctl > .gate-offer button { padding: 0 5px; }
+}
+/* a small phone: he takes the place of the sound button, or the notice line breaks down onto the text */
+@media (max-width: 411px) { .sp-top:has(.gate-offer) .sp-ctl > .vol-b { display: none; } }
 @media print { [data-bar] > :is(.sp-top, .p173-top) { display: none !important; } }

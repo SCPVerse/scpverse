@@ -1,8 +1,4 @@
-/* The violet sheet lies on the desk, and the button is the polite note clipped to the end of it, with its line for the answer. */
+/* The violet sheet lies on the desk. */
 .sfr.fr-3309.is-card .fr-pic { aspect-ratio: 1.32; rotate: -1.4deg; overflow: hidden; background: #fcfaff; box-shadow: 0 1px 0 #ded5ee, 0 24px 40px -20px rgb(31 45 41 / 0.6); }
 .sfr.fr-3309.is-card .fr-pic img { box-shadow: none; object-position: 50% 0; }
-.sfr.fr-3309.is-card .fr-go { position: relative; min-height: 76px; padding: 16px 64px 16px 22px; background: #f8b6a0; color: #1f2d29; rotate: -1.2deg; box-shadow: 0 10px 18px -10px rgb(31 45 41 / 0.6); }
-.sfr.fr-3309.is-card .fr-go span { padding-bottom: 5px; border-bottom: 2px dashed #7d4636; }
-.sfr.fr-3309.is-card .fr-go::after { content: ''; position: absolute; right: 16px; top: -16px; width: 30px; height: 58px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 58'%3E%3Cpath d='M21 16v28a7 7 0 0 1-14 0V12a5 5 0 0 1 10 0v28a2 2 0 0 1-4 0V18' fill='none' stroke='%2356645f' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat; }
-.sfr.fr-3309.is-card .fr-go:hover { background: #ffc9b6; }
 @media (max-width: 860px) { .sfr.fr-3309.is-card .fr-pic { aspect-ratio: auto; } }

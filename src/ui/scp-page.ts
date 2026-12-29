@@ -58,7 +58,7 @@ export interface PageDef {
 const S = {
   back: { en: 'Back to the monitor', 'pt-BR': 'Voltar ao monitor' },
   home: { en: 'Go to the monitor', 'pt-BR': 'Ir para o monitor' },
-  file: { en: 'The file, in short', 'pt-BR': 'A ficha, em resumo' },
+  file: { en: 'The file, in short', 'pt-BR': 'A ficha, em resumo' }, from: { en: 'Where this comes from', 'pt-BR': 'De onde isto vem' },
   cls: { en: 'Class', 'pt-BR': 'Classe' },
   contain: { en: 'How it is contained', 'pt-BR': 'Como é contido' },
   about: { en: 'What it is', 'pt-BR': 'O que é' },
@@ -157,16 +157,17 @@ const FIRST_PERSON = ['087', '093', '105', '1499', '3008']
 /** What the file block needs to know. */
 export type FileDef = Pick<PageDef, 'id' | 'file' | 'ours' | 'warn' | 'title'>
 /** The file in short, with its credit: under the game, and at the page that opens it. */
-export function fileMarkup(def: FileDef, L: Lang): string {
+/** `short`: under a page that has already told the story, only the class, the credit and the links. */
+export function fileMarkup(def: FileDef, L: Lang, short = false): string {
   const s = scpById(def.id)
   const list = (a: Text[]) => a.map((p) => `<p>${esc(p[L])}</p>`).join('')
   const cls = acsOpen(s.id)
   const credit = S.credit[L].replace('{id}', s.id).replace('{author}', esc(authorIn(s.author, L)))
-  return `<section class="sp-file" aria-labelledby="spf-${s.id}">
-          <header><h2 id="spf-${s.id}">${S.file[L]}</h2><p class="spf-c">SCP-${s.id}${cls ? '' : ` · ${S.cls[L]} ${className(s)}`}</p>${cls ? acsBar(cls, L) : ''}</header>
-          <div class="spf-b"><div><h3>${S.about[L]}</h3>${list(def.file.about)}</div><div><h3>${S.contain[L]}</h3>${list(def.file.contain)}</div></div>
+  return `<section class="sp-file${short ? ' is-short' : ''}" aria-labelledby="spf-${s.id}">
+          <header><h2 id="spf-${s.id}">${S[short ? 'from' : 'file'][L]}</h2><p class="spf-c">SCP-${s.id}${cls ? '' : ` · ${S.cls[L]} ${className(s)}`}</p>${cls ? acsBar(cls, L) : ''}</header>
+          ${short ? '' : `<div class="spf-b"><div><h3>${S.about[L]}</h3>${list(def.file.about)}</div><div><h3>${S.contain[L]}</h3>${list(def.file.contain)}</div></div>`}
           <footer><p>${credit}</p><p>${esc(def.ours[L])}</p>${def.warn ? `<p class="spf-w">${esc(def.warn[L])}</p>` : ''}
-            ${TAPES.includes(s.id) ? `<a class="spf-a" href="/tape/${s.id}">${S.tape[L]}${icons.arrow}</a>` : ''}
+            ${TAPES.includes(s.id) && !short ? `<a class="spf-a" href="/tape/${s.id}">${S.tape[L]}${icons.arrow}</a>` : ''}
             <a class="spf-a" href="${wikiUrl(s)}" target="_blank" rel="noopener noreferrer">${S.original[L]}${S.inEnglish[L]}${newTab()}${icons.external}</a>
             <a class="spf-a" href="/support">${S.support[L]}</a></footer>
         </section>`

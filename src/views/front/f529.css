@@ -1,6 +1,2 @@
-/* The button ends the way Josie does: a straight cut, and only black behind it. */
-.sfr.fr-529.is-side .fr-go { position: relative; margin-right: 16px; padding-right: 44px; border-radius: 30px 0 0 30px; }
-.sfr.fr-529.is-side .fr-go::after { content: ''; position: absolute; inset: 0 -15px 0 auto; width: 30px; border-radius: 50%; background: #000; }
-@media (max-width: 860px) { .sfr.fr-529.is-side .fr-go { width: calc(100% - 16px); } }
 .fr-529 .sp-l { --pi: #fff3d6; --pg: #4a2a17; --pa: #ffcf5e; color: #fff3d6; }
 @media (max-width: 860px) { .fr-529 .sp-l { --pi: #38200f; --pg: #f7dc8c; color: #38200f; } }

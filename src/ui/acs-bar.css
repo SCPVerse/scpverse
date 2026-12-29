@@ -73,6 +73,8 @@
 .acx-say em { display: block; font-style: normal; opacity: 0.86; }
 .acx:not([data-on]) [data-say='all'], .acx[data-on='all'] [data-say='all'], .acx[data-on='clear'] [data-say='clear'], .acx[data-on='contain'] [data-say='contain'], .acx[data-on='disrupt'] [data-say='disrupt'], .acx[data-on='risk'] [data-say='risk'] { visibility: visible; }
 
+.acx-go a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; font-size: 17px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+
 /* icons only */
 .acx-mini { display: inline-flex; gap: 8px; vertical-align: middle; } .acx-mini .acx-d { width: 42px; padding: 2px; box-shadow: 0 0 0 1.5px currentColor; }
 .acx-sign { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: clamp(16px, 3vw, 44px); } .acx-sign > .acx-d { width: clamp(84px, 13vw, 170px); padding: 6px; } .acx-sign .acx-f { width: clamp(150px, 22vw, 280px); }

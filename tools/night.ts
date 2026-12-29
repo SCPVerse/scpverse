@@ -14,7 +14,7 @@ interface Night {
 }
 const PAPER = { '#1d1a16': '#f4ead6', '#f1e7d0': '#1d1a16', '#fffaf0': '#2a2620', '#5c5243': '#c2b69f', '#4c4336': '#c2b69f', '#453c30': '#d2c7b0', '#6d6252': '#b5a98f', '#d8caa6': '#4a4235' }
 export const NIGHT: Record<string, Night> = {
-  files: { map: PAPER, keep: /\.mi-w|\.fi-s/ },
+  files: { map: PAPER, keep: /\.mi-w|\.fi-s|\.ix-d\b|\.ix-dd|\.ix-dt|\.ix-dq|\.ix-p li a|\.cv-o/ },
   account: { map: PAPER, keep: /\.ac \.b/ },
   mtf: { keep: /\.on-a/, map: { '#dfe3dc': '#12201b', '#17201d': '#e6efe4', '#3b4742': '#a9bdb0' } },
   factions: {}, contact: { map: { '#fffdf6': '#22303a', '#fffaf0': '#22303a' }, keep: /ct-win|ct-g/ }, coverage: { map: { '#9bb0a5': '#3c5148' } },

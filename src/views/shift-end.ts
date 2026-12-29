@@ -17,12 +17,13 @@ import { emblem, plate, type Plate } from '../ui/place-signs'
 import { logoSvg } from '../ui/insignia'
 import { reducedMotion } from '../ui/calm'
 import { room, tr as x } from '../ui/room'
+import { nextShift } from '../ui/next-shift'
 import { applyI18n } from '../i18n'
 
 const T = {
   title: x('End of the day', 'Fim do expediente'), h: x('You can go home now.', 'Pode ir para casa.'),
   p: x('I wrote the report of your day. The supervisor read it before you did.', 'Escrevi o relatório do seu dia. O supervisor leu antes de você.'),
-  early: x('Leaving already?', 'Já vai embora?'), none: x('There is nothing to report yet. Your day has not started.', 'Ainda não tem o que relatar. O seu dia nem começou.'), start: x('Start the first day', 'Começar o primeiro dia'),
+  early: x('Leaving already?', 'Já vai embora?'), none: x('There is nothing to report yet. Your day has not started.', 'Ainda não tem o que relatar. O seu dia nem começou.'), start: x('Everything in one minute', 'Tudo em um minuto'),
   save: x('Keep the report', 'Guardar o relatório'), kept: x('The picture is in your downloads.', 'A imagem está nos seus downloads.'), bad: x('The picture did not come out. Try again.', 'A imagem não saiu. Tente de novo.'),
   more: x('Choose another trail', 'Escolher outra trilha'), globe: x('Back to the globe', 'Voltar ao globo'),
 }
@@ -39,7 +40,7 @@ export function shiftEndView(): View {
     main.innerHTML = `<section class="so-s" aria-labelledby="so-h">${gateArt}<div class="so-in"><div class="so-t"><h1 id="so-h">${(ids.length ? T.h : T.early)[L]}</h1><p>${(ids.length ? T.p : T.none)[L]}</p></div>
       ${ids.length ? `<article class="so-p"><p class="so-org">${logoSvg()}<b>${R.org[L]}</b></p><h2>${R.h[L]}</h2><p class="so-who"><span>${R.about[L]}: <b></b></span> <span>${R.by[L]}: ${R.intern[L]}</span></p>
         <ol>${ids.map((id) => `<li>${classIcon(clsOf(id))}<div><h3>SCP-${id}</h3><p>${REPORT[id][0][L]}</p><p class="so-r">${REPORT[id][1][L]}</p></div></li>`).join('')}</ol><p class="so-r so-ok">${R.ok[L]}</p><p class="so-src">${R.fix[L]}. ${R.src[L]}.</p></article>` : ''}
-      <div class="so-a">${ids.length ? `<button type="button" class="so-save">${T.save[L]}</button><a href="/trails" data-off>${T.more[L]}</a><a class="is-l" href="/" data-off>${T.globe[L]}</a>` : `<a href="/first">${T.start[L]}</a>`}<p role="status"></p></div></div></section>`
+      <div class="so-a">${ids.length ? `<button type="button" class="so-save">${T.save[L]}</button><a href="/trails" data-off>${T.more[L]}</a><a class="is-l" href="/" data-off>${T.globe[L]}</a>` : `<a href="/first">${T.start[L]}</a>`}<p role="status"></p></div>${ids.length ? nextShift(L) : ''}</div></section>`
     applyI18n(main)
     const name = main.querySelector('.so-who b')
     if (name) name.textContent = who

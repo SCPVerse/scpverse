@@ -1,6 +1,6 @@
 // The gatehouse is a place (C3, C4, C5; the owner's yes on 27/12/2026). The intern, the barrier, the sign and the mountain
-// answer to a touch. About twice a minute something in the view is wrong for a moment and nobody remarks on it. When the job
-// is taken he stamps the paper, the barrier goes up and the picture goes in through the door.
+// answer to a touch. About twice a minute something in the view is wrong for a moment and nobody remarks on it. When somebody
+// comes in he stamps the paper, the barrier goes up and the picture goes in through the door.
 // The sounds are recordings the site already had (LICENCAS.md): nothing here is a voice.
 import { gsap } from 'gsap'
 import { loop, sfx, type Layer } from '../audio/samples'
@@ -11,7 +11,7 @@ import { internHead, standing } from './intern'
 /** The eye in the mountain, his shadow on the wall of the box, the intern and the barrier. */
 export const gateEye = '<g class="g-eye" data-g="hill" transform="translate(804 522)"><path d="M-60-44h120v90H-60z" fill="none" pointer-events="all"/><g class="g-lid"><path d="M-34 0q34-32 68 0-34 32-68 0z" fill="#fff3da"/><circle class="g-pup" r="12" fill="#26150f"/></g></g>'
 export const gateMan = `<g class="g-sh" fill="#c98f35"><ellipse cx="1062" cy="598" rx="66" ry="61"/><path d="M1016 640h96l20 80h-134z"/></g><g data-g="man">${standing(1030, 838, 300, {}, 'g-in')}</g>`
-export const gateBar = '<g data-g="bar"><path d="M300 620h450v124H300z" fill="none" pointer-events="all"/><g class="g-bar"><path d="M728 650h-420v18h420z" fill="#fff3da"/><path d="M348 650h50l-14 18h-50zM448 650h50l-14 18h-50zM548 650h50l-14 18h-50zM648 650h50l-14 18h-50z" fill="#c22f1d"/></g></g>'
+export const gateBar = '<g data-g="bar"><path d="M400 620h350v124H400z" fill="none" pointer-events="all"/><g class="g-bar"><path d="M728 650h-320v18h320z" fill="#fff3da"/><path d="M448 650h50l-14 18h-50zM548 650h50l-14 18h-50zM648 650h50l-14 18h-50z" fill="#c22f1d"/></g></g>'
 export const gateMark = emblem(1034, 707, 62, '#24333c')
 
 /** One letter of the sign, for a moment. Both are real words. */
@@ -90,7 +90,7 @@ export function liveGate(el: HTMLElement, calm: boolean) {
       const stamp = document.createElement('p')
       stamp.className = 'gate-stamp'
       stamp.setAttribute('aria-hidden', 'true')
-      stamp.textContent = word ?? (getLang() === 'en' ? 'Position filled' : 'Vaga preenchida')
+      stamp.textContent = word ?? (getLang() === 'en' ? 'Welcome' : 'Boas-vindas')
       el.querySelector('.gate-inner')!.append(stamp)
       face('glad')
       if (calm) return

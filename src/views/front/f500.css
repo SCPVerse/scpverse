@@ -1,5 +1,2 @@
-/* The only red thing on the counter is the pill, so the button is one. */
-.sfr.fr-500.is-card .fr-go { min-height: 68px; padding: 12px 40px 12px 30px; border-radius: 999px; background: #b3202a; color: #fff; box-shadow: inset 0 -6px 0 #8c1620, 0 10px 14px -8px rgb(20 48 58 / 0.7); }
-.sfr.fr-500.is-card .fr-go:hover { background: #9c1822; }
 .sfr.fr-500.is-card .fr-pic { aspect-ratio: 1.6; } .sfr.fr-500.is-card .fr-pic img { border-radius: 18px; box-shadow: 0 0 0 8px #eef3f3, 0 20px 34px -10px rgb(20 48 58 / 0.6); }
 @media (max-width: 860px) { .sfr.fr-500.is-card .fr-pic { aspect-ratio: auto; } }

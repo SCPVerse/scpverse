@@ -11,6 +11,7 @@ import { cap } from '../../ui/captions'
 import { staticBurst, tick } from '../../audio/sound'
 import type { View } from '../../router'
 import { print } from './scp5000-art'
+import { inside } from './scp5000-end'
 import { BETWEEN, CLASH, RADIO, TAPES, type Scene } from './scp5000-tapes'
 
 const START = [4, 1, 6, 3, 0, 5, 2]
@@ -45,6 +46,8 @@ export function view(): View {
   /** The passages already given back, in the order in which they were earned. */
   let told: number[] = []
   let ended = false
+  /** The filter in the block under the game (scp5000-end.ts). */
+  const filter = { off: false }
 
   return scpPage({
     id: '5000',
@@ -52,7 +55,9 @@ export function view(): View {
     ours: tr('The seven pictures, the wording of the recordings, the lights on the chest and the beard are ours. What happens in them comes from the file.', 'As sete imagens, as palavras das gravações, as luzes no peito e a barba são nossas. O que acontece nelas vem da ficha.'),
     warn: tr('The original is much harsher: mass killing, dead children and suicide.', 'O original é bem mais duro: mortes em massa, crianças mortas e suicídio.'),
     body: (L) => `<div class="ro"><header><h1>SCP-5000 <span>${T[L].q}</span></h1><p class="ro-lead">${T[L].lead}</p></header><section class="ro-view"><div class="ro-stage"></div><section class="ro-story" tabindex="0" aria-label="${T[L].story}"><div class="ro-told" role="log"></div><p class="ro-lead">${T[L].lead}</p></section></section><section class="ro-road" aria-label="${T[L].strip}"><div class="ro-ends"><span aria-hidden="true">${T[L].first}</span><div class="ro-move"><button type="button" data-go="-1">${T[L].before}</button><button type="button" data-go="1">${T[L].after}</button></div><span aria-hidden="true">${T[L].last2}</span></div><div class="ro-strip"><div class="ro-track"></div></div><p id="ro-how" class="sr-only">${T[L].how}</p><p class="sr-only" role="status" data-live></p></section></div>`,
-    mount: ({ main, L, reduced: calm, onEnd: end, later }) => {
+    mount: (ctx) => {
+    const { main, L, reduced: calm, onEnd: end, later } = ctx
+    inside(ctx, filter)
     const t = T[L]
     const box = main.querySelector<HTMLElement>('.ro')!
     const stage = main.querySelector<HTMLElement>('.ro-stage')!

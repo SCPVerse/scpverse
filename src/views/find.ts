@@ -21,7 +21,9 @@ const YR = {
 }
 export function yearsView(): View {
   let y = getNote('years.at', 2014)
-  let shown = false
+  // whoever told the year at the gatehouse finds the answer already open
+  let shown = !!getNote<number>('years.go', 0)
+  setNote('years.go', 0)
   return room('yr', tr('What year did you stop?', 'Em que ano você parou?'), (main, L, end) => {
     const s = YR[L]
     main.innerHTML = `<div class="yr-t"><div><h1>${s.h}</h1><p>${s.p}</p></div><div class="yr-c"><div class="yr-p" style="position:relative"><div class="yr-s"><i></i><b role="status"></b></div></div>

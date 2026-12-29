@@ -4,13 +4,13 @@ import type { Dict } from './en'
 export const ptBR: Dict = {
   meta: {
     htmlLang: 'pt-BR',
-    titleMonitor: 'SCPVerse · Monitor da Terra',
+    titleMonitor: 'SCPVerse: entre na Fundação SCP',
     title173: 'SCP-173 · SCPVerse',
     titleCredits: 'Créditos e licenças · SCPVerse',
     titleArchive: 'Arquivo de Insígnias · SCPVerse',
-    description: 'Um portal de fã do universo da Fundação SCP: um monitor da Terra que encontra anomalias e uma página feita à mão para cada SCP.',
+    description: 'Um lugar onde você entra nos SCPs, em vez de só ler sobre eles. Mais de 100 têm página própria, com jogo ou cena. Site de fã, de graça e sem anúncios.',
   },
-  nav: { foundation: 'O que é a Fundação', more: 'Mais do site', map: 'Mapa do Sítio', coverage: 'O que já tem no site', support: 'Apoie o site', contact: 'Contato', notice: 'Avisos de conteúdo', privacy: 'Privacidade', terms: 'Termos de uso', monitor: 'Monitor', files: 'Fichas', rooms: 'O Sítio', mtf: 'Forças-tarefa', factions: 'Facções', mine: 'Minha pasta', archive: 'Arquivo de insígnias', library: 'Biblioteca do Sítio', libraryP: 'Aqui a gente sai da história e fala da SCP Wiki.', globe: 'Globo', teams: 'Equipes', folder: 'Pasta' },
+  nav: { foundation: 'O que é a Fundação', more: 'Mais do site', map: 'Mapa do Sítio', coverage: 'O que já tem no site', support: 'Apoie o site', contact: 'Contato', notice: 'Avisos de conteúdo', privacy: 'Privacidade', terms: 'Termos de uso', monitor: 'Monitor', files: 'Fichas', rooms: 'O Sítio', mtf: 'Equipes', start: 'Comece aqui', startT: 'Começar', words: 'As palavras', known: 'De onde você conhece?', mine: 'Minha pasta', archive: 'Arquivo de insígnias', library: 'Biblioteca do Sítio', libraryP: 'Aqui a gente sai da história e fala da SCP Wiki.', globe: 'Globo', teams: 'Equipes', folder: 'Pasta' },
   common: {
     brand: 'SCPVerse',
     language: 'Idioma',
@@ -35,9 +35,9 @@ export const ptBR: Dict = {
     skip: 'Pular para o conteúdo',
   },
   gate: {
-    title: 'A vaga é sua.',
-    lead: 'A Fundação SCP guarda, em segredo, coisas que não deveriam existir. Hoje é o seu primeiro dia.',
-    day: 'É meu primeiro dia', know: 'Já conheço a Fundação',
+    title: 'Boas-vindas à Fundação SCP.',
+    lead: 'Um mundo inventado por milhares de pessoas, sobre coisas que não deveriam existir e quem cuida delas. Por onde você quer começar?',
+    day: 'Me explica em um minuto', meet: 'Quero conhecer um SCP', look: 'Só quero olhar', know: 'Já conheço a Fundação',
     soundOn: 'Com som', soundOff: 'Sem som', sign: 'PORTARIA',
     fiction: 'Tudo aqui é ficção, escrita por milhares de pessoas na SCP Wiki.',
     beta: 'Versão inicial: o Sítio ainda está em obras e algo pode falhar.',
@@ -56,7 +56,7 @@ export const ptBR: Dict = {
   },
   monitor: {
     roof: 'O globo fica no telhado do Sítio. As salas estão logo abaixo.', down: 'Descer para o Sítio',
-    day1: 'Primeiro dia aqui? Comece pela tarefa', firstP: 'Fique de olho. O primeiro sinal do dia é seu.', stop: 'Próxima parada da sua trilha:',
+    day1: 'Entenda tudo em um minuto', firstP: 'Fique de olho. O primeiro sinal do dia é seu.', stop: 'Próxima parada da sua trilha:',
     heading: 'Monitor da Terra',
     log: 'Registro de sinais',
     logNote: 'Registro simulado, só para ambientar. Os dados não são reais.',

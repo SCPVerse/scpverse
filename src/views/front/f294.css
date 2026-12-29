@@ -1,7 +1,2 @@
-/* The button is the paper cup, red band and all. */
 .sfr.fr-294.fr-294 .fr-pic { aspect-ratio: 1370 / 900; } .sfr.fr-294.fr-294 .fr-pic img { box-shadow: none; }
-.sfr.fr-294.fr-294 .fr-go { justify-content: center; width: 300px; min-height: 178px; padding: 14px 44px 0; color: #fffaf0; background: linear-gradient(#e3d9c8, #e3d9c8) 0 0 / 100% 14px no-repeat, linear-gradient(#8e1a2c, #8e1a2c) 0 62px / 100% 74px no-repeat, #fffaf0; clip-path: polygon(0 0, 100% 0, 100% 14px, calc(100% - 7px) 14px, calc(100% - 30px) 100%, 30px 100%, 7px 14px, 0 14px); }
-.sfr.fr-294.fr-294 .fr-go:is(:hover, :focus-visible) { background: linear-gradient(#e3d9c8, #e3d9c8) 0 0 / 100% 14px no-repeat, linear-gradient(#5e0d1a, #5e0d1a) 0 62px / 100% 74px no-repeat, #fffaf0; }
-@media (max-width: 860px) { .sfr.fr-294.fr-294 .fr-a { justify-content: center; } }
-.sfr.fr-294.fr-294 .fr-go:focus-visible { outline: 3px solid #1c2a27; outline-offset: -9px; }
 @media (max-width: 860px) { .sfr.fr-294.fr-294 .fr-pic { aspect-ratio: auto; } }

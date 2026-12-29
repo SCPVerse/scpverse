@@ -33,6 +33,27 @@ function soundOnFirstTouch(): void {
   ;['pointerup', 'keydown'].forEach((n) => window.addEventListener(n, go, true))
 }
 
+/** On a page to read the invite takes a place in the row of the bar: it goes and comes back with the bar and never lies on
+ *  the text (bar-follow.css). The page may not be there yet, or be written again (language, content notice), so the place
+ *  is looked after while the invite lives. Anywhere else it stays on the body. Gives back the way to send it off. */
+export function seat(tag: HTMLElement): () => void {
+  const row = () => document.querySelector('#app > [class*=" rd-"] > .sp-top > .sp-ctl')
+  const sit = () => {
+    const to = row()
+    if (to && tag.parentElement !== to) to.prepend(tag)
+    else if (!to && tag.parentElement !== document.body) document.body.append(tag)
+  }
+  // in the row, a press is not a press on the page: the bar stays where it is
+  tag.addEventListener('click', (e) => { if (row()) e.stopPropagation() })
+  const watch = new MutationObserver(sit)
+  watch.observe(document.body, { childList: true, subtree: true })
+  sit()
+  return () => {
+    watch.disconnect()
+    tag.remove()
+  }
+}
+
 /** U4: someone who came straight to a page sees that page, with an offer of sound. */
 function offerSound(): void {
   const el = document.createElement('div')
@@ -40,13 +61,13 @@ function offerSound(): void {
   const L = getLang()
   el.innerHTML = `<button type="button">${icons.soundOn}<span>${L === 'en' ? 'Turn sound on' : 'Ligar o som'}</span></button><button type="button" aria-label="${L === 'en' ? 'Close' : 'Fechar'}">${icons.close}</button>`
   const [on, no] = el.querySelectorAll('button')
+  const leave = seat(el)
   on.addEventListener('click', () => {
     startAudio(true)
-    el.remove()
+    leave()
   })
-  no.addEventListener('click', () => el.remove())
-  document.body.append(el)
-  window.setTimeout(() => el.remove(), 14_000)
+  no.addEventListener('click', leave)
+  window.setTimeout(leave, 14_000)
 }
 
 /** P4: a page of an SCP is the first thing this person sees of the site. SCP-2521 and SCP-055 are left alone. */
@@ -62,6 +83,16 @@ export const gateArt = `<svg class="gate-art" viewBox="0 0 1440 900" preserveAsp
 const BACK = {
   en: { h: 'You came back.', p: 'Not everybody does. I kept your place.', none: 'Not everybody does. The globe is still up there.', stop: 'Go on to SCP-{n}', up: 'Go up to the globe', stamp: 'Present' },
   'pt-BR': { h: 'Você voltou.', p: 'Nem todo mundo volta. Guardei o seu lugar.', none: 'Nem todo mundo volta. O globo continua lá em cima.', stop: 'Continuar no SCP-{n}', up: 'Subir para o globo', stamp: 'Presente' },
+}
+
+/** R24: "I know the Foundation" may have been years ago. He asks once, and nobody has to answer. */
+const YEAR = {
+  en: { h: 'Welcome back, then.', p: 'What year did you stop following? I keep a list of what came in since.', l: 'I stopped in', go: 'See what changed', no: 'I never stopped' },
+  'pt-BR': { h: 'Então você já é de casa.', p: 'Em que ano você parou de acompanhar? Eu guardo a lista do que chegou depois.', l: 'Parei em', go: 'Ver o que mudou', no: 'Nunca parei' },
+}
+const yearAsk = () => {
+  const y = YEAR[getLang()], at = getNote('years.at', 2014), now = 2026
+  return `<label class="gate-yl"><span>${y.l}</span><select>${Array.from({ length: now - 2008 }, (_, i) => now - 1 - i).map((n) => `<option${n === at ? ' selected' : ''}>${n}</option>`).join('')}</select></label><button type="button" class="gate-day" data-year>${y.go}</button><button type="button" class="gate-know" data-never>${y.no}</button>`
 }
 
 export function showGate(skip: boolean, show = false): void {
@@ -80,8 +111,8 @@ export function showGate(skip: boolean, show = false): void {
     if (skip) return
     if (!saved && newHere()) void import('./hello').then((m) => m.sayHi(offerSound), () => {})
     else if (saved === 'sound') soundOnFirstTouch()
-    // the pages of the first day have no sound of their own to offer
-    else if (!saved && !/^\/(first|foundation)$/.test(pageAt())) offerSound()
+    // the pages to start with have no sound of their own to offer
+    else if (!saved && !/^\/(first|foundation|known|words)$/.test(pageAt())) offerSound()
     return
   }
   const reduced = reducedMotion()
@@ -99,9 +130,9 @@ export function showGate(skip: boolean, show = false): void {
       <p class="gate-lead" data-i18n="gate.lead"></p>
       <div class="gate-actions">
         <button type="button" class="gate-day"><span data-i18n="gate.day"></span></button>
-        <button type="button" class="gate-know"><span data-i18n="gate.know"></span></button>
+        ${back ? '<button type="button" class="gate-look"><span></span></button>' : '<button type="button" class="gate-meet"><span data-i18n="gate.meet"></span></button><button type="button" class="gate-look"><span data-i18n="gate.look"></span></button>'}
       </div>
-      <button type="button" class="gate-snd" aria-pressed="true"></button>
+      <div class="gate-more">${back ? '' : '<button type="button" class="gate-know"><span data-i18n="gate.know"></span></button>'}<button type="button" class="gate-snd" aria-pressed="true"></button></div>
     </div>
     <div class="gate-foot"><span class="gate-age"></span><p><b data-i18n="gate.fiction"></b> <span data-i18n="gate.horror"></span> <a href="/notice" data-i18n="gate.notice"></a> · <a href="/privacy" data-i18n="nav.privacy"></a> · <a href="/terms" data-i18n="nav.terms"></a><br /><span data-i18n="common.fanNote"></span>${BETA ? ' <span data-i18n="gate.beta"></span>' : ''}</p></div>
   `
@@ -119,16 +150,22 @@ export function showGate(skip: boolean, show = false): void {
   crop()
   small.addEventListener('change', crop)
   let sound = saved !== 'quiet' || show
+  let asking = false
   const refresh = () => {
     applyI18n(el)
+    if (asking) {
+      el.querySelector('.gate-word')!.textContent = YEAR[getLang()].h
+      el.querySelector('.gate-lead')!.textContent = YEAR[getLang()].p
+      el.querySelector('.gate-actions')!.innerHTML = yearAsk()
+    }
     if (back) {
       const b = BACK[getLang()]
       const put = (q: string, s: string) => (el.querySelector(q)!.textContent = s)
       put('.gate-word', b.h)
       put('.gate-lead', stop ? b.p : b.none)
       put('.gate-day span', stop ? b.stop.replace('{n}', stop) : b.up)
-      put('.gate-know span', b.up)
-      ;(el.querySelector('.gate-know') as HTMLElement).hidden = !stop
+      put('.gate-look span', b.up)
+      ;(el.querySelector('.gate-look') as HTMLElement).hidden = !stop
     }
     el.querySelector('.gate-age')!.innerHTML = rating()
     const b = el.querySelector('.gate-snd')!
@@ -140,7 +177,7 @@ export function showGate(skip: boolean, show = false): void {
   const offLang = onLang(refresh)
   const offTop = bindTopbar(el)
 
-  if (!reduced) gsap.fromTo(el.querySelectorAll('.gate-word, .gate-lead, .gate-actions, .gate-snd'), { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, stagger: 0.08, ease: 'expo.out', clearProps: 'transform,opacity' })
+  if (!reduced) gsap.fromTo(el.querySelectorAll('.gate-word, .gate-lead, .gate-actions, .gate-more'), { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, stagger: 0.08, ease: 'expo.out', clearProps: 'transform,opacity' })
   ;(el.querySelector('.gate-day') as HTMLElement).focus({ preventScroll: true })
   el.querySelector('.gate-snd')!.addEventListener('click', () => {
     sound = !sound
@@ -148,11 +185,11 @@ export function showGate(skip: boolean, show = false): void {
     startAudio(sound)
     if (sound) live.hear()
   })
-  void import('../views/firstday').catch(() => {})
+  void import('../views/minute').catch(() => {})
 
   // the notices open in silence
   el.querySelectorAll('.gate-foot a').forEach((a) => a.addEventListener('click', () => enter(false)))
-  /** `day`: the way in for whoever has never been here. It goes through the gatehouse, with no machine to start up. */
+  /** `day`: through the gatehouse and straight to a page, with no machine to start up. */
   const enter = (withSound: boolean, day = false, to = '/first') => {
     startAudio(withSound)
     setNote('gate', withSound ? 'sound' : 'quiet')
@@ -167,7 +204,6 @@ export function showGate(skip: boolean, show = false): void {
     }
     small.removeEventListener('change', crop)
     if (day) {
-      if (!back) setNote('trail.now', { wait: 1 })
       el.querySelectorAll('button').forEach((b) => (b.disabled = true))
       live.hear()
       const page = new Promise<void>((ok) => {
@@ -199,5 +235,23 @@ export function showGate(skip: boolean, show = false): void {
     if (!stop) return enter(sound)
     enter(sound, true, `/scp/${stop}`)
   })
-  el.querySelector('.gate-know')!.addEventListener('click', () => enter(sound))
+  // the first of them all, and the easiest to understand: it opens at its cover
+  el.querySelector('.gate-meet')?.addEventListener('click', () => enter(sound, true, '/scp/173'))
+  el.querySelector('.gate-look')!.addEventListener('click', () => enter(sound))
+  el.querySelector('.gate-know')?.addEventListener('click', () => {
+    asking = true
+    refresh()
+    el.classList.add('is-asking')
+    el.querySelector<HTMLElement>('select')!.focus({ preventScroll: true })
+  })
+  el.querySelector('.gate-actions')!.addEventListener('change', (e) => setNote('years.at', Number((e.target as HTMLSelectElement).value)))
+  el.querySelector('.gate-actions')!.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLElement>('button')
+    if (b?.dataset.never !== undefined) return enter(sound)
+    if (b?.dataset.year === undefined) return
+    setNote('years.at', Number(el.querySelector('select')!.value))
+    setNote('years.go', 1)
+    goPage('/years')
+    enter(sound)
+  })
 }

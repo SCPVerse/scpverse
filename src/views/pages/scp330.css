@@ -17,6 +17,8 @@
 .k-hot:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
 .k-words { position: absolute; z-index: 2; left: clamp(18px, 4vw, 60px); top: 13vh; width: min(25vw, 380px); pointer-events: none; }
 .k-words:focus { outline: none; }
+/* sent there by the page: only whoever is on the keys needs to see where */
+.sp-330.is-keys .k-words:focus { outline: 3px solid #fff; outline-offset: 8px; }
 .k-words > button { pointer-events: auto; }
 .sp-330 h1 { font-weight: 900; font-size: clamp(74px, 9.6vw, 164px); line-height: 0.8; letter-spacing: -0.02em; max-width: 4.2ch; color: #e9dcb4; }
 .k-id { margin-top: 16px; font: 700 22px/1 var(--pb); color: var(--pi2); }

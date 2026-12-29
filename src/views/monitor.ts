@@ -8,6 +8,7 @@ import { relays, sites, LUS_PAGE, MAIN_PAGE, type Site } from '../data/sites'
 import { CLASS_NAME, className, hrefOf, live, type ObjClass, type Scp, sealOf } from '../data/scps'
 import { CHECKED, sightings, type Sighting } from '../data/sightings'
 import { yuleNight, yuleNow } from '../data/yule'
+import { lastOpen, openFolder } from '../ui/left-open'
 import { getMine, getNote, setNote, tab } from '../store'
 import { addCase, ARRIVED, CARGO, cases, counted, dealKind, dueCase, dueTale, FORCED, FREQ, freq, isLate, LATE, setFreq, taleOf, tellCase, turnPage, wait, x, type Case, type Kind, type TaleId, type Text, type Tone } from '../data/alerts'
 import type { Pick } from '../data/profile'
@@ -18,8 +19,6 @@ import { lightNow, onLight } from '../ui/light'
 import { rooms } from '../data/rooms'
 import { apart, mountGlobeLive, type Live, type Mark } from './globe-live'
 import type { Running, Sig } from './monitor-kinds'
-import { internFace, person } from '../ui/intern'
-import { backFrom, GLOBE } from '../ui/intern-globe'
 import { icons } from '../ui/icons'
 import { chime, diveSound, hush, note, playUi, setScene, siren, telexTick, tick } from '../audio/sound'
 import { purrFor } from './pages/scp529-sound'
@@ -137,31 +136,22 @@ const UNDER = ['dispatch', 'cameras', 'shift', 'daily', 'bench']
 
 export function monitorView(opts: { alertNow: boolean }): View {
   const reduced = reducedMotion()
-  // P3: whoever came in by "my first day" meets the globe with one signal and one button; the rest arrives after it
+  // P3: whoever came in by the page of one minute meets the globe with one signal and one button; the rest arrives after it
   const door = getNote<{ id?: string; to?: string; wait?: number; stops?: string[]; day?: number }>('trail.now', {})
   const seenN = Object.keys(getMine().seen).length
   /** The next stop of the trail that was chosen, and the first files of somebody new: until the third, only files come in. */
   const stop = door.wait ? undefined : door.stops?.find((id) => !getMine().seen[id])
   const green = (getNote('first.step', 0) > 0 || !!door.wait || !!door.day) && seenN < 3
   let fresh = !!door.wait && !FIRST && !FORCED.kind && !FORCED.tale && !FORCED.later
-  // C2: the intern comes up with whoever took the first day, while there is a trail to walk or until the third file
-  const seenAll = Object.entries(getMine().seen)
-  const lastId = seenAll.sort((a, b) => b[1].at - a[1].at)[0]?.[0]
-  const bye = !green && !door.id && getNote('first.step', 0) > 0 && seenN < 6 && !getNote('first.bye', 0)
-  // he is a visit, not a fixture: one line for the first signal, one for each file they come back from, one goodbye. Then he goes
-  const topic = bye ? 'bye' : lastId ?? 'start'
-  const told = getNote<string[]>('first.said', [])
-  let guide = getNote('first.step', 0) > 0 && (green || bye || (!!door.id && !!door.day)) && !told.includes(topic)
-  if (bye) setNote('first.bye', 1)
   const root = document.createElement('div')
-  // an old visitor who takes the first day again gets the signal, and keeps the room
+  // an old visitor who reads that page again gets the signal, and keeps the room
   const bare = fresh && !seenN
   root.className = `mon${bare ? ' is-first' : ''}${green ? ' is-green' : ''}`
   root.innerHTML = `
     ${SKY}${topbar('monitor')}
     <main class="mon-main" id="main" tabindex="-1">
       <section class="mon-stage" aria-labelledby="stage-h">
-        <div class="mon-t"><h1 id="stage-h" data-i18n="monitor.heading"></h1><p class="mon-p" data-i18n="monitor.${fresh ? 'firstP' : 'roof'}"></p>${guide ? `<div class="mon-say">${internFace(bye ? 'glad' : 'calm')}<q class="mon-q"></q></div>` : ''}${stop ? `<a class="mon-day1" href="/scp/${stop}"><span data-i18n="monitor.stop"></span>&nbsp;<span class="mon-id">SCP-${stop}</span></a>` : door.day && door.stops ? `<a class="mon-day1 mon-out" href="/clock-out"></a>` : !fresh && isFirstDay() ? '<a class="mon-day1" href="/first" data-i18n="monitor.day1"></a>' : ''}</div>
+        <div class="mon-t"><h1 id="stage-h" data-i18n="monitor.heading"></h1><p class="mon-p" data-i18n="monitor.${fresh ? 'firstP' : 'roof'}"></p>${stop ? `<a class="mon-day1" href="/scp/${stop}"><span data-i18n="monitor.stop"></span>&nbsp;<span class="mon-id">SCP-${stop}</span></a>` : door.day && door.stops ? `<a class="mon-day1 mon-out" href="/clock-out"></a>` : !fresh && isFirstDay() ? '<a class="mon-day1" href="/first" data-i18n="monitor.day1"></a>' : ''}${!stop && !fresh && lastOpen() ? `<div class="mon-lo">${openFolder()}</div>` : ''}</div>
         ${PED}
         <div class="stage" role="img" data-i18n-aria="monitor.globeLabel">
           <div class="ring-wrap" aria-hidden="true">${ringSvg()}</div>
@@ -208,7 +198,6 @@ export function monitorView(opts: { alertNow: boolean }): View {
             </div>
           </div>
         </div>
-        ${guide || bare ? `<div class="mon-new"><q class="mon-q"></q><svg viewBox="-40 0 700 700" aria-hidden="true">${person({ face: bare || bye ? 'glad' : 'calm' })}</svg></div>` : ''}
         <section class="sig" hidden></section>
         <button type="button" class="mon-cat" hidden>${CAT}</button>
         <button type="button" class="marker-hit" hidden><span class="marker-seal" aria-hidden="true"></span></button>
@@ -295,42 +284,7 @@ export function monitorView(opts: { alertNow: boolean }): View {
   const timers: number[] = []
   const later = (ms: number, fn: () => void) => timers.push(window.setTimeout(fn, ms))
   let stampSeal: (() => void) | null = null
-  /** He has said it: he walks off and does not come back for the same file. */
-  let going = false
-  const leave = () => {
-    if (!guide || going) return
-    going = true
-    // nobody has seen him yet while the gatehouse is in front or the tab is behind another
-    void whenEntered().then(() => {
-      if (!root.isConnected) return
-      if (!document.hidden) return away()
-      const back = () => {
-        if (document.hidden) return
-        document.removeEventListener('visibilitychange', back)
-        if (root.isConnected) away()
-      }
-      document.addEventListener('visibilitychange', back)
-    })
-  }
-  const away = () => {
-    later(3000, () => setNote('first.said', [...getNote<string[]>('first.said', []).filter((k) => k !== topic), topic]))
-    later(10500, () => {
-      root.classList.add('is-alone')
-      later(900, () => {
-        guide = false
-        root.querySelectorAll('.mon-new, .mon-say').forEach((e) => e.remove())
-      })
-    })
-  }
-  /** What the intern has to say now. */
-  const intern = () => {
-    const L = getLang()
-    const s = fresh && !lastId ? (root.classList.contains('is-alert') ? GLOBE.came : GLOBE.first)[L] : bye ? GLOBE.bye[L] : lastId ? backFrom(lastId, L) : GLOBE.first[L]
-    root.querySelectorAll('.mon-out').forEach((a) => (a.textContent = L === 'en' ? 'End the day' : 'Encerrar o expediente'))
-    root.querySelectorAll('.mon-q').forEach((q) => { if (q.textContent !== s) q.textContent = s })
-    // on the first day he waits for the signal, so that he can point at it
-    if (topic !== 'start' || root.classList.contains('is-alert')) leave()
-  }
+  const outText = () => root.querySelectorAll('.mon-out').forEach((a) => (a.textContent = getLang() === 'en' ? 'End the day' : 'Encerrar o expediente'))
 
   // ---------------------------------------------------------------- sites list
   const queue = alertQueue()
@@ -687,7 +641,6 @@ export function monitorView(opts: { alertNow: boolean }): View {
     spot = null
     if (p.kind !== 'found') return void fireKind(p)
     root.classList.add('is-alert')
-    intern()
     dressAlert()
     const site = alertScp.site ? siteName(alertScp.site) : ''
     pushLine(alertScp.id === '173' ? fill(t().feed.alert, { site }) : (alertScp.signal?.[getLang()] ?? t().feed.alertAny), 'alert', { at: targetPos() })
@@ -1318,7 +1271,7 @@ export function monitorView(opts: { alertNow: boolean }): View {
   }, () => {})
 
   const refreshText = () => {
-    intern()
+    outText()
     stopTyping?.()
     applyI18n(root)
     signs()

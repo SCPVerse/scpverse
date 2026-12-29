@@ -2,13 +2,13 @@
 export const en = {
   meta: {
     htmlLang: 'en',
-    titleMonitor: 'SCPVerse · Earth Monitor',
+    titleMonitor: 'SCPVerse: step inside the SCP Foundation',
     title173: 'SCP-173 · SCPVerse',
     titleArchive: 'Insignia Archive · SCPVerse',
     titleCredits: 'Credits and licences · SCPVerse',
-    description: 'A fan portal for the SCP Foundation universe: an Earth monitor that finds anomalies, and one hand-made page per SCP.',
+    description: 'A place where you walk into the SCPs instead of only reading about them. More than 100 have a page of their own, with a game or a scene. Free fan site, no ads.',
   },
-  nav: { foundation: 'What the Foundation is', more: 'More of the site', map: 'Map of the Site', coverage: 'What is already here', support: 'Support us', contact: 'Contact', notice: 'Content warnings', privacy: 'Privacy', terms: 'Terms of use', monitor: 'Monitor', files: 'Files', rooms: 'The Site', mtf: 'Task forces', factions: 'Other groups', mine: 'My folder', archive: 'Insignia archive', library: 'Library of the Site', libraryP: 'Here we step out of the story and talk about the SCP Wiki.', globe: 'Globe', teams: 'Teams', folder: 'Folder' },
+  nav: { foundation: 'What the Foundation is', more: 'More of the site', map: 'Map of the Site', coverage: 'What is already here', support: 'Support us', contact: 'Contact', notice: 'Content warnings', privacy: 'Privacy', terms: 'Terms of use', monitor: 'Monitor', files: 'Files', rooms: 'The Site', mtf: 'Teams', start: 'Start here', startT: 'Start', words: 'The words', known: 'Where do you know it from?', mine: 'My folder', archive: 'Insignia archive', library: 'Library of the Site', libraryP: 'Here we step out of the story and talk about the SCP Wiki.', globe: 'Globe', teams: 'Teams', folder: 'Folder' },
   common: {
     brand: 'SCPVerse',
     language: 'Language',
@@ -33,9 +33,9 @@ export const en = {
     skip: 'Skip to content',
   },
   gate: {
-    title: 'You are hired.',
-    lead: 'The SCP Foundation keeps, in secret, things that should not exist. Today is your first day.',
-    day: 'It is my first day', know: 'I already know the Foundation',
+    title: 'Welcome to the SCP Foundation.',
+    lead: 'A world made up by thousands of people, about things that should not exist and those who look after them. Where do you want to start?',
+    day: 'Explain it in one minute', meet: 'I want to meet an SCP', look: 'I just want to look', know: 'I already know the Foundation',
     soundOn: 'With sound', soundOff: 'No sound', sign: 'GATEHOUSE',
     fiction: 'It is all fiction, written by thousands of people on the SCP Wiki.',
     beta: 'Early version: the Site is still being built and something may break.',
@@ -54,7 +54,7 @@ export const en = {
   },
   monitor: {
     roof: 'The globe stands on the roof of the Site. The rooms are right below.', down: 'Go down into the Site',
-    day1: 'First day here? Start with the job', firstP: 'Keep an eye on it. The first signal of the day is yours.', stop: 'Next stop on your trail:',
+    day1: 'New here? One minute is enough', firstP: 'Keep an eye on it. The first signal of the day is yours.', stop: 'Next stop on your trail:',
     heading: 'Earth monitor',
     log: 'Signal log',
     logNote: 'Simulated feed, here for the mood. The data is not real.',

@@ -11,8 +11,13 @@ let trail: string[] = (() => {
   }
 })()
 
+let last = ''
+/** The page shown before this one, in this tab, whichever way the visitor came. */
+export const cameFrom = () => last
+
 /** Called by the router on every page shown. Going back shortens the trail instead of growing it. */
 export function visited(path: string): void {
+  last = trail[trail.length - 1] ?? ''
   if (trail[trail.length - 1] === path) return
   if (trail[trail.length - 2] === path) trail.pop()
   else trail.push(path)

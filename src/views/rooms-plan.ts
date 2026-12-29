@@ -20,7 +20,7 @@ const wide = (): Plan => {
     dispatch 496 58 236 155
     cameras 744 58 176 155
     shift 932 58 186 155
-    first 496 225 132 155
+    cleaning 496 225 132 155
     daily 640 225 124 155
     bench 776 225 164 155
     taste 952 225 166 155
@@ -82,7 +82,7 @@ const wide = (): Plan => {
 type Col = string | [string, number] | { stack: string[]; share?: number }
 const TALL: Record<Floor, [number, ...Col[]][]> = {
   library: [],
-  ops: [[156, ['dispatch', 1.15], 'cameras'], [150, 'shift', 'first'], [146, 'daily', 'bench'], [150, 'taste']],
+  ops: [[156, ['dispatch', 1.15], 'cameras'], [150, 'shift', 'cleaning'], [146, 'daily', 'bench'], [150, 'taste']],
   files: [[214, 'files'], [176, 'tapes'], [160, 'board', 'create'], [146, 'trails', 'second'], [146, 'compare']],
   teams: [[170, 'mtf'], [186, 'factions'], [306, { stack: ['seized', 'owners'], share: 1.35 }, 'site-43']],
   near: [[236, '914'], [164, ['294', 1.1], '999'], [152, '079', '426'], [152, '1171', '662'], [156, '2295', ['1762', 1.1]], [318, { stack: ['330', '1230'] }, '1437']],

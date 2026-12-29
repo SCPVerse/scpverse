@@ -644,3 +644,31 @@ html.calm .cell-out { animation: none; }
 @media (max-width: 379px) { .cell-down { min-width: 44px; right: 4px; justify-content: flex-start; } .cam-b { min-height: 44px; top: 2px; } .p173-top .tpc > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
 /* G2: the vigil of everybody */
 .vig { padding: clamp(56px, 9vw, 120px) clamp(20px, 6vw, 96px); background: #0b0b0a; } .vig .h173 { margin: 0; } .vig p { max-width: 60ch; margin-top: 14px; font-size: 1.15rem; } .vig .vig-a { margin-top: 26px; } .vig .vig-n { max-width: none; margin-top: 4px; font: 800 clamp(2.4rem, 7vw, 6rem)/1 var(--f-stencil); color: #fff; } .vig .vig-g { padding: 14px 18px; background: var(--rust); color: #fff; width: fit-content; } .vig-y:empty { display: none; } .vig-t { margin-top: 34px; }
+/* a phone on its side: the cell is as tall as the screen. The title and the way down on the left, the clipboard on the right, one row of
+   controls at the foot, and the report keeps its buttons beside it. */
+@media (orientation: landscape) and (max-height: 480px) {
+  .cell { min-height: 300px; } .cell-svg { height: 100%; } .cell::before { height: 120px; }
+  .p173-top { padding-block: 6px; } .p173-top .p173-ctl { flex-wrap: nowrap; } .p173-top .p173-ctl > .sound-b > .sound-l, .p173-top .fav-slot .sound-l { display: none; }
+  .cell-title { top: 58px; left: max(18px, env(safe-area-inset-left)); } .cell-title h1 { gap: 3px; } .ct-item { font-size: 2.3rem; } .ct-name { font-size: 17px; } .ct-class { margin-top: 5px; }
+  .cell-down { top: 146px; bottom: auto; left: max(18px, env(safe-area-inset-left)); right: auto; min-height: 44px; writing-mode: horizontal-tb; transform: none; letter-spacing: 0.08em; font-size: 14px; } .cell-down .icon { transform: rotate(90deg); }
+  .clip-b { top: 60px; left: auto; right: max(12px, env(safe-area-inset-right)); width: 112px; flex-direction: column; align-items: center; gap: 3px; min-height: 0; text-align: center; } .clip-b .cb-svg { width: 42px; height: 57px; }
+  .clip-b b { font-size: 15px; line-height: 1.15; } .clip-b small { width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); position: absolute; } .clip-b span { max-width: none; }
+  .cell-rule { top: 66px; } .cr-big { font-size: 2.6rem; } .cr-sub { margin-top: 6px; }
+  .cell .cell-msg, .cell[data-mode='two'] .cell-msg { bottom: 118px; padding: 0 134px; font-size: 25px; }
+  .cell .cell-hud, .cell[data-mode='two'] .cell-hud { grid-template: auto / auto minmax(0, 1fr) minmax(0, 1.4fr) auto; grid-template-areas: 'dist eyes mate blink'; align-items: end; gap: 18px; padding: 52px max(18px, env(safe-area-inset-right)) 12px max(18px, env(safe-area-inset-left)); }
+  .hud-dist { grid-area: dist; } .hud-eyes { grid-area: eyes; max-width: none; } .hud-mate { grid-area: mate; } .me-b { grid-area: blink; } .hud-hint { display: none; } .hud-dist .hud-v { white-space: nowrap; font-size: 32px; }
+  .cell .hud-mate { grid-template-columns: minmax(0, 1fr); gap: 6px; } .cell[data-mode='two'] .hud-mate { grid-template-columns: minmax(0, 1fr) auto; align-items: end; } .mate-say { min-height: 2.5em; font-size: 16px; }
+  .cell-hud .blink-b { min-width: 104px; min-height: 52px; padding: 12px 16px 10px; align-content: center; } .cell-hud .blink-b kbd { display: none; }
+  .cell-hud .cam-b { top: 0; right: max(18px, env(safe-area-inset-right)); min-height: 44px; } .cam-panel { bottom: 8px; max-height: calc(100svh - 16px); overflow-y: auto; }
+  .cell-reduced { display: none; }
+  .cell-end.is-report:not([hidden]) { inset: 58px 14px 8px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px; align-items: start; width: min(760px, 100% - 28px); height: auto; max-height: none; margin: 0 auto; overflow: visible; }
+  .cell-end.is-report .report { max-height: 100%; overflow-y: auto; padding: 14px 18px; rotate: none; } .cell-end.is-report .ce-a { flex-direction: column; margin: 0; } .cell-end.is-report .rep-f > div { grid-template-columns: 11em 1fr; padding: 4px 0; } .cell-end .rep-title { font-size: 26px; margin-top: 8px; } .cell-end .rep-stamp { top: 40px; right: 16px; font-size: 18px; }
+  .cell.is-ended :is(.cell-title, .cell-down, .cell-hud) { visibility: hidden; }
+  .cell-svg.door-svg { top: 0; height: 100%; } .cell-out { padding: 40px 18px 14px max(18px, env(safe-area-inset-left)); background: linear-gradient(90deg, rgb(4 4 3 / 0.92) 40%, transparent 64%); top: 0; align-content: end; gap: 5px; } .cell-out > * { max-width: 46vw; } .cell-out h2 { font-size: 28px; } .cell-out p { font-size: 16px; line-height: 1.32; } .co-again { margin-top: 4px; } .cell.is-out :is(.cell-down, .cell-title) { visibility: hidden; }
+}
+/* 320 px: the clipboard without its words beside the class, one sentence on the wall, and the whole cell on the screen */
+@media (max-width: 359px) and (orientation: portrait) {
+  .cell { min-height: 540px; } .clip-b { top: 60px; right: 6px; width: 76px; } .clip-b b { font-size: 14px; } .cb-svg { width: 38px; height: 51px; }
+  .ct-class { gap: 6px; font-size: 12px; letter-spacing: 0.04em; } .cell-hud { padding-bottom: 12px; }
+}
+@media (orientation: landscape) and (max-height: 480px) and (max-width: 800px) { .ct-class span { width: 1px; height: 1px; margin-right: -9px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }

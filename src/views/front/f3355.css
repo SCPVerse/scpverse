@@ -1,5 +1,1 @@
-/* The button is the label of a parcel: it swaps two of these for a living. */
-.sfr.fr-3355.is-side .fr-go { position: relative; min-height: 78px; padding: 12px 112px 12px 18px; border: 2px solid #17264d; border-radius: 6px; background: #fff; color: #17264d; }
-.sfr.fr-3355.is-side .fr-go::after { content: ''; position: absolute; right: 18px; top: 14px; bottom: 14px; width: 72px; background: repeating-linear-gradient(90deg, #17264d 0 3px, transparent 3px 6px, #17264d 6px 7px, transparent 7px 11px, #17264d 11px 16px, transparent 16px 18px); }
-.sfr.fr-3355.is-side .fr-go:hover { background: #ffe9b8; }
 @media (max-width: 860px) { .sfr.fr-3355.is-side .fr-pic { margin-top: 66px; } }

@@ -151,7 +151,7 @@ export const ACS: Record<string, AcsEntry> = {
     id: '330', contain: 'safe', disrupt: 'vlam', risk: 'danger', origin: 'ours',
     why: {
       disrupt: x('When an officer emptied the bowl, everybody present was hit.', 'Quando um policial esvaziou a tigela, todos os que estavam ali foram atingidos.'),
-      risk: x('Whoever takes more than two loses both hands on the spot.', 'Quem pega mais de dois perde as duas mãos na hora.'),
+      risk: x('Going against what the note asks costs dearly.', 'Contrariar o pedido do bilhete custa caro.'),
     },
   },
   '2295': {
@@ -438,7 +438,7 @@ export const ACS: Record<string, AcsEntry> = {
   '738': { id: '738', contain: 'keter', disrupt: 'vlam', risk: 'danger', origin: 'ours', why: { disrupt: x('It deals with one person at a time, whoever sits in the chair. Later it also began making offers to the researchers running the tests.', 'Ela negocia com uma pessoa por vez, quem senta na cadeira. Depois passou a fazer ofertas também aos pesquisadores dos testes.'), risk: x('The price is made to hurt as much as the thing is wanted, and people died in the tests. Whoever gets up without signing does not pay the price, but one offer alone was enough to put a researcher in hospital.', 'O preço é feito para doer tanto quanto a vontade, e houve mortes nos testes. Quem levanta sem assinar não paga o preço, mas uma oferta sozinha já bastou para internar um pesquisador.') } },
   '2602': { id: '2602', origin: 'file', contain: { name: x('Former', 'Ex'), say: x('This file has no object class. In its place there is only this line.', 'Esta ficha não tem classe de objeto. No lugar dela há só esta linha.') }, fields: [{ name: x('Library class', 'Classe de biblioteca'), value: x('Former', 'Ex') }] },
   '1689': { id: '1689', clear: 3, contain: 'safe', disrupt: 'dark', risk: 'notice', origin: 'ours', why: { disrupt: x('It is one sack, and tied with its mouth up it stays one sack.', 'É um saco só, e amarrado com a boca para cima ele continua sendo um saco só.'), risk: x('The potatoes are ordinary food. The danger is only for whoever goes in: the way back closes.', 'As batatas são comida comum. O perigo é só para quem entra: o caminho de volta se fecha.') } },
-  '015': { id: '015', contain: 'euclid', disrupt: 'keneq', risk: 'danger', origin: 'ours', why: { disrupt: x('It spreads through the sewers and had already joined itself to eleven buildings before it was cut back.', 'Espalha-se pelo esgoto e já tinha se ligado a onze prédios quando cortaram o excesso.'), risk: x('It leaves alone whoever brings no tools and does no violence. Even so, eleven people died and twenty went missing in there.', 'Deixa em paz quem não leva ferramenta nem agride. Mesmo assim, onze morreram e vinte sumiram lá dentro.') } },
+  '015': { id: '015', contain: 'euclid', disrupt: 'keneq', risk: 'danger', origin: 'ours', why: { disrupt: x('It spreads through the sewers and had already joined itself to eleven buildings before it was cut back.', 'Espalha-se pelo esgoto e já tinha se ligado a onze prédios quando cortaram o excesso.'), risk: x('It reacts to anyone who carries tools, turns violent or tries to repair it. Eleven people have died and twenty are still missing.', 'Reage a quem leva ferramenta, agride ou tenta consertar. Onze pessoas morreram e vinte continuam desaparecidas.') } },
   '2399': { id: '2399', clear: 5, contain: 'keter', disrupt: 'amida', risk: 'danger', origin: 'file' },
   '063': { id: '063', contain: 'safe', disrupt: 'dark', risk: 'notice', origin: 'ours', why: { disrupt: x('Unused for a day, it only ruins what is within 60 centimetres.', 'Sem uso por um dia, ela só estraga o que está a até 60 centímetros.'), risk: x('The bristles only take what is dead or was never alive. What its radiation does to living things was never studied.', 'As cerdas só levam o que está morto ou nunca viveu. O efeito da radiação dela em seres vivos não foi estudado.') } },
   '860': { id: '860', contain: 'safe', disrupt: 'dark', risk: 'critical', origin: 'ours', why: { disrupt: x('Without a door the key does nothing, and only whoever goes through is affected.', 'Sem uma porta a chave não faz nada, e só é afetado quem entra.'), risk: x('Of the four people sent in, two never came out, and one came out very old.', 'Das quatro pessoas enviadas, duas nunca saíram e uma saiu muito velha.') } },
@@ -471,6 +471,13 @@ export const ACS: Record<string, AcsEntry> = {
     why: {
       disrupt: x('Loose and cold, it does not stop growing, and it changes whatever it reaches. Heat still makes it go back.', 'Solta e no frio, ela não para de crescer e transforma o que alcança. O calor ainda a faz voltar.'),
       risk: x('The nine people it wrapped itself around came out with no injury to the body, but badly shaken.', 'As nove pessoas que ela envolveu saíram sem ferimento no corpo, mas muito abaladas.'),
+    },
+  },
+  '1845': {
+    id: '1845', contain: 'safe', origin: 'ours',
+    why: {
+      disrupt: x('Today, only inside the closed forest. Before they were caught, their war spread over a huge area and into the region of two cities.', 'Hoje, só dentro da floresta fechada. Antes da captura, a guerra deles tomou uma área enorme e entrou na região de duas cidades.'),
+      risk: x('When they were free, they attacked people, and there were deaths. When the fox gave a cry, they all surrendered.', 'Soltos, atacaram pessoas, e houve mortes. Quando a raposa deu um grito, todos se renderam.'),
     },
   },
   '002': {

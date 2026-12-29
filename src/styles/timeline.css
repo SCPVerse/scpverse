@@ -60,3 +60,5 @@
 @media (max-width: 760px) and (max-height: 880px) { .tl-hw p + p { display: none; } }
 @media (max-height: 640px) { .tl-y h2 { font-size: clamp(3.2rem, 11vh, 5rem); } .tl-hw p + p, .tl-lv > p:not(:only-child) { display: none; } .tl-lv a { min-width: 66px; width: 70px; } }
 @media (prefers-reduced-motion: reduce) { .tl-cv { transition: none; } }
+/* the drawing of a source link stays small; the area a finger can hit does not */
+@media (pointer: coarse), (max-width: 760px) { .tl-f a { position: relative; } .tl-f a::after { content: ''; position: absolute; inset: -6px -8px; } }

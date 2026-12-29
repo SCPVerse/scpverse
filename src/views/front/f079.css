@@ -1,10 +1,3 @@
-/* The button is a line typed on his screen, with the cursor waiting at the end. */
 .sfr.fr-079.is-card { --fr-r: 7.6fr; }
 .sfr.fr-079.is-card .fr-pic { aspect-ratio: 960 / 552; margin-left: 0; } .sfr.fr-079.is-card .fr-pic img { box-shadow: none; }
-.sfr.fr-079.is-card .fr-go { padding: 12px 22px; border-radius: 14px / 12px; background: #0d0f0f; color: #f3f6f2; font: 700 clamp(15px, 1.15vw, 18px)/1.3 'Martian Mono', monospace; box-shadow: 0 0 0 7px #cdb58f; }
-.sfr.fr-079.is-card .fr-go svg { width: 18px; height: 18px; } .sfr.fr-079.is-card .fr-a { gap: 22px 30px; padding-left: 7px; }
-.sfr.fr-079.is-card .fr-go:hover { background: #f3f6f2; color: #0d0f0f; }
-.sfr.fr-079.is-card .fr-go::after { content: ''; width: 0.62em; height: 1.2em; margin-left: -4px; background: currentColor; }
-@media (prefers-reduced-motion: no-preference) { html:not(.calm) .sfr.fr-079.is-card .fr-go::after { animation: fr079-cur 2.4s steps(1) infinite; } }
-@keyframes fr079-cur { 50% { opacity: 0; } }
-@media (max-width: 860px) { .sfr.fr-079.is-card .fr-h { grid-template-rows: auto auto; } .sfr.fr-079.is-card .fr-pic { margin: 76px 18px 6px; aspect-ratio: 960 / 552; } .sfr.fr-079.is-card .fr-go { width: calc(100% - 14px); } }
+@media (max-width: 860px) { .sfr.fr-079.is-card .fr-h { grid-template-rows: auto auto; } .sfr.fr-079.is-card .fr-pic { margin: 76px 18px 6px; aspect-ratio: 960 / 552; } }

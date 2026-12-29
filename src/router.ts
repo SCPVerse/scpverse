@@ -11,6 +11,8 @@ import { letters } from './ui/letters'
 export interface View {
   el: HTMLElement
   title: () => string
+  /** One plain sentence about the page, for a search result. The rooms have theirs in src/data/rooms.ts. */
+  line?: () => string
   mount(): void
   unmount(): void
 }
@@ -92,5 +94,7 @@ export function createRouter(outlet: HTMLElement, routes: Record<string, Factory
     refreshTitle: () => {
       if (current) document.title = current.title()
     },
+    /** What the page on screen says about itself. */
+    line: () => current?.line?.(),
   }
 }

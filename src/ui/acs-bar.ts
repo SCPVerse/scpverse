@@ -53,6 +53,10 @@ const name = (id: string) => id[0].toUpperCase() + id.slice(1)
 export const called = (c: Contain | Named, lang: Lang) => (typeof c === 'object' ? c.name[lang] : name(c))
 const work = (c: Contain | Named) => (typeof c === 'object' ? 0 : WORK[c] ?? 0)
 
+/** The classes that have a line of their own among the words of the Foundation (src/data/words.ts). */
+const WORDS = ['safe', 'euclid', 'keter', 'thaumiel', 'apollyon']
+const wordLink = (c: Contain | Named, lang: Lang) => (typeof c === 'string' && WORDS.includes(c) ? `<p class="acx-go"><a href="/words#${c}">${lang === 'en' ? `What ${name(c)} means` : `O que quer dizer ${name(c)}`}</a></p>` : '')
+
 const L = {
   region: x('Classes of SCP-{id}', 'Classes do SCP-{id}'),
   clear: x('Clearance', 'Acesso'),
@@ -99,6 +103,16 @@ const CONTAIN: Record<Contain, Text> = {
 /** Nobody can speak of SCP-426 without saying "I", and that goes for this bar too. */
 const FIRST: Record<string, { region: Text; contain: Text } & Partial<typeof PLAIN>> = {
   426: { region: x('My classes', 'As minhas classes'), contain: x('The Foundation cannot be sure of what I will do next. They can hold me, as long as somebody keeps watch.', 'A Fundação não tem certeza do que eu vou fazer. Dá para me conter, com gente de vigia.'), clear: x('Who may know of me', 'Quem pode saber de mim'), disrupt: x('How far I reach', 'Até onde eu chego'), risk: x('For whoever is near me', 'Para quem está perto de mim') },
+}
+/** Files where the usual sentence about the class would contradict what its page has just said. */
+const ITS: Record<string, Text> = {
+  '106': x('Holding it is very hard, very costly, or not possible at all. Keter measures that work.', 'Segurar é muito difícil, muito caro ou impossível. Keter mede esse trabalho.'),
+  '2662': x('Keter measures the work it takes. Here the work is keeping the cults out.', 'Keter mede o trabalho que dá. Aqui, o trabalho é impedir que as seitas entrem.'),
+  '2998': x('Safe here is about the equipment, which the Foundation controls. The signal is still everywhere.', 'Safe, aqui, vale para os aparelhos, que a Fundação controla. O sinal continua em todo lugar.'),
+  '6000': x('It could not be held, and it is taking the whole world in.', 'Não deu para segurar, e está tomando o mundo inteiro.'),
+  '3002': x('Keter here means that there is no way left to hold it.', 'Keter, aqui, quer dizer que já não há como segurar.'),
+  '4205': x('Holding it is very hard, very costly, or not possible at all. Keter measures that work.', 'Segurar é muito difícil, muito caro ou impossível. Keter mede esse trabalho.'),
+  '7179': x('Safe here means there is nothing to keep: by ordinary means, nobody living gets there.', 'Safe, aqui, quer dizer que não há o que guardar: por meios comuns, ninguém vivo chega lá.'),
 }
 const DISRUPT: Record<Disrupt, Text> = {
   dark: x('The names here are kinds of light, from the weakest up. Dark reaches almost nobody: one person at most, as a rule only the one who handles it.', 'Os nomes daqui são luzes, da mais fraca à mais forte. Dark, escuro, quase não alcança ninguém: no máximo uma pessoa, em geral só quem mexe nele.'),
@@ -195,7 +209,7 @@ export function acsBar(of: AcsEntry, lang: Lang): string {
   const old = s.struck ? `<span class="acx-old">${disc(s.struck, hueOf(s.struck))}<span class="sr-only">${t(L.was)}</span><s>${name(s.struck)}</s></span>` : ''
   const struck = s.struck ? t(L.struck).replace('{old}', name(s.struck)).replace('{now}', called(s.contain, lang)) : ''
 
-  const means = typeof s.contain === 'object' ? s.contain.say : FIRST[s.id]?.contain ?? CONTAIN[s.contain]
+  const means = typeof s.contain === 'object' ? s.contain.say : FIRST[s.id]?.contain ?? ITS[s.id] ?? CONTAIN[s.contain]
 
   if (s.fields) return box('is-own', `<dl class="acx-w1">${s.fields.map((f) => `<div${f.hue ? ` data-hue="${f.hue}"` : ''}><dt class="acx-l">${t(f.name)}</dt><dd class="acx-n">${t(f.value)}</dd></div>`).join('')}</dl><p class="acx-m">${t(means)}</p>`)
 
@@ -207,7 +221,7 @@ export function acsBar(of: AcsEntry, lang: Lang): string {
     if (typeof s.contain === 'object' && s.contain.none) return box('is-none', `<p class="acx-0">${t(L.one)}: <b>${s.contain.name[lang]}</b></p><p class="acx-m">${t(means)}</p>${plain}`)
     return `${box('is-one', `<div class="acx-1${typeof s.contain === 'object' ? ' is-bare' : ''}" data-hue="${hue}">${own(s.contain, 'is-big')}
       <div class="acx-1t"><p class="acx-l">${t(L.one)}</p>${old}<p class="acx-n">${called(s.contain, lang)}${s.second ? `<span class="acx-2">${disc(s.second, 'grey')}${name(s.second)}</span>` : ''}</p>
-      <p class="acx-m">${struck ? `${struck} ` : ''}${t(means)}</p>${s.second ? `<p class="acx-m">${name(s.second)}: ${t(CONTAIN[s.second])}</p>` : ''}</div></div>${plain}`)}`
+      <p class="acx-m">${struck ? `${struck} ` : ''}${t(means)}</p>${s.second ? `<p class="acx-m">${name(s.second)}: ${t(CONTAIN[s.second])}</p>` : ''}${wordLink(s.contain, lang)}</div></div>${plain}`)}`
   }
 
   const d = s.disrupt ? DISRUPTION.indexOf(s.disrupt) + 1 : 0
@@ -227,7 +241,7 @@ export function acsBar(of: AcsEntry, lang: Lang): string {
   if (s.disrupt) say.push(['disrupt', t(DISRUPT[s.disrupt])])
   if (s.risk) say.push(['risk', t(RISKS[s.risk])])
   return box('is-full', `<div class="acx-g" style="--n:${1 + +!!d + +!!r}">${top}${axis('contain', s.contain)}${s.disrupt ? axis('disrupt', s.disrupt, d) : ''}${s.risk ? axis('risk', s.risk, r) : ''}</div>
-    <div class="acx-say">${say.map(([q, h]) => `<p id="${uid}-${q}" data-say="${q}">${h}</p>`).join('')}</div>`)
+    <div class="acx-say">${say.map(([q, h]) => `<p id="${uid}-${q}" data-say="${q}">${h}</p>`).join('')}</div>${wordLink(s.contain, lang)}`)
 }
 
 /** Bars that already made their entrance in this visit: changing language or coming back does not play it again. */

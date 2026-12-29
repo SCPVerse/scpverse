@@ -1,3 +1,0 @@
-/* The button is the velvet of the chair, with its brass studs. */
-.sfr.fr-738.is-side .fr-go { min-height: 74px; padding-block: 18px; border-radius: 6px; background: radial-gradient(circle at 50% 50%, #e8c069 2.6px, transparent 3.2px) 0 5px / 16px 10px repeat-x, radial-gradient(circle at 50% 50%, #e8c069 2.6px, transparent 3.2px) 0 calc(100% - 5px) / 16px 10px repeat-x, var(--v); color: #fff6e2; }
-.sfr.fr-738.is-side .fr-go:hover { background-color: var(--vd); }

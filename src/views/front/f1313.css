@@ -1,8 +1,2 @@
-/* The answer has fur: two ears are already out of the button. */
 .sfr.fr-1313 { --fr-r: 9fr; }
-.sfr.fr-1313 .fr-a { margin-top: 26px; }
-.sfr.fr-1313 .fr-go { position: relative; border-radius: 26px 26px 10px 10px; background: #c98d58; color: #1d1208; }
-.sfr.fr-1313 .fr-go::before, .sfr.fr-1313 .fr-go::after { content: ''; position: absolute; z-index: -1; top: -20px; width: 46px; height: 46px; border-radius: 50%; background: radial-gradient(circle at 50% 54%, #6d4021 0 12px, #c98d58 13px); }
-.sfr.fr-1313 .fr-go::before { left: 14px; } .sfr.fr-1313 .fr-go::after { right: 14px; }
 .sfr.fr-1313 .fr-t { isolation: isolate; }
-.sfr.fr-1313 .fr-go:hover { background: #dda268; }

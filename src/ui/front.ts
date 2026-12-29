@@ -1,21 +1,27 @@
-// The page that opens an SCP with a game: what it is, a picture of the place, the button that goes in, and the file in short.
+// The page that opens an SCP with a game: what it is, a picture of the place, the game and the tape as two things to pick up
+// (play-things.ts), and then the page made for that SCP (`page`) with both again at the end. Without `page`, the file in short.
 // The game itself has the address /play/NNN (src/address.ts) and is not touched: this page only borrows its colours, its
 // letters and its file, so it looks like the front of that game and of no other.
 //   src/views/front/fNNN.ts   what is written here, the layout, and the page's own dressing (fNNN.css)
 //   public/capa/NNN.webp      the picture, taken from the game by tools/check/capa.cjs (NNN-en.webp when it has words in it)
+import './front-more.css'
+import { tapeArt } from '../views/tapes/cassette'
+import { AFTER } from '../data/after'
 import { labelOf } from '../data/label'
 import { rooms } from '../data/rooms'
-import { scpById } from '../data/scps'
+import { authorIn, hrefOf, scpById } from '../data/scps'
 import { TAPES } from '../data/tapes'
 import { setScene } from '../audio/sound'
 import { applyI18n, getLang, onLang, type Lang } from '../i18n'
 import type { View } from '../router'
-import { getMine, getNote, markSeen, toggleFav } from '../store'
+import { getMine, getNote, markSeen, tab, toggleFav } from '../store'
 import { bindAcs } from './acs-bar'
 import { reducedMotion } from './calm'
 import { lineOf, listed } from './care-ask'
-import { backTo } from './history'
+import { backTo, cameFrom } from './history'
 import { icons } from './icons'
+import { finder } from './menu'
+import { padArt } from './play-things'
 import { esc, favButton, fileMarkup, homeLink, nextMarkup, typeNext, type FileDef, type GameView, type PageDef, type Text } from './scp-page'
 import { bindTopbar, controls, keepLine } from './topbar'
 
@@ -39,9 +45,22 @@ export interface Front {
   def?: FileDef
   /** Its root class, when it has one of its own. */
   root?: string
+  /** The page made for this SCP, right under the cover. With it, the file in short leaves only the class, the credit and the links. */
+  page?: OwnPage
+}
+export interface OwnPage {
+  /** Under the two things, on the cover: that there is a page below, in the words of the place ("Scroll down to see the cell"). */
+  down: Text
+  /** The whole page as HTML, in the material of this SCP. It has no h1: the cover has it. Its style goes in fNNN.css. */
+  body(L: Lang): string
+  /** For a drawing or a light gesture. What it gives back runs when the page is written again or left. */
+  mount?(root: HTMLElement, reduced: boolean): (() => void) | void
+  /** The invitation, once the visitor knows the story: a title, and one line under each thing. .fr-end is what they rest on: dress it. */
+  end: { h: Text; p?: Text; play: Text; tape?: Text }
 }
 const S = {
   back: { en: 'Back to the monitor', 'pt-BR': 'Voltar ao monitor' }, again: { en: 'Go back in', 'pt-BR': 'Voltar ao jogo' }, tape: { en: 'Watch the tape', 'pt-BR': 'Ver a fita' },
+  who: { en: 'From the article by {a}.', 'pt-BR': 'Do artigo de {a}.' }, mine: { en: 'What is ours', 'pt-BR': 'O que é nosso' }, after: { en: 'Better after {x}: {w}.', 'pt-BR': 'Fica melhor depois do {x}: {w}.' }, and: { en: ' and ', 'pt-BR': ' e do ' },
   has: { en: 'Content: {x}.', 'pt-BR': 'Aviso: {x}.' }, pic: { en: 'Picture of the game', 'pt-BR': 'Imagem do jogo' },
 }
 
@@ -51,6 +70,7 @@ export function frontView(id: string, game: GameView, f: Partial<Front>): View {
   const door = rooms.find((r) => r.href === `/scp/${id}`)
   const root = document.createElement('div')
   root.className = `${f.root ?? game.el.className} sfr fr-${id} is-${f.lay ?? 'side'}`
+  const KEEP = `scpverse.at.${id}`
   let ends: (() => void)[] = []
   let offLang = () => {}
   const first = (t: string) => t.split(/(?<=[.!?”"])\s+/).slice(0, 2).join(' ')
@@ -59,11 +79,13 @@ export function frontView(id: string, game: GameView, f: Partial<Front>): View {
     const prev = backTo(`/scp/${id}`)
     const line = lineOf(id), act = f.act ?? door?.act
     const been = !!getNote<Record<string, number>>('been', {})[`/play/${id}`]
+    const thing = (cls: string, href: string, art: string, words: string, more?: Text) => `<a class="${cls}" href="${href}">${art}<span>${esc(words)}</span>${more ? `<small>${esc(more[L])}</small>` : ''}</a>`
+    const things = (end?: OwnPage['end']) => `<div class="fr-a">${thing('fr-go', `/play/${id}`, padArt(id), been ? S.again[L] : act?.[L] ?? '', end?.play)}${TAPES.includes(id) ? thing('fr-tp', `/tape/${id}`, tapeArt(id), S.tape[L], end?.tape) : ''}</div>`
     root.innerHTML = `
       <a class="skip" href="#main" data-i18n="common.skip"></a>
       <header class="sp-top">
         <div class="sp-l"><a class="sp-back" href="${prev?.href ?? '/'}">${icons.back}<span>${prev?.label ?? S.back[L]}</span></a>${prev ? homeLink() : ''}</div>
-        <div class="sp-ctl">${favButton(id)}${controls()}</div>
+        <div class="sp-ctl">${favButton(id)}${finder()}${controls()}</div>
       </header>
       <main id="main" tabindex="-1">
         <section class="fr-h" aria-labelledby="fr-h">
@@ -71,15 +93,22 @@ export function frontView(id: string, game: GameView, f: Partial<Front>): View {
           <div class="fr-t">
             <h1 id="fr-h"><small>${labelOf(id, L)}</small> ${esc(s.name[L])}</h1>
             <p class="fr-w">${esc(f.what ? f.what[L] : first(def?.file.about[0]?.[L] || s.hook[L]))}</p>
-            <p class="fr-a"><a class="fr-go" href="/play/${id}">${icons.play}<span>${been ? S.again[L] : esc(act?.[L] ?? '')}</span></a>${TAPES.includes(id) ? `<a class="fr-tp" href="/tape/${id}">${CASSETTE}<span>${S.tape[L]}</span></a>` : ''}</p>
+            ${things()}
+            ${f.page ? `<button type="button" class="fr-down">${DOWN}<span>${esc(f.page.down[L])}</span></button>` : ''}
             ${line.length ? `<p class="fr-l">${S.has[L].replace('{x}', listed(line, L))}</p>` : ''}
+            ${AFTER[id] ? `<p class="fr-af">${S.after[L].replace('{x}', AFTER[id].ids.map((n) => `<a href="${hrefOf(n)}">SCP-${n}</a>`).join(S.and[L])).replace('{w}', AFTER[id].why[L])}</p>` : ''}
+            ${def ? `<details class="fr-who"><summary><span>${S.who[L].replace('{a}', () => esc(L === 'en' ? s.author.replace(/^Unknown author/, 'an unknown author') : authorIn(s.author, L)))}</span> <u>${S.mine[L]}</u></summary><p>${esc(def.ours[L])}</p></details>` : ''}
           </div>
         </section>
-        ${def ? fileMarkup(def, L) : ''}
+        ${f.page ? `<div class="fr-page" tabindex="-1">${f.page.body(L)}</div>
+        <section class="fr-end" aria-labelledby="fr-eh"><h2 id="fr-eh">${esc(f.page.end.h[L])}</h2>${f.page.end.p ? `<p class="fr-ep">${esc(f.page.end.p[L])}</p>` : ''}${things(f.page.end)}</section>` : ''}
+        ${def ? fileMarkup(def, L, !!f.page) : ''}
         <section class="sp-next">${nextMarkup(id)}</section>
       </main>`
     applyI18n(root)
     ends.push(bindTopbar(root), bindAcs(root), typeNext(root.querySelector<HTMLElement>('.sp-next')!, reducedMotion()))
+    const own = f.page?.mount?.(root.querySelector<HTMLElement>('.fr-page')!, reducedMotion())
+    if (own) ends.push(own)
   }
   const stop = () => {
     ends.forEach((fn) => fn())
@@ -93,6 +122,13 @@ export function frontView(id: string, game: GameView, f: Partial<Front>): View {
       b.outerHTML = favButton(id)
       root.querySelector<HTMLElement>('[data-fav]')?.focus()
     }
+    // back from the game or the tape, the visitor is where they left the page
+    if (f.page && el.closest('.fr-go, .fr-tp')) tab.set(KEEP, String(Math.round(scrollY)))
+    if (el.closest('.fr-down')) {
+      const page = root.querySelector<HTMLElement>('.fr-page')
+      page?.scrollIntoView({ behavior: reducedMotion() ? 'instant' : 'smooth' })
+      page?.focus({ preventScroll: true })
+    }
     if (el.closest('.skip')) {
       e.preventDefault()
       root.querySelector<HTMLElement>('#main')?.focus()
@@ -100,11 +136,15 @@ export function frontView(id: string, game: GameView, f: Partial<Front>): View {
   }
   return {
     el: root,
+    line: () => (f.what ? f.what[getLang()] : s.hook[getLang()]),
     title: () => def?.title ?? `SCP-${id} · ${s.name[getLang()]} · SCPVerse`,
     mount() {
       root.addEventListener('click', onClick)
       build()
       setScene(null)
+      const y = Number(tab.get(KEEP) ?? 0)
+      tab.del(KEEP)
+      if (y && [`/play/${id}`, `/tape/${id}`].includes(cameFrom())) [0, 120, 400].forEach((ms) => window.setTimeout(() => root.isConnected && scrollTo({ top: y, behavior: 'instant' }), ms))
       // the game counts its own visits: here only the first one is written down
       if (!getMine().seen[id]) markSeen(id)
       offLang = onLang(() => {
@@ -119,4 +159,4 @@ export function frontView(id: string, game: GameView, f: Partial<Front>): View {
     },
   }
 }
-const CASSETTE = `<svg viewBox="0 0 34 22" width="34" height="22" aria-hidden="true" focusable="false"><path d="M2 1h30v20H2z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 14h16l3 7H6z" fill="currentColor"/><circle cx="11" cy="8.5" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="23" cy="8.5" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>`
+const DOWN = `<svg viewBox="0 0 16 22" width="16" height="22" aria-hidden="true" focusable="false"><path d="M8 2v17M2 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>`

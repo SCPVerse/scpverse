@@ -157,3 +157,5 @@
 @media (prefers-reduced-motion: reduce) { .mug-s, .is-nudge button { animation: none; } .shf button, .dk-n { transition: none; } }
 /* phones: the offer of sound stands on the wall and not on the shelf */
 @media (max-width: 479px) { body:has(> #app > .tp) > .gate-offer { inset: 174px 10px auto auto; } body:has(> #app > .tp > main.is-on) > .gate-offer { top: 74px; } body:has(> #app > .tp) > .gate-offer button { min-width: 44px; min-height: 44px; padding: 0 10px; gap: 8px; font-size: 15px; } }
+/* the slip for the number: the line stays where it is, the area a finger can hit is 44 px tall */
+@media (max-width: 900px) { .slp label { position: relative; isolation: isolate; } .slp label::after { content: ''; position: absolute; z-index: -1; inset: -1px 0; } }

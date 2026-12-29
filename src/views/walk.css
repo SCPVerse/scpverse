@@ -70,3 +70,5 @@ html.calm .wa-stage *, html.calm .wa-stage *::before { animation: none !importan
 .wlk .wa-you.is-walk .w1, .wlk .wa-you.is-walk .w2 { animation-duration: var(--gait, 620ms); } .wa-d, .wa-st { -webkit-user-drag: none; -webkit-touch-callout: none; } .wa-stage { cursor: default; }
 /* phones: the offer of sound stands clear of the controls */
 @media (max-width: 479px) { body:has(> #app > .st.wlk) > .gate-offer { inset: 118px 10px auto auto; } body:has(> #app > .st) > .gate-offer button { min-width: 44px; min-height: 44px; padding: 0 10px; gap: 8px; font-size: 15px; } }
+/* a phone held upright: the panel of the lift hangs above the visitor's head, so every floor can be read and tapped */
+@media (max-width: 760px) and (orientation: portrait) { .wa-lift nav { bottom: calc(132 * var(--v)); } }

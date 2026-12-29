@@ -1138,7 +1138,11 @@ export function makeWorld(cv: HTMLCanvasElement, hue: Hue, restless: number, cal
         if (a !== b) path.push([a, cross], [b, cross])
         path.push([b, tz])
       }
-      if (where === 'tunnel' && tx < -1.7 !== pos.x < -1.7) path.push(...((tx < -1.7 ? [[-0.6, -9], [-2.7, -9]] : [[-2.7, -9], [-0.6, -9]]) as [number, number][]))
+      if (where === 'tunnel' && tx < -1.7 !== pos.x < -1.7) {
+        // already between the jambs, the first point is behind: a second click must not walk back to it
+        const within = pos.x > -2.7 && pos.x < -0.6 && Math.abs(pos.z + 9) < 0.42
+        path.push(...((tx < -1.7 ? [[-0.6, -9], [-2.7, -9]] : [[-2.7, -9], [-0.6, -9]]) as [number, number][]).slice(within ? 1 : 0))
+      }
       if (where === 'desk54') path.push([0, pos.z], [0, -11.9])
       if (where === 'red' && Math.hypot((pos.x + tx) / 2, (pos.z + tz) / 2) < 3) path.push([Math.sign(pos.x + tx || 1) * 4.4, (pos.z + tz) / 2])
       if (q.stand) path.push([tx, tz])

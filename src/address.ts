@@ -11,7 +11,7 @@ export const playing = (): boolean => routeAt().startsWith('/play/')
 const told = () => window.dispatchEvent(new Event('scpverse:go'))
 
 /** The tests keep what comes after "?" from page to page; for everybody else the address stays clean. */
-export const addressOf = (to: string): string => (import.meta.env.DEV && !to.includes('?') ? to + location.search : to)
+export const addressOf = (to: string): string => (import.meta.env.DEV && !to.includes('?') ? to.replace(/(?=#)|$/, location.search) : to)
 
 /** Goes to a page of this site. `instead` takes the place of the page before in the way back. */
 export function goPage(to: string, instead = false): void {

@@ -45,31 +45,33 @@ export const lightChoice = () => `<div class="mn-l" role="group" data-i18n-aria=
 
 const utcNow = () => new Date().toISOString().slice(11, 19)
 
-export type Here = 'monitor' | 'files' | 'rooms' | 'mtf' | 'factions' | 'mine' | 'none'
+export type Here = 'monitor' | 'start' | 'files' | 'rooms' | 'mtf' | 'mine' | 'none'
+/** An item of the bar may stand for a few pages: the first is where it goes. */
+const UNDER: Partial<Record<Here, string[]>> = { start: ['foundation', 'words', 'known', 'first'], mtf: ['mtf', 'factions'] }
 /** M5: the places are always in sight, by name. On a phone they sit at the bottom, under the thumb. */
-const TABS: [string, string, keyof typeof icons, Here[]][] = [['globe', '/', 'globe', ['monitor']], ['files', '/files', 'file', ['files']], ['rooms', '/rooms', 'site', ['rooms']], ['teams', '/mtf', 'shield', ['mtf', 'factions']], ['folder', '/mine', 'folder', ['mine']]]
+const TABS: [string, string, keyof typeof icons, Here][] = [['globe', '/', 'globe', 'monitor'], ['startT', '/foundation', 'start', 'start'], ['files', '/files', 'file', 'files'], ['rooms', '/rooms', 'site', 'rooms'], ['teams', '/mtf', 'shield', 'mtf'], ['folder', '/mine', 'folder', 'mine']]
 /** M26: these rooms are about the wiki, so they say it: here the story pauses. */
 const LIBRARY = ['timeline', 'years', 'archive', 'credits']
 export function topbar(active: Here): string {
   // a room that is not a tab may still live under one
-  if (active === 'none') active = (['mtf', 'factions'] as Here[]).find((h) => pageAt().startsWith(`/${h}`)) ?? 'none'
+  if (active === 'none') active = (Object.keys(UNDER) as Here[]).find((h) => UNDER[h]!.includes(pageAt().split('/')[1])) ?? 'none'
   const on = (id: Here) => (active === id ? 'aria-current="page"' : '')
   // C1: whoever has a badge sees the name on it, on every page
   const name = codenameHere()
-  const a = (id: Here) => (id === 'mine' && name ? `<a class="top-link top-badge" href="/mine" ${on(id)} title="${name}">${icons.badge}<span class="sr-only" data-i18n="nav.mine"></span><span>${name}</span></a>` : `<a class="top-link" href="/${id === 'monitor' ? '' : id}" ${on(id)} data-i18n="nav.${id}"></a>`)
+  const a = (id: Here) => (id === 'mine' && name ? `<a class="top-link top-badge" href="/mine" ${on(id)} title="${name}">${icons.badge}<span class="sr-only" data-i18n="nav.mine"></span><span>${name}</span></a>` : `<a class="top-link" href="/${id === 'monitor' ? '' : UNDER[id]?.[0] ?? id}" ${on(id)} data-i18n="nav.${id}"></a>`)
   return `<header class="topbar">
     <a class="skip" href="#main" data-i18n="common.skip"></a>
     <a class="brand" href="/" ${on('monitor')}>
       <span class="brand-mark" aria-hidden="true">${logoSvg()}</span><span data-i18n="common.brand"></span>
     </a>${beta ? '<button type="button" class="beta-b" data-beta data-i18n="common.beta"></button>' : ''}
     <span class="top-clock"><span class="clock">${utcNow()}</span> <span data-i18n="monitor.utc"></span></span>
-    <nav class="top-nav" data-i18n-aria="common.brand">${(['monitor', 'files', 'rooms', 'mtf', 'factions', 'mine'] as Here[]).map(a).join('')}</nav>
+    <nav class="top-nav" data-i18n-aria="common.brand">${(['monitor', 'start', 'files', 'rooms', 'mtf', 'mine'] as Here[]).map(a).join('')}</nav>
     <div class="top-ctl">${finder()}<span class="top-wide">${radioToggle()}${calmToggle()}${lightButton()}</span>${soundToggle()}<span class="top-wide">${langSwitch()}</span>${menu()}</div>
-  </header><nav class="tabs" data-i18n-aria="common.brand">${TABS.map(([k, h, i, w]) => `<a href="${h}" ${w.includes(active) ? 'aria-current="page"' : ''}>${k === 'folder' && name ? `${icons.badge}<span class="sr-only" data-i18n="nav.folder"></span><span>${name}</span>` : `${icons[i]}<span data-i18n="nav.${k}"></span>`}</a>`).join('')}</nav>${LIBRARY.includes(pageAt().split('/')[1]) ? '<p class="lib"><a href="/rooms" data-i18n="nav.library"></a> <span data-i18n="nav.libraryP"></span></p>' : ''}`
+  </header><nav class="tabs" data-i18n-aria="common.brand">${TABS.map(([k, h, i, w]) => `<a href="${h}" ${w === active ? 'aria-current="page"' : ''}>${k === 'folder' && name ? `${icons.badge}<span class="sr-only" data-i18n="nav.folder"></span><span>${name}</span>` : `${icons[i]}<span data-i18n="nav.${k}"></span>`}</a>`).join('')}</nav>${LIBRARY.includes(pageAt().split('/')[1]) ? '<p class="lib"><a href="/rooms" data-i18n="nav.library"></a> <span data-i18n="nav.libraryP"></span></p>' : ''}`
 }
 
 /** The rooms about the site itself. The same list closes every plain page and the settings panel (menu.ts), which is on every page. */
-const PLACES = [['foundation'], ['rooms', 'map'], ['archive'], ['coverage'], ['credits', '', 'common.credits'], ['support'], ['contact'], ['notice'], ['privacy'], ['terms']]
+const PLACES = [['foundation'], ['words'], ['known'], ['rooms', 'map'], ['archive'], ['coverage'], ['credits', '', 'common.credits'], ['support'], ['contact'], ['notice'], ['privacy'], ['terms']]
 export const places = () => PLACES.map(([to, word, whole]) => `<a href="/${to}" data-i18n="${whole ?? `nav.${word || to}`}"></a>`).join('')
 
 /** The quiet end of every plain page: what used to sit in the bar. */

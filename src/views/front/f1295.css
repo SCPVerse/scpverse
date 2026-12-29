@@ -1,6 +1,2 @@
-/* The words are on the front of the counter, and the button is a cup filled up to the line. */
+/* The words are on the front of the counter. */
 .sfr.fr-1295 .fr-t { border-top: 8px solid #f6e3bd; }
-.sfr.fr-1295 .fr-go { position: relative; min-height: 74px; margin-right: 34px; padding: 24px 30px 12px 22px; border-radius: 5px 5px 26px 26px; background: linear-gradient(#fffaf0 7px, #4a2413 7px 15px, #c0321f 15px 17px, #fffaf0 17px); color: #2b1512; }
-.sfr.fr-1295 .fr-go::after { content: ''; position: absolute; left: 100%; top: 14px; width: 26px; height: 36px; border: 9px solid #fffaf0; border-left: 0; border-radius: 0 20px 20px 0; }
-.sfr.fr-1295 .fr-go:hover { background: linear-gradient(#fffaf0 7px, #4a2413 7px 15px, #c0321f 15px 17px, #ffe2ad 17px); }
-@media (max-width: 860px) { .sfr.fr-1295 .fr-go { width: calc(100% - 40px); } }

@@ -1,7 +1,5 @@
-/* The words are on the rock itself, and the button is a frame drawn with the chalk. */
+/* The words are on the rock itself. */
 .sfr.sfr.fr-169 .fr-h { color: #f3efe0; background: #1b231e; }
 .sfr.sfr.fr-169 .fr-t { background: none; padding-left: 0; }
 .sfr.sfr.fr-169 .fr-t h1 { color: #f0913f; } .sfr.sfr.fr-169 .fr-t h1 small, .sfr.sfr.fr-169 .fr-l { color: #d5dac6; }
-.sfr.sfr.fr-169 .fr-go { min-height: 72px; padding: 12px 40px 12px 30px; color: #fffbee; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='72' viewBox='0 0 320 72' preserveAspectRatio='none'%3E%3Cfilter id='g' x='-5%25' y='-10%25' width='110%25' height='120%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='2' seed='4'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='5'/%3E%3C/filter%3E%3Cpath filter='url(%23g)' fill='none' stroke='%23fff6e0' stroke-width='4.500' d='M9 11C90 6 230 12 312 8c-3 20 1 40-2 54C220 66 90 59 7 64 11 44 6 26 11 5'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; }
-.sfr.sfr.fr-169 .fr-go:hover { background-color: rgb(255 246 224 / 0.16); } .sfr.sfr.fr-169 .fr-tp:hover { color: #f0913f; }
 @media (max-width: 860px) { .sfr.sfr.fr-169 .fr-t { padding-left: 18px; } }

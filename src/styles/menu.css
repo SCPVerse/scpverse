@@ -27,7 +27,7 @@
 .tabs { display: none; }
 @media (max-width: 720px) {
   .topbar .top-nav { display: none; }
-  .tabs { position: fixed; z-index: 42; inset: auto 0 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding-bottom: env(safe-area-inset-bottom, 0px); background: var(--tabs, #14110d); color: var(--tabs-ink, #f3e9d3); border-top: 1px solid color-mix(in srgb, currentColor 30%, transparent); }
+  .tabs { position: fixed; z-index: 42; inset: auto 0 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); padding-bottom: env(safe-area-inset-bottom, 0px); background: var(--tabs, #14110d); color: var(--tabs-ink, #f3e9d3); border-top: 1px solid color-mix(in srgb, currentColor 30%, transparent); }
   .tabs a { display: grid; justify-items: center; align-content: center; gap: 4px; min-height: 58px; color: inherit; text-decoration: none; font: 600 13px/1 'Archivo', system-ui, sans-serif; }
   .tabs a[aria-current] { color: var(--tabs-on, #ffb547); box-shadow: inset 0 3px 0 var(--tabs-on, #ffb547); }
   .tabs a > span:last-child { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -51,7 +51,7 @@
 .mn-n { padding-top: 14px; border-top: 2px solid #1c1813; } .mn-n h2 { font: 800 20px/1.1 'Archivo', sans-serif; } .mn-n div { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; margin-top: 4px; }
 .mn-p .mn-n a { display: flex; align-items: center; min-height: 44px; padding: 0; color: #1c1813 !important; background: none !important; font: 600 16px/1.2 'Archivo', sans-serif; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; } .mn-n a:hover { text-decoration-thickness: 2px; }
 /* M26: the library says where you are */
-.lib { padding: 10px clamp(14px, 3vw, 44px); background: #f8d3a5; color: #2b2320; font: 500 16px/1.35 'Archivo', system-ui, sans-serif; } .lib a { color: inherit; font-weight: 800; }
+.lib { padding: 10px clamp(14px, 3vw, 44px); background: #f8d3a5; color: #2b2320; font: 500 16px/1.35 'Archivo', system-ui, sans-serif; } .lib a { position: relative; color: inherit; font-weight: 800; } .lib a::after { content: ''; position: absolute; inset: -12px 0 -15px; }
 /* M9: rust left by SCP-106, on the very edge of the page */
 .tr106 { position: fixed; z-index: 41; left: 0; top: 0; bottom: 0; width: 13px; pointer-events: none; transition: opacity 1s; } .tr106 svg { width: 100%; height: 100%; }
 @media (max-width: 720px) { .tr106 { width: 8px; } }

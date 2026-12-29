@@ -29,8 +29,20 @@ export function t(): Dict {
   return dicts[lang]
 }
 
+let want: Lang = lang
+const first = new Set<(next: Lang) => Promise<unknown>>()
+/** Something to bring before the page is drawn in the other language (src/data/short-text.ts). */
+export const beforeLang = (fn: (next: Lang) => Promise<unknown>): void => void first.add(fn)
+
 export function setLang(next: Lang): void {
+  want = next
   if (next === lang) return
+  if (!first.size) return apply(next)
+  // without it, the page still changes: only that piece stays empty
+  void Promise.allSettled([...first].map((fn) => fn(next))).then(() => { if (want === next && lang !== next) apply(next) })
+}
+
+function apply(next: Lang): void {
   lang = next
   try {
     localStorage.setItem(KEY, next)

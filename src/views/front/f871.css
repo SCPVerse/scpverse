@@ -1,5 +1,0 @@
-/* The button is a slice: sponge, icing and cherries on top. */
-.sfr.fr-871.is-left .fr-a { padding-top: 16px; }
-.sfr.fr-871.is-left .fr-go { position: relative; min-height: 78px; padding: 20px 30px 12px 22px; border-radius: 3px; background: linear-gradient(#fff6e6 14px, #e9bd74 0 calc(100% - 9px), #fff6e6 0); color: #2b2220; }
-.sfr.fr-871.is-left .fr-go::before { content: ''; position: absolute; left: 14px; right: 14px; top: -15px; height: 18px; background: radial-gradient(circle at 50% 50%, #b3122a 7.6px, transparent 8.4px) 0 50% / 44px 18px round; }
-.sfr.fr-871.is-left .fr-go:hover { background: linear-gradient(#fff 14px, #f3cd8c 0 calc(100% - 9px), #fff 0); }

@@ -8,10 +8,11 @@ import { icons } from './icons'
 import { canInstall, install, shareUrl } from './app'
 import { getHere } from './here'
 import { askChoice, onAsk, WHEN } from './care-ask'
+import './find-now.css'
 
 const T = {
-  en: { copy: 'Copy the link to this page', copied: 'Link copied', install: 'Install as an app', find: 'Find a file', ph: 'Number, name or theme', go: 'Search', set: 'Settings', here: 'What do I do here?' },
-  'pt-BR': { copy: 'Copiar o link desta página', copied: 'Link copiado', install: 'Instalar como aplicativo', find: 'Procurar uma ficha', ph: 'Número, nome ou tema', go: 'Buscar', set: 'Ajustes', here: 'O que eu faço aqui?' },
+  en: { copy: 'Copy the link to this page', copied: 'Link copied', install: 'Install as an app', find: 'Find anything here', ph: 'Number, name or theme', go: 'Search', set: 'Settings', here: 'What do I do here?' },
+  'pt-BR': { copy: 'Copiar o link desta página', copied: 'Link copiado', install: 'Instalar como aplicativo', find: 'Procurar no site', ph: 'Número, nome ou tema', go: 'Buscar', set: 'Ajustes', here: 'O que eu faço aqui?' },
 }
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;')
 
@@ -27,7 +28,7 @@ const shell = (id: 'find' | 'set', icon: string, inside: string) => `<div class=
 
 export function finder(): string {
   const t = T[getLang()]
-  return shell('find', icons.find, `<form class="mn-f" role="search"><label for="mn-q">${t.find}</label><div><input id="mn-q" type="search" autocomplete="off" placeholder="${t.ph}" /><button type="submit" aria-label="${t.go}">${icons.arrow}</button></div></form>`)
+  return shell('find', icons.find, `<form class="mn-f" role="search"><label for="mn-q">${t.find}</label><div><input id="mn-q" type="search" autocomplete="off" placeholder="${t.ph}" /><button type="submit" aria-label="${t.go}">${icons.arrow}</button></div><div class="mn-r"></div></form>`)
 }
 export function menu(): string {
   const L = getLang()
@@ -78,6 +79,19 @@ export function bindMenu(): void {
   })
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && open) close(true)
+  })
+  // what was found so far, under the field; the last letter typed wins
+  let turn = 0
+  document.addEventListener('input', (e) => {
+    const inp = e.target as HTMLInputElement
+    const out = inp.closest?.('.mn-f')?.querySelector<HTMLElement>('.mn-r')
+    if (!out) return
+    const now = ++turn
+    window.setTimeout(() => {
+      if (now !== turn) return
+      if (!inp.value.trim()) return void (out.innerHTML = '')
+      void import('./find-now').then((m) => m.findNow(inp.value)).then((h) => { if (now === turn) out.innerHTML = h }, () => {})
+    }, 140)
   })
   document.addEventListener('submit', (e) => {
     const f = (e.target as HTMLElement).closest('.mn-f')

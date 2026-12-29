@@ -141,6 +141,13 @@ function mount(ctx: PageCtx) {
   let wrap: HTMLElement | null = null
   /** Where it rests when nobody plays: the floor, or on a phone the gap above the buttons. */
   const floor = () => (W < 700 ? Math.min(H, $('.j-say').getBoundingClientRect().top - 20) - R() * 0.8 : H - R() * (mode === 'sleep' ? 1.05 : mode === 'sick' ? 0.56 : 0.78 - restK * 0.22))
+  /** The phrase and the buttons are written over it, so where they are is not floor: on their side it stays on top of
+   *  them. With a pointer, once the room is scrolled away it follows the pointer and nothing else. */
+  const sill = (x: number) => {
+    if (W >= 700 && scrollY > H * 0.4) return Infinity
+    const right = Math.max(...[...main.querySelectorAll('.j-b')].map((b) => b.getBoundingClientRect().right))
+    return x - R() * 1.4 < right ? $('.j-say').getBoundingClientRect().top - R() : Infinity
+  }
   /** Where the corridor opens, at the edge of the room: on the floor, or on a phone above the words. */
   const door = () => {
     const y = W < 700 ? $('.j-say').getBoundingClientRect().top - 12 : H - 36
@@ -298,6 +305,8 @@ function mount(ctx: PageCtx) {
         tx = d > stop ? tx - ((tx - c.x) / d) * stop : c.x
         ty = d > stop ? ty - ((ty - c.y) / d) * stop : c.y
       }
+      // wrapped round a button it is meant to be there; asleep it is in its pen
+      if (!wrap && mode !== 'sleep') ty = Math.min(ty, sill(Math.min(tx, c.x)))
       restK += (rest - restK) * (rest ? 0.03 : 0.14)
       c.vx = (c.vx + (tx - c.x) * 0.012) * 0.86
       c.vy = (c.vy + (ty - c.y) * 0.012) * 0.86
@@ -315,12 +324,14 @@ function mount(ctx: PageCtx) {
       p.x += p.vx
       p.y += p.vy
     }
+    // sweets stop above the words: behind a button nobody sees one, nor what melts it
+    const shelf = candies.length ? Math.min(H - 16, $('.j-say').getBoundingClientRect().top - 20) : 0
     for (const x of candies) {
       if (x.vy) {
         x.y += x.vy
         x.vy += 0.5
-        if (x.y > H - 16) {
-          x.y = H - 16
+        if (x.y > shelf) {
+          x.y = shelf
           x.vy = 0
         }
       }
@@ -760,6 +771,11 @@ function mount(ctx: PageCtx) {
       modeEnd = now + 5200
     }
   })
+  /** On a phone there is no pointer to follow down the file: it stays in its room rather than cross the letters. */
+  // only once there is no room left for it above the words: until then it goes up with them
+  const reading = () => cv.classList.toggle('is-read', W < 700 && scrollY > H * 0.15 && $('.j-say').getBoundingClientRect().top < 56 + R() * 2)
+  addEventListener('scroll', reading, { passive: true })
+  reading()
   addEventListener('pointermove', move, { passive: true })
   addEventListener('pointerdown', down, { passive: true })
   addEventListener('resize', size)
@@ -771,6 +787,7 @@ function mount(ctx: PageCtx) {
   say(bed ? s.sleep : s.start[0], 1500)
   ctx.onEnd(() => {
     cancelAnimationFrame(raf)
+    removeEventListener('scroll', reading)
     clearInterval(clock)
     clearInterval(feel)
     clearInterval(laugh)

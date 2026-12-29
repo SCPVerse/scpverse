@@ -20,12 +20,15 @@ export const OPS: Record<string, Draw> = {
       + man(x - r * 0.66, f + 2, { f: 1, coat: '#f3e6cb', open: '#c2412d', s: 0, hair: 'curly', a: 105, ac: 'ht', as: '--hr:-24deg' }) + man(x + r * 0.68, f + 2, { f: -1, coat: '#3f6d8c', s: 1, hr: 1, hair: 'bun', a: 40, b: 30, hold: R(-4, -8, 13, 16, '#fdf6e4', 1) })
       + desk(16, w * 0.23) + desk(w - 16 - w * 0.23, w * 0.23) + man(26 + w * 0.09, f + 2, { sit: true, back: true, coat: '#e0a13a', s: 2, a: 60, b: 50, noshade: true }) + man(w - 30 - w * 0.08, f + 2, { sit: true, back: true, coat: '#2f7f77', s: 4, hr: 2, hair: 'bob', a: 60, b: 40, noshade: true })
   },
-  // orientation: a lectern, a slide on the wall, new people on chairs
-  first: (w, h) => {
+  // the cell of the statue on cleaning day: two who watch it, one who sweeps
+  cleaning: (w, h) => {
     const f = h - 9
-    return box(w, h, '#e9d9b8', '#b98a55', { dado: '#d9b98a' }) + R(w * 0.34, 14, w * 0.52, h * 0.42, '#fffdf2') + S(`M${w * 0.34} 14h${w * 0.52}`, K, 3) + C(w * 0.6, 14 + h * 0.21, h * 0.13, '#c2412d') + P(`M${w * 0.6 - 5} ${14 + h * 0.15}l13 ${h * 0.06}-13 ${h * 0.06}z`, '#fffdf2') + g('hv', R(w * 0.34 + 4, 18, w * 0.52 - 8, h * 0.42 - 8, '#fffdf2') + T(w * 0.6, 14 + h * 0.3, '?', h * 0.32, '#1f6d68'))
-      + man(w * 0.2, f - 2, { coat: '#1f6d68', s: 1, hr: 2, hair: 'bob', a: 118, ac: 'a-sway', as: '--r:7deg;--t:3s', hold: S('M0 0L13 -14', '#7a4a26', 2.500) }) + P(`M${w * 0.2 - 22} ${f - 28}h20l-4 26h-12z`, '#7a4a26')
-      + [0.52, 0.68, 0.84].map((k, i) => R(w * k - 11, f - 24, 20, 4, '#5a3a22') + R(w * k - 11, f - 40, 3.500, 38, '#5a3a22') + man(w * k, f + 3, { sit: true, back: true, h: height() * 0.94, coat: ['#e0702c', '#7a5a9a', '#f3e6cb'][i], s: [2, 4, 3][i], hr: [0, 1, 4][i], f: -1, a: i === 1 ? 20 : 30, ac: i === 1 ? 'ht' : '', as: '--hr:130deg', noshade: true })).join('')
+    const sx = w * 0.8
+    return box(w, h, '#d9ceb6', '#8d8068', { dado: '#c4b797' }) + R(w * 0.3, 12, w * 0.44, 9, '#f0b53a') + P(`M${w * 0.32} 21h${w * 0.4}l${w * 0.12} ${h - 30}h-${w * 0.62}z`, '#fff3c4', '', 0, 'opacity=".5"')
+      + g('', P(`M${sx - 22} ${f}l3-62q0-10 8-12l2-22 11-8 13 3 5 23q9 3 8 14l-4 64h-14l-2-14-3 14z`, '#a0947a') + S(`M${sx - 22} ${f}l3-62q0-10 8-12l2-22 11-8 13 3 5 23q9 3 8 14l-4 64`, K, 2.500) + C(sx - 3, f - 90, 3.200, '#c22f1d') + C(sx + 8, f - 90, 3.200, '#4d8a3a'))
+      + P(`M${w * 0.5} ${f - 2}q14-7 30 0zM${w * 0.62} ${f - 1}q9-5 20 0z`, '#6b5138')
+      + man(w * 0.14, f, { coat: '#ee7a2d', open: '#ee7a2d', s: 1, hair: 'bun', a: 20, b: 14 }) + man(w * 0.3, f, { coat: '#ee7a2d', open: '#ee7a2d', s: 3, hr: 1, hair: 'curly', a: 16, b: 22 })
+      + man(w * 0.5, f, { coat: '#ee7a2d', open: '#ee7a2d', s: 2, hr: 2, a: 62, ac: 'ht', as: '--hr:-18deg', hold: S('M4 -22L-6 34', '#c98d4e', 3.500) + P('M-14 32h18l3 10h-24z', '#e9d9a8') })
   },
   // dispatch: the switchboard and a phone that jumps on its cradle
   dispatch: (w, h) => {

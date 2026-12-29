@@ -1,5 +1,3 @@
 /* The words are on the page that is open: thick paper, the fold on one side and the green hard cover on the other. */
 .sfr.fr-1230 .fr-t { --pi: #2b2418; --pi2: #5d4a2f; align-self: stretch; align-content: center; border: solid #1f5a37; border-width: 14px 0 14px 18px; background: linear-gradient(90deg, transparent calc(100% - 70px), rgb(96 70 34 / 0.34)), #fdf6e3; color: #2b2418; }
-.sfr.fr-1230 .fr-go { background: #1f5a37; color: #fdf6e3; border-radius: 6px; } .sfr.fr-1230 .fr-go:hover { background: #14432a; }
-.sfr.fr-1230 .fr-tp:hover { color: #1f5a37; }
 @media (max-width: 860px) { .sfr.fr-1230 .fr-t { border-width: 0 0 10px 10px; background: #fdf6e3; } }

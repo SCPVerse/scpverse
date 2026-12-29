@@ -2,7 +2,7 @@
 // Built by tools/build-index.py; loaded only by the rooms that need it.
 import { getLang, type Lang } from '../i18n'
 import { scpById, scps } from './scps'
-import { SHORT } from './short'
+import { shortHook, shortRule } from './short-text'
 
 export const CLASSES = ['Safe', 'Euclid', 'Keter', 'Thaumiel', 'Apollyon', 'Archon', 'Neutralized', 'Explained', 'Decommissioned', 'Pending', 'Esoteric']
 export interface FileRow {
@@ -59,9 +59,9 @@ export { hrefOf, toRead } from './reads'
 export const wikiOf = (f: Pick<FileRow, 'id' | 'at'>) => `https://scp-wiki.wikidot.com/${f.at ?? `scp-${f.id}`}`
 export const hookOf = (id: string, L: Lang = getLang()): string => {
   if (scps.some((s) => s.id === id)) return scpById(id).hook[L]
-  return SHORT[id]?.[L === 'en' ? 0 : 1] ?? ''
+  return shortHook(id, L)
 }
-export const ruleOf = (id: string, L: Lang = getLang()) => SHORT[id]?.[L === 'en' ? 2 : 3] ?? ''
+export const ruleOf = (id: string, L: Lang = getLang()) => shortRule(id, L)
 
 /** Wiki tags in words. Those not here stay out of sight. */
 export const TAG: Record<string, [string, string]> = {

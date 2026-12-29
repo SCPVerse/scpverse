@@ -1,6 +1,6 @@
-// /support: the accounts office of the Site. The open ledger says what the site costs, the safe shows what is really in it
-// (a moth, while nobody has given anything), and the wall holds the plates of whoever helped. Every figure comes from
-// data/support.ts; a figure that does not exist is said to be missing. The office, the medals and the texts are SCPVerse creations.
+// /support: the accounts office of the Site. The sheet says how to help, for whoever wants to, the safe shows what is really in it
+// (a moth, while nobody has given anything), and the wall holds the plates of whoever helped. What the site costs is not shown
+// here (the owner, 28/12/2026). The office, the medals and the texts are SCPVerse creations.
 import './support.css'
 import type { View } from '../router'
 import type { Lang } from '../i18n'
@@ -14,15 +14,12 @@ import { onSession, put as putAccount, session } from '../session'
 import { setWall } from '../online'
 import { loop, sfx } from '../audio/samples'
 import { hush, note } from '../audio/sound'
-import { books, dayText, MEDALS, medalSvg, reais, type Custo, type Doador, type MedalId } from '../data/support'
+import { books, dayText, MEDALS, medalSvg, reais, type Doador, type MedalId } from '../data/support'
 
 const T = {
   en: {
-    h: 'Site accounts', lead: 'SCPVerse is a free fan project. This is the open book of what it costs, and you can help pay for it.', demo: 'Example data, development only',
-    out: 'What goes out', what: 'Expense', val: 'Amount', since: 'Since {d}', later: 'Has not started yet', inUse: 'Already in use', todo: 'not entered yet', per: { mes: 'a month', ano: 'a year', 'uma vez': 'once' },
-    todoP: 'A line in pencil is an expense we know about, with no amount in the book yet.', sum: 'Total a month', once: 'Paid once', part: 'Only what has started and has an amount is added up. A yearly cost goes in divided by twelve.', nosum: 'No sum yet: the amounts are missing.',
-    seen: 'Checked against the receipts on {d}', unseen: 'Nobody has signed the check yet.',
-    inn: 'What comes in', n0: 'Nothing written down so far.', n1: 'One contribution written down so far.', nn: '{n} contributions written down so far.', pays: 'All of it pays for what is written under “What goes out”.',
+    h: 'Site accounts', lead: 'SCPVerse is a free fan project. If you like, you can help keep it going.', demo: 'Example data, development only',
+    inn: 'If you want to help', pays: 'What comes in helps pay the bills of the site.',
     rule: 'Supporting opens nothing. Files, games and rooms are the same for those who give and those who do not.', thanks: 'What you get is a medal and a plate on the wall, with your codename or with no name.',
     give: 'Support once', month: 'Support every month', how: 'You choose the amount, from R$ 5 to R$ 1,000. Payment is made at Stripe, by card or by Pix.', notYet: 'Monthly support is not open yet, nor are its two medals.', badge: 'Your badge is open: the medal goes to it.', noBadge: 'To receive the medal, open your badge in <a href="/mine">My folder</a> first.', soon: 'Support is not open yet.', soonP: 'It will take cards and Pix. When it is ready, the button appears right here.',
     open: 'Open the safe', shut: 'Close the safe', in0: 'Empty, except for a moth. It is not on the payroll.', in1: 'One envelope. Somebody helped.', inn2: '{n} envelopes, one for each time somebody helped.',
@@ -36,11 +33,8 @@ const T = {
     hands: 'Helping without money', handsP: 'Tell us what is broken or what is missing.', tell: 'Talk to the gatehouse', gh: 'GitHub', ghP: 'Code and open tasks', dc: 'Discord', dcP: 'To talk to people', way: 'on its way',
   },
   'pt-BR': {
-    h: 'Contabilidade do Sítio', lead: 'O SCPVerse é um projeto de fã, de graça. Este é o livro aberto do que ele custa, e dá para ajudar a pagar.', demo: 'Dados de exemplo, só no desenvolvimento',
-    out: 'O que sai', what: 'Gasto', val: 'Valor', since: 'Desde {d}', later: 'Ainda não começou', inUse: 'Já em uso', todo: 'a lançar', per: { mes: 'por mês', ano: 'por ano', 'uma vez': 'uma vez' },
-    todoP: 'Linha a lápis é gasto que já se conhece, mas ainda sem valor anotado no livro.', sum: 'Total por mês', once: 'Pago uma vez', part: 'Só entra na soma o que já começou e tem valor. O gasto anual entra dividido por doze.', nosum: 'Ainda sem soma: faltam os valores.',
-    seen: 'Conferido com os recibos em {d}', unseen: 'Ninguém assinou a conferência ainda.',
-    inn: 'O que entra', n0: 'Nada anotado até agora.', n1: 'Um apoio anotado até agora.', nn: '{n} apoios anotados até agora.', pays: 'Tudo paga o que está anotado em “O que sai”.',
+    h: 'Contabilidade do Sítio', lead: 'O SCPVerse é um projeto de fã, de graça. Se você quiser, dá para ajudar a manter.', demo: 'Dados de exemplo, só no desenvolvimento',
+    inn: 'Se você quiser ajudar', pays: 'O que entra ajuda a pagar as contas do site.',
     rule: 'Apoiar não libera nada. As fichas, os jogos e as salas são iguais para todo mundo.', thanks: 'Você ganha uma medalha e uma placa na parede, com o seu codinome ou sem nome.',
     give: 'Apoiar uma vez', month: 'Apoiar todo mês', how: 'Você escolhe o valor, de R$ 5 a R$ 1.000. O pagamento é feito na Stripe, com cartão ou Pix.', notYet: 'O apoio de todo mês ainda não abriu, nem as duas medalhas dele.', badge: 'Seu crachá está aberto: a medalha vai para ele.', noBadge: 'Para receber a medalha, abra antes o seu crachá em <a href="/mine">Minha pasta</a>.', soon: 'O apoio ainda não abriu.', soonP: 'Vai aceitar cartão e Pix. Quando estiver pronto, o botão aparece bem aqui.',
     open: 'Abrir o cofre', shut: 'Fechar o cofre', in0: 'Vazio, fora uma traça. Ela não está na folha de pagamento.', in1: 'Um envelope. Alguém ajudou.', inn2: '{n} envelopes, um para cada vez que alguém ajudou.',
@@ -82,20 +76,9 @@ const plate = (d: Doador, t: Words, L: Lang) => {
 /** Donations whose value was kept private never compete: they come after, by date. */
 const sorted = (l: Doador[], by: 'new' | 'big') => [...l].sort((a, b) => (by === 'big' ? (b.valor ?? -1) - (a.valor ?? -1) : 0) || b.data.localeCompare(a.data))
 
-const row = (k: Custo, t: Words, L: Lang) => `<tr class="${k.valor === null ? 'is-pencil' : ''}"><th scope="row">${esc(k.nome[L])}<small>${k.desde ? put(t.since, { d: dayText(k.desde, L) }) : k.emUso ? t.inUse : t.later}</small></th><td>${k.valor === null ? t.todo : `${reais(k.valor, L, k.moeda)}${k.periodo ? `<small>${t.per[k.periodo]}</small>` : ''}`}</td></tr>`
-const sums = (list: Custo[], t: Words, L: Lang) => {
-  const known = list.filter((k) => k.valor && (k.desde || k.emUso))
-  const month = known.filter((k) => k.periodo === 'mes' || k.periodo === 'ano')
-  const once = known.filter((k) => k.periodo === 'uma vez')
-  // each currency on its own: a rate of the day would be a made-up figure tomorrow
-  const add = (l: Custo[]) => ([undefined, 'USD'] as const).map((c) => [c, l.filter((k) => k.moeda === c).reduce((s, k) => s + (k.periodo === 'ano' ? k.valor! / 12 : k.valor!), 0)] as const).filter(([, v]) => v).map(([c, v]) => reais(v, L, c)).join(' + ')
-  if (!month.length && !once.length) return `<p class="sup-sum is-none">${known.length ? t.part : t.nosum}</p>`
-  return `<dl class="sup-sum">${month.length ? `<div><dt>${t.sum}</dt><dd>${add(month)}</dd></div>` : ''}${once.length ? `<div><dt>${t.once}</dt><dd>${add(once)}</dd></div>` : ''}</dl>${month.length + once.length < list.length ? `<p class="sup-sm">${t.part}</p>` : ''}`
-}
-
 export function supportView(): View {
   setHere(
-    tr('See what the site costs, open the safe and, if you like, help pay for it. Below is the plate you would get.', 'Veja o que o site custa, abra o cofre e, se quiser, ajude a pagar. Mais embaixo está a placa que seria sua.'),
+    tr('Open the safe and, if you like, help the site. Below is the plate you would get.', 'Abra o cofre e, se quiser, ajude o site. Mais embaixo está a placa que seria sua.'),
     tr('Supporting unlocks nothing: everything here is the same for everybody.', 'Apoiar não libera nada: tudo aqui é igual para todo mundo.'),
   )
   // with a badge open the choice is the account's, saved at once; without one it only shows how a plate looks
@@ -121,13 +104,8 @@ export function supportView(): View {
           <p class="sup-said" aria-live="polite">${open ? said(n, t) : ''}</p>
         </div>
         <div class="sup-book">
-          <div class="sup-pg"><h2>${t.out}</h2>
-            <table><thead><tr><th scope="col">${t.what}</th><th scope="col">${t.val}</th></tr></thead><tbody>${b.custos.map((k) => row(k, t, L)).join('')}</tbody></table>
-            ${sums(b.custos, t, L)}${b.custos.some((k) => k.valor === null) ? `<p class="sup-sm">${t.todoP}</p>` : ''}
-            <p class="sup-sign">${b.conferidoEm ? put(t.seen, { d: dayText(b.conferidoEm, L) }) : t.unseen}</p></div>
           <div class="sup-pg"><h2>${t.inn}</h2>
-            <p class="sup-n">${n ? put(n === 1 ? t.n1 : t.nn, { n }) : t.n0}</p><p>${t.pays}</p>
-            <p class="sup-rule">${t.rule}</p><p>${t.thanks}</p>
+            <p>${t.pays}</p><p class="sup-rule">${t.rule}</p><p>${t.thanks}</p>
             ${donate ? `${out(donate, t.give, 'sup-give')}${monthly ? out(monthly, t.month, 'sup-give is-2') : ''}<p class="sup-sm">${t.how}</p>${monthly ? '' : `<p class="sup-sm">${t.notYet}</p>`}${session().open?.login ? `<p class="sup-sm">${session().account ? t.badge : t.noBadge}</p>` : ''}` : `<div class="sup-soon"><b>${t.soon}</b><p>${t.soonP}</p></div>`}</div>
         </div>
       </section>

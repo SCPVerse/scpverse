@@ -9,7 +9,7 @@ html[data-light='dark'] .gate { --gs1: #131a38; --gs2: #33406e; --g1: #2b3560; -
 .gate :focus-visible { outline: 3px solid var(--gi); outline-offset: 3px; }
 .gate-art { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; }
 .g-m1 { fill: var(--g1); } .g-m2 { fill: var(--g2); } .g-gr { fill: var(--gg); } .g-rd { fill: var(--gr); }
-.g-in .in-eyes, .fd .in-eyes, .in-face .in-eyes { transform-box: fill-box; transform-origin: center; animation: in-blink 5.2s infinite; }
+.g-in .in-eyes, .cln .in-eyes { transform-box: fill-box; transform-origin: center; animation: in-blink 5.2s infinite; }
 @keyframes in-blink { 0%, 95%, 100% { transform: none; } 97.500% { transform: scaleY(0.1); } }
 html.calm .in-eyes { animation: none !important; } @media (prefers-reduced-motion: reduce) { .in-eyes { animation: none !important; } }
 .gate-top { display: flex; align-items: center; gap: 10px; }
@@ -17,12 +17,13 @@ html.calm .in-eyes { animation: none !important; } @media (prefers-reduced-motio
 .gate-top .lang, .gate-top .sound-b { border-color: currentColor; } .gate-top :is(.lang-b, .sound-b) { min-height: 44px; min-width: 44px; color: var(--gi); font: 700 16px/1 'Archivo', sans-serif; }
 .gate-top .lang-b.is-on, .gate-top .sound-b.is-on { background: var(--gp); color: var(--gpi); }
 .gate-inner { align-self: center; width: min(100%, 560px); padding-bottom: clamp(0px, 9vh, 110px); }
-.gate-word { font: 800 clamp(3rem, 6.4vw, 6.2rem)/0.95 'Archivo', sans-serif; letter-spacing: -0.03em; text-wrap: balance; }
+.gate-word { font: 800 clamp(2.9rem, 5vw, 4.9rem)/0.96 'Archivo', sans-serif; letter-spacing: -0.03em; text-wrap: balance; }
 .gate-lead { margin-top: 20px; max-width: 24em; font-size: clamp(19px, 1.65vw, 23px); line-height: 1.42; font-weight: 500; }
 .gate-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
 .gate-actions button { min-height: 58px; padding: 0 24px; border: 2px solid var(--gp); font: 700 19px/1.15 'Archivo', sans-serif; color: var(--gi); }
 .gate-actions .gate-day { background: var(--gp); color: var(--gpi); } .gate-actions button:hover { background: #a3271a; border-color: #a3271a; color: #fff8ea; }
-.gate-snd { display: inline-flex; align-items: center; gap: 10px; min-height: 46px; margin-top: 12px; padding: 0; color: var(--gi); font: 600 17px/1 'Archivo', sans-serif; text-decoration: underline; text-underline-offset: 4px; }
+.gate-more { display: flex; flex-direction: column; align-items: flex-start; margin-top: 10px; } .gate.is-asking .gate-know { display: none; }
+.gate-snd, .gate-more .gate-know { display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 0; color: var(--gi); font: 600 17px/1 'Archivo', sans-serif; text-decoration: underline; text-underline-offset: 4px; }
 .gate-inner { position: relative; } .gate-stamp { position: absolute; left: clamp(0px, 2vw, 40px); top: 0; padding: 10px 20px 8px; border: 6px solid #9b1c10; border-radius: 6px; background: #fff3da; color: #9b1c10; font: 850 clamp(2.2rem, 4.6vw, 4.2rem)/1 'Archivo', sans-serif; rotate: -7deg; white-space: nowrap; }
 [data-g] { cursor: pointer; } .gate button:disabled { cursor: default; }
 .gate.is-going { overflow: hidden; } .gate.is-going .gate-art { position: fixed; inset: 0; width: 100%; height: 100%; margin: 0; } .gate.is-going::before { content: none; }
@@ -35,6 +36,12 @@ html.calm .in-eyes { animation: none !important; } @media (prefers-reduced-motio
   .gate::before { content: ''; position: absolute; z-index: -1; inset: 0 0 auto; height: 70px; background: var(--gs1); }
   .gate-top { padding-bottom: 12px; }
   .gate-inner { grid-row: 3; align-self: start; padding: 16px 0 0; color: #fff3e2; --gi: #fff3e2; --gp: #ffd68a; --gpi: #26150f; }
-  .gate-word { font-size: clamp(2.5rem, 12vw, 3.2rem); } .gate-lead { margin-top: 10px; font-size: 18px; } .gate-actions { margin-top: 16px; gap: 10px; } .gate-actions button { flex: 1 1 100%; min-height: 54px; }
-  .gate-snd { margin-top: 4px; } .gate-foot { grid-row: 4; align-self: end; align-items: flex-start; flex-direction: column; gap: 8px; margin-top: 8px; font-size: 14px; } .gate-foot .rt { max-width: none; font-size: 14px; } .gate-foot a { padding: 2px 0; }
+  .gate-word { font-size: clamp(2.05rem, 9.6vw, 2.7rem); } .gate-lead { margin-top: 10px; font-size: 18px; } .gate-actions { margin-top: 16px; gap: 10px; } .gate-actions button { flex: 1 1 100%; min-height: 54px; }
+  .gate-more { flex-flow: row wrap; gap: 0 28px; margin-top: 4px; } .gate-foot { grid-row: 4; align-self: end; align-items: flex-start; flex-direction: column; gap: 8px; margin-top: 8px; font-size: 14px; } .gate-foot .rt { max-width: none; font-size: 14px; } .gate-foot a { padding: 2px 0; }
 }
+/* the year somebody stopped following, asked at the window */
+.gate-yl { display: inline-flex; align-items: center; gap: 12px; min-height: 58px; font: 700 19px/1.15 'Archivo', sans-serif; } .gate-yl select { min-height: 58px; padding: 0 16px; border: 2px solid var(--gp); border-radius: 0; background: #fff8ea; color: #24140f; font: 800 22px/1 'Archivo', sans-serif; }
+@media (min-width: 721px) { .gate-yl { flex: 1 1 100%; } }
+@media (max-width: 720px) { .gate-yl { flex: 1 1 100%; justify-content: space-between; min-height: 54px; } .gate-yl select { min-height: 54px; flex: 0 1 50%; } }
+/* a phone on its side: what to press falls on the dark ground */
+@media (max-height: 480px) and (min-width: 721px) { .gate .gate-inner { width: min(100%, 460px); padding: 0 0 12px; } .gate-word { font-size: 2.2rem; } .gate-lead { margin-top: 10px; font-size: 17px; line-height: 1.35; } .gate-actions { margin-top: 14px; } .gate-actions button { min-height: 50px; background: #fff8ea; color: #26150f; border-color: #26150f; } .gate-actions .gate-day { background: #ffd68a; color: #26150f; } .gate-more > button.gate-know, .gate-more > .gate-snd { color: #fff3e2; } .gate .g-bar { display: none; } .gate-inner { --gi: #fff3e2; } .gate .gate-word, .gate .gate-lead { color: #26150f; } html[data-light='dark'] .gate :is(.gate-word, .gate-lead) { color: #f4f1e6; } }

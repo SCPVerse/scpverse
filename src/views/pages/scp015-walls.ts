@@ -64,7 +64,7 @@ export function layWall(i: number, W: number, H: number, u: number): Laid {
 export const reach = (i: number, l: Laid, t: number, u: number) => l.grow.map((r, n) => Math.min(r.len, WALLS[i].grow[n].had * u + Math.max(0, t - n * 2.1) * 150 * u))
 export const MOST = 14
 
-export function paintWall(g: G, i: number, l: Laid, W: number, H: number, u: number, grown: number, name?: (g: G) => void) {
+export function paintWall(g: G, i: number, l: Laid, W: number, H: number, u: number, grown: number, name?: (g: G) => void, under?: (g: G) => void) {
   heap(g, W, H, u, WALLS[i].seed)
   if (WALLS[i].knock >= 0) gap(g, l.hole[0], l.hole[1], u)
   const glass = l.runs.findIndex((r) => r.m === 'glass')
@@ -96,6 +96,8 @@ export function paintWall(g: G, i: number, l: Laid, W: number, H: number, u: num
     g.fillStyle = '#8f9a83'
     for (let q = 0; q < W; q += 34 * u) (g.beginPath(), g.moveTo(q, y + 14 * u), g.lineTo(q + 18 * u, y + 14 * u), g.lineTo(q + 12 * u, y + 21 * u), g.lineTo(q - 6 * u, y + 21 * u), g.fill())
   }
+  // what was there before the new ones came: they lie over it
+  under?.(g)
   reach(i, l, grown, u).forEach((b, n) => {
     if (b < 8) return
     const big = WALLS[i].grow[n].under && l.runs.find((r) => r.j)

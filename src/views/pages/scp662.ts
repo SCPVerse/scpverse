@@ -520,7 +520,6 @@ function mount(ctx: PageCtx) {
   const drop = () => {
     if (!grab) return
     if (grab.far > 8) dropped = performance.now()
-    else if (performance.now() - lastRing > 900) later(40, () => performance.now() - lastRing > 900 && tell(SEEN.bell))
     grab = null
     bellB.classList.remove('is-held')
     if (reduced) (hangs.x = hangs.y = hangs.r = 0), swing()
@@ -529,11 +528,9 @@ function mount(ctx: PageCtx) {
   bellB.addEventListener('pointerup', drop)
   bellB.addEventListener('pointercancel', drop)
   bellB.addEventListener('click', (e) => {
-    // the keyboard shakes it; a tap only lifts it, unless it has been tapped before
-    if (e.detail === 0 || (taps++ >= 1 && performance.now() - dropped > 400)) shake()
-    else if (performance.now() - dropped > 400 && !reduced) gsap.fromTo(hangs, { r: 0 }, { r: 9, duration: 0.09, repeat: 3, yoyo: true, onUpdate: swing })
+    // one click, tap or key shakes it. The click that ends a drag does not: the hand was already shaking it
+    if (e.detail === 0 || performance.now() - dropped > 400) shake()
   })
-  let taps = 0
 
   // ------------------------------------------------ hands on the room
   const use = (g: SVGGElement) => {

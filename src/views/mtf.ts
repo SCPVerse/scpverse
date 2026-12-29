@@ -13,6 +13,7 @@ import { voice, type Line } from '../audio/samples'
 import { hrefOf } from '../data/files'
 import { FORCES, forceById, MTF_PAGE, WHERE, type Force } from '../data/mtf'
 import { emblem, item, jacket } from './mtf-art'
+import { sides } from '../ui/sides'
 
 const T = {
   en: {
@@ -68,7 +69,7 @@ function hub(main: HTMLElement, l: L, end: (f: () => void) => void) {
   const calm = reducedMotion()
   const open = new Set(getNote<string[]>('mtf.open', []))
   main.innerHTML = `<div class="mtf mt-hub">
-    <header class="mt-h"><div><h1>${t.h}</h1><p class="mt-lead">${t.lead}</p></div><div class="mt-w"><p>${t.what}</p><p class="mt-how"><b>${t.how}</b> <span>${open.size ? t.seen.replace('{n}', String(open.size)) : t.none}</span></p></div></header>
+    <header class="mt-h">${sides(l, 'mtf')}<div><h1>${t.h}</h1><p class="mt-lead">${t.lead}</p></div><div class="mt-w"><p>${t.what}</p><p class="mt-how"><b>${t.how}</b> <span>${open.size ? t.seen.replace('{n}', String(open.size)) : t.none}</span></p></div></header>
     <ul class="mt-wall">${FORCES.map((f, i) => `<li style="${css(f)}"><a class="lk${open.has(f.id) ? ' is-open' : ''}" href="/mtf/${f.id}" data-i="${i}"><span class="lk-in" aria-hidden="true">${jacket(f.id, f.ink)}</span><span class="lk-d">${VENTS}<span class="lk-m">${emblem(f.id)}</span><span class="lk-n"><b lang="en">${esc(f.nick)}</b><span>${f.code}</span></span><i class="lk-h" aria-hidden="true"></i></span><span class="lk-t">${esc(WHERE[f.id][l])}</span></a></li>`).join('')}</ul>
     <a class="mt-play" href="/dispatch"><span><b>${t.play}</b><span>${t.playT}</span></span><i>${t.playGo}</i></a>
     ${credits(l)}</div>`

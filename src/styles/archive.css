@@ -66,3 +66,8 @@ html[data-light='light'] .arq-page .arq-chip[aria-pressed='true'] { color: #fffa
 html[data-light='light'] .arq-page .card-img { background: radial-gradient(circle at 50% 40%, #dccfae, #c3b189); }
 html[data-light='light'] .arq-page .card-cred { background: #fffaf0; }
 @media (hover: none) { html[data-light='light'] .arq-page .card-cred { background: none; } }
+/* small drawings, areas a finger can hit: the chips and the links to the source page */
+@media (pointer: coarse), (max-width: 720px) {
+  .arq-chip, .card-cred a, .arq-f a { position: relative; } .arq-chip::after { content: ''; position: absolute; inset: -4px -4px; } .arq-f a::after { content: ''; position: absolute; inset: -13px -6px; }
+  .card-cred a::after { content: ''; position: absolute; inset: -13px -6px -12px; }
+}

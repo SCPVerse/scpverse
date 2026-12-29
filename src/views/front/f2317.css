@@ -1,4 +1,0 @@
-/* The button is the badge that opens the first level: slot, plastic and magnetic stripe. */
-.sfr.fr-2317.fr-2317 .fr-go { position: relative; align-items: flex-end; min-width: 264px; min-height: 148px; padding: 0 22px 20px; border-radius: 14px; background: radial-gradient(5px 5px at calc(50% - 16px) 20px, var(--pg) 96%, transparent), radial-gradient(5px 5px at calc(50% + 16px) 20px, var(--pg) 96%, transparent), linear-gradient(var(--pg), var(--pg)) 50% 15px / 32px 10px no-repeat, linear-gradient(var(--pi), var(--pi)) 0 44px / 100% 30px no-repeat, var(--pa); }
-.sfr.fr-2317.fr-2317 .fr-go:hover { background-color: #7c140e; }
-@media (max-width: 860px) { .sfr.fr-2317.fr-2317 .fr-go { width: auto; min-height: 134px; } }

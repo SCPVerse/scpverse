@@ -1,4 +1,3 @@
-import './f120.css'
 import type { Front } from '../../ui/front'
 const x = (en: string, pt: string) => ({ en, 'pt-BR': pt })
 export const front: Front = {

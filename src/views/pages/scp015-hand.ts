@@ -143,6 +143,21 @@ export function fist(g: G, x: number, y: number, k: number, from: Pt, turn: numb
   }
   g.restore()
 }
+/** Nair’s gloved hand, coming along the rope from outside the picture to pull it. */
+export function grip(g: G, x: number, y: number, k: number) {
+  g.save()
+  g.translate(x, y)
+  g.scale(k, k)
+  g.lineJoin = 'round'
+  g.lineCap = 'round'
+  const r = (a: number, b: number, w: number, h: number, c: string, q: number) => ((g.fillStyle = c), (g.strokeStyle = INK), (g.lineWidth = 4), g.beginPath(), g.roundRect(a, b, w, h, q), g.stroke(), g.fill())
+  r(-900, -23, 880, 46, '#2f7d6d', 10)
+  r(-30, -27, 20, 54, '#52a08e', 6)
+  r(-14, -29, 46, 56, '#e3b322', 17)
+  for (let i = 0; i < 4; i++) r(-10 + i * 11, -34, 11, 30, '#f0c43c', 5)
+  r(-6, 2, 36, 17, '#f0c43c', 8)
+  g.restore()
+}
 /** The box for the tools, by the way in. */
 export function box(g: G, x: number, y: number, k: number, full: boolean) {
   g.save()
