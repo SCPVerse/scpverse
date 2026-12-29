@@ -14,7 +14,7 @@ import { acsBar, bindAcs } from '../../ui/acs-bar'
 import { acsOf } from '../../ui/acs-of'
 import { reducedMotion } from '../../ui/calm'
 import type { Lang } from '../../i18n'
-import { say, trial, type Two } from './pvfim-kit'
+import { pieces, say, trial, type Two } from './pvfim-kit'
 
 const T = {
   h: ['Go in, clean, come out', 'Entrar, limpar e sair'] as Two,
@@ -57,7 +57,8 @@ const shut = '<svg class="pt-shut" viewBox="0 0 40 24" aria-hidden="true"><path 
 /** The lid stays open for as long as this visit lasts, in either language. */
 let lifted = false
 
-export const view = () => trial(scp173View(), 'fimestatua', (root, L: Lang) => {
+/** Also worn by the cover of this SCP, at /scp/NNN (src/views/front). */
+export const dress = (root: HTMLElement, L: Lang) => {
   const word = say(T.tape, L)
   // where each tape is in each step: [from, to] in hundredths of the step's height
   const TAPE: Record<number, [a: [number, number][], b: [number, number][]]> = { 1: [[[16, 100]], [[16, 100]]], 2: [[[0, 100]], [[0, 100]]], 3: [[[0, 16], [38, 100]], [[0, 58], [80, 100]]], 4: [[[0, 100]], [[0, 100]]], 5: [[[0, 100]], [[0, 100]]], 6: [[[0, 62]], [[0, 62]]] }
@@ -90,9 +91,16 @@ export const view = () => trial(scp173View(), 'fimestatua', (root, L: Lang) => {
   const q = (s: string) => [...root.querySelectorAll<HTMLElement>(`.credit173 ${s}`)].map((e) => e.cloneNode(true) as HTMLElement)
   const mine = document.createElement('p')
   mine.textContent = say(T.ours, L)
-  el.querySelector('.pt-lab')!.append(...q('> p:first-of-type'), ...q('> .cr-ours'), mine, ...q('> .cr-links'))
-  root.querySelector('.pt')?.remove()
-  root.querySelector('.credit173')!.before(el)
+  const under = root.querySelector('.credit173')
+  if (under) {
+    el.querySelector('.pt-lab')!.append(...q('> p:first-of-type'), ...q('> .cr-ours'), mine, ...q('> .cr-links'))
+    root.querySelector('.pt')?.remove()
+    under.before(el)
+  } else {
+    const { old, credit, ours, links } = pieces(root)
+    el.querySelector('.pt-lab')!.append(credit, ours, mine, ...links)
+    old.replaceWith(el)
+  }
   const offBar = bindAcs(el)
   const lid = el.querySelector<HTMLElement>('.pt-lid')!
   const plate = () => {
@@ -104,6 +112,7 @@ export const view = () => trial(scp173View(), 'fimestatua', (root, L: Lang) => {
   lid.addEventListener('click', (e) => {
     if (!(e.target as HTMLElement).closest('button')) return
     if (!hasClearance()) {
+      if (!under) return root.querySelector<HTMLElement>('.fr-go')?.click()
       scrollTo({ top: 0, behavior: reducedMotion() ? 'instant' : 'smooth' })
       return root.querySelector<HTMLElement>('.cell-scene')?.focus({ preventScroll: true })
     }
@@ -145,4 +154,5 @@ export const view = () => trial(scp173View(), 'fimestatua', (root, L: Lang) => {
   ;[el, ...slots].forEach((s) => io.observe(s))
   document.addEventListener('visibilitychange', next)
   return { el, off: () => { offBar(); offCard(); io.disconnect(); clearTimeout(left); document.removeEventListener('visibilitychange', next) } }
-})
+}
+export const view = () => trial(scp173View(), 'fimestatua', dress)

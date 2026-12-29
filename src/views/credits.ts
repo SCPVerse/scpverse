@@ -93,7 +93,7 @@ export function creditsView(): View {
                 .map(
                   (i) => `<tr><th scope="row"><span class="art-n"><span class="art-ic"><img src="${galleryUrl(i, true)}" alt="" loading="lazy" decoding="async" width="40" height="40" /></span><span>${i.name}<small>${c.groups[i.group]}</small></span></span></th>
                   <td data-label="${c.colAuthor}">${i.author}${i.derivedFrom ? `<small>${fill(c.derivedFrom, { file: i.derivedFrom.file, author: i.derivedFrom.author })}</small>` : ''}</td>
-                  <td data-label="${c.colLicence}">${i.licence}<small>${i.changes === 'recoloured' ? c.modified : i.changes === 'cleaned' ? c.cleaned : c.unchanged} · ${i.basis === 'licenceBox' ? c.basisLicenceBox : i.basis === 'pageCredit' ? c.basisPage : c.basisAcs}</small></td>
+                  <td data-label="${c.colLicence}">${i.licence}<small>${i.changes === 'recoloured' ? c.modified : i.changes === 'cleaned' ? c.cleaned : i.changes === 'smaller' ? c.smaller : c.unchanged} · ${i.basis === 'licenceBox' ? c.basisLicenceBox : i.basis === 'pageCredit' ? c.basisPage : c.basisAcs}</small></td>
                   <td data-label="${c.colSource}">${ext(i.page, c.page)} · ${ext(i.fileUrl, c.file)}</td></tr>`,
                 )
                 .join('')}

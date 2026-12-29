@@ -1,4 +1,5 @@
 import './f002.css'
+import { report } from '../pages/scp002-end'
 import type { Front } from '../../ui/front'
 
 const x = (en: string, pt: string) => ({ en, 'pt-BR': pt })
@@ -19,5 +20,10 @@ export const front: Front = {
       x('It stays plugged in all the time, as if it were charging, and the air pressure around it is kept lower than outside. If the power goes out, the emergency barrier is closed and everybody leaves the area.', 'Fica ligado na tomada o tempo todo, como se estivesse carregando, e a pressão do ar em volta dele é sempre mais baixa que a de fora. Se a luz cair, a barreira de emergência é fechada e todo mundo sai da área.'),
       x('Within 20 metres, only in twos or more, touching each other all the time. Going in takes Level 3, or written permission from two Level 4 administrators who work somewhere else.', 'A menos de 20 metros, só em duas pessoas ou mais, encostadas uma na outra o tempo todo. Para entrar é preciso Nível 3, ou autorização por escrito de dois administradores de Nível 4 que trabalhem em outro lugar.'),
     ],
+  },
+  page: {
+    down: x('Scroll down to read the inspection report', 'Role para ler o laudo da vistoria'),
+    wear: (ctx) => ctx.onEnd(report(ctx)),
+    end: { h: x('Two photographs of the same room', 'Duas fotos da mesma sala'), play: x('Find what changed between one and the next.', 'Ache o que mudou de uma para a outra.') },
   },
 }

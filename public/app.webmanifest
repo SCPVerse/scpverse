@@ -1,8 +1,8 @@
 {
   "name": "SCPVerse",
   "short_name": "SCPVerse",
-  "description": "Portal de fã do universo SCP: fichas, jogos e histórias.",
-  "lang": "pt-BR",
+  "description": "A fan portal of the SCP universe: files, games and stories.",
+  "lang": "en",
   "id": "/",
   "start_url": "/",
   "scope": "/",
@@ -15,7 +15,7 @@
     { "src": "app-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "shortcuts": [
-    { "name": "Caso do dia", "url": "/daily" },
-    { "name": "Jogos", "url": "/rooms" }
+    { "name": "Case of the day", "url": "/daily" },
+    { "name": "Games", "url": "/rooms" }
   ]
 }

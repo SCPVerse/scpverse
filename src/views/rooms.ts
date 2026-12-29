@@ -28,8 +28,8 @@ import { intercom, type Car } from './rooms-calls'
 
 const x = (en: string, pt: string): Text => ({ en, 'pt-BR': pt })
 const T = {
-  en: { h: 'The Site', p: 'Every room is a door. The lights stay on where you have been.', find: 'Find a room', findL: 'Name or number', none: 'No door with that name in this building.', close: 'Close', walk: 'Walk this floor', ours: 'This building was drawn by SCPVerse. It is not one of the Sites on the wiki. The people on the intercom are ours too; what each SCP does comes from its file.', been: 'You have been here', lift: 'Lift', works: 'Being built', down: 'The stairs go on. The drawing does not.', lib: 'The library', libP: 'Here we step out of the story: these rooms are about the SCP Wiki', floor: 'Floor' },
-  'pt-BR': { h: 'O Sítio', p: 'Cada sala é uma porta. A luz fica acesa por onde você já passou.', find: 'Procurar uma sala', findL: 'Nome ou número', none: 'Neste prédio não tem porta com esse nome.', close: 'Fechar', walk: 'Andar por aqui', ours: 'Este prédio foi desenhado pelo SCPVerse. Ele não é um dos Sítios da wiki. Quem chama no interfone também é nosso; o que cada SCP faz vem da ficha dele.', been: 'Você já esteve aqui', lift: 'Elevador', works: 'Em obras', down: 'A escada continua. O desenho, não.', lib: 'A biblioteca', libP: 'Aqui a gente sai da história: estas salas falam da SCP Wiki', floor: 'Andar' },
+  en: { h: 'The Site', up: 'R', roof: 'Roof', p: 'Every room is a door. The lights stay on where you have been.', find: 'Find a room', findL: 'Name or number', none: 'No door with that name in this building.', close: 'Close', walk: 'Walk this floor', ours: 'This building was drawn by SCPVerse. It is not one of the Sites on the wiki. The people on the intercom are ours too; what each SCP does comes from its file.', been: 'You have been here', lift: 'Lift', works: 'Being built', down: 'The stairs go on. The drawing does not.', lib: 'The library', libP: 'Here we step out of the story: these rooms are about the SCP Wiki', floor: 'Floor' },
+  'pt-BR': { h: 'O Sítio', up: 'T', roof: 'Telhado', p: 'Cada sala é uma porta. A luz fica acesa por onde você já passou.', find: 'Procurar uma sala', findL: 'Nome ou número', none: 'Neste prédio não tem porta com esse nome.', close: 'Fechar', walk: 'Andar por aqui', ours: 'Este prédio foi desenhado pelo SCPVerse. Ele não é um dos Sítios da wiki. Quem chama no interfone também é nosso; o que cada SCP faz vem da ficha dele.', been: 'Você já esteve aqui', lift: 'Elevador', works: 'Em obras', down: 'A escada continua. O desenho, não.', lib: 'A biblioteca', libP: 'Aqui a gente sai da história: estas salas falam da SCP Wiki', floor: 'Andar' },
 }
 const FLOORS: Record<Exclude<Floor, 'library'>, { n: string; name: Text; tip: Text }> = {
   ops: { n: '0', name: x('Operations', 'Operações'), tip: x('Where the shift happens', 'Onde o turno acontece') },
@@ -39,6 +39,8 @@ const FLOORS: Record<Exclude<Floor, 'library'>, { n: string; name: Text; tip: Te
   far: { n: '−4', name: x('Containment', 'Contenção'), tip: x('Keep your distance', 'Mantenha distância') },
   keter: { n: '−5', name: x('Keter containment', 'Contenção Keter'), tip: x('Nobody comes down here alone', 'Ninguém desce aqui sozinho') },
 }
+/** What the lift's panel has engraved beside a button, on a phone. Two floors are called Containment, so there it says how near. */
+const SHORT: Partial<Record<Floor, Text>> = { teams: x('Teams', 'Equipes'), near: x('Up close', 'De perto'), far: x('From afar', 'De longe'), keter: x('Keter', 'Keter') }
 /** One room calls at a time; it changes every hour. */
 const CALLS: [string, Text][] = [
   ['dispatch', x('The phone is ringing', 'O telefone está tocando')], ['079', x('It switched itself on', 'Ele acendeu a tela sozinho')], ['tapes', x('Somebody left a tape running', 'Deixaram uma fita rodando')], ['294', x('There is a full cup in it', 'Tem um copo cheio nela')],
@@ -120,10 +122,12 @@ export function roomsView(): View {
   root.innerHTML = `${topbar('rooms')}<main id="main" tabindex="-1"></main>${foot()}`
   const main = root.querySelector('main')!
   const small = matchMedia('(max-width: 1199px)')
+  /** A4: on a phone the lift's panel lies across the top of the screen, over the building, and has a button for the roof. */
+  const lying = matchMedia('(max-width: 720px)')
   let off: (() => void)[] = []
   let stop: (() => void)[] = []
   let air: { name: string; l: Layer } | null = null
-  setHere(x('Tap a room to go in. The lift buttons on the left take you to a floor, and "Find a room" lists every door.', 'Toque numa sala para entrar. Os botões do elevador, à esquerda, levam a cada andar, e "Procurar uma sala" lista todas as portas.'))
+  setHere(x('Tap a room to go in. The lift buttons take you to a floor, and "Find a room" lists every door.', 'Toque numa sala para entrar. Os botões do elevador levam a cada andar, e "Procurar uma sala" lista todas as portas.'))
 
   const draw = () => {
     stop.forEach((f) => f())
@@ -144,13 +148,13 @@ export function roomsView(): View {
     main.innerHTML = `<div class="st-w is-${p.kind} l-${light} w-${sky}${winter ? ' is-winter' : ''}${yuleNight(when) ? ' is-yule' : ''}" style="--W:${p.W};--H:${p.H};--g:${p.ground}">
       <header class="st-h"><h1>${t.h}</h1><p>${t.p}</p><button type="button" class="st-find">${icons.find}<span>${t.find}</span></button></header>
       <div class="bld"><div class="sky" aria-hidden="true"><i class="orb"></i>${light === 'night' || light === 'dusk' ? `<svg class="stars" viewBox="0 0 1000 400" preserveAspectRatio="xMidYMin slice">${Array.from({ length: 90 }, (_, i) => [(i * 137.5) % 1000, (i * 83.3) % 380, i % 3]).filter(([a, b]) => a > 640 || b < 105 || b > 178).map(([a, b, c]) => C(a, b, 0.5 + c * 0.35, '#fff')).join('')}</svg>` : ''}${sky !== 'clear' ? [0.9, 1.3, 0.7].map((s, i) => `<span class="cl" style="--i:${i}">${cloud(s)}</span>`).join('') : `<span class="cl" style="--i:1">${cloud(0.8)}</span>`}${hills(p)}</div>
+        <div class="rail"><nav class="btns" aria-label="${t.lift}">${[{ id: 'library' as const, n: t.up, name: t.roof }, ...heads.slice(0, 6)].map((f) => `<button type="button" data-go="${f.id}"${f.id === 'library' ? ' class="is-up"' : ''} aria-label="${f.id === 'library' ? '' : `${t.floor} ${f.n}, `}${f.name}${f.id === 'near' || f.id === 'far' ? `. ${SHORT[f.id]![L]}` : ''}"><b>${f.n}</b><span>${SHORT[f.id]?.[L] ?? f.name}</span></button>`).join('')}<button type="button" class="st-find" aria-label="${t.find}">${icons.find}</button></nav></div>
         ${ground(p, L)}
         <div class="wx" aria-hidden="true">${calm ? '' : sky === 'snow' ? bits(small.matches ? 16 : 34, 'flake') : sky === 'rain' ? bits(small.matches ? 18 : 40, 'drop') : ''}</div>
         ${worksAt(p, L)}
         <div class="shaft" style="--x:${p.shaft.x};--w:${p.shaft.w};--y:${p.ground - (p.kind === 'wide' ? 140 : 86)}" aria-hidden="true"><div class="car"><svg viewBox="0 0 70 96" preserveAspectRatio="none">${R(0, 0, 70, 96, '#e0a13a', 4)}${R(6, 9, 58, 80, '#fff0b8')}${R(0, 0, 70, 6, '#ffcf5a', 3)}${P('M6 89L20 78H50L64 89z', '#c98a3a')}</svg><span class="you">${walker({ coat: '#2f7f77', s: 3, hair: 'short' })}</span></div></div>
         ${heads.map((f) => { const h = f.id === 'library' ? { ...p.lib, y: p.lib.y } : p.halls.find((v) => v.floor === f.id)!; return `<section class="fl" data-f="${f.id}" aria-labelledby="fl-${f.id}"><h2 id="fl-${f.id}" tabindex="-1" style="${place(h)}"${f.id === 'library' ? ' class="is-lib"' : ''}>${f.n ? `<span class="sr-only">${t.floor} </span><b>${f.n}</b> ` : ''}<span class="fl-w">${f.name}</span><span class="sr-only">. </span><span class="fl-t">${f.tip}</span></h2>${f.id === 'library' ? '' : `<a class="on-foot" href="/rooms/${f.id}" style="${place(h)}">${icons.walk}<span>${t.walk}</span><span class="sr-only"> (${f.name})</span></a>`}${list(f.id).map((r) => door(r, L, on, p.kind)).join('')}</section>` }).join('')}
         <div class="ppl" aria-hidden="true">${p.halls.map((h) => `<div class="hall" data-f="${h.floor}" style="${place(h)}"></div>`).join('')}</div>
-        <div class="rail"><nav class="btns" aria-label="${t.lift}">${heads.slice(0, 6).map((f) => `<button type="button" data-go="${f.id}" aria-label="${t.floor} ${f.n}, ${f.name}"><b>${f.n}</b></button>`).join('')}<button type="button" class="st-find" aria-label="${t.find}">${icons.find}</button></nav></div>
         <p class="deep">${t.down}</p>
       </div>
       <p class="st-o">${t.ours}</p></div>
@@ -246,18 +250,28 @@ export function roomsView(): View {
     const car = cab.el
     const btns = [...main.querySelectorAll<HTMLButtonElement>('[data-go]')]
     const halls = [...main.querySelectorAll<HTMLElement>('.hall')]
+    const panel = main.querySelector<HTMLElement>('.btns')!
     let floor = ''
+    let lamp = ''
+    /** Lights the button of where the visitor is and, on a panel that slides, brings it to the middle. */
+    const lampTo = (f: Floor) => {
+      if (f === lamp) return
+      lamp = f
+      const b = btns.find((o) => o.dataset.go === f)
+      btns.forEach((o) => (o === b ? o.setAttribute('aria-current', 'true') : o.removeAttribute('aria-current')))
+      if (b && lying.matches) panel.scrollTo({ left: b.offsetLeft - (panel.clientWidth - 50 - b.offsetWidth) / 2, behavior: calm ? 'instant' : 'smooth' })
+    }
     const lift = () => {
       const eye = innerHeight * 0.42
       let at = 0
       halls.forEach((h, i) => { if (h.getBoundingClientRect().top < eye) at = i })
       const f = p.halls[at].floor
       if (cab.busy) return void (floor = '?')
+      lampTo(lying.matches && halls[0].getBoundingClientRect().top >= eye ? 'library' : f)
       if (f === floor) return
       const first = !floor
       floor = f
       car.style.setProperty('--y', String(p.halls[at].y + p.halls[at].h - p.ground + (p.kind === 'wide' ? 140 : 86)))
-      btns.forEach((b) => (b.dataset.go === f ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')))
       if (!first) sfx('elevador-sino', { vol: 0.16 })
       if (AIR[f] !== air?.name) {
         air?.l.stop()
@@ -270,8 +284,8 @@ export function roomsView(): View {
     lift()
     btns.forEach((b) => b.addEventListener('click', () => {
       const h2 = main.querySelector<HTMLElement>(`#fl-${b.dataset.go}`)!
-      const bar = root.querySelector<HTMLElement>('.topbar')!.offsetHeight
-      scrollTo({ top: b.dataset.go === 'ops' ? 0 : scrollY + h2.getBoundingClientRect().top - bar - 14, behavior: calm ? 'instant' : 'smooth' })
+      const over = lying.matches ? panel.offsetHeight + 6 : root.querySelector<HTMLElement>('.topbar')!.offsetHeight + 14
+      scrollTo({ top: b.dataset.go === (lying.matches ? 'library' : 'ops') ? 0 : scrollY + h2.getBoundingClientRect().top - over, behavior: calm ? 'instant' : 'smooth' })
       h2.focus({ preventScroll: true })
     }))
 

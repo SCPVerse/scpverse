@@ -325,7 +325,7 @@ export function monitorView(opts: { alertNow: boolean }): View {
     m.querySelector('.marker-seal')!.innerHTML = sealSvg(SEAL_ID)
     // the picture clipped to the paper: only a place of ours has one
     const pic = root.querySelector<HTMLImageElement>('.alert-pic')!
-    const thumb = /^\/scp\/[\w-]+$/.test(alertScp.route ?? '') ? `${import.meta.env.BASE_URL}thumbs/scp-${alertScp.route!.split('/').pop()}.webp` : ''
+    const thumb = /^\/scp\/[\w-]+$/.test(alertScp.route ?? '') ? `${import.meta.env.BASE_URL}thumbs/${getLang() === 'en' ? '' : 'pt/'}scp-${alertScp.route!.split('/').pop()}.webp` : ''
     pic.hidden = !thumb
     if (thumb) pic.src = thumb
     pic.onerror = () => (pic.hidden = true)
@@ -365,7 +365,7 @@ export function monitorView(opts: { alertNow: boolean }): View {
       .filter((s) => FAC === 'b' || s.group === group)
       .map(
         (s) => `<li><button type="button" class="site-b${s.insignia ? ' has-ins' : ''}" data-site="${s.id}" ${s.about ? `aria-expanded="${openId === s.id}"` : ''} aria-label="${fill(s.about ? m.details : m.focusSite, { site: s.name[L] })}">
-          ${s.insignia ? `<span class="site-i" aria-hidden="true"><img src="${galleryUrl(insOf(s)!)}" alt="" width="34" height="34" decoding="async" /></span>` : ''}
+          ${s.insignia ? `<span class="site-i" aria-hidden="true"><img src="${galleryUrl(insOf(s)!)}" alt="" width="40" height="40" loading="lazy" decoding="async" /></span>` : ''}
           <span class="site-n">${s.name[L]}</span>
           <span class="site-c">${fmtLat(s.lat)} ${fmtLon(s.lon)}</span>
           <span class="site-w">${s.wiki ? s.wiki[L] : m.undisclosed}</span>

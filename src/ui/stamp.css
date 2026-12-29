@@ -1,0 +1,9 @@
+/* C5: the ink stamp on a cover that was already opened (stamp.ts). It hangs on covers of other pages, so every name starts with inkst.
+   The paper inside the frame is what keeps the ink readable on a dark cover and on a light one.
+   It sits above the band with the number: the card has no other place that says it. */
+.inkst { position: absolute; right: 5px; bottom: 30%; z-index: 1; width: 60px; height: 60px; color: #8f1f10; font-style: normal; rotate: var(--t, -5deg); }
+.inkst svg { display: block; width: 100%; height: 100%; overflow: visible; fill: none; stroke: currentColor; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.inkst .inkst-p { fill: #fffaf0; } .inkst .inkst-h { fill: #fffaf0; stroke: none; } .inkst .inkst-w { stroke: #fffaf0; }
+/* the frame: a rim of paper outside the ink, so it never touches the cover */
+.inkst .inkst-r { stroke: #fffaf0; stroke-width: 13; fill: #fffaf0; }
+@media (min-width: 861px) { .inkst { width: 64px; height: 64px; } }

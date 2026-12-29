@@ -47,7 +47,7 @@ const T = {
   kn: x('Do you know it from a game, a video or a film? Start here', 'Já conhece de um jogo, de um vídeo ou de um filme? Comece por aqui'),
   go: x('Now you can go in.', 'Agora pode entrar.'),
   day: x('Everything in one minute', 'Tudo em um minuto'), dayP: x('Four sentences and three doors.', 'Quatro frases e três portas.'),
-  tr: x('Choose a trail', 'Escolher uma trilha'), trP: x('Five files at a time, by what you want to feel.', 'Cinco fichas por vez, pelo que você quer sentir.'),
+  tr: x('Choose a trail', 'Escolher uma trilha'), trP: x('A few files in a good order, by feeling or by story.', 'Algumas fichas numa boa ordem, pelo que você quer sentir ou por história.'),
   gl: x('Watch the globe', 'Olhar o globo'), glP: x('Wait a moment and a signal arrives.', 'Espere um pouco e chega um sinal.'),
   by: x('The three words, the classes and SCP-173 (by Moto42) and SCP-4999 (by CadaverCommander) come from the SCP Wiki, CC BY-SA 3.0. The emblem is by Dr_Grom and anqxyr, and the class icons are by Woedenaz, from the same wiki. The other drawings and the intern are ours.', 'As três palavras, as classes e o SCP-173 (de Moto42) e o SCP-4999 (de CadaverCommander) vêm da SCP Wiki, CC BY-SA 3.0. O emblema é de Dr_Grom e anqxyr, e os ícones das classes são de Woedenaz, da mesma wiki. Os outros desenhos e o Estagiário são nossos.'),
 }

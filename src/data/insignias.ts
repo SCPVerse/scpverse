@@ -6,11 +6,11 @@
 const raw = import.meta.glob('../insignias/*.svg', { query: '?raw', import: 'default', eager: true }) as Record<string, string>
 export const svgOf = (id: string): string => raw[`../insignias/${id}.svg`] ?? ''
 
-export type InsGroup = 'logo' | 'dept' | 'lus' | 'goi' | 'acsContain' | 'acsEsoteric' | 'acsDisrupt' | 'acsRisk'
+export type InsGroup = 'logo' | 'dept' | 'site' | 'lus' | 'goi' | 'acsContain' | 'acsEsoteric' | 'acsDisrupt' | 'acsRisk'
 export type Basis = 'licenceBox' | 'acsDefault' | 'pageCredit'
 
 export interface Insignia {
-  /** Also the gallery file: public/arquivo/<id>.svg */
+  /** Also the gallery file: public/arquivo/<id>.svg, or .webp for the few that came as a picture (ext) */
   id: string
   name: string
   group: InsGroup
@@ -24,8 +24,9 @@ export interface Insignia {
   /** How the licence and author were confirmed. */
   basis: Basis
   fetched: string
-  /** recoloured: the inline site copy (src/insignias) · cleaned: safety cleaning only · none: byte for byte */
-  changes: 'recoloured' | 'cleaned' | 'none'
+  /** recoloured: the inline site copy (src/insignias) · cleaned: safety cleaning only · smaller: a picture made smaller · none: byte for byte */
+  changes: 'recoloured' | 'cleaned' | 'none' | 'smaller'
+  ext?: 'webp'
   /** Has a still copy for calm mode (public/arquivo/<id>-still.svg). */
   animated?: boolean
 }
@@ -64,6 +65,27 @@ const lusIns = (kind: 'Site' | 'Area', n: number): Insignia => ({
   changes: 'cleaned',
 })
 
+// A6: the facilities of the main wiki on the monitor. Author and licence read one by one in the licence boxes of the facility list,
+// of Jerden's page of facility insignias and of the dossier of Site-7. Two facilities share a number more than once: the Site-7 with
+// the Russian flag is another one, in Penza (ours is the oil rigs of Alaska), and each Site-45 has its own.
+const WD = 'https://scp-wiki.wdfiles.com/local--files/'
+const FACS = 'https://scp-wiki.wikidot.com/secure-facilities-locations'
+const SITES = 'https://scp-wiki.wikidot.com/art:secure-facilities-locations'
+const siteIns = (n: string, more: Partial<Insignia> = {}): Insignia => ({
+  id: `site-${n.toLowerCase()}`,
+  name: `Site-${n}`,
+  group: 'site',
+  file: `Site-${n}.${more.ext ? 'png' : 'svg'}`,
+  page: FACS,
+  fileUrl: `${WD}secure-facilities-locations/Site-${n}.svg`,
+  author: 'Jerden, based on work by HarryBlank',
+  licence: 'CC BY-SA 3.0',
+  basis: 'licenceBox',
+  fetched: '2026-12-29',
+  changes: 'cleaned',
+  ...more,
+})
+
 export const insignias: Insignia[] = [
   // Foundation logos (art:foundation-icons)
   box({ id: 'scp-logo', name: 'SCP Logo (SVG)', group: 'logo', file: 'scp-logo.svg', page: ICONS, fileUrl: 'https://o5command-int.wdfiles.com/local--files/tech-team:graphic-templates/scp-logo.svg', author: 'Dr_Grom & anqxyr', derivedFrom: { file: 'logo_250.png', author: 'Far2 & aelanna' }, changes: 'recoloured' }),
@@ -76,6 +98,34 @@ export const insignias: Insignia[] = [
   box({ id: 'dedlogo', name: 'Decommissioning Department', group: 'dept', file: 'DeDLogo.svg', page: ICONS, fileUrl: 'https://scp-wiki.wdfiles.com/local--files/theme:decom-dept/DeDLogo.svg', author: 'Calibold', changes: 'none' }),
   box({ id: 'department-of-other', name: 'Department of Other', group: 'dept', file: 'department-of-other.svg', page: ICONS, fileUrl: 'https://scp-wiki.wdfiles.com/local--files/jerden-insignia/department-of-other.svg', author: 'Jerden', changes: 'none' }),
   box({ id: 'procurement-liquidation-dept', name: 'Department of Procurement and Liquidation', group: 'dept', file: 'procurement-liquidation-dept.svg', page: ICONS, fileUrl: 'https://scp-wiki.wdfiles.com/local--files/jerden-insignia/procurement-liquidation-dept.svg', author: 'Jerden', derivedFrom: { file: 'DeptCon Logo Black', author: 'Grigori Karpin' }, changes: 'cleaned' }),
+  // The Sites of the main wiki
+  siteIns('19'),
+  siteIns('11', { author: 'Jerden', derivedFrom: { file: 'CoA_Roman_Catholic_Diocese_of_Lansing.svg', author: 'Jayarathina' } }),
+  siteIns('7', { author: 'HarryBlank', fileUrl: `${WD}secure-facility-dossier-site-7/site7.png`, page: 'https://scp-wiki.wikidot.com/secure-facility-dossier-site-7', ext: 'webp', changes: 'smaller' }),
+  siteIns('06', { name: 'Site-06-3' }),
+  siteIns('12'),
+  siteIns('15', { author: 'Jerden', derivedFrom: { file: 'Infotech Department logo', author: 'EstrellaYoshte' } }),
+  siteIns('28', { author: 'Jerden', derivedFrom: { file: 'Department of Artistic Anomalies logo', author: 'EstrellaYoshte' } }),
+  siteIns('36'),
+  siteIns('41'),
+  siteIns('43', { author: 'HarryBlank', fileUrl: `${WD}secure-facilities-locations/S43.png`, ext: 'webp', changes: 'smaller' }),
+  siteIns('44', { author: 'Jerden', page: SITES }),
+  siteIns('45', { name: 'Site-45 (Australia)' }),
+  siteIns('45-PH', { name: 'Site-45 (Las Vegas)' }),
+  siteIns('50'),
+  siteIns('64'),
+  siteIns('65'),
+  siteIns('77'),
+  siteIns('80', { author: 'Jerden', derivedFrom: { file: 'Örebro_län_vapen.svg (CC BY-SA 2.5)', author: 'Lokal_Profil' } }),
+  siteIns('81'),
+  siteIns('84'),
+  siteIns('87', { author: 'HarryBlank', fileUrl: `${WD}the-s-c-plastics-hub/Big87.png`, ext: 'webp', changes: 'smaller' }),
+  siteIns('107'),
+  siteIns('120', { author: 'Jerden', derivedFrom: { file: 'ontologo2', author: 'Jakob17 & Ralliston' } }),
+  siteIns('184'),
+  siteIns('188', { author: 'Sinking_Otter' }),
+  siteIns('228', { author: 'Jerden', page: SITES }),
+  siteIns('666', { author: 'Jerden & Rounderhouse' }),
   // Lusophone facilities (scp-pt-br: instalacoes-seguras). The page credits Jerden and allows use outside it.
   ...[1, 4, 5, 7, 10, 13, 17, 19, 20, 25, 33].map((n) => lusIns('Site', n)),
   ...[2, 9].map((n) => lusIns('Area', n)),
@@ -117,8 +167,8 @@ export const insignias: Insignia[] = [
   acs('critical', 'Critical', 'acsRisk', 'recoloured'),
 ]
 
-export const GROUPS: InsGroup[] = ['logo', 'dept', 'lus', 'goi', 'acsContain', 'acsEsoteric', 'acsDisrupt', 'acsRisk']
-export const galleryUrl = (i: Insignia, still = false) => `${import.meta.env.BASE_URL}arquivo/${i.id}${still && i.animated ? '-still' : ''}.svg`
+export const GROUPS: InsGroup[] = ['logo', 'dept', 'site', 'lus', 'goi', 'acsContain', 'acsEsoteric', 'acsDisrupt', 'acsRisk']
+export const galleryUrl = (i: Insignia, still = false) => `${import.meta.env.BASE_URL}arquivo/${i.id}${still && i.animated ? '-still' : ''}.${i.ext ?? 'svg'}`
 
 export const DISRUPTION = ['dark', 'vlam', 'keneq', 'ekhi', 'amida'] as const
 export const RISK = ['notice', 'caution', 'warning', 'danger', 'critical'] as const

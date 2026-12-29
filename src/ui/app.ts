@@ -1,5 +1,5 @@
 // A17: the site as an app (install, work offline) and the address people can share (U16).
-import { pageAt } from '../address'
+import { inLang, pageAt } from '../address'
 let ask: (Event & { prompt(): Promise<void> }) | null = null
 export const canInstall = () => ask !== null
 export async function install(): Promise<void> {
@@ -9,7 +9,7 @@ export async function install(): Promise<void> {
 
 /** The address to pass on. In the built site it has a title and a picture of its own (tools/pages.ts). */
 export function shareUrl(): string {
-  return location.origin + pageAt()
+  return location.origin + inLang(pageAt())
 }
 
 export function bindApp(): void {

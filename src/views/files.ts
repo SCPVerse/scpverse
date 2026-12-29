@@ -7,8 +7,9 @@ import type { View } from '../router'
 import { bindTopbar, foot, topbar, type Here } from '../ui/topbar'
 import { esc, favButton, newTab } from '../ui/scp-page'
 import { cover, inksOf } from '../ui/cover'
+import { stampHtml } from '../ui/stamp'
 import { icons } from '../ui/icons'
-import { clearMine, getMine, getNote, markSeen, setNote, toggleFav } from '../store'
+import { clearMine, getMine, getNote, markSeen, setNote, tab as here, toggleFav } from '../store'
 import { authorIn, live, scps } from '../data/scps'
 import { search, THEMES } from '../data/search'
 import { rooms, slug, type Room } from '../data/rooms'
@@ -27,7 +28,9 @@ import { emptyFolder } from '../online'
 import { forget, ready, themeWords } from '../data/profile'
 import { anyTrace, loose, rusting, strolling, wandering, wipe } from '../data/traces'
 import { notToday } from '../data/visits'
+import { tellEnd } from '../data/happened-ids'
 import { crossed, crossedBox } from '../ui/crossed'
+import { cameFrom } from '../ui/history'
 import { loadShort, loadShortIds } from '../data/short-text'
 import { HEAVY, HEAVY_NAME, HUSH } from '../data/heavy'
 import { CARE, caresOf, CLASSES, GROUPS, hookOf, hrefOf, loadFiles, loadRows, nameOf, ruleOf, TAG, titleOf, toRead, wikiOf, word, type FileRow, type Files } from '../data/files'
@@ -41,7 +44,7 @@ import { lastOpen, openFolder } from '../ui/left-open'
 const T: Record<Lang, Record<string, string>> = {
   en: {
     themes: 'Themes', hand: 'With a game or a scene', reads: 'With a page to read', readIt: 'Read its page here', maybe: 'Did you mean', empty: 'Nothing here yet. Whatever you open or keep on this site shows up in this folder.', begin: 'Everything in one minute', rooms: 'See the Site', nSeen: 'files opened', nRooms: 'rooms visited', nRec: 'notes on your work', recs: 'Notes on your work', todo: 'Rooms still dark', know: 'What the monitor has noticed about you', knowL: 'The signals on the globe lean towards these themes. Nothing leaves this browser.', knowN: 'Nothing yet. Open a file or two and the signals start to follow your taste.', forget: 'Make it forget', forgot: 'Forgotten. It starts from scratch.', trace: 'Something is still on you', trace106: 'Rust from SCP-106. It fades in about six hours.', trace1370: 'A scrap robot is out of its case and follows you around the site.', trace529: 'Josie took a nap with you. Until tomorrow she may walk through the corner of a page.', trace920: 'You met Mr. Lost. Until tomorrow he may cross a page, still looking for the address.', trace087: 'The knocking on the door of SCP-087. It goes on for two weeks.', clean: 'Wipe it off', move: 'Take it to another device', moveL: 'Save this file and open it in the other browser: the two folders are joined.', out: 'Save my folder to a file', in: 'Open a saved file', inY: 'Done. The two folders are now one.', inN: 'This file is not an SCPVerse folder.',
-    sig: 'Signal picked up at {h} UTC, {p}', load: 'Opening the drawer…', fail: 'The drawer is stuck: the list did not load. Reload to try again.', none: 'The wiki’s main list has no such file. Check the number in the address, or search by name.', noneGo: 'Search the files', all: 'Files', allOf: 'See all {n}',
+    sig: 'Signal picked up at {h} UTC, {p}', load: 'Opening the drawer…', fail: 'The drawer is stuck: the list did not load. Reload to try again.', none: 'The wiki’s main list has no such file. Check the number in the address, or search by name.', noneGo: 'Search the files', all: 'Files', more: 'Show more', left: '{n} left',
     rule: 'Main rule', noRule: 'We have not summed this one up yet. In the original, the rule is under “Special Containment Procedures”, right at the top.',
     about: 'What to expect', aboutNone: 'The wiki’s tags say little about this one.', from: 'From the tags readers gave it on the wiki: {x}.',
     care: 'Before you open it', careY: 'It carries: {x}.', careN: 'None of the tags we check calls for care.', careH: 'The wiki’s tags do not say it, but this file has a heavy theme. It is noted further up.', heavy: 'This file has a heavy theme.', which: 'Which one?', deals: 'It deals with {x}.', hush: 'Saying which one would give the ending away.', first: 'Prefer something calmer first?', firstW: 'It is linked to this file and none of those tags apply.', firstF: 'SCP-999 has never scared anybody.',
@@ -54,7 +57,7 @@ const T: Record<Lang, Record<string, string>> = {
   },
   'pt-BR': {
     themes: 'Temas', hand: 'Com jogo ou cena', reads: 'Com página para ler', readIt: 'Ler a página dela aqui', maybe: 'Você quis dizer', empty: 'Nada por aqui ainda. O que você abrir ou guardar neste site aparece nesta pasta.', begin: 'Tudo em um minuto', rooms: 'Ver o Sítio', nSeen: 'fichas abertas', nRooms: 'salas visitadas', nRec: 'anotações do seu trabalho', recs: 'Anotações do seu trabalho', todo: 'Salas ainda no escuro', know: 'O que o monitor já notou em você', knowL: 'Os sinais do globo puxam para estes temas. Nada sai deste navegador.', knowN: 'Nada ainda. Abra uma ou duas fichas e os sinais passam a seguir o seu gosto.', forget: 'Fazer ele esquecer', forgot: 'Esquecido. Ele começa do zero.', trace: 'Tem alguma coisa grudada em você', trace106: 'Ferrugem do SCP-106. Some em umas seis horas.', trace1370: 'Um robô de sucata saiu da vitrine e anda atrás de você pelo site.', trace529: 'A Josie cochilou com você. Até amanhã ela pode passar pelo canto de uma página.', trace920: 'Você encontrou o Sr. Perdido. Até amanhã ele pode passar por uma página, ainda atrás do endereço.', trace087: 'As batidas na porta do SCP-087. Duram duas semanas.', clean: 'Limpar', move: 'Levar para outro aparelho', moveL: 'Salve este arquivo e abra no outro navegador: as duas pastas se juntam.', out: 'Salvar minha pasta', in: 'Abrir um arquivo salvo', inY: 'Pronto. As duas pastas agora são uma só.', inN: 'Isto não é um arquivo do SCPVerse.',
-    sig: 'Sinal captado às {h} UTC, {p}', load: 'Abrindo a gaveta…', fail: 'A gaveta emperrou: a lista não carregou. Recarregue para tentar de novo.', none: 'A lista principal da wiki não tem esta ficha. Confira o número no endereço ou procure pelo nome.', noneGo: 'Procurar nas fichas', all: 'Fichas', allOf: 'Ver todas as {n}',
+    sig: 'Sinal captado às {h} UTC, {p}', load: 'Abrindo a gaveta…', fail: 'A gaveta emperrou: a lista não carregou. Recarregue para tentar de novo.', none: 'A lista principal da wiki não tem esta ficha. Confira o número no endereço ou procure pelo nome.', noneGo: 'Procurar nas fichas', all: 'Fichas', more: 'Ver mais', left: 'Faltam {n}',
     rule: 'Regra principal', noRule: 'Ainda não resumimos esta. No original, a regra fica em “Special Containment Procedures”, logo no começo.',
     about: 'O que esperar', aboutNone: 'As etiquetas da wiki dizem pouco sobre esta.', from: 'Pelas etiquetas que ela recebeu na wiki: {x}.',
     care: 'Antes de abrir', careY: 'Ela traz: {x}.', careN: 'Nenhuma das etiquetas que conferimos pede cuidado.', careH: 'As etiquetas da wiki não dizem, mas esta ficha tem um tema pesado. O aviso está mais acima.', heavy: 'Esta ficha tem um tema pesado.', which: 'Qual?', deals: 'Ela fala de {x}.', hush: 'Dizer qual contaria o final.', first: 'Quer algo mais calmo antes?', firstW: 'É ligada a esta ficha e não tem nenhuma dessas etiquetas.', firstF: 'O SCP-999 nunca assustou ninguém.',
@@ -75,8 +78,8 @@ const madeOf = (id: string, L: Lang) => {
   if (!r && toRead(id)) return `<i class="cv-m">${L === 'en' ? 'To read' : 'Para ler'}${minutesOf(id) ? `, ${minutesOf(id)} min` : ''}</i>`
   return r ? `<i class="cv-m">${L === 'en' ? 'Has a room' : 'Tem sala própria'}</i>` : ''
 }
-/** R20: a stamp on the ones that were already opened. Nobody remembers having opened SCP-055. */
-const stampOf = (id: string, seen: Record<string, unknown>, L: Lang) => (seen[id] && id !== '055' ? `<i class="cv-o">${L === 'en' ? 'Opened' : 'Aberta'}</i>` : '')
+/** R20 and C5: a stamp on the ones that were already opened. SCP-055 never gets one (src/ui/stamp.ts). */
+const stampOf = (id: string, seen: Record<string, unknown>, L: Lang) => (seen[id] ? stampHtml(id, L) : '')
 export const shelf = (rows: FileRow[], L: Lang, tag = true, seen = getMine().seen) =>
   `<ul class="sh">${rows.map((f) => `<li><a href="${hrefOf(f.id)}"><span class="cv">${cover(f)}${tapeMark(f.id)}${tag ? madeOf(f.id, L) : minutesOf(f.id) ? `<i class="cv-m">${minutesOf(f.id)} min</i>` : ''}${stampOf(f.id, seen, L)}</span><b${L === 'pt-BR' && !f.pt ? ' lang="en"' : ''}>${esc(titleOf(f, L))}</b></a></li>`).join('')}</ul>`
 
@@ -191,6 +194,7 @@ export function fileView(param: string): View {
           <footer class="fi-cr"><p>${put(f.sure ? s.by : s.posted, o)}</p><p>${s.cov} ${put(s.src, { d: day(d.date, L) })}</p></footer>
         </article></div>`
       void crossed(main.querySelector<HTMLElement>('[data-cx]'), id, L)
+      tellEnd(main, id, L)
       const b = main.querySelector<HTMLElement>('[data-rand]')!
       b.onclick = async () => {
         const told = await loadShortIds()
@@ -227,11 +231,32 @@ const handMade = (d: Files) => live.map((s) => d.byId.get(s.id)!).filter(Boolean
 
 /** The files with a page to read. */
 const readable = (d: Files) => Object.keys(READS).filter(toRead).map((id) => d.byId.get(id)!).filter(Boolean).sort(easy)
-/** A shelf of the index with how many there are; past `cap` covers the rest waits for a button. */
-const shelfOf = (rows: FileRow[], h: string, L: Lang, cap = 1e4) => (rows.length ? `<h2>${h}</h2><p class="ix-c">${put(T[L].n, { n: rows.length.toLocaleString(L) })}</p>${shelf(rows.slice(0, cap), L, false)}${rows.length > cap ? `<p class="fi-go"><button type="button" class="b is-l" data-reads>${put(T[L].allOf, { n: rows.length.toLocaleString(L) })}</button></p>` : ''}` : '')
+/** A4: the lists of the index, and how many covers each one starts with. A phone gets the short start; a wide
+ *  screen has seven in a row, so it gets whole rows. */
+type Row = 'reads' | 'hand' | 'all'
+const ROWS: Row[] = ['reads', 'hand', 'all']
+const startOf = (k: Row) => (matchMedia('(max-width: 720px)').matches ? 12 : matchMedia('(min-width: 1260px)').matches ? 21 : 24) * (k === 'all' ? 2 : 1)
+/** The covers on show and, when there are others, the button that brings them and says how many are left. */
+const shelfUpTo = (rows: FileRow[], max: number, k: Row, L: Lang, of: string) =>
+  shelf(rows.slice(0, max), L, k === 'all').replace('<ul', `<ul id="ix-${k}"`) + (rows.length > max ? `<p class="ix-mo"><button type="button" class="b is-l" data-more="${k}" aria-controls="ix-${k}">${T[L].more}<span class="sr-only">, ${of}.</span> <span class="ix-lf">${put(T[L].left, { n: (rows.length - max).toLocaleString(L) })}</span></button></p>` : '')
 
-/** Theme, class, how many cards and how far down: kept in this step of the browser's history, so Back finds the shelf as it was. */
-interface Shelf { cls: number; tag: string; max: number; y: number; kind?: Kind; fresh?: boolean }
+/** Theme, class, how many covers each list shows and the place on the screen: kept in this step of the browser's history, so
+ *  Back finds the shelf as it was, and in this tab, for whoever comes back by a link. `at` is the cover that was opened: what
+ *  is above it may have changed height, so the page goes back to the cover and not to a number. */
+interface Shelf { q: string; cls: number; tag: string; up: Record<Row, number>; y: number; at?: { k: Row; href: string; top: number }; kind?: Kind; fresh?: boolean }
+const KEPT = 'scpverse.shelf'
+function shelfKept(q: string): Shelf | null {
+  const h = (history.state as { shelf?: Shelf } | null)?.shelf
+  if (h?.up) return h
+  if (!/^\/(file|scp|play)\//.test(cameFrom())) return null
+  try {
+    const s = JSON.parse(here.get(KEPT) ?? 'null') as Shelf | null
+    // the menu may have asked for something else on the way
+    return s?.up && s.q === q ? s : null
+  } catch {
+    return null
+  }
+}
 /** R3: what one can ask for without knowing any number. One kind at a time; `fresh` goes with any of them. */
 type Kind = '' | 'game' | 'read' | 'short'
 const KINDS: [Exclude<Kind, ''>, string, string][] = [['game', 'With a game', 'Com jogo'], ['read', 'To read', 'Para ler'], ['short', `Up to ${SHORT_READ} minutes`, `Até ${SHORT_READ} minutos`]]
@@ -251,15 +276,20 @@ export function indexView(): View {
     const v = getNote<unknown>('files.q', '')
     return typeof v === 'string' ? v : ''
   }
-  const was = (history.state as { shelf?: Shelf } | null)?.shelf
   let q = asked()
+  const was = shelfKept(q)
+  const short = (): Record<Row, number> => ({ reads: startOf('reads'), hand: startOf('hand'), all: startOf('all') })
   let cls = was?.cls ?? -2
   let tag = was?.tag ?? ''
-  let max = was?.max ?? 48
-  let y = was?.y ?? 0
+  let up = was?.up ?? short()
+  let back = was
   let kind: Kind = was?.kind ?? ''
   let fresh = was?.fresh ?? false
-  const keep = () => history.replaceState({ ...history.state, shelf: { cls, tag, max, kind, fresh, y: Math.round(scrollY) } }, '')
+  const keep = (at?: Shelf['at']) => {
+    const s: Shelf = { q, cls, tag, up, kind, fresh, y: Math.round(scrollY), at }
+    history.replaceState({ ...history.state, shelf: s }, '')
+    here.set(KEPT, JSON.stringify(s))
+  }
   let find = () => {}
   const v = shell(
     (L) => T[L].all,
@@ -274,9 +304,21 @@ export function indexView(): View {
         <div class="ix-t" role="group" aria-label="${s.themes}">${THEMES.map(([t, en, pt]) => `<button type="button" data-t="${t}" aria-pressed="${t === tag}">${L === 'en' ? en : pt}</button>`).join('')}</div>
         <div class="ix-p"></div>
         <div class="ix-h">${threeDoors(L)}</div>
-        <section class="ix-h">${shelfOf(readable(d), s.reads, L, 24)}</section>
-        <section class="ix-h">${shelfOf(handMade(d), s.hand, L)}</section>
+        <section class="ix-h" data-row="reads"></section>
+        <section class="ix-h" data-row="hand"></section>
         <p class="ix-n" role="status"></p><div class="ix-r"></div><div class="ix-e"></div></div>`
+      const own: Record<'reads' | 'hand', [FileRow[], string]> = { reads: [readable(d), s.reads], hand: [handMade(d), s.hand] }
+      const fill = (k: 'reads' | 'hand') => {
+        const [rows, h] = own[k]
+        main.querySelector(`[data-row="${k}"]`)!.innerHTML = rows.length ? `<h2>${h}</h2><p class="ix-c">${put(s.n, { n: rows.length.toLocaleString(L) })}</p>${shelfUpTo(rows, up[k], k, L, h)}` : ''
+      }
+      /** Another filter: every list goes back to its short start. */
+      const shut = () => {
+        const was = up
+        up = short()
+        if (was.reads !== up.reads) fill('reads')
+        if (was.hand !== up.hand) fill('hand')
+      }
       const run = () => {
         if (!main.isConnected) return
         const picked = !!kind || fresh
@@ -299,12 +341,7 @@ export function indexView(): View {
           run()
           inp.focus()
         })
-        main.querySelector('.ix-r')!.innerHTML = shelf(r.rows.slice(0, max), L) + (r.rows.length > max ? `<p class="fi-go"><button type="button" class="b is-l" data-more>+ 48</button></p>` : '')
-        main.querySelector<HTMLElement>('[data-more]')?.addEventListener('click', () => {
-          max += 48
-          run()
-          main.querySelectorAll<HTMLElement>('.ix-r .sh a')[max - 48]?.focus()
-        })
+        main.querySelector('.ix-r')!.innerHTML = shelfUpTo(r.rows, up.all, 'all', L, idle ? s.best : s.all)
         // a search with no answer: the way back comes first, and a little later the card that nobody remembers
         clearTimeout(empty)
         const none = !r.rows.length
@@ -315,9 +352,14 @@ export function indexView(): View {
         const spot = main.querySelector<HTMLElement>('.ix-e')!
         if (none && q.trim() && !spot.firstChild) empty = window.setTimeout(() => void import('./files-055').then((m) => { if (spot.isConnected && !search(d.rows, q, tag, cls).rows.length) m.blankCard(spot, L, true) }), 900)
         else if (!none || !q.trim()) spot.replaceChildren()
-        if (y) scrollTo({ top: y, behavior: 'instant' })
-        y = 0
-        keep()
+        if (back) {
+          const { y, at } = back
+          const a = at && [...main.querySelectorAll<HTMLElement>(`#ix-${at.k} a`)].find((o) => o.getAttribute('href') === at.href)
+          scrollTo({ top: a ? scrollY + a.getBoundingClientRect().top - at!.top : y, behavior: 'instant' })
+          a?.focus({ preventScroll: true })
+        }
+        keep(back?.at)
+        back = null
       }
       let t = 0
       let empty = 0
@@ -330,12 +372,12 @@ export function indexView(): View {
         kind = ''
         fresh = false
         main.querySelector<HTMLSelectElement>('#ix-c')!.value = '-2'
-        max = 48
+        shut()
         run()
       }
       inp.addEventListener('input', () => {
         q = inp.value
-        max = 48
+        shut()
         clearTimeout(t)
         t = window.setTimeout(() => {
           setNote('files.q', q)
@@ -344,7 +386,7 @@ export function indexView(): View {
       })
       main.querySelector<HTMLSelectElement>('#ix-c')!.addEventListener('change', (e) => {
         cls = Number((e.target as HTMLSelectElement).value)
-        max = 48
+        shut()
         run()
       })
       main.querySelector('.ix-k')!.addEventListener('click', (e) => {
@@ -352,28 +394,43 @@ export function indexView(): View {
         if (!b) return
         if (b.dataset.k) kind = b.dataset.k === kind ? '' : (b.dataset.k as Kind)
         else fresh = !fresh
-        max = 48
+        shut()
         run()
       })
       main.querySelector('.ix-t:not(.ix-k)')!.addEventListener('click', (e) => {
         const b = (e.target as HTMLElement).closest<HTMLElement>('[data-t]')
         if (!b) return
         tag = b.dataset.t === tag ? '' : b.dataset.t!
-        max = 48
+        shut()
         run()
       })
-      main.querySelector('[data-reads]')?.addEventListener('click', (e) => {
-        const box = (e.target as HTMLElement).closest<HTMLElement>('.ix-h')!
-        box.innerHTML = shelfOf(readable(d), s.reads, L)
-        box.querySelectorAll<HTMLElement>('.sh a')[24]?.focus()
+      main.firstElementChild!.addEventListener('click', (e) => {
+        const k = (e.target as HTMLElement).closest<HTMLElement>('[data-more]')?.dataset.more as Row | undefined
+        if (!k) return
+        const from = up[k]
+        up = { ...up, [k]: from + startOf('all') }
+        if (k === 'all') run()
+        else {
+          fill(k)
+          keep()
+        }
+        // the first of the new ones takes the place of the button
+        main.querySelectorAll<HTMLElement>(`#ix-${k} a`)[from]?.focus({ preventScroll: true })
       })
+      fill('reads')
+      fill('hand')
       main.querySelector('form')!.addEventListener('submit', (e) => {
         e.preventDefault()
         main.querySelector<HTMLElement>('.ix-p a, .ix-r .sh a')?.focus()
       })
       run()
     },
-    (e) => (e.target as HTMLElement).closest('a') && keep(),
+    (e) => {
+      const a = (e.target as HTMLElement).closest('a')
+      if (!a) return
+      const k = ROWS.find((n) => a.closest(`#ix-${n}`))
+      keep(k && { k, href: a.getAttribute('href')!, top: Math.round(a.getBoundingClientRect().top) })
+    },
   )
   // the menu can search again while this page is open
   const again = () => find()
@@ -424,7 +481,7 @@ export function mineView(): View {
       const recs = known.map((r) => ({ r, t: recordText(slug(r.href), L) })).filter((x) => x.t)
       const met = CLASSES.map((c, i) => ({ c, i, n: seen.filter((f) => f.cls === i).length })).filter((x) => x.n)
       const groups = Object.keys(GROUPS).map((g) => ({ g, f: seen.filter((x) => x.tags.includes(g)) })).filter((x) => x.f.length)
-      const tile = (r: Room, line: string) => `<li><a class="mt" href="${r.href}"><img src="${import.meta.env.BASE_URL}thumbs/${slug(r.href)}.webp" alt="" width="640" height="400" loading="lazy" /><b>${esc(r.name[L])}</b><span>${esc(line)}</span></a></li>`
+      const tile = (r: Room, line: string) => `<li><a class="mt" href="${r.href}"><img src="${import.meta.env.BASE_URL}thumbs/${L === 'en' ? '' : 'pt/'}${slug(r.href)}.webp" alt="" width="640" height="400" loading="lazy" /><b>${esc(r.name[L])}</b><span>${esc(line)}</span></a></li>`
       const none = !seen.length && !done.length && !recs.length
       const held = card?.el.contains(document.activeElement) || card?.desk.contains(document.activeElement) ? (document.activeElement as HTMLElement) : null
       lead = () => { main.querySelector('[data-lead]')!.textContent = none ? s.empty : session().account ? s.mineA : s.mineL }

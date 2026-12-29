@@ -1,4 +1,5 @@
 import './f348.css'
+import { farEnd } from '../pages/scp348-end'
 import type { Front } from '../../ui/front'
 const x = (en: string, pt: string) => ({ en, 'pt-BR': pt })
 export const front: Front = {
@@ -17,5 +18,15 @@ export const front: Front = {
       x('In an ordinary locker, at Site-19. Whoever wants to run a test needs level 3 clearance or above, and has to hand in a list of who is going to eat.', 'Num armário comum, no Sítio-19. Quem quiser fazer um teste precisa ter acesso nível 3 ou mais e entregar a lista de quem vai comer.'),
       x('The tests with children were presented as a survey about school food.', 'Os testes com crianças foram apresentados como uma pesquisa sobre merenda.'),
     ],
+  },
+  page: {
+    down: x('Scroll down to read the recipe', 'Role para ler a receita'),
+    wear: (ctx) => {
+      const next = ctx.root.querySelector<HTMLElement>('.sp-next')!
+      const far = farEnd(ctx, () => ctx.root.querySelector<HTMLElement>('.fr-go')!.click())
+      ctx.main.append(next)
+      ctx.onEnd(far.off)
+    },
+    end: { h: x('The soup is on the table', 'A sopa está na mesa'), play: x('Eat it slowly. Sometimes there are words at the bottom.', 'Tome devagar. Às vezes tem um recado no fundo.'), tape: x('A short film. You only watch.', 'Um filme curto. É só assistir.') },
   },
 }

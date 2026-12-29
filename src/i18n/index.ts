@@ -1,5 +1,6 @@
 import { en, type Dict } from './en'
 import { ptBR } from './pt-BR'
+import { doorOf } from './doors'
 
 export type Lang = 'en' | 'pt-BR'
 const dicts: Record<Lang, Dict> = { en, 'pt-BR': ptBR }
@@ -8,6 +9,9 @@ const KEY = 'scpverse.lang'
 function initial(): Lang {
   const q = new URLSearchParams(location.search).get('lang')
   if (q === 'en' || q === 'pt-BR' || q === 'pt') return q === 'pt' ? 'pt-BR' : (q as Lang)
+  // whoever opens /pt/scp/173 asked for Portuguese; it is not kept as their choice
+  const door = doorOf(location.pathname).lang
+  if (door) return door
   let saved: string | null = null
   try {
     saved = localStorage.getItem(KEY)

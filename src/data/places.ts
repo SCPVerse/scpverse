@@ -13,7 +13,7 @@ const x = (en: string, pt: string): Two => ({ en, 'pt-BR': pt })
 const SAY: Record<string, string> = {
   '/': 'globo mapa monitor inicio home alerta sinal globe map alert', '/cleaning': 'jogo jogar tarefa limpar primeiro dia 173 estatua game play clean first day job', '/dispatch': 'jogo jogar trabalhar equipe game play work',
   '/cameras': 'jogo jogar trabalhar anomalia vigiar game play work watch', '/shift': 'jogo jogar trabalhar noite turno game play work night', '/daily': 'jogo jogar diario dia adivinhar game play daily today guess', '/bench': 'jogo jogar trabalhar lupa game play work',
-  '/taste': 'teste quiz recomendar recomendacao sugestao gosto por onde comecar recommend suggestion test', '/tapes': 'video filme curta film movie', '/trails': 'ordem lista guia comecar por onde recomendacao order list guide start', '/compare': 'jogo casa game',
+  '/taste': 'teste quiz recomendar recomendacao sugestao gosto por onde comecar recommend suggestion test', '/tapes': 'video filme curta film movie', '/trails': 'ordem lista guia comecar por onde recomendacao order list guide start story historia antimemetics antimemetica wondertainment misters', '/compare': 'jogo casa game',
   '/create': 'jogo criar inventar escrever minha ficha scp proprio game create write own', '/board': 'jogo misterio game mystery', '/mtf': 'mtf ftm soldado equipe forca tarefa movel task force squad',
   '/factions': 'grupo faccao organizacao inimigo goi gdi group enemy faction', '/timeline': 'historia da wiki origem quando comecou primeiro scp 4chan history origin first', '/years': 'voltei parei anos sumido novidade back stopped new', '/archive': 'logo simbolo emblema insignia brasao symbol emblem',
   '/tale/bees': 'historia conto tale story',

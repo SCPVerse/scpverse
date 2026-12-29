@@ -147,7 +147,7 @@ Baixada em 2026-12-17. Os originais ficam sem mudança em `arte-wiki/original/` 
 | `scp-logo.svg` (logo da Fundação, versão SVG) | Dr_Grom & anqxyr; derivado de `logo_250.png`, de Far2 & aelanna | CC BY-SA 3.0 | Quadro de licença da página art:foundation-icons ("Author: Dr_Grom & anqxyr · License: CC BY-SA 3.0 · Derivative of: logo_250.png"); o guia de licenças da wiki confirma o logo sob CC BY-SA 3.0 | https://o5command-int.wdfiles.com/local--files/tech-team:graphic-templates/scp-logo.svg |
 | Ícones do ACS: `safe`, `euclid`, `keter` (contenção); `dark`, `vlam`, `keneq`, `ekhi`, `amida` (perturbação); `notice`, `caution`, `warning`, `danger`, `critical` (risco) | Woedenaz | CC BY-SA 3.0 | Sem quadro de licença por ícone. A página do componente é CC BY-SA 3.0 "unless otherwise stated" e diz que o sistema foi "compiled primarily by Woedenaz"; o guia do ACS diz que o sistema "was created by Woedenaz" com ajuda de The Great Hippo, Rounderhouse, djkaktus, Yossipossi, Captain Kirby, CadaverCommander, Uncle Nicolini, aismallard, Jade Skylar, Lt Flops e Sterbai; a janela "Info" de cada arquivo mostra Woedenaz como quem enviou. **Decisão para o dono vetar se quiser.** | https://scp-wiki.wdfiles.com/local--files/component:anomaly-class-bar/<nome>-icon.svg |
 
-Rodada 10: o Arquivo de Insígnias (`#/archive`) mostra as 43 peças abaixo. As cópias dele ficam em `public/arquivo/`, geradas por `scripts/derive-arquivo.mjs` só com limpeza de segurança (comentários, metadados de editor, `<script>`, atributos de evento; o script recusa qualquer link para fora). Nas que já vinham limpas a cópia é igual ao original. O catálogo diz, peça por peça, se a cópia é "recolorida e limpa", "limpa" ou "sem mudança". O AWCY? animado ganha também uma cópia parada para o modo calmo.
+Rodada 10: o Arquivo de Insígnias (`#/archive`) mostra 83 peças: as abaixo, mais as dos Sítios (A6) e as lusófonas, cada uma na sua seção. As cópias dele ficam em `public/arquivo/`, geradas por `scripts/derive-arquivo.mjs` só com limpeza de segurança (comentários, metadados de editor, `<script>`, atributos de evento; o script recusa qualquer link para fora). Nas que já vinham limpas a cópia é igual ao original. O catálogo diz, peça por peça, se a cópia é "recolorida e limpa", "limpa" ou "sem mudança". O AWCY? animado ganha também uma cópia parada para o modo calmo.
 
 | Arquivo | Autor | Licença | Quadro de licença em | Origem |
 |---|---|---|---|---|
@@ -170,6 +170,24 @@ Rodada 10: o Arquivo de Insígnias (`#/archive`) mostra as 43 peças abaixo. As 
 Onde aparece: logo no portão, no boot (se desenha e acende), no cabeçalho e no ícone da aba (`public/favicon.svg`, gerado do mesmo arquivo); ícone da classe no cartão do alerta e no marcador do globo; barra de classes na ficha de cada SCP com página própria (`src/ui/acs-bar.ts`) e, só com os ícones, em `#/file/<número>`. Ícones de Woedenaz, CC BY-SA 3.0, recoloridos; o desenho em volta é do SCPVerse, sob a mesma licença. Só aparecem as classes que a ficha original usa.
 
 Na versão em português, o portão mostra `scp-logo-pt.svg` nas cores originais no lugar do logo principal. Todas as outras peças da rodada 10 aparecem só no Arquivo de Insígnias e na página de créditos.
+
+## Sítios da lista principal (A6)
+
+Baixadas em 2026-12-29, com o OK do dono. Originais intactos em `arte-wiki/original/`, com SHA-256; as cópias de `public/arquivo/` só passaram pela limpeza de segurança. As três que vieram em PNG (7, 43 e 87) foram reduzidas e viraram WebP. Todas sob CC BY-SA 3.0. Autores lidos um a um nos quadros de licença de https://scp-wiki.wikidot.com/secure-facilities-locations e https://scp-wiki.wikidot.com/art:secure-facilities-locations.
+
+| Arquivo | Autor | Feito a partir de |
+|---|---|---|
+| `Site-06`, `12`, `19`, `36`, `41`, `45` (Austrália), `45-PH` (Las Vegas), `50`, `64`, `65`, `77`, `81`, `84`, `107`, `184` | Jerden, a partir do trabalho de HarryBlank | |
+| `Site-44`, `Site-228` | Jerden | conferidos na página de insígnias dele (art:secure-facilities-locations) |
+| `Site-11` | Jerden | brasão da diocese de Lansing, de Jayarathina (CC BY-SA 3.0) |
+| `Site-15` | Jerden | logo do Infotech Department, de EstrellaYoshte (CC BY-SA 3.0) |
+| `Site-28` | Jerden | logo do Department of Artistic Anomalies, de EstrellaYoshte (CC BY-SA 3.0) |
+| `Site-80` | Jerden | brasão do condado de Örebro, de Lokal_Profil (CC BY-SA 2.5) |
+| `Site-120` | Jerden | `ontologo2`, de Jakob17 e Ralliston (CC BY-SA 3.0) |
+| `Site-666` | Jerden e Rounderhouse | |
+| `Site-188` | Sinking_Otter | |
+| `Site-43`, `Site-87` | HarryBlank | |
+| `Site-7` (as plataformas do Alasca) | HarryBlank | quadro de licença do dossiê do Site-7. O `Site-7.svg` de Jerden, com a bandeira da Rússia, é de outro Site-7 e não foi usado |
 
 ## Instalações da Fundação Lusófona (rodada 11)
 

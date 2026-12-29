@@ -160,3 +160,16 @@ html.calm .st .bld *, html.calm .st .bld *::after { animation: none !important; 
 /* R6: under the name of a room, what one does in it, without having to come near. The cells keep their plate of one line. */
 .is-wide .rm.k-room { --pl: 43px; } .is-wide .rm.k-room:not(.is-on) .rm-a { position: static; width: auto; height: auto; clip-path: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .is-wide .rm.k-room.is-long { --pl: 62px; } .is-wide .rm.k-room.is-long:not(.is-on) .rm-a { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+/* A4: on a phone the lift's panel lies across the top and comes along: a brass plate with round call buttons, the name of each
+   floor engraved beside it, the lit one is where you are. The shaft at the left is free, so the car is seen going down. */
+@media not all and (max-width: 720px) { .st .btns .is-up, .st .btns button > span { display: none; } }
+@media (max-width: 720px) {
+  .st .bld { margin-top: 74px; } .st .rail { left: 0; right: 0; top: -66px; bottom: 0; }
+  .st .btns { top: 0; display: flex; align-items: stretch; gap: 0; height: 58px; padding: 0 0 0 6px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; background: linear-gradient(#dcb95f, #c39a44 70%, #ad8536); border: solid #1d1512; border-width: 3px 0; box-shadow: 0 5px 0 rgb(29 21 18 / 0.28); } .st .btns::-webkit-scrollbar { display: none; }
+  .st .btns button { flex: none; display: flex; align-items: center; gap: 7px; width: auto; min-width: 44px; height: 52px; padding: 0 11px 0 5px; background: none; color: #1d1512; font: 700 15px/1 'Archivo', sans-serif; white-space: nowrap; } .st .btns button > span { display: inline; }
+  .st .btns b { display: grid; place-items: center; width: 34px; height: 34px; border: 3px solid #1d1512; border-radius: 50%; background: #35261f; color: #ffe9b8; font: 800 16px/1 'Archivo', sans-serif; box-shadow: 0 0 0 2px #ecd08a; transition: background 200ms, color 200ms; }
+  .st .btns button:active b { translate: 0 1px; } .st .btns button:focus-visible { outline: 3px solid #1d1512; outline-offset: -4px; }
+  .st .btns [aria-current] { background: #fdf6e4; } .st .btns [aria-current] b { background: #ffcf5a; color: #1d1512; box-shadow: 0 0 0 2px #fff3c4, 0 0 10px 3px rgb(255 190 60 / 0.75); }
+  .st .btns .st-find { position: sticky; right: 0; justify-content: center; width: 50px; margin: 0; padding: 0; background: #fdf6e4; border-left: 3px solid #1d1512; }
+  .st .rm, .st .on-foot { scroll-margin: 72px 0 76px; }
+}

@@ -1,4 +1,5 @@
 import './f586.css'
+import { sheetBack } from '../pages/scp586-end'
 import type { Front } from '../../ui/front'
 
 const x = (en: string, pt: string) => ({ en, 'pt-BR': pt })
@@ -17,5 +18,10 @@ export const front: Front = {
     contain: [
       x('It stays in a locked box of its own, in the storeroom. The key is at the main office, and a doctor has to sign for it.', 'Fica numa caixa trancada, só dele, no depósito. A chave está no escritório principal, e só sai com a autorização de um doutor.'),
     ],
+  },
+  page: {
+    down: x('Scroll down to read the back of the sheet', 'Role para ler o verso da folha'),
+    wear: (ctx) => ctx.onEnd(sheetBack(ctx)),
+    end: { h: x('One line is still blank', 'Falta uma linha'), play: x('Write it yourself, and see which word comes out wrong.', 'Escreva você, e veja qual palavra sai trocada.') },
   },
 }

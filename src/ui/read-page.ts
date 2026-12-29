@@ -23,6 +23,7 @@ import { setPageScene, setScene, type SceneBuilder } from '../audio/sound'
 import { CARES } from '../data/care'
 import { askNow, lineOf, listed } from './care-ask'
 import { HEAVY, HEAVY_NAME, HUSH } from '../data/heavy'
+import { tellEnd } from '../data/happened-ids'
 import { hrefOf } from '../data/reads'
 import { tied } from './crossed'
 import { authorIn } from '../data/scps'
@@ -151,6 +152,7 @@ export function readPage(def: ReadDef): View {
       entered: whenEntered(),
     })
     if (!def.trial) void tied(root.querySelector('main')!, def.id, L, S.kin[L], [def.next.id, ...(def.kin ?? []).map((k) => k.id)])
+    if (!def.trial) tellEnd(root.querySelector('main'), def.id, L)
     // after the entrances have had their time
     if (import.meta.env.DEV) timers.push(window.setTimeout(() => check(def, root), 1200))
   }

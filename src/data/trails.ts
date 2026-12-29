@@ -5,6 +5,7 @@ import type { Text } from '../ui/scp-page'
 
 const x = (en: string, pt: string): Text => ({ en, 'pt-BR': pt })
 export interface Step {
+  /** The number of a file, or the name of a story's page when `tale` is here. */
   id: string
   /** Why this one, and why at this point of the trail. */
   why: Text
@@ -12,6 +13,10 @@ export interface Step {
   mind?: Text
   /** The class would give the ending away: the trail does not print it. */
   hush?: true
+  /** A story of the wiki that is not a file: it has no number, no class and no page of ours. */
+  tale?: { title: string; author: string; url: string; pt?: { title: string; url: string } }
+  /** The mark falls off by itself and is never kept: nobody remembers having opened it. The trail ends without it. */
+  slips?: true
 }
 export interface Trail {
   id: string
@@ -23,6 +28,9 @@ export interface Trail {
   color: string
   steps: Step[]
   end: { h: Text; p: Text }
+  /** Only on the trails that follow one story through several files: what holds them together, after the line
+   *  about there being no official version (`noOne` in views/trails.ts). */
+  story?: Text
   /** The view from the top: sky, sun, far hills, near hills. */
   view: [string, string, string, string]
 }
@@ -158,7 +166,45 @@ export const TRAILS: Trail[] = [
     ],
     end: { h: x('Have a look at your desk.', 'Agora olhe a sua mesa.'), p: x('It is probably fine. If the pencil sinks into the wood, stop turning it.', 'Deve estar tudo certo. Se o lápis afundar na madeira, pare de girar.') },
   },
+  {
+    // C4-a, 29/12/2026. What ties the stops, from the texts: Bartholomew Hughes is in the first, the second and the last; class W is in
+    // the second and the third; Marion Wheeler is in the second and the last. The words of 3125 are the front page plus what opens with the code.
+    id: 'forget',
+    name: x('What nobody can remember', 'O que ninguém consegue lembrar'),
+    line: x('You may have read this one before.', 'Talvez você já tenha lido isto.'),
+    lead: x('Some things erase themselves from the head of whoever sees them. This trail begins with one of them and then meets the woman whose job is to remember.', 'Algumas coisas se apagam da cabeça de quem as vê. Esta trilha começa por uma delas e depois encontra a mulher que trabalha para lembrar.'),
+    story: x('The three files and the story on this trail belong to the same one. All are by qntm, who wrote the first together with CptBellman.', 'As três fichas e o conto desta trilha são da mesma. Todos são de qntm, que escreveu a primeira junto com CptBellman.'),
+    color: '#586069',
+    view: ['#d5dcdc', '#f6f1df', '#8fa9b0', '#35474f'],
+    steps: [
+      { id: '055', words: 937, slips: true, why: x('Everything on this trail starts here. People keep finding this file by chance, are alarmed for a few minutes, and forget it. Keep one name in mind, if you can: Bartholomew Hughes.', 'Tudo nesta trilha começa aqui. As pessoas acham esta ficha por acaso, se assustam por alguns minutos e esquecem. Guarde um nome, se conseguir: Bartholomew Hughes.') },
+      { id: 'we-need-to-talk-about-fifty-five', words: 2607, mind: x('a man is shot', 'um homem leva tiros'), tale: { title: 'We Need To Talk About Fifty-Five', author: 'qntm', url: 'https://scp-wiki.wikidot.com/we-need-to-talk-about-fifty-five', pt: { title: 'Nós Precisamos Falar Sobre O Cinquenta E Cinco', url: 'https://scp-pt-br.wikidot.com/we-need-to-talk-about-fifty-five' } }, why: x('Marion Wheeler can talk about SCP-055, because she takes a pill that keeps the memory in. Her boss swears that her division does not exist. Remember the pill, class W: it comes back at the next stop.', 'Marion Wheeler consegue falar do SCP-055, porque toma um comprimido que segura a lembrança. O chefe jura que a divisão dela não existe. Lembre do comprimido, classe W: ele volta na próxima parada.') },
+      { id: '2256', words: 892, mind: x('a kind of animal dies out', 'uma espécie de animal se extingue'), why: x('A quiet stop, out at sea. The people of one Pacific island had something very close to the class W pill, so for hundreds of years only they could see these animals. Words go missing from the file as you read on.', 'Uma parada calma, em alto-mar. O povo de uma ilha do Pacífico tinha algo muito parecido com o comprimido classe W, e por centenas de anos só eles viram estes animais. Faltam palavras na ficha, cada vez mais, até o fim.') },
+      { id: '3125', words: 1982, mind: x('many deaths', 'muitas mortes'), why: x('It comes last because it is the heaviest, and because you already know the people in it: Hughes came up with a machine that could stop it, and Marion Wheeler signs one of the notes. A keypad stops you near the start of the page. The code is five digits, spelled out in the small line at the top.', 'Vem por último porque é a mais pesada e porque você já conhece as pessoas: Hughes pensou numa máquina capaz de parar isso, e Marion Wheeler assina uma das notas. Logo no começo da página, um teclado barra a leitura. O código tem cinco dígitos e está por extenso na linha pequena do alto, na página em inglês.') },
+    ],
+    end: { h: x('What were we talking about?', 'Do que a gente estava falando mesmo?'), p: x('If you want to keep any of it, write it down in pencil. The third stop says why.', 'Se quiser guardar alguma coisa, anote a lápis. A terceira parada diz por quê.') },
+  },
+  {
+    // C4-c, 29/12/2026. What ties the stops: the tattoo is in all four; the list of twenty is printed in 909, 527 and 2933, and 920 points to the one in 909.
+    // 2933 never says who his father is, so neither do we.
+    id: 'misters',
+    name: x('The Little Misters of Dr. Wondertainment', 'Os Little Misters do Dr. Wondertainment'),
+    line: x('People made as a collection.', 'Gente feita como coleção.'),
+    lead: x('Four men with nearly the same words tattooed on them: a name, “from Little Misters” and “by Dr. Wondertainment”. The first one carries the full list in his pocket. The last one is the darkest.', 'Quatro homens com quase a mesma tatuagem: um nome, “from Little Misters” e “by Dr. Wondertainment”. O primeiro leva a lista completa no bolso. O último é o mais sombrio.'),
+    story: x('The four files on this trail belong to the same one. Three people wrote them, and they share a single list of names.', 'As quatro fichas desta trilha são da mesma. Três pessoas as escreveram, todas com uma única lista de nomes.'),
+    color: '#1c5fae',
+    view: ['#bfe0f2', '#ffe48a', '#7fae8f', '#274d3c'],
+    steps: [
+      { id: '909', words: 772, why: x('Number four. Read the list from his pocket with care, because the next three are on it. In the interview, watch who ends up asking “Where am I?”', 'O número quatro. Leia com calma a lista que estava no bolso dele, porque os próximos três estão nela. Na entrevista, repare em quem acaba perguntando “Onde estou?”') },
+      { id: '527', words: 438, why: x('Number twelve, and the funniest. Asked what he can do, he names four others from the list who got better powers. He got the head of a fish.', 'O número doze, e o mais engraçado. Quando perguntam o que ele sabe fazer, cita quatro outros da lista que ganharam poderes melhores. Ele ganhou uma cabeça de peixe.') },
+      { id: '920', words: 409, mind: x('people who vanish', 'pessoas que somem'), why: x('Number sixteen. His file sends you back to the list from the first stop. He cannot choose where he goes, and whoever takes him somewhere, or follows him, gets lost too.', 'O número dezesseis. A ficha dele manda você de volta à lista da primeira parada. Ele não consegue escolher para onde vai, e quem o leva ou o segue também se perde.') },
+      { id: '2933', words: 1484, mind: x('someone in constant pain, and a man who will not get out', 'alguém com dor o tempo todo e um homem que não vai sair de lá'), why: x('Number nineteen, and the hardest to read. The list calls him Mr. Scary. He says his name is Mr. Smiles, and scratches the rust off his leg to show it.', 'O número dezenove, e o mais difícil de ler. A lista o chama de Mr. Scary. Ele diz que se chama Mr. Smiles, e raspa a ferrugem da perna para mostrar.') },
+    ],
+    end: { h: x('The list tells you to find them all.', 'A lista manda encontrar todos.'), p: x('If you come across number sixteen, let him walk on alone.', 'Se cruzar com o número dezesseis, deixe que ele siga sozinho.') },
+  },
 ]
 /** Minutes at 200 words a minute; the drawn file counts as three. */
 export const minsOf = (s: Step) => (s.words ? Math.max(1, Math.round(s.words / 200)) : 3)
+/** The stops that can be ticked off for good. */
+export const keeps = (t: Trail) => t.steps.filter((s) => !s.slips)
 export const trailMins = (t: Trail) => t.steps.reduce((n, s) => n + minsOf(s), 0)

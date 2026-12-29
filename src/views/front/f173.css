@@ -7,3 +7,4 @@
 @keyframes fr-173 { 0%, 87%, 100% { clip-path: ellipse(36% 54% at 74% 52%); } 93%, 94% { clip-path: ellipse(36% 0.5% at 74% 56%); } }
 @media (max-width: 860px) { .sfr.fr-173.is-full .fr-pic { clip-path: ellipse(74% 50% at 50% 50%); animation: none !important; } }
 @media (min-width: 861px) { .sfr.fr-173.is-full .fr-t { max-width: min(40vw, 600px); padding-left: 0; } }
+.fr-173 .pt-lab .spf-a { color: #23211c; } .fr-173 .fr-page { padding-bottom: 40px; }

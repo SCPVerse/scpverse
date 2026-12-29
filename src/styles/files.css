@@ -137,3 +137,6 @@ html[data-light='light'] .ix-f input { color-scheme: light; }
 .cv-o { position: absolute; right: 6px; bottom: 6px; padding: 4px 8px; border: 2px solid #a3271a; background: #fffaf0; color: #a3271a; font: 800 14px/1.1 'Archivo', sans-serif; rotate: -5deg; }
 @media (max-width: 860px) { .ix-top { grid-template-columns: minmax(0, 1fr); } .ix-k [data-fresh] { margin-left: 0; }
   .ix-d { grid-template-columns: minmax(0, 1fr); padding-top: 22px; } .ix-dt { padding-bottom: 14px; } .ix-dd { grid-column: 1 / -1; justify-content: space-between; } .ix-dd li { flex: 1; } .ix-dd svg { width: 100%; max-width: 142px; margin-inline: auto; } }
+/* A4: a long list shows its beginning, and the button says how many are left. On a phone it is as wide as the two covers above it */
+.ix-mo { margin-top: 28px; } .ix-mo .b { gap: 6px 14px; } .ix-lf { font-weight: 500; } .fl .sh a { scroll-margin: 80px 0; }
+@media (max-width: 720px) { .ix-mo .b { width: 100%; justify-content: space-between; } }

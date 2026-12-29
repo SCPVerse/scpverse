@@ -67,7 +67,8 @@ const cloth = (k: Fab) => {
   return tile.get(k)!
 }
 
-export const view = () => trial(page(), 'fimurso', (root, L: Lang) => {
+/** Also worn by the cover of this SCP, at /scp/NNN (src/views/front). */
+export const dress = (root: HTMLElement, L: Lang) => {
   const { old, bar, credit, ours, links } = pieces(root)
   const el = document.createElement('section')
   el.className = 'ur'
@@ -93,4 +94,5 @@ export const view = () => trial(page(), 'fimurso', (root, L: Lang) => {
   ro.observe(h.parentElement!)
   bear(el.querySelector<HTMLCanvasElement>('.ur-bear canvas')!)
   return { el, off: () => ro.disconnect() }
-})
+}
+export const view = () => trial(page(), 'fimurso', dress)

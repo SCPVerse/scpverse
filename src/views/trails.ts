@@ -1,7 +1,7 @@
 // A10: reading trails. /trails is a printed hiking map with one route per trail; /trails/<id> walks one of them.
 // Every count here comes from data/trails.ts. A trail without a spot on the map gets a computed one, below the others.
 import '../styles/trails.css'
-import { minsOf, TRAILS, trailMins, type Trail } from '../data/trails'
+import { keeps, minsOf, TRAILS, trailMins, type Trail } from '../data/trails'
 import { TALES, taleMins, type Tale } from '../data/tales'
 import { CARE, caresOf, CLASSES, hookOf, hrefOf, loadFiles, nameOf, titleOf, word, type Files, wikiOf } from '../data/files'
 import { scps } from '../data/scps'
@@ -19,26 +19,28 @@ import { drawLand, through, type Hill, type Land } from '../ui/trails-land'
 
 const T = {
   en: {
-    h: 'Reading trails', lead: 'Each route is a few files in a set order. Pick one by how you want to feel at the end.', you: 'You are here',
-    n: 'About {m} minutes', prog: '{n} of {k} read', done: 'Walked', go: 'Walk the trail “{t}”',
+    h: 'Reading trails', lead: 'Each route is a few files in a set order. Most are for how you want to feel at the end. The others follow one story from file to file.', you: 'You are here',
+    n: 'About {m} minutes', read: 'Already read: {x}', done: 'Walked', go: 'Walk the trail “{t}”',
     how: 'How to walk', how1: 'Start at the first waymark. Each file prepares you for the next one, so the order matters.', how2: 'Read the file on our page or on the wiki, come back and mark it as read. Your place on the trail is kept in this browser.', how3: 'The reasons and the order are ours, and we wrote them after reading the articles. Times assume 200 words a minute; test logs on other pages are left out.',
-    back: 'Back to the map', sum: 'There are {k} files here, about {m} minutes in all.', start: 'Start of the trail', step: 'Stop {n}',
+    back: 'Back to the map', sum: 'There are {k} files here, about {m} minutes in all.', sumT: 'There are {k} files and a short story here, about {m} minutes in all.', stepT: 'Stop {n}, a short story', byT: 'By {a}. A story is not a file, so this stop has no number and no class.',
+    pack: 'Class W', noOne: 'SCP has no official version: each author can tell of a different Foundation, and two files may disagree.', slip: 'The mark is gone. This file is never marked as read, because nobody remembers opening it. The trail goes on without it.', start: 'Start of the trail', step: 'Stop {n}',
     mins: '{m} min', drawn: 'Only drawings', care: 'Before you read: {x}.', calm: 'Nothing here needs a warning.', cls: 'Class {c}.', noCls: 'No class given.',
-    own: 'Read it on our page', wiki: 'Read it on the wiki', pt: '', tab: ' (opens in a new tab)', mark: 'Mark as read', marked: 'I read it',
-    left: ['You are at the viewpoint.', '1 file to go before the viewpoint.', '{n} files to go before the viewpoint.'], fog: 'The view is behind the fog. It clears a little with every file you read.',
+    own: 'Read it on our page', wiki: 'Read it on the wiki', pt: '', tab: ' (opens in a new tab)', mark: 'Mark as read', markT: 'Mark as read', marked: 'I read it',
+    top: 'You are at the viewpoint.', fog: 'The view is behind the fog. It clears a little with every file you read.',
     next: 'Another trail: {t}', again: 'Walk it again', by: 'Articles by {a}. Text on this page by SCPVerse, under CC BY-SA 3.0.', stamp: 'Trail walked',
     load: 'Unfolding the map…', err: 'The list of files did not load. Check your connection and open this page again.', none: 'There is no trail with this name. These are the ones we have.',
     hut: 'Long stories', hutP: 'Trails have huts, for whoever wants to stop for longer. This one keeps five stories that are not files: they have characters, a beginning and an end. The thicker the book, the longer it takes.',
     hutBy: 'By {a}', hutO: 'In English:', hutM: 'About {m} minutes.', hutB: 'Read first', hutN: 'Nothing. You can start here.', hutC: 'What is heavy in it', hutU: 'Read on the wiki', hutR: 'The stories are on the SCP Wiki, under CC BY-SA 3.0: {a}. The drawing and the reasons to read are an SCPVerse creation. All five are among the ones readers recommend to each other.',
   },
   'pt-BR': {
-    h: 'Trilhas de leitura', lead: 'Cada percurso tem algumas fichas, numa certa ordem. Escolha pelo jeito que você quer estar no final.', you: 'Você está aqui',
-    n: 'Uns {m} minutos', prog: '{n} de {k} lidas', done: 'Percorrida', go: 'Fazer a trilha “{t}”',
+    h: 'Trilhas de leitura', lead: 'Cada percurso tem algumas fichas, numa certa ordem. A maioria é pelo jeito que você quer estar no final. As outras seguem uma história de ficha em ficha.', you: 'Você está aqui',
+    n: 'Uns {m} minutos', read: 'Já lidas: {x}', done: 'Percorrida', go: 'Fazer a trilha “{t}”',
     how: 'Como andar por aqui', how1: 'Comece pela primeira marca. Cada ficha prepara para a seguinte, então a ordem faz diferença.', how2: 'Leia na nossa página ou na wiki, volte e marque como lida. O ponto onde você parou fica guardado neste navegador.', how3: 'Os motivos e a ordem são nossos, escritos depois de ler os artigos. O tempo conta 200 palavras por minuto e deixa de fora os registros que ficam em outras páginas.',
-    back: 'Voltar ao mapa', sum: 'São {k} fichas, uns {m} minutos no total.', start: 'Começo da trilha', step: 'Parada {n}',
+    back: 'Voltar ao mapa', sum: 'São {k} fichas, uns {m} minutos no total.', sumT: 'São {k} fichas e um conto, uns {m} minutos no total.', stepT: 'Parada {n}, um conto', byT: 'De {a}. Conto não é ficha, por isso esta parada não tem número nem classe.',
+    pack: 'Classe W', noOne: 'Na SCP não existe versão oficial: cada autor pode contar uma Fundação diferente, e duas fichas podem discordar.', slip: 'A marca sumiu. Esta ficha nunca fica como lida, porque ninguém se lembra de ter aberto. A trilha segue sem ela.', start: 'Começo da trilha', step: 'Parada {n}',
     mins: '{m} min', drawn: 'Só desenhos', care: 'Antes de ler: {x}.', calm: 'Nada aqui pede aviso.', cls: 'Classe {c}.', noCls: 'Sem classe definida.',
-    own: 'Ler na nossa página', wiki: 'Ler na wiki, em inglês', pt: 'Ler em português', tab: ' (abre em outra aba)', mark: 'Marcar como lida', marked: 'Já li',
-    left: ['Você chegou ao mirante.', 'Falta 1 ficha para o mirante.', 'Faltam {n} fichas para o mirante.'], fog: 'A vista está atrás da neblina. Ela abre um pouco a cada ficha lida.',
+    own: 'Ler na nossa página', wiki: 'Ler na wiki, em inglês', pt: 'Ler em português', tab: ' (abre em outra aba)', mark: 'Marcar como lida', markT: 'Marcar como lido', marked: 'Já li',
+    top: 'Você chegou ao mirante.', fog: 'A vista está atrás da neblina. Ela abre um pouco a cada ficha lida.',
     next: 'Outra trilha: {t}', again: 'Fazer de novo', by: 'Artigos de {a}. Texto desta página: SCPVerse, sob CC BY-SA 3.0.', stamp: 'Trilha feita',
     load: 'Abrindo o mapa…', err: 'A lista de fichas não carregou. Confira a conexão e abra esta página de novo.', none: 'Não existe trilha com esse nome. Estas são as que temos.',
     hut: 'Histórias longas', hutP: 'Toda trilha tem um abrigo, para quem quer parar por mais tempo. Este guarda cinco histórias que não são fichas: têm personagens, começo e fim. Quanto mais grosso o livro, mais tempo ele pede.',
@@ -56,6 +58,10 @@ const SIGN: Record<string, string> = {
   format: `<path fill="${CREAM}" d="M-11-13H8V-2L3.5-6-1 0-6-4-11 0z"/><path fill="${CREAM}" d="M-8 5-3 1 2 5 6.5-1 11 3V13H-8z"/>`,
   friends: `<path fill="${CREAM}" d="M-14-12H4V0H-6l-5 5V0h-3z"/><path fill="${CREAM}" d="M7-6h7V7H12v5L7 7H-3V3H7z"/>`,
   small: `<circle r="12.5" fill="${CREAM}"/><circle r="8.8" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="-2.8" cy="-2.8" r="1.7"/><circle cx="2.8" cy="-2.8" r="1.7"/><circle cx="-2.8" cy="2.8" r="1.7"/><circle cx="2.8" cy="2.8" r="1.7"/>`,
+  // the one thing anybody remembers of SCP-055: it is not round
+  forget: `<circle r="10.5" fill="none" stroke="${CREAM}" stroke-width="3.4" stroke-dasharray="5.6 3.8"/><path fill="none" stroke="${CREAM}" stroke-width="3.8" stroke-linecap="round" d="M-11.5 11.5 11.5-11.5"/>`,
+  // the bow tie of a mister in a three-piece suit
+  misters: `<path fill="${CREAM}" stroke="${CREAM}" stroke-width="3" stroke-linejoin="round" d="M-13-7.5-4-2.5v5l-9 5zM13-7.5 4-2.5v5l9 5z"/><rect x="-3.6" y="-4.6" width="7.2" height="9.2" rx="2" fill="${CREAM}"/>`,
 }
 export const blaze = (t: Trail, cls = 'tr-bz') => `<svg class="${cls}" viewBox="-18 -18 36 36" aria-hidden="true" fill="${t.color}" color="${t.color}"><rect x="-18" y="-18" width="36" height="36" rx="7"/>${SIGN[t.id]}</svg>`
 
@@ -68,7 +74,7 @@ const PAPER: Pick<Land, 'tints' | 'line' | 'water'> = {
 type Spot = { at: [number, number]; via: [number, number][]; up: boolean }
 interface Sheet { w: number; h: number; from: [number, number]; spots: Record<string, Spot>; extra: Hill[] }
 const WIDE0: Sheet = {
-  w: 1600, h: 900, from: [800, 812],
+  w: 1600, h: 1310, from: [800, 812],
   spots: {
     awake: { at: [270, 262], via: [[660, 800], [560, 690], [585, 540], [500, 430], [390, 400], [330, 330]], up: true },
     laugh: { at: [330, 640], via: [[680, 830], [570, 795], [470, 815], [390, 740]], up: true },
@@ -76,6 +82,10 @@ const WIDE0: Sheet = {
     format: { at: [820, 282], via: [[900, 760], [995, 680], [985, 560], [1015, 440], [980, 375], [895, 335]], up: true },
     places: { at: [1340, 262], via: [[950, 795], [1085, 740], [1062, 610], [1108, 510], [1100, 410], [1240, 370]], up: true },
     classics: { at: [1290, 650], via: [[930, 836], [1060, 815], [1160, 840], [1235, 760]], up: true },
+    friends: { at: [236, 930], via: [[700, 866], [560, 900], [400, 872]], up: false },
+    forget: { at: [612, 1004], via: [[752, 890], [700, 950]], up: false },
+    misters: { at: [988, 1004], via: [[848, 890], [900, 950]], up: false },
+    small: { at: [1364, 930], via: [[900, 866], [1040, 900], [1200, 872]], up: false },
   },
   extra: [[60, 470, 130, 0.5], [1560, 480, 120, 0.55], [560, 130, 110, 0.35], [1080, 110, 120, 0.4], [800, 812, 110, 0.12], [640, 610, 90, -0.42], [1130, 620, 80, -0.36]],
 }
@@ -110,7 +120,7 @@ function grow(s: Sheet, next: number, row: number, tail: number): Sheet {
   })
   return { ...s, h, spots }
 }
-const WIDE = grow(WIDE0, 940, 370, 370)
+const WIDE = grow(WIDE0, 1310, 370, 370)
 const TALL = grow(TALL0, 1770, 540, 540)
 /** Signs are shorter when there is room for their text. */
 const MID = grow({ ...TALL0, h: 1590 }, 1770, 520, 320)
@@ -118,8 +128,9 @@ const MID = grow({ ...TALL0, h: 1590 }, 1770, 520, 320)
 const SCALE = [392, 440, 494, 587, 659, 784, 880, 988]
 const readOf = (t: Trail) => {
   const got = getNote<string[]>(`trail.${t.id}`, [])
-  return t.steps.filter((s) => got.includes(s.id)).map((s) => s.id)
+  return keeps(t).filter((s) => got.includes(s.id)).map((s) => s.id)
 }
+const TICK = '<svg viewBox="0 0 20 16" width="20" height="16" aria-hidden="true"><path d="M2 8.5 7.5 14 18 2" fill="none" stroke="currentColor" stroke-width="4"/></svg>'
 
 /** The book that lies open in the hut: the redraw of another language keeps it. */
 let reading = TALES[0].id
@@ -144,15 +155,18 @@ export function trailsView(id = ''): View {
   if (t) return oneTrail(t)
   return room('trl', tr('Reading trails', 'Trilhas de leitura'), (main, L, end) => {
     const s = T[L]
-    const pips = (x: Trail) => {
-      const n = readOf(x).length
-      return `<span class="tr-pp" aria-hidden="true">${x.steps.map((_, i) => `<i${i < n ? ' class="is-on"' : ''}></i>`).join('')}</span><span class="${n ? 'tr-pn' : 'sr-only'}">${n === x.steps.length ? s.done : put(s.prog, { n, k: x.steps.length })}</span>`
+    /** One tick for each stop already read, and nothing about the others: the map never says how much is missing. */
+    const ticks = (x: Trail) => {
+      const got = readOf(x)
+      if (!got.length) return ''
+      const names = got.map((k) => { const b = x.steps.find((e) => e.id === k)?.tale; return b ? b.title : `SCP-${k}` }).join(', ')
+      return `<span class="tr-sp"><span class="tr-pp" aria-hidden="true">${got.map(() => TICK).join('')}</span><span class="${got.length === keeps(x).length ? 'tr-pn' : 'sr-only'}">${got.length === keeps(x).length ? s.done : put(s.read, { x: names })}</span></span>`
     }
     main.innerHTML = `<div class="tr-top"><h1>${s.h}</h1><p>${id ? s.none : s.lead}</p></div>
       <nav class="tr-map" aria-label="${s.h}"><canvas aria-hidden="true"></canvas><svg class="tr-ways" aria-hidden="true"></svg>
         <p class="tr-you">${s.you}</p>
         ${TRAILS.map((x) => `<a class="tr-sg" data-id="${x.id}" href="/trails/${x.id}" style="--c:${x.color}">
-          <span class="tr-sn">${blaze(x)}<b>${x.name[L]}</b></span><span class="tr-sl">${x.line[L]}</span><span class="tr-sm">${put(s.n, { m: trailMins(x) })}</span><span class="tr-sp">${pips(x)}</span></a>`).join('')}</nav>
+          <span class="tr-sn">${blaze(x)}<b>${x.name[L]}</b></span><span class="tr-sl">${x.line[L]}</span><span class="tr-sm">${put(s.n, { m: trailMins(x) })}</span>${ticks(x)}</a>`).join('')}</nav>
       <section class="tr-how"><h2>${s.how}</h2><p>${s.how1}</p><p>${s.how2}</p><p>${s.how3}</p></section>${hut(L)}`
     const spines = [...main.querySelectorAll<HTMLButtonElement>('.tr-sb')]
     const openBook = (k: string) => {
@@ -191,7 +205,7 @@ export function trailsView(id = ''): View {
         const p = m.spots[x.id]
         const n = readOf(x).length
         const d = through([m.from, ...p.via, p.at])
-        return `<g data-w="${x.id}" stroke="${x.color}"><path class="tr-c" d="${d}"/><path class="tr-d" d="${d}"/><path class="tr-l" pathLength="100" d="${d}" stroke-dasharray="${(n / x.steps.length) * 100} 200"${n ? '' : ' style="display:none"'}/>
+        return `<g data-w="${x.id}" stroke="${x.color}"><path class="tr-c" d="${d}"/><path class="tr-d" d="${d}"/><path class="tr-l" pathLength="100" d="${d}" ${n === keeps(x).length ? '' : ' style="display:none"'}/>
           <g transform="translate(${p.at})" stroke="none"><circle r="17" fill="#fff"/><circle r="11" fill="${x.color}"/></g></g>`
       }).join('') + `<g transform="translate(${m.from})"><circle r="21" fill="#17251c"/><circle r="8" fill="#fff"/></g>`
       signs.forEach((e) => {
@@ -234,6 +248,15 @@ export function trailsView(id = ''): View {
   })
 }
 
+/** One of the animals of SCP-2256: over a kilometre tall, four tonnes, and feet like plates that stand on the water. */
+const strider = (x: number, y: number, k: number, o: number) => `<g transform="translate(${x} ${y}) scale(${k})" opacity="${o}" fill="none" stroke="#5d7680" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="3.4" d="M-15-118C-20-84-13-46-19 0M-7-118C-5-78-10-40-5 0M10-119C6-82 14-44 9 0M17-120C23-84 17-42 25 0"/><path stroke-width="11" d="M-13-124Q2-134 15-125"/><path stroke-width="5" d="M16-128C26-150 22-186 31-214"/><path stroke-width="7" d="M31-215l13 4"/><path stroke-width="3" d="M-28 0h17M-13 0h17M1 0h17M17 0h17"/></g>`
+/** What only this trail shows from the top, behind the hills or on them. */
+const VIEW: Record<string, { far?: string; mid?: string; flat?: true }> = {
+  // the sea, and the ones who kept the horizon in place
+  forget: { flat: true, far: strider(542, 229, 0.5, 0.36) + strider(640, 231, 0.7, 0.5) + strider(762, 240, 0.96, 0.66) + strider(852, 232, 0.62, 0.42) },
+  // number sixteen in his green hoodie, and the way he has come
+  misters: { mid: '<path d="M1010 262C940 236 900 300 850 280S800 236 762 250s0 44-30 58-44-18-84-14-80 28-132 22" fill="none" stroke="#fff6e0" stroke-width="5" stroke-dasharray="1 13" stroke-linecap="round"/><g transform="translate(500 318) scale(1.1)"><path d="M-5-22-9 0M5-22 10-1" stroke="#2f4a78" stroke-width="7.5" stroke-linecap="round"/><path d="M-11-50Q0-58 11-50L10-20H-10z" fill="#2f8a4c"/><path d="M-10-48-15-26M10-48 16-28" stroke="#2f8a4c" stroke-width="6" stroke-linecap="round"/><circle cy="-61" r="9.5" fill="#2f8a4c"/><path d="M-6.5-62a6.5 7 0 0 1 9-5" stroke="#246d3c" stroke-width="2" fill="none"/></g>' },
+}
 /** The view from the top. The fog goes a little with each file. */
 function lookout(t: Trail): string {
   const [sky, sun, far, near] = t.view
@@ -243,11 +266,28 @@ function lookout(t: Trail): string {
     return `${d}V420z`
   }
   const k = t.id.length
+  const own = VIEW[t.id] ?? {}
+  const land = own.flat
+    ? `${own.far ?? ''}<path d="M0 226h1000v194H0z" fill="${far}" opacity=".7"/><path d="M0 268q125-8 250 0t250 0 250 0 250 0v152H0z" fill="${far}"/><path d="M0 226h1000" stroke="#fff" stroke-width="2" opacity=".5"/>`
+    : `${own.far ?? ''}<path d="${ridge(205, 26, k)}" fill="${far}" opacity=".45"/><path d="${ridge(250, 30, k + 2)}" fill="${far}" opacity=".8"/><path d="${ridge(300, 22, k + 5)}" fill="${far}"/>`
   return `<svg class="tr-vw" viewBox="0 0 1000 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 0h1000v400H0z" fill="${sky}"/>
     <circle class="tr-su" cx="${640 + k * 8}" cy="150" r="58" fill="${sun}"/>
-    <path d="${ridge(205, 26, k)}" fill="${far}" opacity=".45"/><path d="${ridge(250, 30, k + 2)}" fill="${far}" opacity=".8"/><path d="${ridge(300, 22, k + 5)}" fill="${far}"/>
+    ${land}${own.mid ?? ''}
     <path d="M-10 420V318q120-34 250-16t230 44 300 6 240 20v60z" fill="${near}"/>
     <g fill="${near}"><path d="M232 303v-74h7v74z"/><path d="M212 232h62l12 11-12 11h-62z"/><circle cx="330" cy="256" r="12"/><path d="M314 312q-4-42 16-42t18 24l24 6 4 28-9 1-5-20-22-1v6z"/><path d="M118 306l26-88 26 88zM70 312l20-66 20 66z"/></g></svg>`
+}
+
+/** A story has no file and so no cover: this is the pill Marion Wheeler takes twice a day, still in its pack. */
+const pack = (title: string) => {
+  const hex = (x: number, y: number, r: number) => [0, 1, 2, 3, 4, 5].map((i) => `${(x + r * Math.cos((i * Math.PI) / 3)).toFixed(1)} ${(y + r * Math.sin((i * Math.PI) / 3)).toFixed(1)}`).join('L')
+  const cells = [0, 1, 2, 3, 4, 5].map((i) => {
+    const x = 68 + (i % 2) * 64
+    const y = 58 + (i >> 1) * 62
+    return i < 2
+      ? `<path d="M${hex(x, y, 25)}z" fill="#8d9a9c"/><path d="M${x - 14} ${y - 7}l12 8 5-10 11 13-9 9-13-4z" fill="#38464b"/>`
+      : `<path d="M${hex(x, y, 25)}z" fill="#c9d3d2"/><path d="M${hex(x, y, 18)}z" fill="#3f9a5b"/><path d="M${x - 8} ${y - 10}h13" stroke="#a9dfb6" stroke-width="3.5" stroke-linecap="round"/>`
+  }).join('')
+  return `<svg class="cov" viewBox="0 0 200 300" aria-hidden="true"><path d="M0 0h200v300H0z" fill="#28363c"/><rect x="24" y="18" width="152" height="206" rx="9" fill="#e4eae8"/><path d="M24 89h152M24 151h152" stroke="#a7b3b4" stroke-width="2" stroke-dasharray="5 5"/>${cells}<path d="M24 246h152" stroke="#e4eae8" stroke-width="2"/><text x="100" y="274" fill="#e4eae8" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="700" font-size="16">${title}</text></svg>`
 }
 
 function oneTrail(t: Trail): View {
@@ -269,13 +309,29 @@ function walk(main: HTMLElement, L: Lang, t: Trail, d: Files, end: (f: () => voi
   const i0 = TRAILS.indexOf(t)
   const count = t.steps.length
   const other = TRAILS[(i0 + 1) % TRAILS.length]
-  const authors = [...new Set(t.steps.flatMap((x) => d.byId.get(x.id)?.authors ?? []))]
+  const kept = keeps(t)
+  const files = t.steps.filter((x) => !x.tale)
+  const authors = [...new Set(t.steps.flatMap((x) => (x.tale ? [x.tale.author] : d.byId.get(x.id)?.authors ?? [])))]
+    .filter((a, _, all) => !all.some((b) => b !== a && b.split(' & ').includes(a)))
+  const ext = (u: string, text: string, q = '') => `<a class="tr-b${q}" href="${u}" target="_blank" rel="noopener noreferrer">${text}<span class="sr-only">${s.tab}</span>${icons.external}</a>`
+  const tick = (x: Trail['steps'][number]) => `<button type="button" class="tr-ck" data-ck="${x.id}"><i aria-hidden="true"></i><span></span></button>${x.slips ? '<p class="tr-slip" role="status"></p>' : ''}`
+  const story = (x: Trail['steps'][number], n: number) => {
+    const b = x.tale!
+    const pt = L === 'pt-BR' ? b.pt : undefined
+    return `<li class="tr-st" data-id="${x.id}"><span class="tr-wm">${blaze(t)}</span>
+      <a class="tr-cv" href="${pt?.url ?? b.url}" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">${pack(s.pack)}</a>
+      <div class="tr-tx"><p class="tr-no">${put(s.stepT, { n: n + 1 })}</p><h2${L === 'pt-BR' && !pt ? ' lang="en"' : ''}>${esc(pt?.title ?? b.title)}</h2>
+        <p>${x.why[L]}</p><p>${put(s.byT, { a: esc(b.author) })}</p>
+        <p class="tr-in"><b>${put(s.mins, { m: minsOf(x) })}</b> ${x.mind ? put(s.care, { x: x.mind[L] }) : s.calm}</p>
+        <p class="tr-go">${pt ? ext(pt.url, s.pt) : ''}${ext(b.url, s.wiki, pt ? ' is-l' : '')}</p>
+        ${tick(x)}</div></li>`
+  }
   const stop = (x: Trail['steps'][number], n: number) => {
+    if (x.tale) return story(x, n)
     const f = d.byId.get(x.id)!
     const own = scps.find((o) => o.id === x.id && o.route)
     const care = caresOf(f).map((c) => word(CARE, c, L))
     if (x.mind) care.push(x.mind[L])
-    const ext = (u: string, text: string, q = '') => `<a class="tr-b${q}" href="${u}" target="_blank" rel="noopener noreferrer">${text}<span class="sr-only">${s.tab}</span>${icons.external}</a>`
     const pt = L === 'pt-BR' && f.pt ? `https://scp-pt-br.wikidot.com/scp-${x.id}` : ''
     const title = titleOf(f, L)
     return `<li class="tr-st" data-id="${x.id}"><span class="tr-wm">${blaze(t)}</span>
@@ -285,10 +341,10 @@ function walk(main: HTMLElement, L: Lang, t: Trail, d: Files, end: (f: () => voi
         <p>${x.why[L]}</p>
         <p class="tr-in"><b>${x.words ? put(s.mins, { m: minsOf(x) }) : s.drawn}</b> ${x.hush ? '' : `${f.cls >= 0 ? put(s.cls, { c: CLASSES[f.cls] }) : s.noCls} `}${care.length ? put(s.care, { x: care.join(', ') }) : s.calm}</p>
         <p class="tr-go">${own ? `<a class="tr-b" href="${own.route}">${s.own}${icons.arrow}</a>` : ''}${pt ? ext(pt, s.pt, own ? ' is-l' : '') : ''}${ext(wikiOf(f), s.wiki, own || pt ? ' is-l' : '')}</p>
-        <button type="button" class="tr-ck" data-ck="${x.id}"><i aria-hidden="true"></i><span></span></button></div></li>`
+        ${tick(x)}</div></li>`
   }
   main.innerHTML = `<article class="tr-one" style="--c:${t.color}"><canvas aria-hidden="true"></canvas>
-    <header class="tr-hd"><a class="tr-bk" href="/trails">${icons.back}${s.back}</a><div class="tr-ct">${blaze(t)}<div><h1>${t.name[L]}</h1><p class="tr-le">${t.lead[L]}</p><p class="tr-su2">${put(s.sum, { k: t.steps.length, m: trailMins(t) })}</p></div></div></header>
+    <header class="tr-hd"><a class="tr-bk" href="/trails">${icons.back}${s.back}</a><div class="tr-ct">${blaze(t)}<div><h1>${t.name[L]}</h1><p class="tr-le">${t.lead[L]}</p>${t.story ? `<p class="tr-noo">${s.noOne} ${t.story[L]}</p>` : ''}<p class="tr-su2">${put(files.length < count ? s.sumT : s.sum, { k: files.length, m: trailMins(t) })}</p></div></div></header>
     <div class="tr-body"><ol>${t.steps.map(stop).join('')}</ol><svg class="tr-path" aria-hidden="true"><path class="tr-c"/><path class="tr-d"/><path class="tr-l"/></svg><svg class="tr-over" aria-hidden="true"><g class="tr-me"><path d="M0 0-13-25a14.5 14.5 0 1 1 26 0z"/><circle cy="-32" r="6" fill="#fff"/></g></svg>
       </div>
     <section class="tr-end" style="background:${t.view[0]}">${lookout(t)}<div class="tr-fog" aria-hidden="true"></div>
@@ -322,7 +378,8 @@ function walk(main: HTMLElement, L: Lang, t: Trail, d: Files, end: (f: () => voi
   const run = () => {
     const got = readOf(t)
     let n = 0
-    while (n < count && got.includes(t.steps[n].id)) n++
+    // a stop that never keeps its mark is behind you as soon as another one is read
+    while (n < count && (got.includes(t.steps[n].id) || (t.steps[n].slips && got.length))) n++
     return n
   }
   const target = () => (run() >= count ? total : at[run()] ?? 0)
@@ -378,17 +435,19 @@ function walk(main: HTMLElement, L: Lang, t: Trail, d: Files, end: (f: () => voi
   }
   const paint = (just = '') => {
     const got = readOf(t)
-    const left = count - got.length
+    const left = kept.length - got.length
     stops.forEach((e) => {
       const on = got.includes(e.dataset.id!)
       e.classList.toggle('is-read', on)
       const b = e.querySelector<HTMLButtonElement>('.tr-ck')!
       b.setAttribute('aria-pressed', String(on))
-      b.setAttribute('aria-label', `${s.mark}: ${nameOf(d.byId.get(e.dataset.id!)!, L)}`)
-      b.querySelector('span')!.textContent = on ? s.marked : s.mark
+      const tale = t.steps.find((x) => x.id === e.dataset.id)?.tale
+      const mark = tale ? s.markT : s.mark
+      b.setAttribute('aria-label', `${mark}: ${tale ? (L === 'pt-BR' && tale.pt ? tale.pt.title : tale.title) : nameOf(d.byId.get(e.dataset.id!)!, L)}`)
+      b.querySelector('span')!.textContent = on ? s.marked : mark
     })
-    art.style.setProperty('--fog', String(left / count))
-    main.querySelector('.tr-lf')!.textContent = `${put(s.left[Math.min(2, left)], { n: left })}${left ? ` ${s.fog}` : ''}`
+    art.style.setProperty('--fog', String(left / kept.length))
+    main.querySelector('.tr-lf')!.textContent = left ? s.fog : s.top
     const fin = main.querySelector<HTMLElement>('.tr-fin')!
     const stamp = main.querySelector<HTMLElement>('.tr-stp')!
     fin.hidden = stamp.hidden = left > 0
@@ -415,11 +474,31 @@ function walk(main: HTMLElement, L: Lang, t: Trail, d: Files, end: (f: () => voi
     }
     raf = requestAnimationFrame(step)
   }
+  /** SCP-055: the tick lands, then it goes, and nothing is stored. */
+  let gone = 0
+  end(() => clearTimeout(gone))
+  const slip = (b: HTMLButtonElement) => {
+    if (b.getAttribute('aria-pressed') === 'true') return
+    const say = b.nextElementSibling as HTMLElement
+    const li = b.closest('.tr-st')!
+    say.textContent = ''
+    b.setAttribute('aria-pressed', 'true')
+    b.querySelector('span')!.textContent = s.marked
+    li.classList.add('is-read')
+    note({ f: SCALE[0], dur: 0.5, vol: 0.09, type: 'triangle' })
+    gone = window.setTimeout(() => {
+      b.setAttribute('aria-pressed', 'false')
+      b.querySelector('span')!.textContent = s.mark
+      li.classList.remove('is-read')
+      say.textContent = s.slip
+    }, 1700)
+  }
   const ears = new AbortController()
   end(() => ears.abort()) // <main> outlives a change of language
   main.addEventListener('click', (e) => {
     const b = (e.target as Element).closest<HTMLButtonElement>('[data-ck],[data-again]')
     if (!b) return
+    if (t.steps.some((x) => x.slips && x.id === b.dataset.ck)) return slip(b)
     if (b.dataset.ck) {
       const got = readOf(t)
       const on = got.includes(b.dataset.ck)
@@ -429,7 +508,7 @@ function walk(main: HTMLElement, L: Lang, t: Trail, d: Files, end: (f: () => voi
       else {
         const n = readOf(t).length
         note({ f: SCALE[Math.min(n, SCALE.length) - 1], dur: 0.5, vol: 0.09, type: 'triangle' })
-        if (n === count) [784, 988, 1175].forEach((f, i) => note({ f, at: 1.5 + i * 0.16, dur: 1.2, vol: 0.07, type: 'triangle' }))
+        if (n === kept.length) [784, 988, 1175].forEach((f, i) => note({ f, at: 1.5 + i * 0.16, dur: 1.2, vol: 0.07, type: 'triangle' }))
       }
       stroll()
     } else {

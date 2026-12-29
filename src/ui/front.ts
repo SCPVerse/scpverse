@@ -7,6 +7,7 @@
 import './front-more.css'
 import { tapeArt } from '../views/tapes/cassette'
 import { AFTER } from '../data/after'
+import { tellEnd } from '../data/happened-ids'
 import { labelOf } from '../data/label'
 import { rooms } from '../data/rooms'
 import { authorIn, hrefOf, scpById } from '../data/scps'
@@ -23,7 +24,8 @@ import { backTo, cameFrom } from './history'
 import { icons } from './icons'
 import { finder } from './menu'
 import { padArt } from './play-things'
-import { esc, favButton, fileMarkup, homeLink, nextMarkup, typeNext, type FileDef, type GameView, type PageDef, type Text } from './scp-page'
+import { esc, favButton, fileMarkup, homeLink, nextMarkup, typeNext, type FileDef, type GameView, type PageCtx, type PageDef, type Text } from './scp-page'
+import { whenEntered } from './gate'
 import { bindTopbar, controls, keepLine } from './topbar'
 
 /** side: the picture on the right, to the edge · left · wide: across the top · full: behind the words · card: framed, as an object */
@@ -53,7 +55,10 @@ export interface OwnPage {
   /** Under the two things, on the cover: that there is a page below, in the words of the place ("Scroll down to see the cell"). */
   down: Text
   /** The whole page as HTML, in the material of this SCP. It has no h1: the cover has it. Its style goes in fNNN.css. */
-  body(L: Lang): string
+  body?(L: Lang): string
+  /** In place of `body`, for a page that was first written under its game (scpNNN-end.ts): it takes the file on the cover and puts
+      itself there, with the class bar, the credit and the links in its own places. */
+  wear?(ctx: PageCtx): void
   /** For a drawing or a light gesture. What it gives back runs when the page is written again or left. */
   mount?(root: HTMLElement, reduced: boolean): (() => void) | void
   /** The invitation, once the visitor knows the story: a title, and one line under each thing. .fr-end is what they rest on: dress it. */
@@ -101,14 +106,20 @@ export function frontView(id: string, game: GameView, f: Partial<Front>): View {
             ${def ? `<details class="fr-who"><summary><span>${S.who[L].replace('{a}', () => esc(L === 'en' ? s.author.replace(/^Unknown author/, 'an unknown author') : authorIn(s.author, L)))}</span> <u>${S.mine[L]}</u></summary><p>${esc(def.ours[L])}</p></details>` : ''}
           </div>
         </section>
-        ${f.page ? `<div class="fr-page" tabindex="-1">${f.page.body(L)}</div>
+        ${f.page ? `<div class="fr-page" tabindex="-1">${f.page.body?.(L) ?? (def ? fileMarkup(def, L) : '')}</div>
         <section class="fr-end" aria-labelledby="fr-eh"><h2 id="fr-eh">${esc(f.page.end.h[L])}</h2>${f.page.end.p ? `<p class="fr-ep">${esc(f.page.end.p[L])}</p>` : ''}${things(f.page.end)}</section>` : ''}
-        ${def ? fileMarkup(def, L, !!f.page) : ''}
+        ${def && !f.page?.wear ? fileMarkup(def, L, !!f.page) : ''}
         <section class="sp-next">${crossedBox()}${nextMarkup(id)}</section>
       </main>`
     applyI18n(root)
     ends.push(bindTopbar(root), bindAcs(root), typeNext(root.querySelector<HTMLElement>('.sp-next')!, reducedMotion()))
     void crossed(root.querySelector<HTMLElement>('[data-cx]'), id, L, [s.link?.id])
+    if (f.page?.wear) {
+      const timers: number[] = []
+      ends.push(() => timers.forEach(clearTimeout))
+      f.page.wear({ root, main: root.querySelector('main')!, L, reduced: reducedMotion(), onEnd: (fn) => ends.push(fn), later: (ms, fn) => { const n = window.setTimeout(fn, ms); timers.push(n); return n }, entered: whenEntered() })
+    }
+    tellEnd(root.querySelector('main'), id, L)
     const own = f.page?.mount?.(root.querySelector<HTMLElement>('.fr-page')!, reducedMotion())
     if (own) ends.push(own)
   }

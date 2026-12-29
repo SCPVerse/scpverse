@@ -1,0 +1,25 @@
+/* C3, "What happened here?". Ink and letters of the page it is in. The line over each part says how sure it is: whole for what is
+   in the file, broken for what the author said outside it, dotted for what readers think. */
+.hp { grid-column: 1 / -1; min-width: 0; font-size: 17px; line-height: 1.5; text-align: start; color: inherit; }
+.hp summary { display: flex; align-items: baseline; gap: 14px; min-height: 56px; padding: 13px 0 8px; cursor: pointer; list-style: none; }
+.hp summary::-webkit-details-marker { display: none; }
+.hp summary::before { content: ''; flex: none; width: 11px; height: 11px; margin: 0 2px; border: solid currentColor; border-width: 0 3px 3px 0; transform: rotate(-45deg); transition: transform 0.18s; }
+.hp[open] summary::before { transform: translateY(-3px) rotate(45deg); }
+/* the arrow stays beside the question, and the notice under it on a phone */
+.hp-s { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 16px; } .hp-w { white-space: nowrap; }
+.hp-q { font-family: var(--ph, inherit); font-size: clamp(22px, 2.4vw, 28px); font-weight: 700; line-height: 1.15; }
+.hp-n { font-size: 16px; }
+@media (hover: hover) { .hp summary:hover .hp-q { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; } }
+.hp summary:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+.hp-r { display: grid; grid-template-columns: 11em minmax(0, 1fr); gap: 6px 32px; padding: 18px 0 20px; border-top: 2px solid currentColor; }
+.hp-r.is-author { border-top-style: dashed; } .hp-r.is-readers { border-top-style: dotted; }
+.hp-b:not(:empty) { padding-top: 12px; } .hp .hp-l { margin: 0; font-size: 16px; }
+.hp .hp-h { margin: 0; font-weight: 700; } .hp .hp-t p { max-width: 62ch; margin: 0; } .hp .hp-t p + p { margin-top: 10px; }
+.hp .hp-t .hp-f { display: flex; flex-wrap: wrap; gap: 0 24px; margin-top: 4px; }
+.hp-f a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: inherit; font-size: 16px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; } .hp-f .icon { flex: none; width: 15px; height: 15px; }
+.sp-next > .hp { margin-bottom: clamp(48px, 8vh, 88px); } .fi-t > .hp { margin-top: 40px; }
+/* on the water, a card of sand like the others there */
+.rd-7179 .hp { padding: 12px 28px; border-radius: 26px; background: #f6e3ae; }
+@media (max-width: 760px) { .hp-r { grid-template-columns: minmax(0, 1fr); } .rd-7179 .hp { padding: 10px 20px; } }
+@media (prefers-reduced-motion: reduce) { .hp summary::before { transition: none; } }
+.calm .hp summary::before { transition: none; }

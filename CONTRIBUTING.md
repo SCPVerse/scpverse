@@ -1,6 +1,6 @@
 # Contributing · Como contribuir
 
-Issues and pull requests are welcome in English or Portuguese.
+Issues and pull requests are welcome in English or Portuguese. The site is at [scpverse.com](https://scpverse.com): please look at a few pages before you start. How to run it is in the [README](README.md).
 
 ## Before an SCP page
 1. Read the whole article, with its logs. Write down the three to five facts that make that SCP what it is.
@@ -13,6 +13,7 @@ Issues and pull requests are welcome in English or Portuguese.
 - Mouse, touch and keyboard all work. Calm mode has a complete path. It fits 360 px.
 - Never the original SCP-173 photograph.
 - New sound or art: free licence (CC0, public domain, CC BY, CC BY-SA) and a line in `LICENCAS.md`.
+- Heavy content is written down in `src/data/care.ts`, and the site warns people before they open the page.
 - `npm run build` passes.
 
 By sending text or art you agree to release it under CC BY-SA 3.0; code goes under MIT.

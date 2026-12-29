@@ -56,7 +56,8 @@ function stairs(svg: SVGSVGElement, i: number, last: boolean) {
 }
 const door = '<svg class="pl-door" viewBox="0 0 120 190" aria-hidden="true"><g filter="url(#pl-pen)"><path d="M8 188V6h104v182"/><path d="M20 188V18h80v170"/><path d="M32 52h56v18H32z"/><path d="M84 108v18M84 113H68"/><path d="M100 18l-6 6v164M20 18l6 6v164" /></g><g class="d-foam">'+Array.from({ length: 12 }, (_, k) => `<path d="M103 ${24 + k * 14}q4 5 0 10"/>`).join('')+'</g></svg>'
 
-export const view = () => trial(page(), 'fimescada', (root, L: Lang) => {
+/** Also worn by the cover of this SCP, at /scp/NNN (src/views/front). */
+export const dress = (root: HTMLElement, L: Lang) => {
   const { old, bar, credit, ours, links } = pieces(root)
   const el = document.createElement('section')
   el.className = 'pl'
@@ -89,4 +90,5 @@ export const view = () => trial(page(), 'fimescada', (root, L: Lang) => {
   ro.observe(el)
   svgs.forEach((s) => ro.observe(s.parentElement!))
   return { el, off: () => ro.disconnect() }
-})
+}
+export const view = () => trial(page(), 'fimescada', dress)
