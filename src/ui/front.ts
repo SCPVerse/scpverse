@@ -17,6 +17,7 @@ import type { View } from '../router'
 import { getMine, getNote, markSeen, tab, toggleFav } from '../store'
 import { bindAcs } from './acs-bar'
 import { reducedMotion } from './calm'
+import { crossed, crossedBox } from './crossed'
 import { lineOf, listed } from './care-ask'
 import { backTo, cameFrom } from './history'
 import { icons } from './icons'
@@ -103,10 +104,11 @@ export function frontView(id: string, game: GameView, f: Partial<Front>): View {
         ${f.page ? `<div class="fr-page" tabindex="-1">${f.page.body(L)}</div>
         <section class="fr-end" aria-labelledby="fr-eh"><h2 id="fr-eh">${esc(f.page.end.h[L])}</h2>${f.page.end.p ? `<p class="fr-ep">${esc(f.page.end.p[L])}</p>` : ''}${things(f.page.end)}</section>` : ''}
         ${def ? fileMarkup(def, L, !!f.page) : ''}
-        <section class="sp-next">${nextMarkup(id)}</section>
+        <section class="sp-next">${crossedBox()}${nextMarkup(id)}</section>
       </main>`
     applyI18n(root)
     ends.push(bindTopbar(root), bindAcs(root), typeNext(root.querySelector<HTMLElement>('.sp-next')!, reducedMotion()))
+    void crossed(root.querySelector<HTMLElement>('[data-cx]'), id, L, [s.link?.id])
     const own = f.page?.mount?.(root.querySelector<HTMLElement>('.fr-page')!, reducedMotion())
     if (own) ends.push(own)
   }

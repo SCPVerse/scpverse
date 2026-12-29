@@ -159,6 +159,10 @@ export function roomsView(): View {
     const w = main.querySelector<HTMLElement>('.st-w')!
     const bld = main.querySelector<HTMLElement>('.bld')!
     const rms = [...main.querySelectorAll<HTMLAnchorElement>('a.rm')]
+    // a name that does not fit gets a second line on its plate, never three dots
+    const fit = () => rms.forEach((r) => { const n = r.querySelector<HTMLElement>('.rm-n'); if (n && p.kind === 'wide' && n.scrollWidth > n.clientWidth + 1) r.classList.add('is-two') })
+    fit()
+    void document.fonts.ready.then(() => main.isConnected && fit())
     const get = (k: string) => rms.find((r) => r.dataset.k === k)
     if (rusting()) get('106')?.classList.add('is-rust')
 

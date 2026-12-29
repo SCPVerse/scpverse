@@ -2,7 +2,7 @@
 // Built by tools/build-index.py; loaded only by the rooms that need it.
 import { getLang, type Lang } from '../i18n'
 import { scpById, scps } from './scps'
-import { shortHook, shortRule } from './short-text'
+import { loadShorts, shortHook, shortRule } from './short-text'
 
 export const CLASSES = ['Safe', 'Euclid', 'Keter', 'Thaumiel', 'Apollyon', 'Archon', 'Neutralized', 'Explained', 'Decommissioned', 'Pending', 'Esoteric']
 export interface FileRow {
@@ -29,7 +29,10 @@ export interface Files {
 }
 type Raw = { date: string; at?: Record<string, string>; tags: string[]; auth: string[]; rows: [string, string, number, number[], string, number, number[], string[], number, string | 0][] }
 let once: Promise<Files> | null = null
-export function loadFiles(): Promise<Files> {
+/** The list and every summary: for whoever searches, lists or plays with the index. */
+export const loadFiles = (): Promise<Files> => Promise.all([loadRows(), loadShorts()]).then(([d]) => d)
+/** The list alone. The page of one file adds only its own summary (loadShort). */
+export function loadRows(): Promise<Files> {
   once ??= fetch(`${import.meta.env.BASE_URL}data/files.json`)
     .then((r) => {
       if (!r.ok) throw new Error(String(r.status))

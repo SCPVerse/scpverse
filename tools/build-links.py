@@ -406,7 +406,9 @@ out = sorted((k for k in kept if k[0] in main), key=lambda k: (int(k[0]), int(k[
 KINDS = ['made', 'met', 'test', 'cite', 'person', 'group', 'team', 'theme', 'weak']
 edges = [[a, b, KINDS.index(kept[(a, b)][0]), kept[(a, b)][2], kept[(a, b)][3]] for a, b in out]
 for e in edges: assert len(e[3]) <= 76 and len(e[4]) <= 80, e
-json.dump({'date': D['date'], 'kinds': KINDS, 'edges': edges}, open('public/data/links.json', 'w', encoding='utf8', newline='\n'), ensure_ascii=False, separators=(',', ':'))
+# the name of each file on the board, so the end of a page can say it without the whole index
+names = {x: [ROW[x][1], ROW[x][9] or ROW[x][1]] for x in sorted({y for e in edges for y in e[:2]}, key=int)}
+json.dump({'date': D['date'], 'kinds': KINDS, 'edges': edges, 'names': names}, open('public/data/links.json', 'w', encoding='utf8', newline='\n'), ensure_ascii=False, separators=(',', ':'))
 c = collections.Counter(KINDS[e[2]] for e in edges)
 print(len(main), 'files,', len(edges), 'strings,', dict(c), 'degree', sorted(collections.Counter(deg[x] for x in main).items()))
 # how far apart

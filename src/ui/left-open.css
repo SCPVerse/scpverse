@@ -7,3 +7,6 @@
 .lo:focus-visible { outline: 3px solid #a3271a; outline-offset: 5px; }
 @media (hover: hover) { .lo:hover { rotate: 0deg; translate: 0 -3px; } .lo:hover .lo-p i { translate: 0 -7px; } }
 html.calm .lo, html.calm .lo-p i { transition: none; } @media (prefers-reduced-motion: reduce) { .lo, .lo-p i { transition: none; } }
+.lo-w { width: min(100%, 300px); } .lo-w .lo { width: 100%; }
+.lo-x { display: block; margin: 8px 0 0 auto; min-height: 44px; padding: 0 12px; background: none; border: 0; color: inherit; font: 600 16px/1.2 'Archivo', system-ui, sans-serif; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.lo-x:hover { text-decoration-thickness: 2px; } .lo-x:focus-visible { outline: 3px solid currentColor; outline-offset: 1px; }

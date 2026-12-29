@@ -259,7 +259,7 @@ export class Plate {
     const t = UI[host.L]
     this.el.className = 'ic'
     this.el.setAttribute('aria-label', t.ic)
-    this.el.innerHTML = `<span class="ic-n"><span class="sr-only">${t.floor} </span><b>${NUM[floor]}</b><i aria-hidden="true"></i></span><p class="ic-t" role="status"></p><button type="button" class="ic-b">${t.answer}</button><button type="button" class="ic-x" aria-label="${t.off}"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"/></svg></button>`
+    this.el.innerHTML = `<span class="ic-n"><span class="sr-only">${t.floor} </span><b>${NUM[floor]}</b><i aria-hidden="true"></i></span><p class="ic-t" role="status"></p><button type="button" class="ic-b">${t.answer}</button><button type="button" class="ic-l">${t.later}</button><button type="button" class="ic-x" aria-label="${t.off}"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"/></svg></button>`
     this.p = this.el.querySelector('.ic-t')!
     this.btn = this.el.querySelector('.ic-b')!
     this.el.querySelector('.ic-x')!.addEventListener('click', off)
@@ -276,14 +276,20 @@ export class Plate {
   }
   /** The button takes the words of the scene, or goes away. */
   button(s: string | null) { this.btn.hidden = !s; if (s) this.btn.textContent = s }
+  /** Whoever leaves it for later finds it in the mail of their folder (folder-parts.ts). */
+  later(kept: () => void) {
+    const l = this.el.querySelector<HTMLButtonElement>('.ic-l')!
+    l.addEventListener('click', kept)
+  }
   close() { this.el.classList.remove('is-up'); window.setTimeout(() => this.el.remove(), 320) }
 }
 
-const FORCE = new URLSearchParams(location.search).get('call')
-let forced = FORCE
 const DAY = 86_400_000
 /** Starts the day's calls; returns how to stop everything. */
 export function intercom(host: Host): () => void {
+  // ?call=2006 comes from the mail of My folder, and from the tests
+  const FORCE = new URLSearchParams(location.search).get('call')
+  let forced = FORCE
   let id = 0
   let plate: Plate | null = null
   let scene: Scene | null = null
@@ -311,6 +317,19 @@ export function intercom(host: Host): () => void {
     }))
     const [who, en, pt] = LINES[`${k}.ring`]
     mine.text(WHO[who][host.L], host.L === 'en' ? en : pt)
+    mine.later(() => {
+      if (scene || plate !== mine) return
+      setNote('rooms.later', [...getNote<string[]>('rooms.later', []).filter((o) => o !== k), k].slice(-5))
+      log(k, Date.now())
+      clearTimeout(id)
+      clearTimeout(shy)
+      lamp?.classList.remove('is-ring')
+      mine.el.classList.add('is-on', 'is-kept')
+      mine.button(null)
+      mine.text(WHO[who][host.L], UI[host.L].kept)
+      sfx('papel', { vol: 0.5 })
+      id = window.setTimeout(() => plate === mine && !scene && hang(true), 3200)
+    })
     const lamp = host.main.querySelector(`[data-go="${def.floor}"]`)
     lamp?.classList.add('is-ring')
     const buzz = (n: number) => { note({ f: 620, dur: 0.16, vol: 0.03 }); note({ f: 780, dur: 0.22, vol: 0.03, at: 0.2 }); if (n) id = window.setTimeout(() => plate === mine && !scene && buzz(n - 1), 4200) }
@@ -326,6 +345,7 @@ export function intercom(host: Host): () => void {
       mine.button(null)
       mine.el.classList.add('is-on')
       const s = (scene = new Scene(host, k, def.floor, mine))
+      setNote('rooms.later', getNote<string[]>('rooms.later', []).filter((o) => o !== k))
       s.keys = !ev.detail
       try {
         void voice(`rooms.${k}.ring`, { through: 'phone' }).then((v) => (s.dead ? v.stop() : s.after(v.stop)))

@@ -95,7 +95,10 @@ function arrow(pts: P[], w: number, name: string, seed: number, left: number, st
 }
 
 function draw(row: HTMLElement, key: string, n: number): void {
-  const art = row.querySelector<HTMLElement>('.f-art')!, W = art.clientWidth, H = art.clientHeight, tall = innerWidth <= 900, plan = (tall ? TALL : WIDE)[key]
+  const art = row.querySelector<HTMLElement>('.f-art')
+  // the page was drawn again in the other language before this frame came
+  if (!art) return
+  const W = art.clientWidth, H = art.clientHeight, tall = innerWidth <= 900, plan = (tall ? TALL : WIDE)[key]
   if (!plan || !W || !H) return
   const u = W / 12, X = (v: number) => v * u, Y = (v: number) => (v < 0 ? H + v : v > 1 ? v : v * H)
   const w = tall ? 22 : Math.min(40, W / 32), gap = tall ? 27 : 46, wall = tall ? 7 : 11

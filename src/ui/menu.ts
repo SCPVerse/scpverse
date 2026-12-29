@@ -1,5 +1,6 @@
 // M5: two small panels every page shares. The lens finds a file; the sliders hold the settings and
-// answer "what do I do here?", and end with the rooms about the site itself, because an SCP page has no other way to them.
+// answer "what do I do here?". In sight is only what somebody changes in the middle of a page; the volumes, the content notice
+// and the rooms about the site itself wait in three rows (an SCP page has no other way to those rooms).
 import { goPage, pageAt } from '../address'
 import { applyI18n, getLang, onLang, type Lang } from '../i18n'
 import { calmToggle, ccToggle, langSwitch, lightChoice, places, radioToggle, volumes } from './topbar'
@@ -11,13 +12,16 @@ import { askChoice, onAsk, WHEN } from './care-ask'
 import './find-now.css'
 
 const T = {
-  en: { copy: 'Copy the link to this page', copied: 'Link copied', install: 'Install as an app', find: 'Find anything here', ph: 'Number, name or theme', go: 'Search', set: 'Settings', here: 'What do I do here?' },
-  'pt-BR': { copy: 'Copiar o link desta página', copied: 'Link copiado', install: 'Instalar como aplicativo', find: 'Procurar no site', ph: 'Número, nome ou tema', go: 'Buscar', set: 'Ajustes', here: 'O que eu faço aqui?' },
+  en: { copy: 'Copy the link to this page', copied: 'Link copied', install: 'Install as an app', find: 'Find anything here', ph: 'Number, name or theme', go: 'Search', set: 'Settings', here: 'What do I do here?', vol: 'Volumes and radio', care: 'Content notice', more: 'More about the site' },
+  'pt-BR': { copy: 'Copiar o link desta página', copied: 'Link copiado', install: 'Instalar como aplicativo', find: 'Procurar no site', ph: 'Número, nome ou tema', go: 'Buscar', set: 'Ajustes', here: 'O que eu faço aqui?', vol: 'Volumes e rádio', care: 'Aviso de conteúdo', more: 'Mais do site' },
 }
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;')
 
 // A page rebuilds itself when the language changes; the open panel stays open through that.
 let open: '' | 'find' | 'set' = ''
+/** The row of the settings that is open, kept through the same. */
+let row = ''
+const fold = (k: 'vol' | 'care' | 'more', inside: string) => `<details class="mn-d" name="mn-d" data-row="${k}"${row === k ? ' open' : ''}><summary>${T[getLang()][k]}${icons.arrow}</summary>${inside}</details>`
 
 const about = (L: Lang) => {
   const [first, ...rest] = getHere().map((t) => esc(t[L]))
@@ -34,10 +38,11 @@ export function menu(): string {
   const L = getLang()
   const t = T[L]
   return shell('set', icons.gear, `<div class="mn-h">${about(L)}</div>
-      ${lightChoice()}<div class="mn-s" role="group" aria-label="${t.set}">${calmToggle()}${ccToggle()}${radioToggle()}${langSwitch()}</div>${volumes()}
-      <div class="mn-w"><p>${WHEN[L]}</p>${askChoice(L)}</div>
-      <div class="mn-x"><button type="button" class="mn-c" data-copy>${t.copy}</button>${canInstall() ? `<button type="button" class="mn-c" data-install>${t.install}</button>` : ''}</div>
-      <nav class="mn-n" aria-labelledby="mn-n"><h2 id="mn-n" data-i18n="nav.more"></h2><div>${places()}</div></nav>`)
+      ${lightChoice()}<div class="mn-s" role="group" aria-label="${t.set}">${calmToggle()}${ccToggle()}${langSwitch()}</div>
+      ${fold('vol', `${volumes()}<div class="mn-s">${radioToggle()}</div>`)}
+      ${fold('care', `<div class="mn-w"><p>${WHEN[L]}</p>${askChoice(L)}</div>`)}
+      ${fold('more', `<nav class="mn-n" aria-label="${t.more}"><div>${places()}</div></nav>
+      <div class="mn-x"><button type="button" class="mn-c" data-copy>${t.copy}</button>${canInstall() ? `<button type="button" class="mn-c" data-install>${t.install}</button>` : ''}</div>`)}`)
 }
 
 const close = (focus = false) => {
@@ -77,6 +82,14 @@ export function bindMenu(): void {
     }
     if (open && el.isConnected && !el.closest('.mn-p')) close()
   })
+  // a row that opened below the edge of a small panel comes into it
+  document.addEventListener('toggle', (e) => {
+    const d = e.target as HTMLDetailsElement
+    if (!d.matches?.('.mn-d') || !d.isConnected) return
+    if (d.open) row = d.dataset.row!
+    else if (row === d.dataset.row) row = ''
+    if (d.open) d.scrollIntoView({ block: 'nearest' })
+  }, true)
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && open) close(true)
   })

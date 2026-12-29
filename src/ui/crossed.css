@@ -1,0 +1,9 @@
+/* C1, the end of a file: the SCPs this one has met. Ink and letters of the page it is in. */
+.cx-l { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 0 clamp(24px, 4vw, 56px); margin: 22px 0 0; padding: 0; list-style: none; }
+.cx-l a { display: grid; grid-template-columns: auto 1fr; align-content: start; align-items: baseline; gap: 6px 10px; height: 100%; min-height: 44px; padding: 16px 0 20px; border-top: 1px solid color-mix(in srgb, currentColor 40%, transparent); color: inherit; text-decoration: none; }
+.cx-l small { grid-column: 1 / -1; font-size: 15px; opacity: 0.82; }
+.cx-l b { font-size: 1.35rem; font-weight: 800; white-space: nowrap; }
+.cx-n { font-weight: 600; } .cx-w { grid-column: 1 / -1; max-width: 40ch; line-height: 1.42; }
+/* it opens the last part of the page, on the same paper as the next SCP */
+.sp-next .cx { margin-bottom: clamp(48px, 8vh, 88px); }
+.cx-l a:hover b, .cx-l a:focus-visible b { text-decoration: underline; text-underline-offset: 4px; }

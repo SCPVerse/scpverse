@@ -166,9 +166,9 @@ const router = createRouter(
   },
   '/',
   () => import('./views/lost').then((m) => m.lostView()),
-  // S35: where the visitor stopped
+  // S35: where the visitor stopped. `half`: past the first screen and not at the end, so there is something to go back to
   (p, y) => {
-    if (/^\/(scp|file|play)\//.test(p)) setNote('last', { p, y })
+    if (/^\/(scp|file|play)\//.test(p)) setNote('last', { p, y, half: y > innerHeight * 0.4 && (y + innerHeight) / document.documentElement.scrollHeight < 0.85 })
     const been = getNote<Record<string, number>>('been', {})
     setNote('been', { ...been, [p]: (been[p] ?? 0) + 1 })
   },

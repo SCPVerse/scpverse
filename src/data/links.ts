@@ -5,7 +5,7 @@ import { hash } from './cases-day'
 
 export type Kind = 'made' | 'met' | 'test' | 'cite' | 'person' | 'group' | 'team' | 'theme' | 'weak'
 export interface Link { to: string; kind: Kind; why: [string, string] }
-export interface Web { ids: string[]; near: Map<string, Link[]> }
+export interface Web { ids: string[]; near: Map<string, Link[]>; names: Record<string, [string, string]> }
 export type Level = 'short' | 'mid' | 'long'
 export interface Deal { a: string; b: string; par: number }
 
@@ -17,7 +17,7 @@ export const KIND: Record<Kind, [string, string]> = {
 export const whyOf = (l: Link, L: Lang) => l.why[L === 'en' ? 0 : 1]
 export const kindOf = (l: Link, L: Lang) => KIND[l.kind][L === 'en' ? 0 : 1]
 
-type Raw = { kinds: Kind[]; edges: [string, string, number, string, string][] }
+type Raw = { kinds: Kind[]; edges: [string, string, number, string, string][]; names: Record<string, [string, string]> }
 let once: Promise<Web> | null = null
 export function loadWeb(): Promise<Web> {
   once ??= fetch(`${import.meta.env.BASE_URL}data/links.json`)
@@ -34,7 +34,7 @@ export function loadWeb(): Promise<Web> {
       }
       // no order that means anything, but always the same one
       for (const [id, l] of near) l.sort((x, y) => hash(id + x.to) - hash(id + y.to))
-      return { ids: [...near.keys()].sort((a, b) => Number(a) - Number(b)), near }
+      return { ids: [...near.keys()].sort((a, b) => Number(a) - Number(b)), near, names: d.names }
     })
     .catch((e) => {
       once = null

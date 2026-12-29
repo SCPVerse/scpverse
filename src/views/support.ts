@@ -1,5 +1,6 @@
 // /support: the accounts office of the Site. The sheet says how to help, for whoever wants to, the safe shows what is really in it
-// (a moth, while nobody has given anything), and the wall holds the plates of whoever helped. What the site costs is not shown
+// (a moth, while nobody has given anything), and the wall only goes up with its first plate. Only the medals that can be
+// earned today are in the case. What the site costs is not shown
 // here (the owner, 28/12/2026). The office, the medals and the texts are SCPVerse creations.
 import './support.css'
 import type { View } from '../router'
@@ -18,34 +19,34 @@ import { books, dayText, MEDALS, medalSvg, reais, type Doador, type MedalId } fr
 
 const T = {
   en: {
-    h: 'Site accounts', lead: 'SCPVerse is a free fan project. If you like, you can help keep it going.', demo: 'Example data, development only',
-    inn: 'If you want to help', pays: 'What comes in helps pay the bills of the site.',
-    rule: 'Supporting opens nothing. Files, games and rooms are the same for those who give and those who do not.', thanks: 'What you get is a medal and a plate on the wall, with your codename or with no name.',
-    give: 'Support once', month: 'Support every month', how: 'You choose the amount, from R$ 5 to R$ 1,000. Payment is made at Stripe, by card or by Pix.', notYet: 'Monthly support is not open yet, nor are its two medals.', badge: 'Your badge is open: the medal goes to it.', noBadge: 'To receive the medal, open your badge in <a href="/mine">My folder</a> first.', soon: 'Support is not open yet.', soonP: 'It will take cards and Pix. When it is ready, the button appears right here.',
+    h: 'Site accounts', demo: 'Example data, development only',
+    inn: 'If you want to help', pays: 'The site is free and stays free. Support helps keep it all online and make new pages.',
+    rule: 'Supporting opens nothing: the pages are the same for everybody.', thanks: 'Whoever supports gets a medal and a plate on the wall, with a codename or with no name.',
+    give: 'Support once', month: 'Support every month', how: 'You choose the amount, from R$ 5. Payment is made at Stripe, by card or by Pix.', badge: 'Your badge is open: the medal goes to it.', noBadge: 'To receive the medal, open your badge in <a href="/mine">My folder</a> first.', soon: 'Support is not open yet.', soonP: 'It will take cards and Pix. When it is ready, the button appears right here.',
     open: 'Open the safe', shut: 'Close the safe', in0: 'Empty, except for a moth. It is not on the payroll.', in1: 'One envelope. Somebody helped.', inn2: '{n} envelopes, one for each time somebody helped.',
-    wall: 'The wall of those who helped', wall0: 'The wall is empty. The first plate is yours.', wall1: 'One plate for each time somebody helped. The amount only appears when the person wanted it to.',
-    case: 'Four medals', caseP: 'Touch one to pin it to the plate below.', try: 'Your plate', none: 'Vega-4172', say: 'What goes on the plate', w: { codename: 'My codename', anon: 'No name' }, worth: 'Show the amount too', eg: '{v}, for example',
+    wall: 'The wall of those who helped', wall1: 'One plate for each time somebody helped. The amount only appears when the person wanted it to.',
+    case: 'What stays with you', pick: 'Medal', try: 'Your plate', none: 'Vega-4172', say: 'What goes on the plate', w: { codename: 'My codename', anon: 'No name' }, worth: 'Show the amount too', eg: '{v}, for example',
     onM: 'Goes up when you support. Change it here whenever you like.', onH: 'Holds for the plates you already have and for the next ones.', kept: 'Saved.', bad: 'It was not saved. Try again.',
     offP: 'The name comes from your badge. The site draws it and nobody types one, so no real name ends up on the wall. Vega-4172 is an example.', offL: 'Open my badge', offN: 'With no badge, your plate has no name.',
-    gone: '[DATA EXPUNGED]', anonSay: 'Somebody with no name', order: 'Hang by', new: 'Most recent', big: 'Largest amount', free: 'Free place',
+    gone: '[DATA EXPUNGED]', anonSay: 'Somebody with no name', order: 'Hang by', new: 'Most recent', big: 'Largest amount',
     fan: 'A fan project', fanP: 'SCPVerse has no connection with the SCP Wiki or with its authors. The SCP universe is published under', fanL: 'CC BY-SA 3.0', fanC: 'Who made what is in the', credits: 'credits',
     wiki: 'Whoever writes the files', wikiP: 'What comes in here pays for this site. Nothing goes to the wiki. To support the people who write, read them and leave a comment at home:', wikiL: 'SCP Wiki',
-    hands: 'Helping without money', handsP: 'Tell us what is broken or what is missing.', tell: 'Talk to the gatehouse', gh: 'GitHub', ghP: 'Code and open tasks', dc: 'Discord', dcP: 'To talk to people', way: 'on its way',
+    hands: 'You can also help without money:', tell: 'tell us what is broken or what is missing', gh: 'The code is on GitHub', dc: 'Talk to people on Discord',
   },
   'pt-BR': {
-    h: 'Contabilidade do Sítio', lead: 'O SCPVerse é um projeto de fã, de graça. Se você quiser, dá para ajudar a manter.', demo: 'Dados de exemplo, só no desenvolvimento',
-    inn: 'Se você quiser ajudar', pays: 'O que entra ajuda a pagar as contas do site.',
-    rule: 'Apoiar não libera nada. As fichas, os jogos e as salas são iguais para todo mundo.', thanks: 'Você ganha uma medalha e uma placa na parede, com o seu codinome ou sem nome.',
-    give: 'Apoiar uma vez', month: 'Apoiar todo mês', how: 'Você escolhe o valor, de R$ 5 a R$ 1.000. O pagamento é feito na Stripe, com cartão ou Pix.', notYet: 'O apoio de todo mês ainda não abriu, nem as duas medalhas dele.', badge: 'Seu crachá está aberto: a medalha vai para ele.', noBadge: 'Para receber a medalha, abra antes o seu crachá em <a href="/mine">Minha pasta</a>.', soon: 'O apoio ainda não abriu.', soonP: 'Vai aceitar cartão e Pix. Quando estiver pronto, o botão aparece bem aqui.',
+    h: 'Contabilidade do Sítio', demo: 'Dados de exemplo, só no desenvolvimento',
+    inn: 'Se você quiser ajudar', pays: 'O site é de graça e continua de graça. O apoio ajuda a manter tudo no ar e a fazer páginas novas.',
+    rule: 'Apoiar não libera nada: as páginas são iguais para todo mundo.', thanks: 'Quem apoia ganha uma medalha e uma placa na parede, com codinome ou sem nome.',
+    give: 'Apoiar uma vez', month: 'Apoiar todo mês', how: 'Você escolhe o valor, a partir de R$ 5. O pagamento é feito na Stripe, com cartão ou Pix.', badge: 'Seu crachá está aberto: a medalha vai para ele.', noBadge: 'Para receber a medalha, abra antes o seu crachá em <a href="/mine">Minha pasta</a>.', soon: 'O apoio ainda não abriu.', soonP: 'Vai aceitar cartão e Pix. Quando estiver pronto, o botão aparece bem aqui.',
     open: 'Abrir o cofre', shut: 'Fechar o cofre', in0: 'Vazio, fora uma traça. Ela não está na folha de pagamento.', in1: 'Um envelope. Alguém ajudou.', inn2: '{n} envelopes, um para cada vez que alguém ajudou.',
-    wall: 'A parede de quem ajudou', wall0: 'A parede está vazia. A primeira placa é sua.', wall1: 'Uma placa para cada vez que alguém ajudou. O valor só aparece quando a pessoa quis.',
-    case: 'Quatro medalhas', caseP: 'Toque numa delas para prender na placa aqui embaixo.', try: 'A sua placa', none: 'Vega-4172', say: 'O que vai na placa', w: { codename: 'Meu codinome', anon: 'Sem nome' }, worth: 'Mostrar também o valor', eg: '{v}, por exemplo',
+    wall: 'A parede de quem ajudou', wall1: 'Uma placa para cada vez que alguém ajudou. O valor só aparece quando a pessoa quis.',
+    case: 'O que fica com você', pick: 'Medalha', try: 'A sua placa', none: 'Vega-4172', say: 'O que vai na placa', w: { codename: 'Meu codinome', anon: 'Sem nome' }, worth: 'Mostrar também o valor', eg: '{v}, por exemplo',
     onM: 'Ela vai para a parede quando você apoiar. Mude aqui quando quiser.', onH: 'Vale para as placas que você já tem e para as próximas.', kept: 'Guardado.', bad: 'Não deu para guardar. Tente de novo.',
     offP: 'O nome vem do seu crachá. O site sorteia e ninguém digita, para nenhum nome de verdade parar na parede. Vega-4172 é um exemplo.', offL: 'Abrir meu crachá', offN: 'Sem crachá, a sua placa fica sem nome.',
-    gone: '[DADOS EXPURGADOS]', anonSay: 'Alguém sem nome', order: 'Pendurar por', new: 'Mais recentes', big: 'Maior valor', free: 'Lugar vago',
+    gone: '[DADOS EXPURGADOS]', anonSay: 'Alguém sem nome', order: 'Pendurar por', new: 'Mais recentes', big: 'Maior valor',
     fan: 'Um projeto de fã', fanP: 'O SCPVerse não tem ligação com a SCP Wiki nem com os autores dela. O universo SCP é publicado sob a licença', fanL: 'CC BY-SA 3.0', fanC: 'Quem fez o quê está nos', credits: 'créditos',
     wiki: 'Quem escreve as fichas', wikiP: 'O que entra aqui paga este site. Nada vai para a wiki. Para apoiar quem escreve, leia e comente na casa deles:', wikiL: 'SCP Wiki',
-    hands: 'Ajudar sem dinheiro', handsP: 'Conte o que está quebrado ou o que está faltando.', tell: 'Falar com a portaria', gh: 'GitHub', ghP: 'O código e as tarefas abertas', dc: 'Discord', dcP: 'Para conversar', way: 'a caminho',
+    hands: 'Sem dinheiro também ajuda:', tell: 'conte o que está quebrado ou o que falta', gh: 'O código está no GitHub', dc: 'Conversar no Discord',
   },
 }
 type Words = (typeof T)['en']
@@ -78,7 +79,7 @@ const sorted = (l: Doador[], by: 'new' | 'big') => [...l].sort((a, b) => (by ===
 
 export function supportView(): View {
   setHere(
-    tr('Open the safe and, if you like, help the site. Below is the plate you would get.', 'Abra o cofre e, se quiser, ajude o site. Mais embaixo está a placa que seria sua.'),
+    tr('Open the safe and, if you like, help the site. Further down is the plate you would get.', 'Abra o cofre e, se quiser, ajude o site. Mais embaixo está a placa que seria sua.'),
     tr('Supporting unlocks nothing: everything here is the same for everybody.', 'Apoiar não libera nada: tudo aqui é igual para todo mundo.'),
   )
   // with a badge open the choice is the account's, saved at once; without one it only shows how a plate looks
@@ -93,11 +94,13 @@ export function supportView(): View {
     const { donate, monthly, github, discord } = b.links
     let by = getNote<'new' | 'big'>('support.order', 'new')
     const out = (href: string, label: string, cls = '') => `<a class="${cls}" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${label}${icons.external}${newTab()}</a>`
-    const place = (href: string | null, label: string, line: string) => `<li>${href ? out(href, label) : `<b>${label}</b>`}<span>${href ? line : t.way}</span></li>`
+    // the medals of the monthly support wait for it
+    const earn = MEDALS.filter((m) => monthly || m.id === 'lamp' || m.id === 'door')
+    if (!earn.some((m) => m.id === medal)) medal = 'lamp'
 
     main.innerHTML = `${b.demo ? `<p class="sup-demo">${t.demo}</p>` : ''}
       <section class="sup-room">
-        <header><h1>${t.h}</h1><p>${t.lead}</p></header>
+        <header><h1>${t.h}</h1></header>
         <div class="sup-safe${open ? ' is-open' : ''}">
           <div class="sup-box">${safeBody}<div class="sup-ins"><div class="sup-in">${n ? envelopes(n) : `<span class="sup-moth">${moth}</span>`}</div></div><div class="sup-door">${safeDoor}</div></div>
           <button type="button" class="sup-b" data-safe aria-expanded="${open}">${open ? t.shut : t.open}</button>
@@ -105,24 +108,24 @@ export function supportView(): View {
         </div>
         <div class="sup-book">
           <div class="sup-pg"><h2>${t.inn}</h2>
-            <p>${t.pays}</p><p class="sup-rule">${t.rule}</p><p>${t.thanks}</p>
-            ${donate ? `${out(donate, t.give, 'sup-give')}${monthly ? out(monthly, t.month, 'sup-give is-2') : ''}<p class="sup-sm">${t.how}</p>${monthly ? '' : `<p class="sup-sm">${t.notYet}</p>`}${session().open?.login ? `<p class="sup-sm">${session().account ? t.badge : t.noBadge}</p>` : ''}` : `<div class="sup-soon"><b>${t.soon}</b><p>${t.soonP}</p></div>`}</div>
+            <p>${t.pays}</p>
+            ${donate ? `${out(donate, t.give, 'sup-give')}${monthly ? out(monthly, t.month, 'sup-give is-2') : ''}<p class="sup-sm">${t.how} ${t.rule}</p>${session().open?.login ? `<p class="sup-sm">${session().account ? t.badge : t.noBadge}</p>` : ''}` : `<div class="sup-soon"><b>${t.soon}</b><p>${t.soonP}</p></div><p class="sup-sm">${t.rule}</p>`}
+            <p class="sup-free"><b>${t.hands}</b> <a href="/contact">${t.tell}</a>.</p></div>
         </div>
       </section>
       <section class="sup-wall">
-        <h2>${t.wall}</h2><p class="sup-wl">${n ? t.wall1 : t.wall0}</p>
-        <div class="sup-case"><h3>${t.case}</h3><p>${t.caseP}</p><div class="sup-ms" role="radiogroup" aria-label="${t.case}">${MEDALS.map((m) => `<label class="sup-m"><input type="radio" name="sup-m" class="sr-only" value="${m.id}" ${m.id === medal ? 'checked' : ''}/>${medalSvg(m.id)}<b>${m.name[L]}</b><span>${m.how[L]}</span></label>`).join('')}</div></div>
+        <h2>${t.case}</h2><p class="sup-wl">${t.thanks}</p>
         <div class="sup-try">
-          <div class="sup-big"></div>
-          <form class="sup-f"></form>
+          <div class="sup-case"><div class="sup-ms is-${earn.length}" role="radiogroup" aria-label="${t.pick}">${earn.map((m) => `<label class="sup-m"><input type="radio" name="sup-m" class="sr-only" value="${m.id}" ${m.id === medal ? 'checked' : ''}/>${medalSvg(m.id)}<b>${m.name[L]}</b><span>${m.how[L]}</span></label>`).join('')}</div></div>
+          <div class="sup-you"><div class="sup-big"></div><form class="sup-f"></form></div>
         </div>
+        ${n ? `<h2 class="sup-h2">${t.wall}</h2><p class="sup-wl">${t.wall1}</p>` : ''}
         ${n > 1 ? `<div class="sup-ord" role="group" aria-label="${t.order}"><span>${t.order}</span>${(['new', 'big'] as const).map((k) => `<button type="button" data-by="${k}" aria-pressed="${by === k}">${t[k]}</button>`).join('')}</div>` : ''}
-        <ul class="sup-pls">${n ? '' : Array.from({ length: 3 }, () => `<li class="sup-hole"><span class="sr-only">${t.free}</span></li>`).join('')}</ul>
+        ${n ? '<ul class="sup-pls"></ul>' : ''}
       </section>
       <section class="sup-desk">
-        <article><h2>${t.fan}</h2><p>${t.fanP} ${out('https://creativecommons.org/licenses/by-sa/3.0/', t.fanL)}. ${t.fanC} <a href="/credits">${t.credits}</a>.</p></article>
+        <article><h2>${t.fan}</h2><p>${t.fanP} ${out('https://creativecommons.org/licenses/by-sa/3.0/', t.fanL)}. ${t.fanC} <a href="/credits">${t.credits}</a>.</p>${github || discord ? `<p class="sup-ln">${[github && out(github, t.gh), discord && out(discord, t.dc)].filter(Boolean).join('')}</p>` : ''}</article>
         <article><h2>${t.wiki}</h2><p>${t.wikiP} ${out('https://scp-wiki.wikidot.com/', t.wikiL)}</p></article>
-        <article><h2>${t.hands}</h2><p>${t.handsP} <a href="/contact">${t.tell}</a></p><ul>${place(github, t.gh, t.ghP)}${place(discord, t.dc, t.dcP)}</ul></article>
       </section>`
 
     const $ = <E extends HTMLElement>(q: string) => main.querySelector<E>(q)!
@@ -203,8 +206,8 @@ export function supportView(): View {
     })
 
     // ---------------------------------------------------------------- the wall
-    const wall = $('.sup-pls')
     if (n) {
+      const wall = $('.sup-pls')
       const items = new Map(b.doadores.map((d) => {
         wall.insertAdjacentHTML('beforeend', plate(d, t, L))
         return [d, wall.lastElementChild as HTMLElement] as const

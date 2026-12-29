@@ -8,3 +8,8 @@
 :where(.rp-left) li { margin: 4px 0; }
 :where(.rp-lh) { margin: 0; font-weight: 700; }
 :where(.rp-kin) a { display: inline-block; padding: 11px 0; color: inherit; font-weight: 600; text-underline-offset: 3px; }
+/* the list that crossed.ts puts in a page that wrote none */
+:where(.rp-left.is-tied) { margin-top: 26px; }
+:where(.rp-left.is-tied) ul { padding-left: 0; list-style: none; }
+:where(.rp-left.is-tied) li span { display: block; max-width: 56ch; }
+:where(.rp-left.is-tied) a { padding: 11px 0 4px; }

@@ -40,7 +40,11 @@ html.calm .mon-sky .cl { animation: none; }
 .roof-ped svg { width: 100%; height: 100%; }
 .mon.is-flat .roof-ped { opacity: 0; }
 .mon.is-flat .globe-canvas { -webkit-mask-image: linear-gradient(#000 calc(50% + 25cqw * 0.74), transparent 0); mask-image: linear-gradient(#000 calc(50% + 25cqw * 0.74), transparent 0); }
-.mon .sig[data-kind='cam'] { border-radius: 22px; overflow: hidden; }
+/* the camera: a short window takes from the picture, never from the buttons; a long text scrolls behind them */
+.mon .sig[data-kind='cam']:not([hidden]) { display: flex; flex-direction: column; border-radius: 22px; overflow: hidden; }
+.mon .cam { display: flex; flex-direction: column; min-height: 0; } .mon .cam-s { flex: 0 1000 auto; min-height: 118px; } .mon .cam-s canvas { object-fit: cover; } .mon .cam-o { gap: 14px; }
+.mon .cam-c { flex: 0 1 auto; min-height: 0; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #6f7d73 transparent; }
+.mon .cam-c .sig-acts { position: sticky; bottom: 0; padding: 10px 0 2px; margin-top: 4px; background: #1f2320; }
 .mon .ring line.tk-l { stroke: var(--amber); } .mon .ring text { fill: var(--text-2); }
 .mon .lock-l, .mon .lock.is-flip .lock-l { right: auto; left: calc(var(--s) / -2); top: calc(var(--s) / -2 - 31px); font: 700 15px/1 'Archivo', sans-serif; letter-spacing: 0; text-transform: none; padding: 4px 7px; background: #fffaf0; color: #a3271a; }
 .mon .marker-seal { padding: 4px; width: 36px; height: 36px; border-radius: 50%; background: #fffaf0; --ins-l: #fffaf0; filter: none; } .mon .marker-hit.seal-safe { --seal: #1f6b43; } .mon .marker-hit.seal-euclid { --seal: #8a5607; } .mon .marker-hit.seal-keter { --seal: #a5210f; } .mon .marker-hit.seal-thaumiel { --seal: #1f4f9c; } .mon .marker-hit.seal-neutralized { --seal: #424248; }

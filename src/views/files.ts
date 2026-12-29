@@ -21,15 +21,16 @@ import { acsOpen, secret } from '../ui/acs-of'
 import { loadFile, saveFile } from '../data/transfer'
 import { badge } from './account'
 import { LEVELS, levelNow, NOTES, type Level } from '../data/clearance'
-import { askSectors, dossier, fileMemo, mail, pieces, sectorCase } from './folder-parts'
+import { askSectors, dossier, fileCall, fileMemo, mail, pieces, sectorCase } from './folder-parts'
 import { session } from '../session'
 import { emptyFolder } from '../online'
 import { forget, ready, themeWords } from '../data/profile'
 import { anyTrace, loose, rusting, strolling, wandering, wipe } from '../data/traces'
 import { notToday } from '../data/visits'
-import { hasShort } from '../data/short-text'
+import { crossed, crossedBox } from '../ui/crossed'
+import { loadShort, loadShortIds } from '../data/short-text'
 import { HEAVY, HEAVY_NAME, HUSH } from '../data/heavy'
-import { CARE, caresOf, CLASSES, GROUPS, hookOf, hrefOf, loadFiles, nameOf, ruleOf, TAG, titleOf, toRead, wikiOf, word, type FileRow, type Files } from '../data/files'
+import { CARE, caresOf, CLASSES, GROUPS, hookOf, hrefOf, loadFiles, loadRows, nameOf, ruleOf, TAG, titleOf, toRead, wikiOf, word, type FileRow, type Files } from '../data/files'
 import { READS } from '../data/reads'
 import { hard } from '../data/after'
 import { minutesOf, SHORT_READ } from '../data/minutes'
@@ -80,7 +81,7 @@ export const shelf = (rows: FileRow[], L: Lang, tag = true, seen = getMine().see
   `<ul class="sh">${rows.map((f) => `<li><a href="${hrefOf(f.id)}"><span class="cv">${cover(f)}${tapeMark(f.id)}${tag ? madeOf(f.id, L) : minutesOf(f.id) ? `<i class="cv-m">${minutesOf(f.id)} min</i>` : ''}${stampOf(f.id, seen, L)}</span><b${L === 'pt-BR' && !f.pt ? ' lang="en"' : ''}>${esc(titleOf(f, L))}</b></a></li>`).join('')}</ul>`
 
 /** Shared shell: bar, language, data loading. */
-function shell(titleFn: (L: Lang) => string, paint: (main: HTMLElement, d: Files, L: Lang) => void, click?: (e: MouseEvent, repaint: () => void) => void, here: Here = 'files'): View {
+function shell(titleFn: (L: Lang) => string, paint: (main: HTMLElement, d: Files, L: Lang) => void, click?: (e: MouseEvent, repaint: () => void) => void, here: Here = 'files', load: () => Promise<Files> = loadFiles): View {
   const root = document.createElement('div')
   root.className = 'fl'
   root.innerHTML = `${topbar(here)}<main id="main" tabindex="-1"></main>${foot()}`
@@ -109,7 +110,7 @@ function shell(titleFn: (L: Lang) => string, paint: (main: HTMLElement, d: Files
           root.querySelector<HTMLElement>('[data-fav]')?.focus()
         } else click?.(e, draw)
       })
-      loadFiles().then(
+      load().then(
         (d) => {
           data = d
           if (alive) draw()
@@ -185,16 +186,22 @@ export function fileView(param: string): View {
           <section><h2>${s.about}</h2><p>${words.length ? put(s.from, { x: list(words, L) }) : s.aboutNone}</p></section>
           <section><h2>${s.care}</h2><p>${care.length ? put(s.careY, { x: list(care.map((c) => word(CARE, c, L)), L) }) : grave ? s.careH : s.careN}</p>
             ${care.length || grave ? `<p><b>${s.first}</b> <a href="${calm ? hrefOf(calm.id) : '/scp/999'}">${calm ? esc(nameOf(calm, L)) : 'SCP-999'}</a>. ${calm ? s.firstW : s.firstF}</p>` : ''}</section>
+          ${crossedBox('fi-cx')}
           ${refs.length ? `<section><h2>${s.links}</h2>${shelf(refs.slice(0, 8), L)}</section>` : ''}
           <footer class="fi-cr"><p>${put(f.sure ? s.by : s.posted, o)}</p><p>${s.cov} ${put(s.src, { d: day(d.date, L) })}</p></footer>
         </article></div>`
+      void crossed(main.querySelector<HTMLElement>('[data-cx]'), id, L)
       const b = main.querySelector<HTMLElement>('[data-rand]')!
-      b.onclick = () => {
+      b.onclick = async () => {
+        const told = await loadShortIds()
         // a well-loved one we have words for, or any good one
-        const good = d.rows.filter((r) => r.id !== id && (hasShort(r.id) || r.rating > 600))
+        const good = d.rows.filter((r) => r.id !== id && (told.has(r.id) || r.rating > 600))
         goPage(hrefOf(good[Math.floor(Math.random() * good.length)].id))
       }
     },
+    undefined,
+    'files',
+    () => Promise.all([loadRows(), loadShort(id)]).then(([d]) => d),
   )
 }
 
@@ -481,8 +488,9 @@ export function mineView(): View {
         sessionStorage.setItem('scpverse.y', String(l.y))
         goPage(l.p)
       } else if (b?.matches('[data-out]')) saveFile()
-      else if (b?.matches('[data-file-memo]')) {
-        fileMemo()
+      else if (b?.matches('[data-file-memo], [data-file-call]')) {
+        if (b.dataset.fileCall) fileCall(b.dataset.fileCall)
+        else fileMemo()
         const box = b.closest('section')!
         box.outerHTML = mail(getLang())
         document.querySelector<HTMLElement>('.ml h2')?.scrollIntoView({ block: 'nearest' })

@@ -5,8 +5,9 @@ import { begin, finish, loginOpen, logout, logoutAll } from './auth.ts'
 import { pickName, pickSector } from './badge.ts'
 import { inBeta } from './beta.ts'
 import { contact } from './contact.ts'
-import { Fail, json, redirect } from './http.ts'
+import { Fail, json } from './http.ts'
 import { secretOk } from './limits.ts'
+import { lostPage } from './pages.ts'
 import { enterPair, openPair, pairOpen } from './pair.ts'
 import { presence } from './presence.ts'
 import { dropProgress, getProgress, putProgress } from './progress.ts'
@@ -60,11 +61,7 @@ async function answer(c: Ctx): Promise<Response> {
     return new Response(null, { status: 308, headers: { Location: `https:${c.url.href.slice(5)}`, 'Cache-Control': 'no-store' } })
   }
   const path = c.url.pathname
-  if (!path.startsWith('/api/')) {
-    // an address with no file of its own is still a page of the site (/scp/5000): the front door opens it. A lost file gets the truth
-    if (c.req.method !== 'GET' || !(c.req.headers.get('Accept') ?? '').includes('text/html')) return new Response('Not found', { status: 404 })
-    return c.env.ASSETS ? c.env.ASSETS.fetch(new Request(`${c.url.origin}/`, { headers: { Accept: 'text/html' } })) : redirect('/')
-  }
+  if (!path.startsWith('/api/')) return lostPage(c)
   // the only address with a name inside it: the way into a room for two
   const code = /^\/api\/pair\/([^/]+)$/.exec(path)?.[1]
   if (code) return c.req.method === 'GET' ? enterPair(c, code) : json({ error: 'method' }, 405, { Allow: 'GET' })

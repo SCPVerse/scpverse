@@ -12,6 +12,7 @@ import { caseOf, SECTORS } from '../data/sector-cases'
 import { SECTOR_INK } from '../ui/card'
 import { sectors, type Sectors } from '../online-more'
 import { online } from '../online'
+import { LINES, UI, WHO } from './rooms-calls-lines'
 
 const T = {
   en: {
@@ -79,11 +80,28 @@ export function fileMemo(): void {
 }
 export function mail(L: Lang): string {
   const t = T[L]
-  const k = key(L)
   const m = memoNow()
+  const calls = callsLeft(L)
+  if (calls) return `<section class="ml"><h2>${t.mail}</h2>${calls}${m ? memo(m, L) : ''}</section>`
   if (!m) return read().length ? `<section class="ml is-none"><h2>${t.mail}</h2><p role="status">${t.none}</p></section>` : ''
-  return `<section class="ml${m.odd ? ' is-odd' : ''}"><h2>${t.mail}</h2><article><dl><div><dt>${t.from}</dt><dd>${esc(m.from[k])}</dd></div><div><dt>${t.about}</dt><dd>${esc(m.subject[k])}</dd></div></dl><p>${esc(m.body[k])}</p>
-    <p class="fi-go">${m.go ? `<a class="b" href="${m.go}">${t.go}</a>` : ''}<button type="button" class="b${m.go ? ' is-l' : ''}" data-file-memo>${t.file}</button></p></article></section>`
+  return `<section class="ml${m.odd ? ' is-odd' : ''}"><h2>${t.mail}</h2>${memo(m, L)}</section>`
+}
+function memo(m: Memo, L: Lang): string {
+  const t = T[L]
+  const k = key(L)
+  return `<article><dl><div><dt>${t.from}</dt><dd>${esc(m.from[k])}</dd></div><div><dt>${t.about}</dt><dd>${esc(m.subject[k])}</dd></div></dl><p>${esc(m.body[k])}</p>
+    <p class="fi-go">${m.go ? `<a class="b" href="${m.go}">${t.go}</a>` : ''}<button type="button" class="b${m.go ? ' is-l' : ''}" data-file-memo>${t.file}</button></p></article>`
+}
+/** The calls of the intercom that were left for later (rooms-calls.ts). */
+export const callsKept = (): string[] => getNote<string[]>('rooms.later', []).filter((k) => LINES[`${k}.ring`])
+export const fileCall = (k: string): void => setNote('rooms.later', getNote<string[]>('rooms.later', []).filter((o) => o !== k))
+function callsLeft(L: Lang): string {
+  const t = T[L]
+  return callsKept().map((k) => {
+    const [who, en, pt] = LINES[`${k}.ring`]
+    return `<article><dl><div><dt>${t.from}</dt><dd>${esc(WHO[who][L])}</dd></div><div><dt>${t.about}</dt><dd>${UI[L].ic}</dd></div></dl><p>${esc(L === 'en' ? en : pt)}</p>
+    <p class="fi-go"><a class="b" href="/rooms?call=${k}">${UI[L].answer}</a><button type="button" class="b is-l" data-file-call="${k}">${t.file}</button></p></article>`
+  }).join('')
 }
 
 let known: Sectors | null = null

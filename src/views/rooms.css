@@ -45,7 +45,7 @@
 .k-scp .rm-n { padding-left: 17px; background: linear-gradient(135deg, #ffcf5a 0 25%, #1d1512 25% 50%, #ffcf5a 50% 75%, #1d1512 75%) 0 0 / 10px 10px repeat-y, #1d1512; color: #f3ecdf; } .k-scp .rm-n b { color: #ffcf5a; letter-spacing: 0.01em; }
 .k-lib .rm-n { background: #6b2f26; color: #ffeccc; } .k-lib .rm-f { box-shadow: 0 0 0 5px #d9a27a; }
 .rm:not(.is-on) .rm-n { white-space: nowrap; text-overflow: ellipsis; } .rm:not(.is-on) .xt { display: none; }
-.is-wide .rm.is-two { --pl: 44px; } .is-wide .rm.is-two .rm-n { white-space: normal; }
+.is-wide .rm.is-two:not(.k-room) { --pl: 44px; } .is-wide .rm.is-two:not(.is-on) .rm-n { white-space: normal; }
 .rm-a { display: block; font-size: 15px; line-height: 19px; }
 .rm:not(.is-on) .rm-a { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .is-wide .rm.is-on .rm-n { bottom: auto; top: calc(100% - var(--pl) + 1px); padding-bottom: 7px; box-shadow: 0 10px 20px rgb(0 0 0 / 0.4); } .is-wide .rm.is-on .rm-n { min-width: 190px; }
@@ -134,7 +134,7 @@ html.calm .st .bld *, html.calm .st .bld *::after { animation: none !important; 
   .bld { width: 100%; max-width: 700px; margin: 0 auto; } .sky { left: -50vw; right: -50vw; } .wx { left: -50vw; right: -50vw; }
   .bld::before { content: ''; position: absolute; left: -50vw; right: -50vw; top: calc(var(--g) * var(--u)); bottom: 0; background: linear-gradient(var(--turf) 0 calc(9 * var(--u)), #8a5a3e calc(9 * var(--u)) 12.5%, #74493a 12.5% 25%, #5f3c33 25% 37.5%, #4b3130 37.5% 50%, #3a2a2f 50% 62.5%, #2b232c 62.5% 75%, #1e1b26 75% 87.5%, #14141d 87.5%); } .l-night .bld::before { filter: brightness(0.62); }
   .rm { --pl: calc(40 * var(--u)); } .rm-n { font-size: 15px; line-height: 17px; padding: 4px 6px 4px; display: flex; flex-wrap: wrap; align-content: center; gap: 0 6px; } .rm:not(.is-on) .rm-n { white-space: normal; } .rm-n { bottom: 0; } .k-scp .rm-n { padding-left: 15px; } .rm:not(.is-small) .rm-a, .rm.is-on:not(.is-small) .rm-a { position: static; width: auto; height: auto; clip-path: none; display: inline; } .rm.is-small .rm-a { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .rm .rm-n i, .rm:not(.is-on) .rm-n i.xt { display: block; } .rm.is-small .rm-n i { width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .k-scp:not(.is-small) .rm-a, .k-scp.is-on:not(.is-small) .rm-a { width: 100%; }
+  .rm .rm-n i, .rm:not(.is-on) .rm-n i.xt { display: block; } .rm.is-small .rm-n i { width: 100%; } .k-scp:not(.is-small) .rm-a, .k-scp.is-on:not(.is-small) .rm-a { width: 100%; }
   .rm em { font-size: 14.5px; padding: 4px 8px; left: 5px; top: 5px; max-width: calc(100% - 10px); white-space: normal; line-height: 1.15; } .rm em.to-r { left: auto; right: 5px; } .k-lib .rm-n { font-size: 14px; } .rm-f { box-shadow: 0 0 0 5px #8f8579; } .rm.is-on:not(.is-now) .rm-f { box-shadow: 0 0 0 5px #b9ac9c; } .rm.is-on { z-index: 4; } .fl[data-f='ops'] .fl-t { display: none; }
   .fl h2 { gap: 0 7px; font-size: 17px; left: calc(var(--x) * var(--u) - 2px); max-width: calc(var(--w) * var(--u)); display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: center; } .fl h2 b { grid-row: span 2; align-self: center; font-size: 27px; } .fl-w, .fl-t { grid-column: 2; overflow: hidden; text-overflow: ellipsis; } .fl-t { font-size: 14.5px; line-height: 1.15; }
   .rail { left: 0; top: calc((var(--g) + 70) * var(--u)); } .btns { top: 92px; gap: 3px; padding: 3px; border-width: 2px; } .btns button { width: 38px; height: 44px; font-size: 17px; }
