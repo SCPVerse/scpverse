@@ -42,7 +42,7 @@ const text = (f: FileRow) => {
 
 /** Has a page of its own on this site, with a game or to read. */
 const here = (f: FileRow) => hrefOf(f.id).startsWith('/scp/')
-export interface Found { rows: FileRow[]; /** themes the words were read as */ tags: string[]; /** a nearby spelling, when nothing matched */ maybe?: string; /** no file has every word: these have almost all of them */ almost?: true }
+export interface Found { rows: FileRow[]; /** themes the words were read as */ tags: string[]; /** a nearby spelling, when nothing matched */ maybe?: string; /** no file has every word: these have almost all of them */ almost?: true; /** few files have every word: these others have almost all of them */ close?: FileRow[] }
 
 export function search(all: FileRow[], q: string, tag = '', cls = -2): Found {
   const words = plain(q).replace(/\bscp[- ]?/g, ' ').split(/[^a-z0-9]+/).filter((w) => w && !NO.has(w)).map(one)
@@ -82,9 +82,13 @@ export function search(all: FileRow[], q: string, tag = '', cls = -2): Found {
   let maybe = almost && words.length === 2 ? near(all, words) : undefined
   if (almost && !maybe) hits = find(words.length > 4 ? 2 : 1)
   if (almost && !hits.length && words.length > 2 && words.length <= 8) maybe = near(all, words)
-  hits.sort((a, b) => b[0] - a[0] || b[1].rating - a[1].rating)
-  if (almost) return { rows: hits.slice(0, 60).map(([, f]) => f), tags, maybe, ...(hits.length ? { almost: true as const } : {}) }
-  return { rows: hits.map(([, f]) => f), tags, maybe: hits.length || num || words.length > 8 ? undefined : near(all, words) }
+  const order = (list: typeof hits) => list.sort((a, b) => b[0] - a[0] || b[1].rating - a[1].rating).map(([, f]) => f)
+  if (almost) return { rows: order(hits).slice(0, 60), tags, maybe, ...(hits.length ? { almost: true as const } : {}) }
+  // one to three files with every word of a longer search may be hiding the one the person means ("no one" for "nobody"):
+  // what has almost every word goes along, apart, so that whoever reads only `rows` gets the same answer as before
+  const exact = new Set(hits.map(([, f]) => f))
+  const close = !num && words.length > 2 && hits.length && hits.length <= 3 ? order(find(words.length > 4 ? 2 : 1).filter(([, f]) => !exact.has(f))).slice(0, 60) : []
+  return { rows: order(hits), tags, maybe: hits.length || num || words.length > 8 ? undefined : near(all, words), ...(close.length ? { close } : {}) }
 }
 
 /** Closest known word for each one that matched nothing. */

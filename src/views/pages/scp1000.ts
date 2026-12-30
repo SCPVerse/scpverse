@@ -137,7 +137,8 @@ function mount(ctx: PageCtx) {
       talking = false
     }
   }
-  const speak = (...k: Say[]) => time.also(say(...k))
+  // while the envelope is on the table its notice stays: nothing done meanwhile gets a remark over it
+  const speak = (...k: Say[]) => { if (mailB.hidden) time.also(say(...k)) }
   const eye = (on: boolean) => cr.classList.toggle('is-eye', on && !read)
 
   // ------------------------------------------------ the television

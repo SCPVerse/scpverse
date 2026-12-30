@@ -40,6 +40,7 @@ import { minutesOf, SHORT_READ } from '../data/minutes'
 import { placesFor } from '../data/places'
 import { DOORS, leaf } from '../ui/doors'
 import { lastOpen, openFolder } from '../ui/left-open'
+import { reducedMotion } from '../ui/calm'
 
 const T: Record<Lang, Record<string, string>> = {
   en: {
@@ -266,8 +267,8 @@ const kindRows = (d: Files, k: Kind, fresh: boolean): FileRow[] => {
   return fresh ? all.filter((f) => !seen[f.id]) : all
 }
 const P: Record<Lang, Record<string, string>> = {
-  en: { kinds: 'What kind of page', fresh: 'Not opened yet', places: 'On the site', files: 'Files', almost: 'No file has all of those words. These have almost all of them.', seenAll: 'You have opened every one of these.', ask: 'What do you want to feel?', askP: 'Behind each door there are five files, in a good order to start.', quiz: 'Let me choose: seven quick questions' },
-  'pt-BR': { kinds: 'Que tipo de página', fresh: 'Ainda não abri', places: 'No site', files: 'Fichas', almost: 'Nenhuma ficha tem todas essas palavras. Estas têm quase todas.', seenAll: 'Você já abriu todas estas.', ask: 'O que você quer sentir?', askP: 'Atrás de cada porta tem cinco fichas, numa ordem que ajuda.', quiz: 'Deixe que eu escolha: sete perguntas rápidas' },
+  en: { kinds: 'What kind of page', fresh: 'Not opened yet', places: 'On the site', files: 'Files', almost: 'No file has all of those words. These have almost all of them.', close: 'These have almost all of those words.', see: 'See {n}', seenAll: 'You have opened every one of these.', ask: 'What do you want to feel?', askP: 'Behind each door there are five files, in a good order to start.', quiz: 'Let me choose: seven quick questions' },
+  'pt-BR': { kinds: 'Que tipo de página', fresh: 'Ainda não abri', places: 'No site', files: 'Fichas', almost: 'Nenhuma ficha tem todas essas palavras. Estas têm quase todas.', close: 'Estas têm quase todas essas palavras.', see: 'Ver {n}', seenAll: 'Você já abriu todas estas.', ask: 'O que você quer sentir?', askP: 'Atrás de cada porta tem cinco fichas, numa ordem que ajuda.', quiz: 'Deixe que eu escolha: sete perguntas rápidas' },
 }
 /** R14: the question of the page of one minute, asked again to whoever comes back. */
 const threeDoors = (L: Lang) => `<section class="ix-d"><div class="ix-dt"><h2>${P[L].ask}</h2><p>${P[L].askP}</p><a class="ix-dq" href="/taste">${P[L].quiz}</a></div><ul class="ix-dd">${DOORS.map((o) => `<li><a href="/trails/${o.id}" aria-label="${o.sign[L]}"><svg viewBox="-10 -12 180 344" aria-hidden="true"><path d="M-10-12h180v344H-10z" fill="#1a110d"/><path d="M0 0h160v332H0z" fill="#ffe2a0"/>${leaf(o, L)}</svg></a></li>`).join('')}</ul></section>`
@@ -283,14 +284,17 @@ export function indexView(): View {
   let tag = was?.tag ?? ''
   let up = was?.up ?? short()
   let back = was
+  // somebody who comes with a search wants its answer, unless they are coming back to a place they had
+  let arrive = !was && !!q.trim()
   let kind: Kind = was?.kind ?? ''
   let fresh = was?.fresh ?? false
-  const keep = (at?: Shelf['at']) => {
-    const s: Shelf = { q, cls, tag, up, kind, fresh, y: Math.round(scrollY), at }
+  const keep = (at?: Shelf['at'], y = scrollY) => {
+    const s: Shelf = { q, cls, tag, up, kind, fresh, y: Math.round(y), at }
     history.replaceState({ ...history.state, shelf: s }, '')
     here.set(KEPT, JSON.stringify(s))
   }
   let find = () => {}
+  let place = () => {}
   const v = shell(
     (L) => T[L].all,
     (main, d, L) => {
@@ -302,11 +306,12 @@ export function indexView(): View {
           <label class="sr-only" for="ix-c">${s.cls}</label><select id="ix-c"><option value="-2">${s.any}</option>${CLASSES.map((c, i) => `<option value="${i}"${i === cls ? ' selected' : ''}>${c}</option>`).join('')}</select></form>
         <div class="ix-t ix-k" role="group" aria-label="${p.kinds}">${KINDS.map(([k, en, pt]) => `<button type="button" data-k="${k}">${L === 'en' ? en : pt}</button>`).join('')}<button type="button" data-fresh>${p.fresh}</button></div>
         <div class="ix-t" role="group" aria-label="${s.themes}">${THEMES.map(([t, en, pt]) => `<button type="button" data-t="${t}" aria-pressed="${t === tag}">${L === 'en' ? en : pt}</button>`).join('')}</div>
+        <button type="button" class="b ix-go" hidden></button>
         <div class="ix-p"></div>
         <div class="ix-h">${threeDoors(L)}</div>
         <section class="ix-h" data-row="reads"></section>
         <section class="ix-h" data-row="hand"></section>
-        <p class="ix-n" role="status"></p><div class="ix-r"></div><div class="ix-e"></div></div>`
+        <p class="ix-n" role="status" tabindex="-1"></p><p class="ix-w"></p><div class="ix-r"></div><div class="ix-e"></div></div>`
       const own: Record<'reads' | 'hand', [FileRow[], string]> = { reads: [readable(d), s.reads], hand: [handMade(d), s.hand] }
       const fill = (k: 'reads' | 'hand') => {
         const [rows, h] = own[k]
@@ -330,18 +335,28 @@ export function indexView(): View {
         if (spots.length) r.maybe = undefined
         main.querySelector('.ix-p')!.innerHTML = spots.length ? `<h2>${p.places}</h2><ul>${spots.map((o) => `<li><a href="${o.href}"><b>${esc(o.name[L])}</b><span>${esc(o.line[L])}</span></a></li>`).join('')}</ul>` : ''
         main.querySelectorAll<HTMLElement>('.ix-h').forEach((h) => (h.hidden = !idle))
+        main.firstElementChild!.classList.toggle('ix-on', !idle)
         main.querySelectorAll<HTMLElement>('[data-t]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.t === tag)))
         main.querySelectorAll<HTMLElement>('[data-k]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.k === kind)))
         main.querySelector('[data-fresh]')!.setAttribute('aria-pressed', String(fresh))
         const n = main.querySelector<HTMLElement>('.ix-n')!
-        n.innerHTML = r.maybe ? `${s.nothing} ${s.maybe} <button type="button" class="ix-m">${esc(r.maybe)}</button>` : !r.rows.length ? (fresh && !q.trim() && cls === -2 && !tag ? p.seenAll : s.nothing) : r.almost ? p.almost : idle ? s.best : put(s.n, { n: r.rows.length.toLocaleString(L) })
+        const nothing = fresh && !q.trim() && cls === -2 && !tag ? p.seenAll : s.nothing
+        const count = put(s.n, { n: r.rows.length.toLocaleString(L) })
+        n.innerHTML = r.maybe ? `${s.nothing} ${s.maybe} <button type="button" class="ix-m">${esc(r.maybe)}</button>` : !r.rows.length ? nothing : r.almost ? p.almost : idle ? s.best : count
+        // on a phone: what is switched on, in the words of the filters themselves, and the count for the button
+        const lit = [...KINDS.filter(([k]) => k === kind).map(([, en, pt]) => (L === 'en' ? en : pt)), ...(fresh ? [p.fresh] : []), ...THEMES.filter(([t]) => t === tag).map(([, en, pt]) => (L === 'en' ? en : pt)), ...(cls > -2 ? [CLASSES[cls]] : [])]
+        main.querySelector('.ix-w')!.textContent = list(lit, L)
+        main.querySelector('.ix-go')!.textContent = r.rows.length ? put(p.see, { n: count }) : nothing.replace(/\.$/, '')
         n.querySelector('.ix-m')?.addEventListener('click', () => {
           q = inp.value = r.maybe!
           setNote('files.q', q)
           run()
           inp.focus()
+          show()
         })
-        main.querySelector('.ix-r')!.innerHTML = shelfUpTo(r.rows, up.all, 'all', L, idle ? s.best : s.all)
+        main.querySelector('.ix-r')!.innerHTML = shelfUpTo(r.close ? [...r.rows, ...r.close] : r.rows, up.all, 'all', L, idle ? s.best : s.all)
+        // the exact ones, then the notice, then the ones with almost every word: one list, so "more" and Back still find them
+        if (r.close) main.querySelector('#ix-all')!.children[r.rows.length - 1].insertAdjacentHTML('afterend', `<li class="ix-and">${p.close}</li>`)
         // a search with no answer: the way back comes first, and a little later the card that nobody remembers
         clearTimeout(empty)
         const none = !r.rows.length
@@ -357,10 +372,56 @@ export function indexView(): View {
           const a = at && [...main.querySelectorAll<HTMLElement>(`#ix-${at.k} a`)].find((o) => o.getAttribute('href') === at.href)
           scrollTo({ top: a ? scrollY + a.getBoundingClientRect().top - at!.top : y, behavior: 'instant' })
           a?.focus({ preventScroll: true })
-        }
+        } else if (arrive) show(false)
+        // the router has just put the focus on the page: it goes on to the answer
+        if (arrive && document.activeElement === main) land()
         keep(back?.at)
         back = null
+        arrive = false
+        place()
       }
+      /** The next Tab after this is the first cover. */
+      const land = () => main.querySelector<HTMLElement>('.ix-on .ix-n')?.focus({ preventScroll: true })
+      // the field was off the screen when a filter was touched: it must not drop onto the filters
+      let loose = false
+      /** On a phone the title, the field and the filters fill the screen, so the page goes to what was asked for. The field
+       *  stays at the top (files.css). 74 is its height and the paper around it; the site's own answers come above the count. */
+      const show = (soft = true) => {
+        if (!matchMedia('(max-width: 860px)').matches || !main.querySelector('.ix-on')) return
+        loose = false
+        const top = scrollY + main.querySelector('.ix-p')!.getBoundingClientRect().top - 74
+        scrollTo({ top, behavior: soft && !reducedMotion() ? 'smooth' : 'instant' })
+        // the place to keep is where it is going: a smooth scroll has not arrived yet
+        keep(undefined, top)
+      }
+      /** On a phone, while the first covers are still below the screen, a button over the bottom bar says how many there are. */
+      place = () => {
+        const box = main.firstElementChild!
+        // the field holds on again once the filters have gone by, or once it is back in sight
+        if (loose && (main.querySelector('.ix-p')!.getBoundingClientRect().top <= 82 || inp.getBoundingClientRect().top >= 8)) loose = false
+        box.classList.toggle('ix-loose', loose)
+        const first = main.querySelector('#ix-all .cv, .ix-r [data-clear]')?.getBoundingClientRect()
+        const floor = document.querySelector('.tabs')?.getBoundingClientRect().top || innerHeight
+        main.querySelector<HTMLElement>('.ix-go')!.hidden = !(matchMedia('(max-width: 860px)').matches && box.classList.contains('ix-on') && first && first.top + first.height / 2 > floor)
+      }
+      /** A filter changes under the finger and the screen stays where it is. */
+      const turned = (used: Element) => {
+        loose ||= inp.getBoundingClientRect().top < 8
+        shut()
+        run()
+        // unless the button would land on the filter just used: then the page gives only what keeps it in sight
+        const go = main.querySelector<HTMLElement>('.ix-go')!
+        const over = go.hidden ? 0 : used.getBoundingClientRect().bottom - (go.getBoundingClientRect().top - 8)
+        if (over <= 0) return
+        const top = scrollY + over
+        scrollTo({ top, behavior: reducedMotion() ? 'instant' : 'smooth' })
+        keep(undefined, top)
+      }
+      main.querySelector('.ix-go')!.addEventListener('click', (e) => {
+        // by keyboard (no click count) the focus goes along, since the button is about to go
+        if (!(e as MouseEvent).detail) main.querySelector<HTMLElement>('.ix-p a, .ix-r .sh a, .ix-r [data-clear]')?.focus({ preventScroll: true })
+        show()
+      })
       let t = 0
       let empty = 0
       const inp = main.querySelector<HTMLInputElement>('#ix-q')!
@@ -374,35 +435,37 @@ export function indexView(): View {
         main.querySelector<HTMLSelectElement>('#ix-c')!.value = '-2'
         shut()
         run()
+        show(false)
+        land()
+      }
+      const typed = () => {
+        clearTimeout(t)
+        t = 0
+        setNote('files.q', q)
+        run()
       }
       inp.addEventListener('input', () => {
         q = inp.value
         shut()
         clearTimeout(t)
-        t = window.setTimeout(() => {
-          setNote('files.q', q)
-          run()
-        }, 160)
+        t = window.setTimeout(typed, 160)
       })
       main.querySelector<HTMLSelectElement>('#ix-c')!.addEventListener('change', (e) => {
         cls = Number((e.target as HTMLSelectElement).value)
-        shut()
-        run()
+        turned(e.target as Element)
       })
       main.querySelector('.ix-k')!.addEventListener('click', (e) => {
         const b = (e.target as HTMLElement).closest<HTMLElement>('button')
         if (!b) return
         if (b.dataset.k) kind = b.dataset.k === kind ? '' : (b.dataset.k as Kind)
         else fresh = !fresh
-        shut()
-        run()
+        turned(b)
       })
       main.querySelector('.ix-t:not(.ix-k)')!.addEventListener('click', (e) => {
         const b = (e.target as HTMLElement).closest<HTMLElement>('[data-t]')
         if (!b) return
         tag = b.dataset.t === tag ? '' : b.dataset.t!
-        shut()
-        run()
+        turned(b)
       })
       main.firstElementChild!.addEventListener('click', (e) => {
         const k = (e.target as HTMLElement).closest<HTMLElement>('[data-more]')?.dataset.more as Row | undefined
@@ -421,7 +484,11 @@ export function indexView(): View {
       fill('hand')
       main.querySelector('form')!.addEventListener('submit', (e) => {
         e.preventDefault()
-        main.querySelector<HTMLElement>('.ix-p a, .ix-r .sh a')?.focus()
+        // Enter can come before the last letters were searched for
+        if (t) typed()
+        const phone = matchMedia('(max-width: 860px)').matches
+        main.querySelector<HTMLElement>('.ix-p a, .ix-r .sh a')?.focus({ preventScroll: phone })
+        show()
       })
       run()
     },
@@ -434,14 +501,19 @@ export function indexView(): View {
   )
   // the menu can search again while this page is open
   const again = () => find()
+  const moved = () => place()
   return {
     ...v,
     mount() {
       v.mount()
       window.addEventListener('scpverse:find', again)
+      window.addEventListener('scroll', moved, { passive: true })
+      window.addEventListener('resize', moved)
     },
     unmount() {
       window.removeEventListener('scpverse:find', again)
+      window.removeEventListener('scroll', moved)
+      window.removeEventListener('resize', moved)
       v.unmount()
     },
   }

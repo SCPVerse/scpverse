@@ -37,6 +37,7 @@ export function creditsView(): View {
               ${row('cobe 2.2.1', u.cobe, 'MIT', ext('https://github.com/shuding/cobe', 'GitHub'))}
               ${row('GSAP 3.15.1', u.gsap, c.gsapLicence, ext('https://gsap.com/standard-license', 'gsap.com'))}
               ${row('Lenis 1.3.31', u.lenis, 'MIT', ext('https://github.com/darkroomengineering/lenis', 'GitHub'))}
+              ${row('three.js 0.188.0', u.three, 'MIT', ext('https://github.com/mrdoob/three.js', 'GitHub'))}
               ${row('MediaPipe Tasks Vision 1.4.0', u.mediapipe, 'Apache-2.0', ext('https://github.com/google-ai-edge/mediapipe', 'GitHub'))}
               ${row('MediaPipe Face Landmarker (float16)', u.faceModel, 'Apache-2.0', ext('https://ai.google.dev/edge/mediapipe/solutions/vision/face_landmarker', 'Google AI Edge'))}
               ${row('Vite 7.3.8', u.vite, 'MIT', ext('https://github.com/vitejs/vite', 'GitHub'))}
@@ -67,6 +68,7 @@ export function creditsView(): View {
             <div class="tbl"><table>${head}<tbody>
               ${row('UI Audio, Kenney', u.kenney, c.cc0, ext('https://kenney.nl/assets/ui-audio', 'kenney.nl'))}
               ${SOUND_CREDITS.map((x) => row(`${x.name} ${c.by} ${x.author}`, x.use[getLang()], x.licence, ext(x.url, new URL(x.url).hostname))).join('')}
+              ${row(c.voices, u.voices, c.ccbysa, 'SCPVerse')}
               ${row('SCPVerse', u.synth, c.ours, '—')}
             </tbody></table></div>
           </section>

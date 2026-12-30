@@ -1,0 +1,99 @@
+/* The shop's catalogue: each thing has its own spread, and a price that is time. Under the cover of /scp/3008. */
+.fr-3008 .fr-page { --ink: #1c2a27; --red: #b93c17; --bottle: #17332e; --cream: #fbf2e0; --hand: 'Patrick Hand', 'Segoe Print', cursive; --in: clamp(20px, 5.4vw, 88px); overflow: clip; background: var(--cream); color: var(--ink); font: 400 clamp(17px, 1.28vw, 19px)/1.52 'Archivo', system-ui, sans-serif; }
+.fr-3008 .ct :is(h2, p, ul, li, dl, dt, dd) { margin: 0; padding: 0; } .fr-3008 .ct ul { list-style: none; } .fr-3008 .ct p { text-wrap: pretty; } .fr-3008 .ct-defs { position: absolute; }
+.fr-3008 .ct-nb { white-space: nowrap; }
+.fr-3008 .ct :is(h2, .ct-h2) { font: 800 clamp(2.3rem, 4.4vw, 4.2rem)/0.98 'Archivo', sans-serif; letter-spacing: -0.025em; text-wrap: balance; }
+.fr-3008 .ct-hd { display: grid; align-content: start; justify-items: start; gap: 8px; } .fr-3008 .ct .ct-sale { font-size: clamp(19px, 1.6vw, 24px); line-height: 1.3; }
+.fr-3008 .ct-me { display: grid; align-content: start; gap: 14px; max-width: 58ch; } .fr-3008 .ct .ct-hand { font: 400 clamp(25px, 2.1vw, 32px)/1.16 var(--hand); text-wrap: balance; }
+.fr-3008 .ct-pic { display: block; width: 100%; height: 100%; } .fr-3008 .ct-scene { position: relative; overflow: hidden; min-width: 0; }
+
+/* the price */
+.fr-3008 .ct .ct-tag { position: relative; margin: 14px 0 4px; padding: 11px 22px 12px 46px; background: var(--red); color: #fff8ea; font: 800 clamp(1.35rem, 2vw, 1.95rem)/1.1 'Archivo', sans-serif; letter-spacing: -0.01em; clip-path: polygon(22px 0, 100% 0, 100% 100%, 22px 100%, 0 50%); }
+.fr-3008 .ct-tag::before { content: ''; position: absolute; left: 20px; top: 50%; width: 12px; height: 12px; margin-top: -6px; border-radius: 50%; background: var(--cream); }
+/* what the Foundation sticks on it */
+.fr-3008 .ct-note { justify-self: start; max-width: 60ch; padding: 20px 24px 18px; background: #fff; border: 1px solid #1c2a27; color: #1c2a27; } .fr-3008 .ct-note::after { content: ''; display: block; width: 176px; height: 22px; margin-top: 14px; background: linear-gradient(90deg, #1c2a27 0 2px, transparent 2px 5px, #1c2a27 5px 9px, transparent 9px 12px, #1c2a27 12px 13px, transparent 13px 18px, #1c2a27 18px 21px, transparent 21px) 0 0 / 23px 100%; }
+.fr-3008 .ct-note b { display: block; margin-bottom: 5px; font-weight: 800; } .fr-3008 .ct-note p { font-size: 17px; line-height: 1.48; }
+
+/* the lights: one row at a time, once */
+.fr-3008 :is(.ct-dim, .ct-lit) { opacity: 0; } .fr-3008 .is-night .ct-dim { opacity: 0.3; } .fr-3008 .is-night .ct-lit { opacity: 1; } .fr-3008 .is-night .ct-row { opacity: 0.1; }
+html:not(.calm) .fr-3008 .is-night:not(.is-still) :is(.ct-dim, .ct-row) { transition: opacity 160ms linear calc(var(--k) * 520ms + 300ms); } html:not(.calm) .fr-3008 .is-night:not(.is-still) .ct-lit { transition: opacity 1400ms ease 2300ms; }
+
+/* 1. bed */
+.fr-3008 .ct-bed { display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr); } .fr-3008 .ct-bed .ct-scene { min-height: min(100svh, 940px); } .fr-3008 .ct-bed .ct-scene svg { position: absolute; inset: 0; }
+.fr-3008 .ct-col { display: grid; align-content: center; justify-items: start; gap: 22px; padding: clamp(40px, 5vw, 76px) var(--in) clamp(40px, 5vw, 76px) clamp(28px, 4vw, 64px); }
+.fr-3008 .ct .ct-lead { max-width: 46ch; font-size: clamp(19px, 1.5vw, 23px); font-weight: 600; line-height: 1.4; } .fr-3008 .ct .ct-how { max-width: 52ch; font-size: 17px; }
+
+/* 2. meatballs: a strip, and it is gone */
+.fr-3008 .ct-meat { display: grid; grid-template-columns: auto minmax(240px, 420px) minmax(0, 1fr); align-items: center; gap: clamp(28px, 4vw, 70px); padding: 44px var(--in); background: #b93c17; color: #fff8ea; } .fr-3008 .ct-dish { width: 100%; height: auto; } .fr-3008 .ct-meat .ct-tag { background: var(--cream); color: var(--red); } .fr-3008 .ct-meat .ct-tag::before { background: var(--red); }
+
+/* 3. ladder */
+.fr-3008 .ct-ladder .ct-scene { height: clamp(260px, 50vw, 720px); } .fr-3008 .ct-row3 { display: grid; grid-template-columns: auto minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(28px, 4.4vw, 76px); padding: clamp(40px, 5vw, 72px) var(--in) clamp(56px, 7vw, 104px); }
+.fr-3008 .ct-spec { align-self: start; padding-top: 6px; } .fr-3008 .ct-spec dt { font-weight: 800; font-size: 20px; } .fr-3008 .ct-spec dd { margin: 2px 0 22px; font-size: 17px; }
+
+/* 4. the same page, three times */
+.fr-3008 .ct-one { position: relative; } .fr-3008 .ct-one .ct-pic { height: clamp(230px, 29vw, 440px); } .fr-3008 .ct-strip { padding: 16px var(--in) 40px; } .fr-3008 .ct-strip, .fr-3008 .ct-strip .ct-hd { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 26px; } .fr-3008 .ct-strip .ct-hd { padding: 0; } .fr-3008 .ct-strip .ct-tag { margin: 0 0 0 auto; } .fr-3008 .ct-strip .ct-hd { width: 100%; } .fr-3008 .ct-strip :is(h2, .ct-h2) { font-size: clamp(2rem, 3.2vw, 3rem); }
+.fr-3008 .ct-under { display: grid; grid-template-columns: minmax(0, 1.3fr) auto; align-items: end; gap: 24px clamp(28px, 6vw, 110px); padding: 6px var(--in) clamp(60px, 7vw, 104px); } .fr-3008 .ct .ct-cut { color: #5d5a4c; font-size: clamp(27px, 2.6vw, 40px); } .fr-3008 .ct-cut s { text-decoration-thickness: 3px; }
+
+/* the sign on the door */
+.fr-3008 .ct-hours { display: grid; justify-items: center; gap: 16px; padding: clamp(48px, 6vw, 88px) var(--in); background: var(--bottle); color: var(--cream); text-align: center; } .fr-3008 .ct-hours > p { max-width: 54ch; } .fr-3008 .ct .ct-hours .ct-h2 { font-size: clamp(1.7rem, 2.6vw, 2.5rem); } .fr-3008 .ct .ct-say { max-width: 24ch; font: 800 clamp(1.9rem, 4.4vw, 4rem)/1.04 'Archivo', sans-serif; letter-spacing: -0.02em; text-wrap: balance; }
+
+/* 5. gate */
+.fr-3008 .ct-gate .ct-scene { height: clamp(300px, 50vw, 760px); } .fr-3008 .ct-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: clamp(28px, 5vw, 90px); padding: clamp(40px, 5vw, 76px) var(--in); } .fr-3008 .ct-gate .ct-two { padding-bottom: clamp(60px, 7vw, 110px); }
+
+/* narrower than this, the picture loses its sides: the two of the staff come in, to where they are still seen */
+@media (max-width: 520px) { .fr-3008 .ct-gl { transform: translate(220px); } .fr-3008 .ct-gr { transform: translate(-200px); } }
+
+/* 6. phone */
+.fr-3008 .ct-phone { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); background: #dfe3d0; } .fr-3008 .ct-phone .ct-scene { min-height: 760px; } .fr-3008 .ct-phone .ct-scene svg { position: absolute; inset: 0; } .fr-3008 .ct-phone .ct-col { padding-inline: var(--in) clamp(28px, 4vw, 64px); } .fr-3008 .ct .ct-luck { max-width: 24ch; font-size: clamp(29px, 2.7vw, 42px); }
+
+/* 7 and 8. the night and the morning after */
+.fr-3008 .ct-pair { display: grid; grid-template-columns: 1fr 1fr; } .fr-3008 .ct-pair > section { display: grid; grid-template-rows: auto auto 1fr; gap: 24px; padding-bottom: clamp(48px, 6vw, 88px); } .fr-3008 .ct-pair .ct-scene { height: clamp(250px, 38vw, 580px); } .fr-3008 .ct-pair > section > :not(.ct-scene) { margin-inline: var(--in) clamp(24px, 3.4vw, 56px); align-content: start; } .fr-3008 .ct-pair .ct-cart > :not(.ct-scene) { margin-inline: clamp(24px, 3.4vw, 56px) var(--in); } .fr-3008 .ct-cart { background: #f3e6cf; }
+
+/* 9. chairs */
+.fr-3008 .ct-pack { display: grid; grid-template-columns: 1fr 1fr; margin-block: 26px 40px; } .fr-3008 .ct-pack svg { display: block; width: 100%; height: auto; } .fr-3008 section.ct-chairs { padding: clamp(60px, 7vw, 110px) var(--in); }
+.fr-3008 section.ct-chairs .ct-me { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3.4vw, 56px); max-width: none; }
+
+/* 10. drone: not in the shop's colours */
+.fr-3008 .ct-drone { display: flow-root; background: #cfd6c4; } .fr-3008 svg.ct-drone { display: block; width: min(56%, 440px); margin-left: 34%; background: none; } .fr-3008 .ct-sky { padding: clamp(36px, 5vw, 80px) 0 clamp(30px, 4vw, 60px); background: #6c3a55; } .fr-3008 .ct-drone .ct-two { padding-bottom: 34px; } .fr-3008 .ct-drone .ct-note { margin: 0 var(--in) clamp(56px, 7vw, 104px) auto; }
+
+/* 11. table */
+.fr-3008 .ct-table { background: linear-gradient(var(--cream) 0 100%); } .fr-3008 .ct-table .ct-two { padding-bottom: 34px; }
+.fr-3008 .ct .ct-plates { display: grid; grid-template-columns: 3.3fr 2.3fr 1.6fr; background: linear-gradient(#e3b57c 0 calc(100% - 22px), #b67c46 calc(100% - 22px)); padding: 40px var(--in) 58px; gap: clamp(20px, 3.6vw, 60px); } .fr-3008 .ct-plates div { display: flex; gap: clamp(8px, 1.2vw, 18px); } .fr-3008 .ct-plates i { flex: 0 1 132px; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, #fffaf0 0 56%, #e7d6b6 57% 59%, #fffaf0 60%); box-shadow: 0 7px 0 #b67c46; } .fr-3008 .ct-plates p { margin-top: 24px; max-width: 24ch; font-weight: 700; font-size: clamp(18px, 1.45vw, 22px); line-height: 1.3; }
+.fr-3008 .ct-idea { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); align-items: center; gap: 18px clamp(28px, 5vw, 90px); padding: clamp(40px, 5vw, 76px) var(--in) clamp(60px, 7vw, 108px); } .fr-3008 .ct .ct-idea .ct-hand { font-size: clamp(34px, 4.4vw, 66px); line-height: 1.02; } .fr-3008 .ct-idea p { max-width: 56ch; }
+
+/* 12. box */
+.fr-3008 .ct-box { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); background: #f3e6cf; } .fr-3008 .ct-box .ct-scene svg { position: absolute; inset: 0; } .fr-3008 .ct .ct-stop { margin-block: 14px 26px; font-size: clamp(38px, 4.4vw, 64px); }
+
+/* 13. notebook: little, alone */
+.fr-3008 .ct-book { width: 100%; height: auto; } .fr-3008 section.ct-book { display: grid; grid-template-columns: minmax(120px, 230px) minmax(0, 480px); justify-content: center; align-items: center; gap: clamp(30px, 6vw, 96px); width: auto; padding: clamp(80px, 12vw, 190px) var(--in); } .fr-3008 section.ct-book > div { display: grid; gap: 24px; }
+
+/* 14. the door */
+.fr-3008 .ct-door { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); } .fr-3008 .ct-door .ct-scene svg { position: absolute; inset: 0; } .fr-3008 .ct-door .ct-col { justify-items: stretch; } .fr-3008 .ct-door .ct-tag { justify-self: start; } .fr-3008 .ct-door .ct-col > p:last-child { max-width: 56ch; }
+.fr-3008 .ct .ct-time { max-width: 21ch; font: 800 clamp(1.6rem, 2.6vw, 2.5rem)/1.12 'Archivo', sans-serif; letter-spacing: -0.015em; text-wrap: balance; } .fr-3008 .ct-time b { display: block; margin-top: 16px; font-size: clamp(3.6rem, 8vw, 7.4rem); line-height: 0.92; letter-spacing: -0.04em; color: var(--red); }
+.fr-3008 .ct-secs { display: grid; gap: 27px; padding: 14px 0; } .fr-3008 .ct-secs i { width: 34px; height: 5px; background: var(--red); }
+
+.fr-3008 .ct-after { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; gap: 36px clamp(28px, 6vw, 110px); padding: clamp(56px, 8vw, 128px) var(--in); background: #f3e6cf; } .fr-3008 .ct-after > div { display: grid; gap: 16px; max-width: 56ch; } .fr-3008 .ct .ct-after h2 { font-size: clamp(1.8rem, 2.6vw, 2.5rem); } .fr-3008 .ct .ct-fear { font: 800 clamp(1.8rem, 3.5vw, 3.4rem)/1.08 'Archivo', sans-serif; letter-spacing: -0.02em; text-wrap: balance; }
+.fr-3008 .ct-out { display: grid; grid-template-columns: auto 1fr 1fr; gap: 20px clamp(28px, 4vw, 68px); padding: 40px var(--in) 52px; } .fr-3008 .ct .ct-out h2 { max-width: 7em; font-size: 24px; line-height: 1.1; letter-spacing: 0; } .fr-3008 .ct-out li { margin-bottom: 10px; font-size: 17px; line-height: 1.4; } .fr-3008 .ct-out a { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; margin-block: -10px; margin-right: 4px; color: var(--red); font-weight: 800; text-underline-offset: 4px; } .fr-3008 .ct-out a:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+/* the end: a bedside table of the show room, with its lamp on */
+.sfr.fr-3008 .fr-end { gap: 0; padding-bottom: clamp(70px, 8vw, 110px); color: #fbf2e0; background: linear-gradient(#1f5c50 0 calc(100% - 150px), #f3e6cf calc(100% - 150px) calc(100% - 138px), #7a4b2f calc(100% - 138px)); } .sfr.fr-3008 .fr-end h2 { font-family: 'Archivo', sans-serif; font-weight: 800; letter-spacing: -0.025em; }
+.sfr.fr-3008 .fr-end .fr-a { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; width: min(100%, 600px); margin-top: 90px; padding: 0 0 26px; background: linear-gradient(transparent 0 190px, #efc48b 190px 212px, #b67c46 212px 218px, #d9a86c 218px calc(100% - 26px), transparent calc(100% - 26px)); }
+.sfr.fr-3008 .fr-end .fr-a::before { content: ''; position: absolute; left: calc(5% - 75px); bottom: calc(100% - 191px); width: 300px; height: 330px; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-75 -100 300 330'%3E%3CradialGradient id='g'%3E%3Cstop stop-color='%23ffe096' stop-opacity='.6'/%3E%3Cstop offset='1' stop-color='%23ffe096' stop-opacity='0'/%3E%3C/radialGradient%3E%3Ccircle cx='75' cy='70' r='148' fill='url(%23g)'/%3E%3Cpath d='M52 230h46l-12-34q16-18 0-40l-6-22h-10l-6 22q-16 22 0 40z' fill='%23e2542c'/%3E%3Cpath d='M42 36h66l34 98H8z' fill='%23fff0ae'/%3E%3C/svg%3E") bottom / contain no-repeat; }
+.sfr.fr-3008 .fr-end .fr-a::after { content: ''; position: absolute; inset: auto 24px 0; height: 26px; background: linear-gradient(90deg, #6d4530 0 26px, transparent 26px calc(100% - 26px), #6d4530 calc(100% - 26px)); }
+.sfr.fr-3008 .fr-end :is(.fr-go, .fr-tp) { width: auto; min-width: 0; padding: 0; gap: 0; color: #1c2a27; }
+.sfr.fr-3008 .fr-end .fr-go { justify-items: center; padding: 0 0 24px; } .sfr.fr-3008 .fr-end .fr-go > svg { width: auto; height: 200px; margin: 0 0 30px 32%; }
+.sfr.fr-3008 .fr-end .fr-tp { margin: 0 26px 26px; padding-bottom: 20px; background: linear-gradient(#4a2c1f 0 200px, #efc48b 200px 212px, #e3b57c 212px); } .sfr.fr-3008 .fr-end .fr-tp > svg { width: auto; height: 142px; margin: 56px 0 24px; }
+.sfr.fr-3008 .fr-end small { position: relative; max-width: min(34ch, 88%); margin-top: 12px; padding: 10px 16px 11px 38px; background: #b93c17; color: #fff8ea; font-weight: 600; text-align: left; clip-path: polygon(18px 0, 100% 0, 100% 100%, 18px 100%, 0 50%); } .sfr.fr-3008 .fr-end small::before { content: ''; position: absolute; left: 17px; top: 50%; width: 10px; height: 10px; margin-top: -5px; border-radius: 50%; background: #efc48b; }
+.sfr.fr-3008 .fr-end :is(.fr-go, .fr-tp):focus-visible { outline-color: #1c2a27; outline-offset: -6px; }
+
+@media (max-width: 860px) {
+  .fr-3008 :is(.ct-bed, .ct-phone, .ct-box, .ct-door, .ct-pair, .ct-row3, .ct-two, .ct-under, .ct-idea, .ct-after, .ct-out, .ct-meat), .fr-3008 section.ct-book, .fr-3008 section.ct-chairs .ct-me { grid-template-columns: minmax(0, 1fr); }
+  .fr-3008 .ct-bed .ct-scene { min-height: 0; height: 74vw; } .fr-3008 .ct-box .ct-scene { height: 86vw; } .fr-3008 .ct-door .ct-scene { height: 92vw; } .fr-3008 .ct-phone .ct-scene { order: -1; min-height: 0; height: 96vw; } .fr-3008 .ct-pair .ct-scene { height: 78vw; }
+  .fr-3008 .ct-col, .fr-3008 .ct-phone .ct-col { padding: 34px var(--in) 52px; } .fr-3008 .ct-pair > section > :not(.ct-scene), .fr-3008 .ct-pair .ct-cart > :not(.ct-scene) { margin-inline: var(--in); }
+  .fr-3008 .ct-strip { padding-bottom: 26px; } .fr-3008 .ct-strip .ct-tag { margin: 2px 0 0; } .fr-3008 .ct-dish { width: min(100%, 340px); }
+  .fr-3008 .ct .ct-plates { grid-template-columns: minmax(0, 1fr); gap: 34px; padding-block: 34px 56px; } .fr-3008 .ct-plates i { flex-basis: 92px; } .fr-3008 .ct-plates p { margin-top: 16px; }
+  .fr-3008 .ct-pack { grid-template-columns: minmax(0, 1fr); gap: 14px; } .fr-3008 .ct-drone .ct-note { margin-left: var(--in); }
+  .fr-3008 section.ct-book > svg { width: 150px; }
+  .fr-3008 .ct-out { gap: 14px; }
+  .sfr.fr-3008 .fr-end .fr-a::before { left: -46px; width: 200px; height: 220px; } .sfr.fr-3008 .fr-end .fr-go > svg { height: 150px; margin: 48px 0 32px 27%; } .sfr.fr-3008 .fr-end .fr-tp { margin-inline: 16px; }
+}

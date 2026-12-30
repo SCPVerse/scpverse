@@ -61,19 +61,19 @@ export const BEATS: Beat[] = [
   { t: 0, at: [0, 0, 1], bg: '#86c1ea', line: x('This was Robert Scranton’s desk. An accident in the laboratory dropped him in a place with nothing in it. The recorder went along.', 'Esta era a mesa do Robert Scranton. Um acidente no laboratório largou ele num lugar onde não há nada. O gravador foi junto.') },
   { t: 15, at: [0, 0, 11], bg: '#82b9e0', line: x('It took him eleven days to notice a red light. It was already recording.', 'Ele levou onze dias para reparar numa luz vermelha. Ela já estava gravando.') },
   { t: 29, at: [0, 0, 17], bg: '#80b2d5', line: x('He is hungry and thirsty all the time. In here, that does not kill anybody.', 'Ele sente fome e sede o tempo todo. Aqui dentro, isso não mata ninguém.') },
-  { t: 43, at: [0, 2, 11], bg: '#80abca', line: x('He counts his steps away from the light, so that he can count them back.', 'Ele conta os passos quando se afasta da luz, para poder contar de volta.') },
+  { t: 43, at: [0, 2, 11], bg: '#80abca', line: x('There is no other light here. He cannot see his own hands. He counts his steps away from the red light, so that he can count them back.', 'Não há outra luz aqui. Ele não enxerga as próprias mãos. Conta os passos quando se afasta da luz vermelha, para poder contar de volta.') },
   { t: 57, at: [0, 2, 24], bg: '#82a6bf', line: x('He did the sums. Whatever is real leaks away here, him included. He has three years, maybe four.', 'Ele fez as contas. O que é real vaza aqui dentro, e ele também. São três anos, talvez quatro.') },
   { t: 71, at: [0, 6, 10], bg: '#86a2b6', line: x('He walked in one direction for two months. There was no wall.', 'Ele andou dois meses numa direção só. Não havia parede.') },
   { t: 85, at: [0, 10, 28], bg: '#17232e', dark: true, line: x('He turned forty. He told the light, since it was the one there.', 'Ele fez quarenta anos. Contou para a luz, que era quem estava lá.') },
-  { t: 99, at: [1, 2, 27], bg: '#121b24', dark: true, line: x('Her photograph faded while he held it. For three hours he said the colour of her hair and of her eyes, so as not to lose that too.', 'A foto dela foi sumindo na mão dele. Por três horas ele repetiu a cor do cabelo e dos olhos, para não perder isso também.') },
+  { t: 99, at: [1, 2, 27], bg: '#121b24', dark: true, line: x('The photograph of Anna, his wife, that he had with him faded in his hand. For three hours he said the colour of her hair and of her eyes, so as not to lose that too.', 'A foto da Anna, a esposa dele, que estava com ele, foi sumindo na mão dele. Por três horas ele repetiu a cor do cabelo e dos olhos, para não perder isso também.') },
   { t: 114, at: [2, 7, 28], bg: '#0d141a', dark: true, line: x('From here on there are two months without a single word.', 'Daqui em diante são dois meses sem uma palavra.') },
   { t: 128, at: [4, 6, 18], bg: '#090d11', dark: true, line: x('He and Anna had picked a name in case they had a daughter. He says it to the light.', 'Ele e a Anna tinham escolhido um nome, para o caso de terem uma filha. Ele diz o nome para a luz.') },
   { t: 142, at: [5, 0, 19], bg: '#060809', dark: true, line: x('He asks the light how it manages to hold together.', 'Ele pergunta à luz como ela consegue continuar inteira.') },
-  { t: 156, at: null, bg: '#030303', dark: true, line: x('Nine months. Nothing was recorded.', 'Nove meses. Nada foi gravado.') },
-  { t: 171, at: [5, 9, 3], bg: '#000000', dark: true, line: x('The light is still on. He had thought it was gone.', 'A luz continua acesa. Ele achava que ela tinha ido embora.') },
+  { t: 156, at: null, bg: '#030303', dark: true, line: x('The light went out. For nine months, nothing was recorded.', 'A luz se apagou. Por nove meses, nada foi gravado.') },
+  { t: 171, at: [5, 9, 3], bg: '#000000', dark: true, line: x('The light came back on. He had thought it was gone.', 'A luz voltou a acender. Ele achava que ela tinha ido embora.') },
   // he hears the waves before the panel does (note 4 of the article): on tape the hum starts after 5 years, 11 months
   // and 3 days, at 20 pulses a minute, and is at 60 by the 20th day
-  { t: 187, at: [5, 11, 9], bg: '#000000', dark: true, line: x('A low hum has got into the recording, in pulses. The edge of this place is coming closer, and some light gets through it.', 'Um zumbido grave entrou na gravação, em pulsos. A borda deste lugar está chegando perto, e passa um pouco de claridade por ela.') },
+  { t: 187, at: [5, 11, 9], bg: '#000000', dark: true, line: x('A low hum has got into the recording, in pulses. The edge of this place is coming closer, and it is getting brighter.', 'Um zumbido grave entrou na gravação, em pulsos. A borda deste lugar está chegando perto, e está ficando mais clara.') },
   { t: 204, at: [5, 11, 21], bg: '#000000', dark: true, line: x('', '') },
 ]
 /** The light goes out here; the recorder is found at FOUND. */

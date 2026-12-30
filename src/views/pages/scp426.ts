@@ -9,8 +9,8 @@ import { reader } from '../scp173/reader'
 
 const x = (en: string, pt: string): Text => ({ en, 'pt-BR': pt })
 const T = {
-  en: { h: 'Hello. I am SCP-426.', lead: 'I have to be introduced this way. I am a toaster.', push: 'Push my lever', cure: 'Take the amnestic', stay: 'The longer you stay, the more of this site is me.', levels: ['So far it is only this page.', 'I started with the buttons at the top.', 'My file is mine now.', 'I chose the next file myself.', 'If you go back to the monitor, I am there too.', 'There is nothing here that is not me.'], stopped: 'You took it. For now, I am only a toaster.', toast: 'Slice of toast' },
-  'pt-BR': { h: 'Olá. Eu sou o SCP-426.', lead: 'Preciso ser apresentada assim. Eu sou uma torradeira.', push: 'Abaixar minha alavanca', cure: 'Tomar o amnéstico', stay: 'Quanto mais você fica, mais deste site sou eu.', levels: ['Por enquanto, é só esta página.', 'Comecei pelos botões lá de cima.', 'Minha ficha agora é minha.', 'Eu mesma escolhi o próximo arquivo.', 'Se você voltar ao monitor, eu também estou lá.', 'Não tem nada aqui que não seja eu.'], stopped: 'Você tomou. Por enquanto, eu sou só uma torradeira.', toast: 'Fatia de torrada' },
+  en: { h: 'Hello. I am SCP-426.', lead: 'I have to be introduced this way. I am a toaster.', push: 'Push my lever', cure: 'Take the amnestic', stay: 'The longer you stay, the more of this site is me.', levels: ['So far it is only this page.', 'I started with the buttons at the top.', 'My file is mine now.', 'I chose the next file myself.', 'If you go back to the monitor, I am there too.', 'There is nothing here that is not me.'], stopped: 'You took it. For now, I am only a toaster.', toast: 'Slice of toast', plain: 'I have nothing more to write. I made this one plain.' },
+  'pt-BR': { h: 'Olá. Eu sou o SCP-426.', lead: 'Preciso ser apresentada assim. Eu sou uma torradeira.', push: 'Abaixar minha alavanca', cure: 'Tomar o amnéstico', stay: 'Quanto mais você fica, mais deste site sou eu.', levels: ['Por enquanto, é só esta página.', 'Comecei pelos botões lá de cima.', 'Minha ficha agora é minha.', 'Eu mesma escolhi o próximo arquivo.', 'Se você voltar ao monitor, eu também estou lá.', 'Não tem nada aqui que não seja eu.'], stopped: 'Você tomou. Por enquanto, eu sou só uma torradeira.', toast: 'Fatia de torrada', plain: 'Não tenho mais o que escrever. Esta eu fiz lisa.' },
 }
 const TOAST: Text[] = [
   x('I make toast. I do it well.', 'Eu faço torradas. Faço bem.'),
@@ -24,7 +24,7 @@ const TOAST: Text[] = [
   x('We are nearly the same height, you and I.', 'Nós temos quase a mesma altura, você e eu.'),
   x('I am reading this page. I like it here.', 'Eu estou lendo esta página. Eu gosto daqui.'),
 ]
-const slice = (t: string) => `<svg viewBox="0 0 260 270" aria-hidden="true"><path d="M30 262V122C-6 108-2 26 62 20q68-16 136 0c64 6 68 88 32 102v140q0 6-8 6H38q-8 0-8-6z" fill="#8a4a16"/><path d="M42 252V114C10 100 14 40 64 34q66-14 132 0c50 6 54 66 22 80v138z" fill="#eab765"/></svg><span>${esc(t)}</span>`
+const slice = (t: string, plain: string) => `<svg viewBox="0 0 260 270" aria-hidden="true"><path d="M30 262V122C-6 108-2 26 62 20q68-16 136 0c64 6 68 88 32 102v140q0 6-8 6H38q-8 0-8-6z" fill="#8a4a16"/><path d="M42 252V114C10 100 14 40 64 34q66-14 132 0c50 6 54 66 22 80v138z" fill="#eab765"/></svg>${t ? `<span>${esc(t)}</span>` : `<p class="sr-only">${esc(plain)}</p>`}`
 
 function mount(ctx: PageCtx) {
   const { main, L, reduced } = ctx
@@ -61,8 +61,9 @@ function mount(ctx: PageCtx) {
   const pop = () => {
     const el = document.createElement('li')
     el.className = 'to-t'
-    const line = n % TOAST.length
-    el.innerHTML = slice(TOAST[line][L])
+    // once I have said it all, the bread comes out with nothing on it
+    const line = n < TOAST.length ? n : -1
+    el.innerHTML = slice(TOAST[line]?.[L] ?? '', s.plain)
     n++
     lines.prepend(el)
     while (lines.children.length > 3) lines.lastElementChild!.remove()
@@ -79,8 +80,8 @@ function mount(ctx: PageCtx) {
       gsap.fromTo(el, { x: slot.left + slot.width / 2 - to.left - to.width / 2, y: slot.top - to.top - to.height * 0.35, scale: 0.72, rotate: 0 }, { keyframes: [{ y: slot.top - to.top - to.height * 1.25, duration: 0.3, ease: 'power3.out' }, { x: 0, y: 0, scale: 1, rotate: (n % 2 ? -1 : 1) * 3, duration: 0.55, ease: 'power2.inOut' }] })
       gsap.fromTo('.to-body', { y: 10 }, { y: 0, duration: 0.5, ease: 'elastic.out(1.2, 0.4)' })
     }
-    const next = more()
-    me.then([`426.t${line}`, ...next], mouth())
+    const said = [...(line < 0 ? [] : [`426.t${line}`]), ...more()]
+    if (said.length) me.then(said, mouth())
     busy = false
     lever.removeAttribute('aria-disabled')
   }
@@ -114,6 +115,7 @@ function mount(ctx: PageCtx) {
     gsap.to(knob, { y: 0, duration: reduced ? 0 : 0.12, overwrite: true })
     gsap.to(glow, { opacity: 0, duration: 0.6, overwrite: true })
     lines.replaceChildren() // the amnestic takes the slices that were talking; the next one talks again, as the file says
+    if (n >= TOAST.length) n = 0
     $('.to-s').textContent = s.stopped
     me.read(['426.stopped'], mouth())
   })

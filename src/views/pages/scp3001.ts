@@ -15,15 +15,15 @@ const T = {
   en: {
     region: 'The desk and the recorder', hint: 'Everything here will go. Hold on to one thing.', hold: 'Hold on to: ', drop: 'Holding: ', say: 'Say something to the recorder', ph: 'Say something…', send: 'Record', priv: 'What you write stays in this browser.', ask: 'What time is it?', sleep: 'Sleep', next: 'Go on', leave: 'Get out',
     clock: 'Recording for', none: 'no reading', held: 'You are holding {a}.', let: 'You let go of {a}. It was gone before it touched the desk.', thin: 'You close your hand on {a} and feel less of it each time.', lost: 'You did not let go of {a}. It went anyway.', heard: 'Recorded.', time: 'The recorder says: {t}.', noTime: 'The recorder does not answer.',
-    found: 'December 23, 2005. The recorder is back on the laboratory floor. Somebody has knelt down beside it.', play: 'Press play', first: 'His name comes first. Then hers.', you: 'Then you:', mute: 'You did not say anything. The recorder kept the silence as well.',
-    done: 'Somebody listened', doneP: 'He did not come back whole. His voice did, and the person he had been talking to was there when it started to play.', first2: 'What came back first was {a}.', gone: 'You were away for {m}. The recorder says {t}.', out: 'You got out', outP: 'After {t}, by the recorder. Everything is where it was. He did not have this button.',
+    found: 'December 23, 2005. The recorder is back on the laboratory floor. Somebody is beside it.', play: 'Press play', first: 'His name comes first. Then hers.', you: 'Then you:', mute: 'You did not say anything. The recorder kept the silence as well.',
+    done: 'Anna asked for the recording', doneP: 'He did not come back whole. The recorder asked for a password. Anna, his wife, knew it: the silly song he used to tease her with. Then his voice began to play, with her beside it.', first2: 'What came back first was {a}.', gone: 'You were away for {m}. The recorder says {t}.', out: 'You got out', outP: 'After {t}, by the recorder. Everything is where it was. He did not have this button.',
     outP2: 'You left before anybody pressed play. The recording is still there.', again: 'Go back in', wipe: 'Erase what I said', wiped: 'Erased. The recorder has nothing of yours.', kept: 'What you said is written on the notepad, only in this browser.', read: 'Read the file', sec: 'seconds', min: ['minute', 'minutes'], and: 'and',
   },
   'pt-BR': {
     region: 'A mesa e o gravador', hint: 'Tudo aqui vai sumir. Segure uma coisa.', hold: 'Segurar: ', drop: 'Na sua mão: ', say: 'Dizer algo ao gravador', ph: 'Diga alguma coisa…', send: 'Gravar', priv: 'O que você escreve fica neste navegador.', ask: 'Que horas são?', sleep: 'Dormir', next: 'Avançar', leave: 'Sair daqui',
     clock: 'Gravando há', none: 'sem leitura', held: 'Você está segurando {a}.', let: 'Você soltou {a}. Sumiu antes de encostar na mesa.', thin: 'Você fecha a mão em volta: {a}. Cada vez sente menos.', lost: 'Você não soltou {a}. Foi embora mesmo assim.', heard: 'Gravado.', time: 'O gravador diz: {t}.', noTime: 'O gravador não responde.',
-    found: '23 de dezembro de 2005. O gravador está de volta no chão do laboratório. Alguém se ajoelhou do lado dele.', play: 'Apertar o play', first: 'Primeiro vem o nome dele. Depois o dela.', you: 'Depois, você:', mute: 'Você não disse nada. O gravador guardou o silêncio também.',
-    done: 'Alguém escutou', doneP: 'Ele não voltou inteiro. A voz voltou, e a pessoa com quem ele falava estava lá quando ela começou a tocar.', first2: 'O que voltou primeiro foi {a}.', gone: 'Você ficou fora por {m}. O gravador diz {t}.', out: 'Você saiu', outP: 'Depois de {t}, pelo gravador. Está tudo no lugar. Ele não tinha esse botão.',
+    found: '23 de dezembro de 2005. O gravador está de volta no chão do laboratório. Tem alguém do lado dele.', play: 'Apertar o play', first: 'Primeiro vem o nome dele. Depois o dela.', you: 'Depois, você:', mute: 'Você não disse nada. O gravador guardou o silêncio também.',
+    done: 'Anna pediu a gravação', doneP: 'Ele não voltou inteiro. O gravador pediu uma senha. Anna, a esposa dele, sabia: a música boba com que ele implicava com ela. Aí a voz dele começou a tocar, com ela ali do lado.', first2: 'O que voltou primeiro foi {a}.', gone: 'Você ficou fora por {m}. O gravador diz {t}.', out: 'Você saiu', outP: 'Depois de {t}, pelo gravador. Está tudo no lugar. Ele não tinha esse botão.',
     outP2: 'Você saiu antes de alguém apertar o play. A gravação continua lá.', again: 'Entrar de novo', wipe: 'Apagar o que eu disse', wiped: 'Apagado. O gravador não tem mais nada seu.', kept: 'O que você disse está escrito no bloquinho, só neste navegador.', read: 'Ler a ficha', sec: 'segundos', min: ['minuto', 'minutos'], and: 'e',
   },
 }
@@ -154,7 +154,10 @@ function mount(ctx: PageCtx, k: Keep) {
     root.style.setProperty('--red', String(Math.min(1, b / 11)))
     root.classList.toggle('is-last', b >= 11 && k.phase === 'in')
     root.classList.toggle('is-edge', b === 13 && k.phase === 'in')
-    setMix(Math.max(0, 1 - b / 7), Math.min(1, b / 9))
+    // the nine months with nothing recorded: the light goes out, and its hum with it
+    const gone = b === 11 && k.phase === 'in'
+    root.classList.toggle('is-gone', gone)
+    setMix(Math.max(0, 1 - b / 7), gone ? 0 : Math.min(1, b / 9))
   }
   const speak = (t: string, soft = false) => {
     if (line.textContent === t) line.textContent = ''
@@ -289,9 +292,10 @@ function mount(ctx: PageCtx, k: Keep) {
   }
   const sleep = () => {
     if (k.phase !== 'in') return
+    // past the last part there is nothing to skip to, and a tap on the black screen never sends the clock back
     const n = BEATS[k.beat + 1]
     if (n) k.t = n.t
-    else k.t = END
+    else k.t = Math.max(k.t, END)
     hush({ f: 500, to: 120, q: 0.7, dur: 1.4, vol: 0.09, attack: 0.4 })
     sfx('tecido', { vol: 0.16 * (1 - k.beat / 16) })
     advance()
@@ -307,7 +311,7 @@ function mount(ctx: PageCtx, k: Keep) {
     b.hidden = false
     if (!reduced) gsap.fromTo(b, { opacity: 0 }, { opacity: 1, duration: 1.6, delay: 1.4 })
     if (stage.contains(document.activeElement) || document.activeElement === document.body) b.focus({ preventScroll: true })
-    cap(x('steps on a wet floor, then someone kneeling', 'passos num chão molhado, depois alguém se ajoelhando'))
+    cap(x('steps on a wet floor, then someone close by', 'passos num chão molhado, depois alguém bem perto'))
     layers?.lamp.set(0.02, 2)
     if (hasSfx('passo-concreto')) for (let i = 0; i < 4; i++) sfx('passo-concreto', { vol: 0.2 + i * 0.05, at: i * 0.55, pan: -0.6 + i * 0.2 })
     else for (let i = 0; i < 4; i++) hush({ f: 700, to: 300, q: 1, dur: 0.16, vol: 0.1, at: i * 0.55 })
@@ -555,7 +559,7 @@ function mount(ctx: PageCtx, k: Keep) {
     root.removeEventListener('pointermove', stir)
     root.removeEventListener('pointerdown', stir)
     document.querySelectorAll('.rr-fx').forEach((f) => f.remove())
-    root.classList.remove('is-dark', 'is-last', 'is-edge', 'is-bare', 'is-found', 'is-out', 'is-back', 'is-stir')
+    root.classList.remove('is-dark', 'is-last', 'is-edge', 'is-bare', 'is-found', 'is-out', 'is-back', 'is-stir', 'is-gone')
   })
 }
 

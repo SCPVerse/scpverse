@@ -6,6 +6,7 @@ const x = (en: string, pt: string) => ({ en, 'pt-BR': pt })
 const filter = { off: false }
 export const front: Front = {
   what: x('A mechanical suit that appeared out of nowhere, with a dead man inside. Its memory holds files from a world in which the Foundation decided to end mankind.', 'Um traje mecânico que apareceu do nada, com um homem morto dentro. Na memória do traje há arquivos de um mundo em que a Fundação decidiu acabar com a humanidade.'),
+  ours: x('The seven pictures, the wording of the recordings and some details are ours. What happens in them comes from the file.', 'As sete imagens, as palavras das gravações e alguns detalhes são nossos. O que acontece nelas vem da ficha.'),
   lay: 'side',
   at: '22% 60%',
   page: {

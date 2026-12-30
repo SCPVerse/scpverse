@@ -106,6 +106,13 @@ const FIRST: Record<string, { region: Text; contain: Text } & Partial<typeof PLA
 }
 /** Files where the usual sentence about the class would contradict what its page has just said. */
 const ITS: Record<string, Text> = {
+  '076': x('Holding it is very hard, very costly, or not possible at all. Keter measures that work. Here it has already cost a whole building.', 'Segurar é muito difícil, muito caro ou impossível. Keter mede esse trabalho. Aqui já custou um prédio inteiro.'),
+  '354': x('Holding it is very hard, very costly, or not possible at all. Keter measures that work. Here a lookout post and a wall have already failed.', 'Segurar é muito difícil, muito caro ou impossível. Keter mede esse trabalho. Aqui já falharam um posto de vigia e um muro.'),
+  '6820': x('It was built to erase something else. Now the Foundation wants it destroyed, and cannot do it.', 'Foi feita para apagar outra coisa. Agora a Fundação quer destruí-la, e não consegue.'),
+  '682': x('Holding it is very hard, very costly, or not possible at all. Keter measures that work.', 'Segurar é muito difícil, muito caro ou impossível. Keter mede esse trabalho.'),
+  '8000': x('Safe here is about the danger, and in its file the seal harms no one. It is loose.', 'Safe, aqui, vale para o perigo: na ficha, a foca não machuca ninguém. Ela está solta.'),
+  '1730': x('There is nothing left here to guard. The story tells why.', 'Aqui já não há o que guardar. A história conta por quê.'),
+  '1504': x('Holding it is very hard, very costly, or not possible at all. This one is missing.', 'Segurar é muito difícil, muito caro ou impossível. Este está desaparecido.'),
   '106': x('Holding it is very hard, very costly, or not possible at all. Keter measures that work.', 'Segurar é muito difícil, muito caro ou impossível. Keter mede esse trabalho.'),
   '2662': x('Keter measures the work it takes. Here the work is keeping the cults out.', 'Keter mede o trabalho que dá. Aqui, o trabalho é impedir que as seitas entrem.'),
   '2998': x('Safe here is about the equipment, which the Foundation controls. The signal is still everywhere.', 'Safe, aqui, vale para os aparelhos, que a Fundação controla. O sinal continua em todo lugar.'),

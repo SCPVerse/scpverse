@@ -6,6 +6,7 @@ const x = (en: string, pt: string) => ({ en, 'pt-BR': pt })
 
 export const front: Front = {
   what: x('A polite plague doctor whose robe and mask grew on his own body. He sees in some people an illness he has never explained, and his touch kills.', 'Um médico da peste educado, com manto e máscara que cresceram no próprio corpo. Ele vê em algumas pessoas uma doença que nunca explicou, e o toque dele mata.'),
+  ours: x('This visit is an SCPVerse creation: the dinner, everything he says here, his notebook, what happens and the endings.', 'Esta visita é criação do SCPVerse: o jantar, tudo o que ele diz aqui, o caderno dele, o que acontece e os finais.'),
   lay: 'side',
   at: '41% 50%',
   page: {

@@ -139,4 +139,15 @@ html[data-light='light'] .ix-f input { color-scheme: light; }
   .ix-d { grid-template-columns: minmax(0, 1fr); padding-top: 22px; } .ix-dt { padding-bottom: 14px; } .ix-dd { grid-column: 1 / -1; justify-content: space-between; } .ix-dd li { flex: 1; } .ix-dd svg { width: 100%; max-width: 142px; margin-inline: auto; } }
 /* A4: a long list shows its beginning, and the button says how many are left. On a phone it is as wide as the two covers above it */
 .ix-mo { margin-top: 28px; } .ix-mo .b { gap: 6px 14px; } .ix-lf { font-weight: 500; } .fl .sh a { scroll-margin: 80px 0; }
+/* the line between the files that have every word of a search and those that have almost all of them */
+.ix-and { grid-column: 1 / -1; font-size: 1.15rem; font-weight: 600; }
+/* on a phone the form lends its two boxes to the page, so the field can stay at the top while the answers go by */
+@media (max-width: 860px) { .ix-f { display: contents; } .ix-f :is(input, select) { display: block; width: 100%; margin-top: 12px; } .ix-f input { margin-top: 28px; }
+  .ix-on:not(.ix-loose) #ix-q, #ix-q:focus { position: sticky; top: 8px; z-index: 5; box-shadow: 0 0 0 8px #f1e7d0; } .ix-on :is(a, button, select) { scroll-margin-top: 84px; } }
+/* on a phone a filter does not move the screen: the count waits over the bottom bar while the answers are below, and what
+   is switched on is said above them. What lives in that corner (the sound invite, the folder line) goes up while it does */
+.ix-w, .fl .ix-go { display: none; } .ix-n:focus { outline: none; }
+@media (max-width: 860px) { .ix-w { display: block; margin-top: 4px; } .ix-w:empty { display: none; }
+  .fl .ix-go { display: flex; justify-content: center; position: fixed; z-index: 41; left: 16px; right: 16px; bottom: calc(66px + env(safe-area-inset-bottom, 0px)); box-shadow: 0 0 0 8px #f1e7d0; } .fl .ix-go[hidden] { display: none; }
+  .ix-on :is(.ix-t button, select) { scroll-margin-bottom: 130px; } body:has(.ix-go:not([hidden])) :is(.gate-offer, .acct-n) { bottom: calc(128px + env(safe-area-inset-bottom, 0px)); } }
 @media (max-width: 720px) { .ix-mo .b { width: 100%; justify-content: space-between; } }

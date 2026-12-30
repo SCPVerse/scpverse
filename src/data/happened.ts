@@ -122,4 +122,5 @@ export const HAPPENED: Record<string, { file: Part; author: Part; readers: Part 
       from: [known('6pbjff/scp2935_o_death'), talk('2935', 't-1762748')],
     },
   },
+  // read on 30/12/2026: the article and its discussion by us, the author on Reddit twice, the second time without knowing the first
 }

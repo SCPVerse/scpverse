@@ -2,7 +2,7 @@
 
 > Data: 2026-12-17 · Tipo: registro de licenças · Status: vigente
 
-**Resumo:** cada biblioteca, fonte, som e texto de terceiros que entra no site, com versão, origem, licença e data. Nada entra no código antes de ter uma linha aqui. A página `/#/creditos` mostra a mesma lista para quem visita.
+**Resumo:** cada biblioteca, fonte, som e texto de terceiros que entra no site, com versão, origem, licença e data. Nada entra no código antes de ter uma linha aqui. A página `/credits` mostra os créditos para quem visita.
 
 ## Bibliotecas (npm)
 
@@ -11,7 +11,8 @@
 | cobe | 2.2.1 | Globo de pontos em WebGL e mapa plano (`flatten`) | MIT | https://github.com/shuding/cobe | 2026-12-17 |
 | gsap | 3.15.1 | Animação das telas e da página do SCP-173 | Standard "No Charge" GSAP License (Webflow, vigente desde 2025-04-30, revisada 2025-05-30). Uso em site é livre, sem atribuição obrigatória; manter os avisos de copyright no bundle; proibido usar para construir ferramenta visual de animação que concorra com o Webflow. Não é licença aberta: os arquivos do GSAP continuam sob ela mesmo se o código do SCPVerse for publicado em CC BY-SA ou GPL. | https://gsap.com/standard-license | 2026-12-17 |
 | lenis | 1.3.31 | Rolagem suave na página do SCP-173 | MIT | https://github.com/darkroomengineering/lenis | 2026-12-17 |
-| three | 0.188.0 | Objetos em 3D da bancada de exame (carregado só lá) | MIT | https://github.com/mrdoob/three.js | 2026-12-23 |
+| three | 0.188.0 | Objetos e cenas em 3D (bancada de exame e várias páginas com jogo), carregado só onde é usado | MIT | https://github.com/mrdoob/three.js | 2026-12-23 |
+| @types/three | 0.188.0 | Tipos do three (não vai para o navegador) | MIT | https://github.com/DefinitelyTyped/DefinitelyTyped | 2026-12-29 |
 | vite | 7.3.8 | Servidor de desenvolvimento e build (não vai para o navegador) | MIT | https://github.com/vitejs/vite | 2026-12-17 |
 | typescript | 5.9.3 | Checagem de tipos (não vai para o navegador) | Apache-2.0 | https://github.com/microsoft/TypeScript | 2026-12-17 |
 | @mediapipe/tasks-vision | 1.4.0 | Item 35: achar o rosto e a piscada na câmera, só quando a pessoa liga a câmera na cela. O JS entra no bundle; o WASM (`vision_wasm_internal.js` e `.wasm`, 14,8 MB, SHA-256 `f576c8eb…83e3`) foi copiado do pacote para `public/mediapipe/`, servido pelo site, sem CDN. Licença e NOTICE do pacote guardados em `public/mediapipe/LICENSE.txt` | Apache-2.0 | https://github.com/google-ai-edge/mediapipe · aprovado pelo dono em 2026-12-17 | 2026-12-17 |
@@ -47,6 +48,7 @@ Aprovadas pelo dono em 2026-12-17. Todas sob SIL Open Font License 1.1 (https://
 |---|---|---|---|
 | Kenney, "UI Audio" (UI SFX Set, Kenney Vleugels), https://kenney.nl/assets/ui-audio | Só os que estão em `public/audio/kenney/` | CC0 1.0 (domínio público). Crédito não é obrigatório; damos assim mesmo. Zip original: SHA-256 `946fc23a63d535d693eb31b2eabb80c8c28d6351e2186b344ceb71b2cb1d5eb6` | 2026-12-17 |
 | Sons sintetizados pelo SCPVerse com Web Audio (zumbido do console, bipes de alerta, ambiente, raspar de pedra, zumbido de lâmpada do SCP-173) | Gerados no navegador, sem arquivo | Nossos | 2026-12-17 |
+| Falas gravadas, em inglês e português | `public/audio/voz/` | Vozes feitas com IA, lendo textos do SCPVerse. Os textos saem de fichas da SCP Wiki, então as falas seguem sob CC BY-SA 3.0, com o autor da ficha creditado na página dela. Os termos da ferramenta, lidos em 2026-12-29, não pedem crédito a ela nem reclamam a posse do áudio; pedem que ninguém apresente a voz como gente de verdade, e por isso `/credits` diz que é IA | 2026-12-29 |
 
 ### Gravações de `public/audio/sons/`
 
@@ -147,7 +149,7 @@ Baixada em 2026-12-17. Os originais ficam sem mudança em `arte-wiki/original/` 
 | `scp-logo.svg` (logo da Fundação, versão SVG) | Dr_Grom & anqxyr; derivado de `logo_250.png`, de Far2 & aelanna | CC BY-SA 3.0 | Quadro de licença da página art:foundation-icons ("Author: Dr_Grom & anqxyr · License: CC BY-SA 3.0 · Derivative of: logo_250.png"); o guia de licenças da wiki confirma o logo sob CC BY-SA 3.0 | https://o5command-int.wdfiles.com/local--files/tech-team:graphic-templates/scp-logo.svg |
 | Ícones do ACS: `safe`, `euclid`, `keter` (contenção); `dark`, `vlam`, `keneq`, `ekhi`, `amida` (perturbação); `notice`, `caution`, `warning`, `danger`, `critical` (risco) | Woedenaz | CC BY-SA 3.0 | Sem quadro de licença por ícone. A página do componente é CC BY-SA 3.0 "unless otherwise stated" e diz que o sistema foi "compiled primarily by Woedenaz"; o guia do ACS diz que o sistema "was created by Woedenaz" com ajuda de The Great Hippo, Rounderhouse, djkaktus, Yossipossi, Captain Kirby, CadaverCommander, Uncle Nicolini, aismallard, Jade Skylar, Lt Flops e Sterbai; a janela "Info" de cada arquivo mostra Woedenaz como quem enviou. **Decisão para o dono vetar se quiser.** | https://scp-wiki.wdfiles.com/local--files/component:anomaly-class-bar/<nome>-icon.svg |
 
-Rodada 10: o Arquivo de Insígnias (`#/archive`) mostra 83 peças: as abaixo, mais as dos Sítios (A6) e as lusófonas, cada uma na sua seção. As cópias dele ficam em `public/arquivo/`, geradas por `scripts/derive-arquivo.mjs` só com limpeza de segurança (comentários, metadados de editor, `<script>`, atributos de evento; o script recusa qualquer link para fora). Nas que já vinham limpas a cópia é igual ao original. O catálogo diz, peça por peça, se a cópia é "recolorida e limpa", "limpa" ou "sem mudança". O AWCY? animado ganha também uma cópia parada para o modo calmo.
+Rodada 10: o Arquivo de Insígnias (`/archive`) mostra 83 peças: as abaixo, mais as dos Sítios (A6) e as lusófonas, cada uma na sua seção. As cópias dele ficam em `public/arquivo/`, geradas por `scripts/derive-arquivo.mjs` só com limpeza de segurança (comentários, metadados de editor, `<script>`, atributos de evento; o script recusa qualquer link para fora). Nas que já vinham limpas a cópia é igual ao original. O catálogo diz, peça por peça, se a cópia é "recolorida e limpa", "limpa" ou "sem mudança". O AWCY? animado ganha também uma cópia parada para o modo calmo.
 
 | Arquivo | Autor | Licença | Quadro de licença em | Origem |
 |---|---|---|---|---|
@@ -167,7 +169,7 @@ Rodada 10: o Arquivo de Insígnias (`#/archive`) mostra 83 peças: as abaixo, ma
 | `three-moons-initiative-icon.svg` | daveyoufool | CC BY-SA 3.0 | art:groups-of-interest | scp-wiki.wdfiles.com (art:groups-of-interest) |
 | Ícones do ACS: `thaumiel`, `neutralized`, `pending`, `explained`, `esoteric`, `apollyon`, `archon`, `cernunnos`, `decommissioned`, `hiemal`, `tiamat`, `ticonderoga`, `uncontained` | Woedenaz | CC BY-SA 3.0 | mesma base dos ícones do ACS acima (licença padrão da página; **para o dono vetar se quiser**) | scp-wiki.wdfiles.com (component:anomaly-class-bar) |
 
-Onde aparece: logo no portão, no boot (se desenha e acende), no cabeçalho e no ícone da aba (`public/favicon.svg`, gerado do mesmo arquivo); ícone da classe no cartão do alerta e no marcador do globo; barra de classes na ficha de cada SCP com página própria (`src/ui/acs-bar.ts`) e, só com os ícones, em `#/file/<número>`. Ícones de Woedenaz, CC BY-SA 3.0, recoloridos; o desenho em volta é do SCPVerse, sob a mesma licença. Só aparecem as classes que a ficha original usa.
+Onde aparece: logo no portão, no boot (se desenha e acende), no cabeçalho e no ícone da aba (`public/favicon.svg`, gerado do mesmo arquivo); o mesmo logo nos ícones de instalar (`public/app-192.png` e `app-512.png`); ícone da classe no cartão do alerta e no marcador do globo; barra de classes na ficha de cada SCP com página própria (`src/ui/acs-bar.ts`) e, só com os ícones, em `/file/<número>`. Ícones de Woedenaz, CC BY-SA 3.0, recoloridos; o desenho em volta é do SCPVerse, sob a mesma licença. Só aparecem as classes que a ficha original usa.
 
 Na versão em português, o portão mostra `scp-logo-pt.svg` nas cores originais no lugar do logo principal. Todas as outras peças da rodada 10 aparecem só no Arquivo de Insígnias e na página de créditos.
 
@@ -228,7 +230,7 @@ Artigos lidos em 2026-12-23. Resumos, frases e simulações são do SCPVerse, so
 | SCP-3008 | Mortos | CC BY-SA 3.0 | resumo, página e fita; loja, mapa e móveis próprios, sem marca real |
 | SCP-2317 | DrClef | CC BY-SA 3.0 | resumo, página e fita; desenho e notas próprios |
 | Lista de instalações | vários, SCP Wiki | CC BY-SA 3.0 | nomes, lugares e funções dos 27 Sites, em resumo próprio |
-| Lista de forças-tarefa | vários, SCP Wiki | CC BY-SA 3.0 | nomes e especialidades de 16 equipes; chamadas e relatórios próprios |
+| Lista de forças-tarefa | vários, SCP Wiki | CC BY-SA 3.0 | nomes e especialidades de 20 equipes; chamadas e relatórios próprios |
 | Dossiê do Site-43 | HarryBlank | CC BY-SA 3.0 | seções e contexto do corte; planta e desenhos próprios |
 | SCP-5056, 5243, 5382, 5494, 5520, 5616 | HarryBlank | CC BY-SA 3.0 | uma frase própria cada, no corte do Site-43 |
 | SCP-5488 | nickthebrick1 e HarryBlank | CC BY-SA 3.0 | uma frase própria no corte |
@@ -249,6 +251,9 @@ Artigos lidos em 2026-12-23. Resumos, frases e simulações são do SCPVerse, so
 | Your New Alpha Series Anderson Ancestor! | realsquirrel | CC BY-SA 3.0 | resumo e desenho próprios em Documentos apreendidos |
 | KTE-0154-Blackwood-Gorgon | SynthPanda_ | CC BY-SA 3.0 | resumo e desenho próprios em Documentos apreendidos |
 | SCP-173, 087, 999, 079 | autores já registrados acima | CC BY-SA 3.0 | fatos em resumo próprio, ao lado de relatos criados pelo SCPVerse |
+| Bees | Akumeoy | CC BY-SA 3.0 | página própria (`/tale/bees`) |
+| Log of Anomalous Items | carriontrooper, DrBerggren, LongWalkHome, deku_link, SnakeoilSage, The_Direful_Spring, Tagliafierro, Jack Ike, Taffeta, SansTSkele | CC BY-SA 3.0 | objetos de `/depot` |
+| Os demais artigos com página no site | o autor de cada um, em `src/data/scps.ts` (páginas com jogo) e no próprio `src/views/read/rNNN.ts` (páginas de ler) | CC BY-SA 3.0 | resumo e página próprios |
 
 ## O que NÃO entra
 

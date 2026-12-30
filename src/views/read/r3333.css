@@ -2,7 +2,8 @@
    cut into them like the signs of a trail, and behind it the sky, which goes from cloud to nothing. */
 .rd-3333 { --pg: #cdd5cf; --pi: #18241f; --pi2: #3d4d46; --pa: #7a3d0c; --pl: rgb(24 36 31 / 0.4); --ph: 'Fredoka', sans-serif; --pb: 'Archivo', sans-serif; --side: 176px;
   background: #0a0e0c; color: #18241f; font: 400 20px/1.42 'Archivo', sans-serif; transition: background-color 0.4s; }
-.rd-3333 .sp-top { color: var(--pi); }
+/* the first screen opens on light wood: a shade behind the top row keeps its letters readable (4.5 or more) */
+.rd-3333 .sp-top { color: var(--pi); background: linear-gradient(color-mix(in srgb, var(--pg) 35%, transparent) 75%, transparent); }
 .rd-3333.is-night { --pg: #121a16; --pi: #eee7cf; --pi2: #c4c2ae; --pa: #f0be4b; --pl: rgb(238 231 207 / 0.36); }
 .rd-3333 p, .rd-3333 h1, .rd-3333 h2, .rd-3333 ul { margin: 0; }
 .rd-3333 .m-tower { position: relative; overflow: clip; }

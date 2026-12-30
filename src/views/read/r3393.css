@@ -82,3 +82,16 @@
   .rd-3393 .b-last { min-height: 340px; gap: 40px; text-align: center; }
   .rd-3393 .b-under { grid-template-columns: minmax(0, 1fr); gap: 44px; margin-top: 66px; padding: 0 22px; } .rd-3393 .rp-left { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-auto-flow: row; background: var(--floor); } .rd-3393 .rp-lh { padding: 22px 18px 0; font-size: 24px; } .rd-3393 .rp-left ul { padding: 10px 18px 22px; } .rd-3393 .rp-left ul + .rp-lh { border-top: var(--w) solid var(--wall); } .rd-3393 .rp-kin li::before { right: calc(-18px - var(--w)); background: linear-gradient(90deg, #0000 2px, var(--leaf) 2px 7px, #0000 7px), var(--floor); } .rd-3393 .rp-next { max-width: 330px; margin: 0 auto; }
 }
+
+/* Dark: Site-31 after hours. The room is off, the walls and the doors are drawn in the green of the emergency lamps, and the file is still open on you */
+html[data-light='dark'] .rd-3393 { --pg: #0e211b; --pi: #dcebe3; --pi2: #afc6bb; --pa: #7fe0b0; --pl: rgb(220 235 227 / 0.46); --green: #72d6a6; --blue: #a5c0ff; --wall: #3b7c60; --leaf: #6fe0ac; --floor: #15231e; background: #0e211b; }
+html[data-light='dark'] .rd-3393 .b-site { background: linear-gradient(118deg, #173429, #0e211b 46%, #091712); }
+html[data-light='dark'] .rd-3393 .b-room::before, html[data-light='dark'] .rd-3393 .b-room::after { opacity: 0.3; }
+html[data-light='dark'] .rd-3393 :is(.b-pair, .b-pass) { filter: brightness(0.8); }
+html[data-light='dark'] .rd-3393 .b-room > section { border-top-color: #3b7c60; }
+html[data-light='dark'] .rd-3393 :is(.b-three li, .b-known li, .b-try, .b-rules li, .rp-left li) { border-top-color: rgb(220 235 227 / 0.24); }
+html[data-light='dark'] .rd-3393 :is(.b-bar, .b-strip i) { background: #000; box-shadow: 0 0 0 1px #4f6e61; }
+html[data-light='dark'] .rd-3393 .b-slip { background: #25345f; color: #e3ebff; box-shadow: 7px 9px 0 rgb(0 0 0 / 0.34); }
+html[data-light='dark'] .rd-3393 .b-res { color: #ff9c86; } html[data-light='dark'] .rd-3393 .is-open .b-res { color: var(--green); }
+html[data-light='dark'] .rd-3393 :is(.b-read, .b-strip > b) { background: #1f4034; } html[data-light='dark'] .rd-3393 .b-strip, html[data-light='dark'] .rd-3393 .b-strip > * { border-color: #3b7c60; } html[data-light='dark'] .rd-3393 .b-strip > b, html[data-light='dark'] .rd-3393 .b-strip div b { color: #a9ecca; } html[data-light='dark'] .rd-3393 .b-strip .is-blank { background: #25345f; }
+html[data-light='dark'] .rd-3393 .rp-next { background: #1a2c26; color: #dcebe3; box-shadow: inset 0 0 0 4px var(--wall), 8px 10px 0 rgb(0 0 0 / 0.4); }

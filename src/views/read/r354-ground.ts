@@ -4,11 +4,11 @@
 // Above the slab there is no liquid yet: one dark wet mud that reddens evenly with every step, by distance alone and never in
 // patches (patches looked like splashes of blood). The title is written there in dull reddish clay.
 const FRAG = `precision highp float;
-uniform vec2 uRes; uniform float uTop, uK, uTall; uniform vec2 uL[8]; uniform sampler2D uT; uniform vec4 uTR; uniform vec2 uS;
+uniform vec2 uRes; uniform float uTop, uK, uTall; uniform vec2 uL[12]; uniform sampler2D uT; uniform vec4 uTR; uniform vec2 uS;
 float r(vec2 p){ p=fract(p*vec2(.1031,.1030)); p+=dot(p,p.yx+33.33); return fract((p.x+p.y)*p.x*1.7+p.y); }
 float n(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*f*(f*(f*6.-15.)+10.); return mix(mix(r(i),r(i+vec2(1,0)),f.x),mix(r(i+vec2(0,1)),r(i+1.),f.x),f.y); }
 float fbm(vec2 p){ float a=.5,s=0.; for(int i=0;i<4;i++){ s+=a*n(p); p=mat2(1.6,1.2,-1.2,1.6)*p+7.3; a*=.5; } return s; }
-float level(float y){ float v=uL[0].y; for(int i=1;i<8;i++){ v=mix(v,uL[i].y,smoothstep(0.,1.,clamp((y-uL[i-1].x)/max(1.,uL[i].x-uL[i-1].x),0.,1.))); } return v; }
+float level(float y){ float v=uL[0].y; for(int i=1;i<12;i++){ v=mix(v,uL[i].y,smoothstep(0.,1.,clamp((y-uL[i-1].x)/max(1.,uL[i].x-uL[i-1].x),0.,1.))); } return v; }
 float word(vec2 p){ vec2 u=(p-uTR.xy)/uTR.zw; if(u.x<0.||u.y<0.||u.x>1.||u.y>1.) return 0.; return texture2D(uT,u).r; }
 vec2 flat_(vec2 p){ return vec2(p.x, p.y*2.1+520.*(1.-exp(-p.y/110.))); }
 float lumps(vec2 p){ vec2 q=flat_(p); vec2 w=vec2(fbm(q/310.),fbm(q/290.+40.)); 
@@ -61,11 +61,14 @@ void main(){
 }`
 const VERT = 'attribute vec2 a; void main(){ gl_Position=vec4(a,0.,1.); }'
 
+/** As many heights as the shader reads (uL, twice in FRAG): one more in the page would be dropped without a word. */
+const LEVELS = 12
 export interface Spot { y: number; at: number }
 /** Paints the ground behind the page into `box`. `slab` is where the slab starts and stops: the mud ends and the pool begins under it. `words` are the lines of the title. Returns false when there is no WebGL. */
 export function paintGround(box: HTMLElement, levels: Spot[], words: HTMLElement[], slab: [number, number]): boolean {
   const W = box.clientWidth
   const H = box.clientHeight
+  if (levels.length > LEVELS) console.warn('SCP-354: too many heights for the ground')
   const small = W < 700
   const k = Math.min(window.devicePixelRatio || 1, small ? 1.5 : 1.25)
   const glc = document.createElement('canvas')
@@ -123,7 +126,7 @@ export function paintGround(box: HTMLElement, levels: Spot[], words: HTMLElement
   gl.uniform1f(u('uK'), k)
   gl.uniform1f(u('uTall'), H)
   gl.uniform2f(u('uS'), ...slab)
-  const lv = Array.from({ length: 8 }, (_, i) => levels[Math.min(i, levels.length - 1)])
+  const lv = Array.from({ length: LEVELS }, (_, i) => levels[Math.min(i, levels.length - 1)])
   gl.uniform2fv(u('uL'), new Float32Array(lv.flatMap((s) => [s.y, s.at])))
   gl.viewport(0, 0, glc.width, glc.height)
 

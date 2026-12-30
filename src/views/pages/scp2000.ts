@@ -407,7 +407,11 @@ function mount({ main, L, reduced: calm, onEnd: end, entered }: PageCtx) {
     const d = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: 0, ArrowDown: 0 }[e.key]
     if (d === undefined || S.st !== 'peel' || closing) return
     e.preventDefault()
-    if (d) cutTo(blade.a + (d * half * 0.9) / (blade.r * cam.s), tr.r(S.year))
+    if (!d) return
+    // by the arrows it stops with its end where the ring leaves the window: a mouse cannot carry it past that either
+    const r = tr.r(S.year), px = d > 0 ? W : 0, end = locate(cam, px, heightAt(r, px)).a - (d * half) / (r * cam.s)
+    const a = blade.a + (d * half * 0.9) / (blade.r * cam.s)
+    cutTo(d > 0 ? Math.min(a, end) : Math.max(a, end), r)
   })
   // pressing it without arrows, as a screen reader does, goes a step along and turns back at the edge
   let way = 1

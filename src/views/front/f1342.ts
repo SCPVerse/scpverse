@@ -3,6 +3,7 @@ import type { Front } from '../../ui/front'
 const x = (en: string, pt: string) => ({ en, 'pt-BR': pt })
 export const front: Front = {
   what: x('A copy of our Voyager 1 probe that appeared near the Earth in 1982. Its golden record holds music and pictures from a people with three arms and three legs.', 'Uma cópia da nossa sonda Voyager 1 que apareceu perto da Terra em 1982. O disco de ouro dela guarda música e imagens de um povo com três braços e três pernas.'),
+  ours: x('The way you use the record, the choice and drawing of the pictures, the people and the music added here are SCPVerse creations. The message is retold in our words. Some points are our reading of the file.', 'O jeito de usar o disco, a escolha e o desenho das figuras, as pessoas e a música acrescentada aqui são criação do SCPVerse. A mensagem foi recontada com as nossas palavras. Alguns pontos são leitura nossa da ficha.'),
   lay: 'card',
   at: '50% 50%',
   // who wrote the message, and why, is what the record is there to tell

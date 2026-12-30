@@ -39,3 +39,11 @@
   .rd-067 .k-box { margin: 110px 20px 0; padding: 18px 18px 24px; border-width: 11px; } .rd-067 .k-box p { font-size: 22px; }
   .rd-067 .k-class { margin-top: 60px; padding: 0 20px; } .rd-067 .k-foot { margin-top: 50px; padding: 0 20px 130px; } .rd-067 .rp-next { font-size: 26px; }
 }
+
+/* Dark: the list is still on the kitchen table and the light is off. Blue-black ink cannot be read there, so the pen's hand catches what light is left and his stays grey */
+html[data-light='dark'] .rd-067 { --pg: #1e2131; --pi: #dfe5fa; --pi2: #b3b9cc; --pa: #ff9c9f; --pl: rgb(223 229 250 / 0.46); --ink: #dfe5fa; background: #1e2131; color: #dfe5fa; }
+html[data-light='dark'] .rd-067 .k-his, html[data-light='dark'] .rd-067 .k-mine, html[data-light='dark'] .rd-067 .k-mine .k-end, html[data-light='dark'] .rd-067 .rp-nw { color: #aaa48f; }
+html[data-light='dark'] .rd-067 .k-s.is-paper { stroke: #1e2131; }
+html[data-light='dark'] .rd-067 .k-pen { filter: brightness(0.86); }
+html[data-light='dark'] .rd-067 .k-box { border-color: #6d4a29 #54361b #492e16 #5e3f22; background: #471019 radial-gradient(#561822 1px, #0000 1.4px) 0 0 / 5px 5px; }
+html[data-light='dark'] .rd-067 .rp-next { border-bottom-color: #dd4a50; } html[data-light='dark'] .rd-067 .rp-next:hover { color: #ff9c9f; }

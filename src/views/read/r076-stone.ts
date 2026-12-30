@@ -72,3 +72,31 @@ export function dust(): string {
   }
   return `<svg class="s-dust" viewBox="0 0 1000 540" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><path d="${out.join('')}" fill="#000"/></svg>`
 }
+
+/** What the shots left: dents in the stone, flattened bullets, and the steel bar he uses against them. */
+export function dents(): string {
+  const r = rnd(507)
+  const hit = Array.from({ length: 11 }, () => { const x = 40 + r() * 270, y = 30 + r() * 190, s = 7 + r() * 8
+    return `<circle cx="${(x + 2).toFixed(0)}" cy="${(y + 3).toFixed(0)}" r="${s.toFixed(1)}" fill="#a9b7b8"/><circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${s.toFixed(1)}" fill="#1c2224"/><path d="M${(x - s * 1.9).toFixed(0)} ${(y - s).toFixed(0)}l${(s * 1.1).toFixed(0)} ${(s * 0.6).toFixed(0)}M${(x + s * 1.9).toFixed(0)} ${(y + s * 0.4).toFixed(0)}l${(-s).toFixed(0)} ${(-s * 0.2).toFixed(0)}" stroke="#1c2224" stroke-width="2.500"/>` }).join('')
+  const bar = Array.from({ length: 17 }, (_, i) => `<path d="M${18 + i * 19} 262l8 -18" stroke="#20160f" stroke-width="3.500"/>`).join('')
+  return `<svg class="s-dents" viewBox="0 0 350 290" aria-hidden="true">${hit}<g transform="rotate(-7 175 253)"><path d="M10 253H342" stroke="#14191b" stroke-width="22"/><path d="M12 253H340" stroke="#8d6a4d" stroke-width="15"/><path d="M12 249H340" stroke="#c39a76" stroke-width="3"/>${bar}</g></svg>`
+}
+/** The cube cut open: the coffin shut, chained to the corners, and frost on everything. */
+export function inside(): string {
+  const chain = (x1: number, y1: number, x2: number, y2: number, n: number) => Array.from({ length: n }, (_, i) => {
+    const t = (i + 0.5) / n, a = Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI
+    return `<ellipse rx="13" ry="${i % 2 ? 3 : 7}" transform="translate(${(x1 + (x2 - x1) * t).toFixed(1)} ${(y1 + (y2 - y1) * t).toFixed(1)}) rotate(${a.toFixed(1)})"/>`
+  }).join('')
+  const r = rnd(93), frost = Array.from({ length: 70 }, () => { const side = Math.floor(r() * 4), u = 40 + r() * 320, v = 36 + r() * r() * 50, [x, y] = [[u, v], [u, 400 - v], [v, u], [400 - v, u]][side], s = 4 + r() * 8
+    return `M${(x - s).toFixed(1)} ${y.toFixed(1)}h${(2 * s).toFixed(1)}M${(x - s / 2).toFixed(1)} ${(y - s * 0.87).toFixed(1)}l${s.toFixed(1)} ${(s * 1.74).toFixed(1)}M${(x + s / 2).toFixed(1)} ${(y - s * 0.87).toFixed(1)}l${(-s).toFixed(1)} ${(s * 1.74).toFixed(1)}` }).join('')
+  return `<svg class="s-inside" viewBox="0 0 400 400" aria-hidden="true"><path d="M5 5H395V395H5Z" fill="#566266" stroke="#14191b" stroke-width="7"/><path d="M32 32H368V368H32Z" fill="#1b2a30" stroke="#a9b7b8" stroke-width="3"/><path d="M92 92H308V308H92Z" fill="#243840"/><path d="M32 32L92 92M368 32L308 92M32 368L92 308M368 368L308 308" stroke="#3f565e" stroke-width="3"/>
+    <g fill="none" stroke="#14191b" stroke-width="9">${chain(42, 42, 168, 140, 7)}${chain(358, 42, 232, 140, 7)}${chain(42, 358, 170, 262, 7)}${chain(358, 358, 230, 262, 7)}</g><path d="M158 108L178 74H222L242 108L234 326H166Z" fill="#54707a" stroke="#0d1417" stroke-width="6"/><path d="M174 116L188 92H212L226 116L220 308H180Z" fill="none" stroke="#a9d6d2" stroke-width="3"/><path d="M200 126V292M186 160H214M186 200H214M186 240H214" stroke="#0d1417" stroke-width="5"/>
+    <g fill="none" stroke="#b9ccd0" stroke-width="4.500">${chain(42, 42, 168, 140, 7)}${chain(358, 42, 232, 140, 7)}${chain(42, 358, 170, 262, 7)}${chain(358, 358, 230, 262, 7)}${chain(164, 200, 236, 200, 4)}</g><path d="${frost}" stroke="#dcefee" stroke-width="1.800" opacity=".8"/></svg>`
+}
+/** Three scenes cut into the wall, in the same line as the patterns: the ship, the private room, the keys. */
+const SCENES = {
+  ship: 'M40 206C60 252 80 262 120 262H300C338 262 356 236 372 200L336 206H76ZM120 206V60M250 206V46M120 70C164 84 172 128 124 158M120 70C96 96 92 134 116 158M250 56C304 76 312 132 254 164M250 56C222 88 218 136 246 164M166 206V158H214V206M176 206V168H204V206M20 286C50 270 70 302 100 286S150 270 180 286S230 302 260 286S310 270 340 286S370 300 384 290',
+  show: 'M30 286H370M60 286V80L200 30L340 80V286M84 286V96M316 286V96M84 96H316M150 236V136H250V236ZM164 222V150H236V222M136 236H264V286M200 36V96M178 96L160 124M222 96L240 124M200 96V122M112 286V232M288 286V232M112 232C126 246 128 264 112 270M288 232C274 246 272 264 288 270',
+  keys: `${ring(96, 96, 40)}${ring(96, 96, 22)}M128 122L262 222M224 194L206 218M244 208L226 232${ring(276, 76, 26)}M260 98L190 196M214 164L232 178${ring(330, 206, 20)}M314 220L262 268M284 248L296 262M20 292H380`,
+}
+export const relief = (k: keyof typeof SCENES) => `<svg class="s-rel is-${k}" viewBox="0 0 400 310" aria-hidden="true">${cut(SCENES[k], 7)}</svg>`

@@ -1,8 +1,8 @@
 // SCP-035, the porcelain mask. Looking at it brings the picture closer and shuts the room out: only the face, its voice and
 // the one small thing it asks for next, which is done with the hand. The visitor's own “no” wears thin the longer they
-// stay. One step back is always there: from the yellow line the whole room is in sight again, with everything that has been
-// done to it, and the recorder's needle lying still while the mask talks. The visit ends as the tape heard it: a person
-// alone in a room, saying yes.
+// stay. From its first request on, one step back is always there: from the yellow line the whole room is in sight again,
+// with everything that has been done to it, and the recorder's needle lying still while the mask talks. The visit ends as
+// the tape heard it: a person alone in a room, saying yes.
 import './scp035.css'
 import { esc, scpPage, type PageCtx, type Text } from '../../ui/scp-page'
 import { getNote, setNote } from '../../store'
@@ -30,10 +30,12 @@ interface Visit {
   liked: Like[]; looks: number; undone: boolean; needle: boolean
   /** The third latch was undone, and somebody else had to end it. */
   cut: boolean
+  /** It has asked for something at least once. */
+  met: boolean
   t0: number; tape: Beat[]
 }
 interface Kept { at: number; done: Ask[] }
-const fresh = (): Visit => ({ ph: 'line', done: [], refused: [], asked: [], soft: 0, steps: 0, far: 0, liked: [], looks: 0, undone: false, needle: false, cut: false, t0: 0, tape: [] })
+const fresh = (): Visit => ({ ph: 'line', done: [], refused: [], asked: [], soft: 0, steps: 0, far: 0, liked: [], looks: 0, undone: false, needle: false, cut: false, met: false, t0: 0, tape: [] })
 /** A change of language or of calm mode builds the page again, in the middle of a sentence. */
 let left: { at: number; s: Visit } | null = null
 
@@ -160,6 +162,8 @@ function mount(ctx: PageCtx) {
     goB.textContent = (S.ph === 'line' ? T.go : T.again)[L]
     outB.hidden = S.ph !== 'back'
     backB.hidden = S.ph !== 'near'
+    // whoever steps back before the first request leaves having heard nothing. Unseen, it keeps its place
+    backB.style.visibility = S.met ? '' : 'hidden'
     noB.hidden = S.ph !== 'near' || !task
     noB.textContent = NO[Math.min(5, S.soft)][L]
     noB.dataset.soft = String(Math.min(5, S.soft))
@@ -227,6 +231,7 @@ function mount(ctx: PageCtx) {
   let reply: ((v: 'yes' | 'no') => void) | null = null
   const offer = (k: Ask) => {
     task = k
+    S.met = true
     doB.hidden = k === 'ear'
     doB.dataset.k = k
     earB.classList.toggle('is-lit', k === 'ear')

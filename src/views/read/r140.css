@@ -48,3 +48,19 @@
   .rd-140 .l-desk { width: calc(100vw - 40px); grid-template-columns: minmax(0, 1fr); padding: 64px 0 110px; } .rd-140 .rp-next { grid-template-columns: minmax(0, 1fr); } .rd-140 .rp-next b { grid-row: auto; font-size: 42px; }
 }
 @media (max-width: 379px) { .rd-140 { font-size: 17.5px; line-height: 1.45; } .rd-140 .l-cover { padding: 9px 22px 9px 26px; gap: 6px; } .rd-140 h1 { font-size: 24px; } .rd-140 .l-tag { font-size: 14px; padding: 4px 10px 5px; } .rd-140 .is-old { padding-top: 6px; } .rd-140 .is-old .l-say { gap: 9px; } .rd-140 .l-tape + .l-gap { height: 34px !important; } .rd-140 .l-fim { font-size: 54px; } .rd-140 .l-last { font-size: 20.5px; } }
+
+/* Dark: the lamp of the vault is out. Old rag paper in the shadow, the old ink still brown and the new ink the strongest thing on the leaf */
+html[data-light='dark'] .rd-140 { --pg: #1b1f22; --pi: #e6e3d9; --pi2: #b9b9b2; --pa: #a6cdf0; --pl: rgb(230 227 217 / 0.46); background: linear-gradient(#1b1f22, #1b1f22 60vh, #15181a); }
+html[data-light='dark'] .rd-140 .l-cover { color: #efebdf; background: repeating-linear-gradient(90deg, rgb(255 255 255 / 0.03) 0 1px, #0000 1px 4px), repeating-linear-gradient(rgb(255 255 255 / 0.03) 0 1px, #0000 1px 4px), linear-gradient(#0f1012, #060607); }
+html[data-light='dark'] .rd-140 .l-tag { background: #b7b29f; }
+html[data-light='dark'] .rd-140 .l-board { background: linear-gradient(#2b2e32, #08090a 30%, #020203); box-shadow: 0 9px 12px -4px rgb(0 0 0 / 0.7); } html[data-light='dark'] .rd-140 .l-board.is-low { box-shadow: 0 20px 26px -6px rgb(0 0 0 / 0.75); }
+html[data-light='dark'] .rd-140 .l-block { background: #3a352b; box-shadow: inset 12px 0 16px -12px rgb(0 0 0 / 0.7), inset -12px 0 16px -12px rgb(0 0 0 / 0.7); }
+html[data-light='dark'] .rd-140 .l-gap { filter: drop-shadow(0 5px 5px rgb(0 0 0 / 0.4)) drop-shadow(0 -3px 4px rgb(0 0 0 / 0.25)); }
+html[data-light='dark'] .rd-140 .l-gap path[fill='#f3f1ea'] { fill: #464034; } html[data-light='dark'] .rd-140 .l-gap path[stroke='#6d6a62'] { stroke: #0f0d09; } html[data-light='dark'] .rd-140 .l-gap path[stroke='#8f8b80'] { stroke: #1d1a13; } html[data-light='dark'] .rd-140 .l-gap path[stroke='#bcb8ac'] { stroke: #2c281f; }
+html[data-light='dark'] .rd-140 .is-old, html[data-light='dark'] .rd-140 .is-new > .l-say > .l-last { color: #d3a87c; } html[data-light='dark'] .rd-140 .is-new { color: #f4f0e4; } html[data-light='dark'] .rd-140 .l-last b { color: #fffdf6; text-shadow: 0 0 3px rgb(255 253 246 / 0.35); }
+/* black has little to stand against in the dark: the paper where it ran keeps a dull light, so the stain is still the first thing seen */
+html[data-light='dark'] .rd-140 .l-ink { mix-blend-mode: normal; } html[data-light='dark'] .rd-140 .l-ink g { fill: #07070b; }
+html[data-light='dark'] .rd-140 .l-ink { background: radial-gradient(ellipse 44% 44% at 48% 50%, rgb(180 169 140 / 0.44) 0 62%, rgb(180 169 140 / 0) 100%); }
+@media (max-width: 860px) { html[data-light='dark'] .rd-140 .l-ink { background: radial-gradient(ellipse 48% 24% at 48% 50%, rgb(180 169 140 / 0.44) 0 62%, rgb(180 169 140 / 0) 100%); } }
+html[data-light='dark'] .rd-140 .l-tape { background: linear-gradient(90deg, #6b4506, #a87318 30%, #966310 70%, #643f05); }
+html[data-light='dark'] .rd-140 .rp-next { border-top-color: #b9b9b2; }

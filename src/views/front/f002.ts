@@ -6,6 +6,7 @@ const x = (en: string, pt: string) => ({ en, 'pt-BR': pt })
 
 export const front: Front = {
   what: x('A lump of flesh that fell from space. Inside is a furnished flat, and after somebody vanishes in there, the next photograph shows new furniture.', 'Um caroço de carne que caiu do espaço. Dentro há um apartamento mobiliado e, quando alguém some lá, a foto seguinte mostra móveis novos.'),
+  ours: x('The inspection, the photographs, the tests, the people and the order of events are SCPVerse creations, and so is the look of the place. The file leaves much of this open. The photographs are drawn by code.', 'A vistoria, as fotografias, os testes, as pessoas e a ordem dos acontecimentos são criação do SCPVerse, e a aparência do lugar também. A ficha deixa muito disso em aberto. As fotografias são desenhadas por código.'),
   lay: 'side',
   at: '62% 50%',
   // the game leaves its file empty: these are the facts of the inspection report (R in scp002-lines.ts)

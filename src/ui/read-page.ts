@@ -53,6 +53,8 @@ export interface ReadDef {
   acs: Omit<AcsEntry, 'id'>
   ours: Text
   /** What the original has and this page leaves out, one plain sentence each (two to five). Never an essential fact: that goes in the page. */
+  /** Pieces the page keeps for its last part, because they would tell the end ("next", "left", "bar"). The page shows them there. */
+  late?: string[]
   left?: Text[]
   /** Two or three SCPs tied to this story, each with the reason in half a line. */
   kin?: { id: string; name: Text; why: Text }[]
@@ -103,7 +105,7 @@ function piecesOf(d: ReadDef, L: Lang): Pieces {
 const NEEDED = ['bar', 'author', 'licence', 'source', 'support', 'ours', 'next']
 /** While developing: which piece did the page forget, or hide? */
 function check(d: ReadDef, root: HTMLElement): void {
-  const lost = [...NEEDED, ...(d.left?.length || d.kin?.length ? ['left'] : [])].filter((k) => ![...root.querySelectorAll(`[data-rp="${k}"]`)].some((e) => e.checkVisibility({ visibilityProperty: true, opacityProperty: true })))
+  const lost = [...NEEDED, ...(d.left?.length || d.kin?.length ? ['left'] : [])].filter((k) => !d.late?.includes(k) && ![...root.querySelectorAll(`[data-rp="${k}"]`)].some((e) => e.checkVisibility({ visibilityProperty: true, opacityProperty: true })))
   if (root.querySelectorAll('h1').length !== 1) lost.push('one h1')
   if (lost.length) console.warn(`SCP-${d.id}, page to read: missing or hidden: ${lost.join(', ')}`)
 }

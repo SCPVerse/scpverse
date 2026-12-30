@@ -43,12 +43,11 @@ export const sketches: Record<'bat' | 'ball' | 'cat' | 'arms', string> = {
 }
 export const sketch = (k: keyof typeof sketches) => `<svg class="r-sk" viewBox="0 0 200 150" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${sketches[k]}</svg>`
 
-/** The old photograph, drawn: the same trees, and a pool small enough to look round. The pencil mark is where the stake is. */
+/** The old photograph, drawn: the same trees, and a pool small enough to look round. */
 export const photo = (label: string) => `<svg class="r-ph" viewBox="0 0 320 214" role="img" aria-label="${label}">
   <path d="M0 0h320v214H0z" fill="#f1ece0"/><g><path d="M12 12h296v190H12z" fill="#c9c6b4"/><path d="M12 80h296v122H12z" fill="#a1957b"/>
   <g fill="#6f7664" transform="translate(12 -46) scale(.185 .32)">${row(29, 46, 402, 90, 230)}</g><path d="M12 84C90 78 220 90 308 82V96C210 104 100 92 12 98z" fill="#8a836a"/>
-  <ellipse cx="170" cy="146" rx="62" ry="17" fill="#8d6350" opacity=".6"/><ellipse cx="172" cy="146" rx="48" ry="11" fill="#7e3a30"/><path d="M142 143h34M168 149h30" stroke="#b98476" stroke-width="1.6"/></g>
-  <path d="M236 116L223 136M223 136l1-11M223 136l9-6" fill="none" stroke="#23262a" stroke-width="4" stroke-linecap="round"/></svg>`
+  <ellipse cx="170" cy="146" rx="62" ry="17" fill="#8d6350" opacity=".6"/><ellipse cx="172" cy="146" rx="48" ry="11" fill="#7e3a30"/><path d="M142 143h34M168 149h30" stroke="#b98476" stroke-width="1.6"/></g></svg>`
 
 /** The hose, from the pump that was never switched on to the liquid. */
 export const hose = () => {

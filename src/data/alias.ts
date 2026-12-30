@@ -68,4 +68,7 @@ export const ALIAS: Record<string, string> = {
   '7179': 'paraiso praia eterna ilha sol sempre eternidade depois morte heaven beach island eternal afterlife forever', '4205': 'olho ambar janela vidro amber eye window glass',
   '7999': 'buraco ceu alien extraterrestre planeta louva deus hole sky planet mantis friend amigo', '3333': 'torre vigia alcapao floresta escada fire tower lookout trapdoor', '2998': 'radio chiado sinal transmissao static signal broadcast 2485',
   '2719': 'dentro aponta seta parentese inside pointer', '3002': 'lembranca falsa bosque floresta memoria presidio false memory wood prison', '6000': 'biblioteca serpente amazonia floresta library serpent snake amazon moose',
+  '1504': 'joe schmo homem comum ninguem nota ignorado invulneravel nada fere entrevista medico nariz ordinary man nobody notices ignored cannot be hurt interview doctor',
+  '8000': 'foca selo voadora wallace wally biblioteca espaguete seal flying library spaghetti lague', '3812': 'sam howell autor escritor estrela ponto final narrativa author writer star narrative voice',
+  '6820': 'gears odio odeio maquina apaga memoria genevieve hate hatred machine erase memory', '009': 'gelo vermelho agua quente congela caverna calor red ice water heat freezes cave',
 }

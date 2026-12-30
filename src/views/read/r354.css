@@ -98,3 +98,54 @@
   .rd-354 .r-ring b { width: 380px; left: -190px; height: 116px; top: -58px; }
 }
 .rd-354 .r-tie { pointer-events: none; }
+
+/* the papers of the file, each nailed to its board */
+.rd-354 .r-t:has(.r-pap) { filter: none; }
+.rd-354 .r-w:has(.r-pap) { padding: 92px 34px calc(var(--b) - 20px) 22px; }
+.rd-354 .r-pap { position: relative; display: grid; gap: 12px; padding: 34px 24px 26px; color: #1f2224; background: linear-gradient(177deg, #f3efe2, #ddd6c3); box-shadow: 0 4px 7px rgb(40 20 8 / 0.45); letter-spacing: 0; rotate: -0.8deg; font: 500 19px/1.42 'Sofia Sans', sans-serif; text-wrap: pretty; }
+.rd-354 .r-nail { position: absolute; left: 50%; top: 9px; width: 13px; height: 13px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #dfe3e2, #5d6464 60%, #2b2f2f); box-shadow: 1px 3px 3px rgb(20 10 4 / 0.6); }
+.rd-354 .r-by { font: 750 17px/1.25 'Sofia Sans', sans-serif; padding-bottom: 8px; border-bottom: 2px solid #1f222455; }
+.rd-354 .is-note { background: repeating-linear-gradient(#0000 0 30px, #7a93a055 30px 31px), #f0e2a4; background-position: 0 63px; font: 400 24px/31px 'Patrick Hand', cursive; rotate: 1.2deg; }
+.rd-354 .is-talk { background: linear-gradient(178deg, #e7e9e6, #ccd0cd); font: 400 18px/27px 'Courier Prime', monospace; } .rd-354 .is-talk div { display: grid; gap: 12px; }
+.rd-354 .r-q b { display: block; font: 750 16px/22px 'Sofia Sans', sans-serif; } .rd-354 .r-q.is-d { padding: 0 14% 0 0; color: #4b2020; } .rd-354 .r-q.is-a { padding-left: 7%; } .rd-354 .r-act { font: 650 18px/1.35 'Sofia Sans', sans-serif; }
+
+.rd-354 .is-1 { --bw: 500px; } .rd-354 .is-2 { --bw: 430px; margin: -470px 0 0 57%; }
+.rd-354 .is-list { --bw: 640px; --wet: 0.3; --b: 74px; margin: 130px 0 0 9%; rotate: 0.6deg; } .rd-354 .is-list .r-w { padding: 98px 40px var(--b) 30px; } .rd-354 .is-list h2 { margin: 0; font: 750 54px/1 'Sofia Sans Extra Condensed', sans-serif; }
+.rd-354 .r-out { gap: 90px 46px; margin-top: 100px; align-items: start; } .rd-354 .r-n { display: block; margin-bottom: 4px; font-size: 32px; line-height: 1; font-weight: 750; }
+.rd-354 .is-o { --b: 110px; } .rd-354 .is-o1, .rd-354 .is-o7 { translate: 0 0; } .rd-354 .is-o2 { translate: 0 34px; } .rd-354 .is-o3 { translate: 0 8px; } .rd-354 .is-o4 { translate: 0 40px; } .rd-354 .is-o5 { translate: 0 20px; rotate: 1deg; } .rd-354 .is-o6 { translate: 0 -6px; rotate: -1.4deg; } .rd-354 .is-o8 { translate: 0 30px; rotate: 2deg; }
+.rd-354 .is-3 { --bw: 400px; --wet: 0.7; --b: 130px; margin: 120px 0 0 58%; rotate: -1deg; }
+
+/* one long paper, folded and damp */
+.rd-354 .r-diary { position: relative; width: min(820px, 90vw); margin: 130px 0 0 9%; rotate: -0.7deg; } .rd-354 .r-diary > .r-tie { top: 18px; left: 6%; right: 6%; height: 18px; }
+.rd-354 .r-fold { padding: 62px 0 0; color: #26221f; background: radial-gradient(circle at 100% 66%, rgb(140 24 24 / 0.75), rgb(140 24 24 / 0.32) 22%, #0000 36%), linear-gradient(#0000 82%, rgb(128 30 26 / 0.55)), #e6dcc6; box-shadow: 0 9px 16px rgb(24 4 4 / 0.55); clip-path: polygon(0 0.3%, 30% 0, 71% 0.4%, 100% 0.1%, 99.3% 34%, 100% 67%, 99.2% 99.6%, 62% 100%, 34% 99.5%, 0.8% 100%, 0 71%, 0.7% 38%); font: 400 23px/1.42 'EB Garamond', serif; }
+.rd-354 .r-fold h2 { margin: 0; padding: 0 60px 22px; font: 700 30px/1.15 'EB Garamond', serif; }
+.rd-354 .r-day { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 20px; align-items: baseline; padding: 24px 60px 26px; background: linear-gradient(rgb(70 40 20 / 0.24), #0000 14px); } .rd-354 .r-day:nth-of-type(even) { background: linear-gradient(rgb(70 40 20 / 0.24), rgb(90 66 40 / 0.1) 14px, rgb(90 66 40 / 0.16)); }
+.rd-354 .r-day b { font: italic 400 42px/1 'EB Garamond', serif; } .rd-354 .r-day.is-wet { padding-block: 44px; background: linear-gradient(100deg, rgb(120 16 18 / 0.72), rgb(120 16 18 / 0.5) 50%, rgb(120 16 18 / 0.82)); color: #fff1e6; } .rd-354 .r-day.is-wet p { font-size: 28px; }
+.rd-354 .r-stamp { margin: 34px 60px 0; padding: 18px 24px; border: 5px double #1d3a5c; color: #17304d; background: rgb(233 226 208 / 0.86); font: 700 20px/1.35 'Sofia Sans', sans-serif; rotate: -1.6deg; } .rd-354 .r-stamp p + p { margin-top: 8px; } .rd-354 .r-fold::after { content: ''; display: block; height: 60px; }
+
+.rd-354 .is-4 { --bw: 430px; --b: 150px; margin: 160px 0 0 7%; } .rd-354 .is-4b { --bw: 560px; --wet: 0.85; --b: 150px; margin: -330px 0 0 48%; rotate: -0.8deg; }
+.rd-354 .r-top > p + p { margin-top: -12px; }
+.rd-354 .is-5a { --bw: 560px; --wet: 0.95; --b: 130px; margin: 70px 0 0 6%; rotate: 1deg; } .rd-354 .r-in { margin-top: -120px; }
+.rd-354 .r-in { width: 74%; margin-left: 26%; } .rd-354 .r-in .r-hose { scale: -1 1; } .rd-354 .r-in .r-ring { left: 8.500%; }
+.rd-354 .is-5 { --bw: 470px; --b: 150px; margin: 60px 0 0 30%; rotate: -5deg; } .rd-354 .is-5 p:nth-child(n) { rotate: none; } .rd-354 .is-5 .r-pap { rotate: 2deg; } .rd-354 .is-5c { --bw: 460px; --wet: 0.95; --b: 170px; margin: 150px 0 0 8%; rotate: 2deg; }
+.rd-354 :is(.is-5a, .is-5c)::after { content: ''; position: absolute; z-index: -1; left: 1%; right: 3%; top: calc(100% - 14px); height: 120px; background: linear-gradient(rgb(150 74 52 / 0.85), #0000), repeating-linear-gradient(#0000 0 9px, rgb(80 6 10 / 0.8) 9px 13px, #0000 13px 21px); filter: blur(3px); -webkit-mask: linear-gradient(#000, #0000); mask: linear-gradient(#000, #0000); }
+.rd-354 .r-lone { width: 470px; margin-top: 190px; margin-left: min(50%, 100% - 496px); } .rd-354 .is-6 .r-pap { font-size: 20px; line-height: 29px; }
+
+/* the open red: no more stakes, only what was said */
+.rd-354 .r-grow { width: min(980px, 88vw); margin: 260px auto 0; color: #ffe9df; font: 600 clamp(40px, 6.200vw, 84px)/1.08 'Fredoka', sans-serif; text-align: center; text-wrap: balance; text-shadow: 0 2px 12px rgb(40 0 4 / 0.8); }
+.rd-354 .r-pic { position: relative; width: min(400px, 78vw); margin: 200px 0 0 14%; rotate: -4deg; } .rd-354 .r-pic .r-ph { width: 100%; margin: 0; rotate: none; } .rd-354 .r-pic figcaption { margin-top: 12px; color: #ffe9df; font: 400 23px/1.3 'Patrick Hand', cursive; text-shadow: 0 1px 4px rgb(40 0 4 / 0.9); } .rd-354 .r-pic .r-ring { left: 50%; top: 60%; z-index: -1; }
+.rd-354 .r-last { width: min(560px, 86vw); margin: 170px 9% 0 auto; padding: 22px 26px; box-sizing: border-box; color: #ffe9df; background: rgb(40 2 6 / 0.62); font: 400 23px/34px 'Courier Prime', monospace; } .rd-354 .r-last b { display: block; font: 750 17px/24px 'Sofia Sans', sans-serif; }
+.rd-354 .r-foot .rp-left ul { padding-left: 1.1em; } .rd-354 .r-foot .rp-kin { padding: 0; list-style: none; } .rd-354 .r-foot .rp-kin span { display: block; }
+
+@media (max-width: 1100px) {
+  .rd-354 .is-2 { margin: 60px 0 0 auto; } .rd-354 .is-3 { margin: 90px 5% 0 auto; } .rd-354 .r-diary { margin-inline: auto; } .rd-354 .is-4b { margin: 80px 5% 0 auto; right: 0; } .rd-354 .is-5a { margin-left: 5%; }
+  .rd-354 .r-out .is-wide { grid-column: 1 / 3; } .rd-354 .is-wide .r-sk { width: 236px; margin: 0 auto; }
+}
+@media (max-width: 640px) {
+  .rd-354 .r-w:has(.r-pap) { padding: 84px 30px calc(var(--b) - 20px) 14px; } .rd-354 .r-pap { padding: 32px 18px 22px; font-size: 18px; } .rd-354 .is-note { font-size: 23px; } .rd-354 .is-talk { font-size: 17px; line-height: 25px; } .rd-354 .is-6 .r-pap { font-size: 18px; line-height: 27px; }
+  .rd-354 .r-s:has(.r-pap) { width: 92vw; max-width: none; margin-left: 3vw; margin-right: 0; right: 0; } .rd-354 .r-lone { width: 92vw; max-width: none; margin: 170px 0 0 3vw; } .rd-354 .r-lone .is-6 { width: 100%; margin-left: 0; }
+  .rd-354 .is-list { margin: 90px 0 0 4vw; } .rd-354 .is-list h2 { font-size: 42px; } .rd-354 .r-out { gap: 56px 18px; margin-top: 40px; } .rd-354 .is-o { --b: 80px; } .rd-354 .is-wide .r-sk { width: 200px; }
+  .rd-354 .r-diary { width: 92vw; margin-top: 90px; rotate: -0.2deg; } .rd-354 .r-fold { padding-top: 56px; font-size: 20px; } .rd-354 .r-fold h2 { padding: 0 24px 18px; font-size: 27px; } .rd-354 .r-day { display: block; padding: 20px 24px 22px; } .rd-354 .r-day b { display: block; margin-bottom: 6px; font-size: 34px; } .rd-354 .r-day.is-wet p { font-size: 24px; } .rd-354 .r-stamp { margin: 26px 18px 0; padding: 14px 16px; font-size: 18px; }
+  .rd-354 .is-4 { margin-top: 90px; } .rd-354 .is-4b { margin-top: 70px; } .rd-354 .is-5a { margin-top: 60px; } .rd-354 .r-in { width: 118%; margin: 20px 0 0 -8%; } .rd-354 .is-5 { margin-top: 30px; rotate: -2deg; } .rd-354 .is-5c { margin-top: 120px; }
+  .rd-354 .r-grow { margin-top: 190px; } .rd-354 .r-pic { margin: 150px 0 0 9%; } .rd-354 .r-last { margin: 130px 7vw 0 auto; padding: 18px; font-size: 20px; line-height: 30px; }
+}

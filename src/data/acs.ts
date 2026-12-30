@@ -35,7 +35,7 @@ export const ACS: Record<string, AcsEntry> = {
     id: '999', contain: 'safe', disrupt: 'dark', risk: 'notice', origin: 'ours',
     why: {
       disrupt: x('It only affects the person who touches it.', 'Só afeta quem encosta nele.'),
-      risk: x('Touching it brings a mild joy that lasts a while.', 'Encostar nele dá uma alegria leve, que dura um bom tempo.'),
+      risk: x('Touching it brings a mild joy that lasts a long time.', 'Encostar nele dá uma alegria leve, que dura um bom tempo.'),
     },
   },
   '087': {
@@ -108,7 +108,7 @@ export const ACS: Record<string, AcsEntry> = {
     id: '3008', contain: 'euclid', disrupt: 'keneq', risk: 'danger', origin: 'ours',
     why: {
       disrupt: x('There are enough people trapped inside to fill more than twenty towns.', 'Há gente presa lá dentro em número suficiente para mais de vinte vilas.'),
-      risk: x('The staff attack at night, and only 14 people have got out alive.', 'Os funcionários atacam à noite, e só 14 pessoas saíram vivas.'),
+      risk: x('The staff attack at night, and only 14 people have managed to leave since the Foundation arrived.', 'Os funcionários atacam à noite, e só 14 pessoas conseguiram sair desde que a Fundação chegou.'),
     },
   },
   // The class changes with the badge: expunged for the lowest, Keter above it, none at the top.

@@ -172,7 +172,7 @@ export const FOUND: Record<'lamp' | 'ear' | 'n1' | 'n2' | 'n3' | 'hand', Text> =
 
 export const HERE = [
   x('Listen to the mask. What it asks for lights up: do it with your hand, or answer no.', 'Escute a máscara. O que ela pede fica aceso: faça com a mão, ou responda que não.'),
-  x('“Take a step back” is always there. From the line you see the whole room, can put things back, and can leave.', '“Dar um passo para trás” está sempre ali. Da linha, você vê a sala inteira, pode desfazer o que fez e pode sair.'),
+  x('“Take a step back” comes with the first thing it asks. From the line you see the whole room, can put things back, and can leave.', '“Dar um passo para trás” aparece com o primeiro pedido dela. Da linha, você vê a sala inteira, pode desfazer o que fez e pode sair.'),
   x('Keyboard: Tab and Enter work on everything. Esc takes the step back.', 'Teclado: Tab e Enter servem para tudo. Esc dá o passo para trás.'),
 ]
 export const ABOUT: Text[] = [

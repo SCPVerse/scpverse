@@ -8,6 +8,7 @@ const x = (en: string, pt: string) => ({ en, 'pt-BR': pt })
 
 export const front: Front = {
   what: x('A living circuit board made of nail, hair and insect shell. When it gets cold, it grows and changes everything around it.', 'Uma placa de circuito viva, feita de unha, cabelo e casca de inseto. Quando esfria, ela cresce e transforma tudo em volta.'),
+  ours: x('The night, the things in the room, the person you meet and what happens are SCPVerse creations. Some points are our reading of the file.', 'A noite, as coisas da sala, a pessoa que você encontra e o que acontece são criação do SCPVerse. Alguns pontos são leitura nossa da ficha.'),
   lay: 'full',
   at: '100% 50%',
   page: {

@@ -1,0 +1,3 @@
+/* Global sheet of src/ui/parts.ts: only what must win over the layout of each page. */
+.has-parts :is([data-part], [data-to-part])[hidden] { display: none !important; }
+.has-parts [data-part-h] { outline: none; }

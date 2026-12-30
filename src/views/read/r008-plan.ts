@@ -91,7 +91,7 @@ function arrow(pts: P[], w: number, name: string, seed: number, left: number, st
     return `<ellipse cx="${f(px - dy * s)}" cy="${f(py + dx * s)}" rx="${f(1.5 + r() * 3)}" ry="${f(1 + r())}" transform="rotate(${Math.round(r() * 180)} ${f(px - dy * s)} ${f(py + dx * s)})"/>`
   }).join('')
   return `<mask id="${name}" maskUnits="userSpaceOnUse" ${area}><rect ${area} fill="#fff"/><path class="f-rub" pathLength="1" d="${one}" stroke-opacity="${f(0.6 + (1 - left) * 0.3)}" stroke-width="${f(w * 0.3)}"/><path class="f-rub" pathLength="1" d="${two}" stroke-opacity="${f(0.7 + (1 - left) * 0.2)}" stroke-width="${f(w * 0.24)}"/></mask>
-    <g mask="url(#${name})" style="stroke:${ink};fill:${ink}">${shape}</g><g class="f-crumbs" style="fill:${ink};stroke:${ink}"><path d="${one}" fill="none" stroke-width="${f(w * 0.34)}" stroke-opacity="0.09"/>${crumbs}</g>`
+    <g mask="url(#${name})" class="f-was" style="--k:${left};stroke:${ink};fill:${ink}">${shape}</g><g class="f-crumbs" style="--k:${left};fill:${ink};stroke:${ink}"><path d="${one}" fill="none" stroke-width="${f(w * 0.34)}" stroke-opacity="0.09"/>${crumbs}</g>`
 }
 
 function draw(row: HTMLElement, key: string, n: number): void {

@@ -96,7 +96,7 @@ const covers = Object.fromEntries(Object.entries(own).flatMap(([at, game]) => {
   return PLAIN.includes(n) ? [[at, game]] : [
     // the styles have to arrive in this order: the common cover (above, with the site), the game, and then what this cover wears
     [at, async () => { const [v, m] = await Promise.all([game(), import('./ui/front')]); return m.frontView(n, v as GameView, (await fronts[`./views/front/f${n}.ts`]?.())?.front ?? {}) }],
-    [`/play/${n}`, game],
+    [`/play/${n}`, async () => { const [v, m] = await Promise.all([game(), import('./ui/front')]); return m.inGame(n, v) }],
   ]
 }))
 moved()

@@ -1,7 +1,7 @@
 // L1: the light switch. Three positions: on, off, and "automatic", which does what the device does.
 // Kept in this browser, like calm mode, and never sent to the account. ?light=light|dark holds it for a visit.
 // The mark goes on <html data-light="light|dark">. A page that has two lights writes its dark colours under
-// html[data-light='dark'] .root; the pages of the SCPs have a light of their own and do not look at it.
+// html[data-light='dark'] .root, and the pages to read do it under html[data-light='dark'] .rd-NNN; the games have a light of their own.
 export type Pick = 'light' | 'dark' | 'auto'
 export type Light = 'light' | 'dark'
 const KEY = 'scpverse.light'

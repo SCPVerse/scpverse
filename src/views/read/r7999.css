@@ -81,3 +81,16 @@
   .rd-7999 .is-eight .w-big { margin: 34px 0 12px; } .rd-7999 .is-eggs { padding: 56px 0 60px; } .rd-7999 .w-eggs { width: calc(100% - 24px); } .rd-7999 .is-num .w-say + .w-say { padding-top: 20px; } .rd-7999 .is-see { padding: 30px 0 50px; } .rd-7999 .is-see .w-big { font-size: 64px; } .rd-7999 .w-tools { width: 280px; margin: 0 auto 26px; } .rd-7999 .w-stars { height: 400px; } .rd-7999 .is-stars .w-say { margin-top: 34px; }
   .rd-7999 .w-void .w-s { left: calc(50% + 70px); bottom: 100px; width: 90px; height: 180px; } .rd-7999 .w-void .w-km { font-size: 27px; } .rd-7999 .w-alone { left: calc(50% - 135px); width: 100px; height: 113px; top: 60px; } .rd-7999 .w-trail { left: calc(50% - 45px); width: 90px; } .rd-7999 .w-last { font-size: 46px; padding: 40px 20px 100px; } .rd-7999 .w-foot { width: calc(100% - 40px); font-size: 19px; } .rd-7999 .rp-next { font-size: 31px; }
 }
+
+/* Dark: the evening is over and the wall is seen by one small fire. The clay goes brown, and rust and blue glow as pigment does by firelight */
+html[data-light='dark'] .rd-7999 { --pg: #452a1e; --pi: #f6e3c8; --pi2: #d9bd9e; --pa: #ffab80; --pl: rgb(246 227 200 / 0.5); --ink: #f6e3c8; --blue: #9cc0f8; background: #452a1e; }
+html[data-light='dark'] .rd-7999 .w-wall { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520'%3E%3Cfilter id='a' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .02' numOctaves='4' seed='8' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .08 0 0 0 0 .03 0 0 0 0 .02 0 0 0 1.5 -.62'/%3E%3C/filter%3E%3Crect width='520' height='520' filter='url(%23a)' opacity='.45'/%3E%3C/svg%3E"), linear-gradient(#4b2e21, #452a1e 30%, #3b2218 62%, #3e251a); }
+html[data-light='dark'] .rd-7999 :is(.w-pull, .w-big, .rp-lh), html[data-light='dark'] .rd-7999 .is-hide .w-seven { color: #f79a70; } html[data-light='dark'] .rd-7999 .w-big.is-blue { color: var(--blue); } html[data-light='dark'] .rd-7999 .w-arm .w-big { color: #fff3dc; }
+html[data-light='dark'] .rd-7999 .w-wall svg:not(.w-blue, .w-stars, .w-nest, .w-pic) {
+  & [fill='#8a2a18'] { fill: #cf5638; } & [stroke='#8a2a18'] { stroke: #cf5638; } & [fill='#cf5a25'] { fill: #f0894a; } & [stroke='#cf5a25'] { stroke: #f0894a; }
+  & [fill='#1f4690'] { fill: #6c9ae0; } & [stroke='#1f4690'] { stroke: #6c9ae0; } & [stroke='#3f6cc0'] { stroke: #a5c6fb; } & [fill='#f8e6c8'] { fill: #dcc6a2; } & [stroke='#f8e6c8'] { stroke: #dcc6a2; }
+  & [fill='#3b1b14'] { fill: #180906; } & [stroke='#3b1b14'] { stroke: #b98d6e; } & [fill='#5f7a34'] { fill: #8dab50; } & [stroke='#5f7a34'] { stroke: #8dab50; } & [fill='#f3c08d'] { fill: #a87a50; }
+  & [fill='#5f3a2c'] { fill: #96705c; } & [stroke='#5f3a2c'] { stroke: #96705c; }
+}
+html[data-light='dark'] .rd-7999 :is(.w-nest, .w-pic) { filter: brightness(0.74); }
+html[data-light='dark'] .rd-7999 .is-eggs { background: #1a0a06; }

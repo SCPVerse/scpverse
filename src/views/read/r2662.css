@@ -66,3 +66,28 @@
   .rd-2662 .e-news { width: min(560px, 100vw - 32px); margin-top: 70px; padding: 26px 24px 40px; grid-template-columns: minmax(0, 1fr); } .rd-2662 .e-news > * + * { border-left: 0; padding-left: 0; }
 }
 @media (max-width: 480px) { .rd-2662 .e-cover { padding: 80px 0 90px; } .rd-2662 .e-copy { inset: 84px 0 94px; } .rd-2662 .e-front { padding: 26px 22px 30px; } .rd-2662 .e-what { font-size: 20px; } .rd-2662 h2 { font-size: 27px; } .rd-2662 .e-door { width: 100%; } .rd-2662 .is-end, .rd-2662 ul { font-size: 19px; } }
+
+/* Dark: 4:07 in the morning, the hour of the third visit. The kitchen is off, the moon comes in by the same window and the leaflet is read by it */
+html[data-light='dark'] .rd-2662 { --pg: #14332f; --pi: #e3f0ec; --pi2: #b3cbc4; --pa: #a9c8ff; --pl: rgb(227 240 236 / 0.46); --ink: #a3c2fb; background: #14332f; }
+html[data-light='dark'] .rd-2662 .e-table { background: linear-gradient(112deg, #0000 12%, rgb(158 190 235 / 0.13) 12.2% 21%, #0000 21.2% 22.4%, rgb(158 190 235 / 0.13) 22.6% 31%, #0000 31.2%) 0 0 / 100% 1300px no-repeat, linear-gradient(rgb(4 20 20 / 0.34) 50%, #0000 50%) 0 0 / 96px 96px, linear-gradient(90deg, rgb(4 20 20 / 0.34) 50%, #0000 50%) 0 0 / 96px 96px, #1b423d; }
+html[data-light='dark'] .rd-2662 .e-sheet { color: #e6ebf3; background: #26334a; box-shadow: 0 2px 3px rgb(0 8 10 / 0.6), 0 22px 40px rgb(0 8 10 / 0.5); }
+html[data-light='dark'] .rd-2662 .e-front { background: linear-gradient(90deg, #26334a 95%, #1b2538 99%, #2e3c56); } html[data-light='dark'] .rd-2662 .e-copy { background: #1d283b; box-shadow: 0 2px 3px rgb(0 8 10 / 0.6), 0 14px 22px rgb(0 8 10 / 0.4); } html[data-light='dark'] .rd-2662 .e-copy.is-2 { background: #212d42; }
+html[data-light='dark'] .rd-2662 .e-w0 { fill: #131c2e; } html[data-light='dark'] .rd-2662 .e-w1 { fill: #0a1d4d; stroke: #0a1d4d; } html[data-light='dark'] .rd-2662 .e-w2 { stroke: #dfeaff; } html[data-light='dark'] .rd-2662 #e2662g stop:first-child { stop-color: #9cc0ff; } html[data-light='dark'] .rd-2662 #e2662g stop:last-child { stop-color: #7ba5f4; }
+html[data-light='dark'] .rd-2662 .e-to span { border-bottom-color: #e6ebf3; color: #b9c3d6; } html[data-light='dark'] .rd-2662 .e-came h3 { color: #e6ebf3; }
+@media (min-width: 821px) {
+  html[data-light='dark'] .rd-2662 .e-in { background: linear-gradient(90deg, #2a3851, #26334a 28%, #182236 33.2%, #2a3851 33.4%, #26334a 60%, #1f2a3f 66.5%, #151e30 66.7%, #222e44 74%, #2a3851); }
+  html[data-light='dark'] .rd-2662 .e-out2 { background: linear-gradient(90deg, #2a3851, #26334a 40%, #18223a 49.8%, #2a3851 50.2%, #26334a 92%, #1c273b); }
+}
+@media (max-width: 820px) {
+  html[data-light='dark'] .rd-2662 .e-in, html[data-light='dark'] .rd-2662 .e-out2 { background: #26334a; } html[data-light='dark'] .rd-2662 .e-in .e-p, html[data-light='dark'] .rd-2662 .e-out2 .e-p + .e-p { background: linear-gradient(#182236, #212d43 22px, #26334a 90px); } html[data-light='dark'] .rd-2662 .e-in .e-busy + .e-p { background: none; }
+}
+/* the pen: its ink catches the moon, and what was the white of the paper is the paper of now */
+html[data-light='dark'] .rd-2662 :is(.e-sheet, .e-hand) [stroke='#1d4fb8'], html[data-light='dark'] .rd-2662 svg[stroke='#1d4fb8'] { stroke: #a3c2fb; } html[data-light='dark'] .rd-2662 :is(.e-sheet, .e-hand) [fill='#1d4fb8'] { fill: #7ba3ee; }
+html[data-light='dark'] .rd-2662 :is(.e-sheet, .e-hand) :is([fill='#fff'], [fill='#fff'] circle) { fill: #26334a; } html[data-light='dark'] .rd-2662 :is(.e-sheet, .e-hand) [fill='#cfe1fb'] { fill: #3c5688; } html[data-light='dark'] .rd-2662 .e-sheet [fill='#ffd45e'] { fill: #a88a33; } html[data-light='dark'] .rd-2662 .e-staple { opacity: 0.7; }
+html[data-light='dark'] .rd-2662 .e-mug { filter: brightness(0.52) saturate(0.85); }
+/* the plate in low light, colour by colour and not as a whole: the fork is steel and still catches what light there is */
+html[data-light='dark'] .rd-2662 .e-plate [fill='#2d6b63'] { fill: #17382f; } html[data-light='dark'] .rd-2662 .e-plate [fill='#fffef8'] { fill: #858481; stroke: #4b5d5a; } html[data-light='dark'] .rd-2662 .e-plate [stroke='#c9dcd8'] { stroke: #69726f; } html[data-light='dark'] .rd-2662 .e-plate [stroke='#c9b98a'] { fill: #858585; stroke: #69604a; }
+html[data-light='dark'] .rd-2662 .e-plate [fill='#f7b92c'] { fill: #82651f; } html[data-light='dark'] .rd-2662 .e-plate [stroke='#fff'] { stroke: #858585; } html[data-light='dark'] .rd-2662 .e-plate [fill='#d99a4a'] { fill: #71502a; stroke: #49300f; }
+html[data-light='dark'] .rd-2662 .e-plate [stroke='#5f7f7a'] { stroke: #b4c8cc; filter: drop-shadow(0 0 3px rgb(222 242 246 / 0.75)); }
+html[data-light='dark'] .rd-2662 .rp-next { background: #cdbb7c; box-shadow: 0 2px 3px rgb(0 8 10 / 0.6), 0 12px 20px rgb(0 8 10 / 0.45); } html[data-light='dark'] .rd-2662 .rp-next b { color: #14388a; }
+html[data-light='dark'] .rd-2662 .e-news { color: #e7e3d4; background: linear-gradient(#0000, rgb(12 11 8 / 0.4)), #3b382e; border-top-color: #cfcaba; box-shadow: 0 -8px 26px rgb(0 8 10 / 0.4); } html[data-light='dark'] .rd-2662 .e-news > * + * { border-left-color: rgb(231 227 212 / 0.4); }

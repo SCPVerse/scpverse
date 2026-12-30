@@ -85,3 +85,14 @@
   .rd-008 .f-street { padding: 80px 24px 34vw; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 24vw), 50% 100%, 0 calc(100% - 24vw)); } .rd-008 .f-street p { font-size: 36px; }
   .rd-008 .f-end { padding: 50px 0 60px; } .rd-008 footer { grid-template-columns: minmax(0, 1fr); gap: 34px; }
 }
+/* on a phone the content notice in the bar takes three lines: the wall of the plan starts under it */
+@media (max-width: 699px) { .rd-008 .f-plan { padding-top: 86px; } .rd-008 .is-open { min-height: calc(100svh - 104px); } }
+
+/* Dark: the power is off in the building and the plan is read by the light of the exit signs. The green shines now; where it was rubbed out it goes into the floor */
+html[data-light='dark'] .rd-008 { --pg: #131516; --pi: #e6e8e7; --pi2: #b0b6b3; --pa: #4fdc92; --pl: rgb(230 232 231 / 0.46); --go: #45d389; --ink: #e6e8e7; background: #131516; }
+html[data-light='dark'] .rd-008 .f-row { background: #1f2223; }
+html[data-light='dark'] .rd-008 .f-wall { stroke: #8f9694; } html[data-light='dark'] .rd-008 .f-leaf, html[data-light='dark'] .rd-008 .f-things { stroke: #626a67; } html[data-light='dark'] .rd-008 .f-dash { stroke: #8f9694; }
+html[data-light='dark'] .rd-008 :is(.f-was, .f-crumbs) { stroke: color-mix(in srgb, #2fae6d calc(var(--k) * 100%), #4a504d) !important; fill: color-mix(in srgb, #2fae6d calc(var(--k) * 100%), #4a504d) !important; }
+html[data-light='dark'] .rd-008 .f-art { --go: #1f9c5e; }
+html[data-light='dark'] .rd-008 .f-street { background: #1f9c5e; color: #06120c; }
+html[data-light='dark'] .rd-008 .rp-next:hover { color: #8df0bb; }

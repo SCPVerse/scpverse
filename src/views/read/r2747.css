@@ -43,3 +43,9 @@
   .rd-2747 .is-2 { display: flex; flex-direction: column; gap: 7px; } .rd-2747 .is-2 .z-t { display: contents; } .rd-2747 .is-2 .z-d { order: 1; margin: 12px 0 10px; } .rd-2747 .is-2 .z-t > p:nth-child(3) { order: 2; max-width: 620px; } .rd-2747 .is-2 .z-t > p { max-width: 620px; }
 }
 @media (max-width: 379px) { .rd-2747 { font-size: 17.5px; line-height: 1.4; } .rd-2747 .z-gone { height: 56px; } .rd-2747 h1 { font-size: 22px; } .rd-2747 .is-1 .z-t > p + p { font-size: 18.5px; } .rd-2747 .z-list { padding-top: 8px; } .rd-2747 .z-day { margin-top: 0; } }
+
+/* Dark: the same old website, with the night colours it would have had. Violet is the background, so the black of what is missing is still the only black */
+html[data-light='dark'] .rd-2747 { --pg: #352a5e; --pi: #f0eafc; --pi2: #c9bfe6; --pa: #d9b8ff; --pl: rgb(240 234 252 / 0.46); background: #352a5e; }
+html[data-light='dark'] .rd-2747 .z-gone { background: #050507; }
+html[data-light='dark'] .rd-2747 .z-d { filter: brightness(0.74) saturate(0.95); }
+html[data-light='dark'] .rd-2747 .z-stars path { stroke: #f0eafc; } html[data-light='dark'] .rd-2747 .z-stars path[fill='#ffc81f'] { stroke: #ffc81f; }

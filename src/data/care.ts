@@ -8,7 +8,7 @@ import type { Lang } from '../i18n'
 
 export type Theme =
   | 'suicide' | 'selfharm' | 'torture' | 'abuse' | 'child' | 'bodies' | 'massacre' | 'horror' | 'genocide' | 'dying' | 'animals' | 'racism' | 'sexual' | 'addiction'
-  | 'rats' | 'insects' | 'heights' | 'closed' | 'deep' | 'needles' | 'dolls' | 'dark' | 'holes' | 'illness'
+  | 'rats' | 'insects' | 'spiders' | 'heights' | 'closed' | 'deep' | 'needles' | 'dolls' | 'dark' | 'holes' | 'illness'
   | 'flashes' | 'loud' | 'chase'
   | 'manipulation' | 'corpses' | 'trials' | 'mind' | 'death' | 'blood' | 'sad' | 'war' | 'violence'
 
@@ -20,7 +20,7 @@ export const THEME: Record<Theme, Record<Lang, string>> = {
   suicide: x('suicide', 'suicídio'), selfharm: x('self-harm', 'automutilação'), torture: x('torture', 'tortura'), abuse: x('abuse', 'abuso'), child: x('children who suffer', 'criança que sofre'),
   bodies: x('mutilated bodies', 'corpos mutilados'), massacre: x('many people killed', 'muita gente morta'), horror: x('strong horror', 'terror forte'), genocide: x('genocide', 'genocídio'), dying: x('fear of dying', 'medo de morrer'),
   animals: x('animals that suffer', 'animal que sofre'), racism: x('racism', 'racismo'), sexual: x('sexual themes', 'temas sexuais'), addiction: x('addiction', 'vício'),
-  rats: x('rats', 'ratos'), insects: x('insects', 'insetos'), heights: x('heights', 'altura'), closed: x('closed spaces', 'lugar fechado'), deep: x('deep water', 'água funda'), needles: x('needles', 'agulha'), dolls: x('statues and dolls that move', 'estátua ou boneco que se mexe'), dark: x('the dark', 'escuro'),
+  rats: x('rats', 'ratos'), insects: x('insects', 'insetos'), spiders: x('spiders', 'aranhas'), heights: x('heights', 'altura'), closed: x('closed spaces', 'lugar fechado'), deep: x('deep water', 'água funda'), needles: x('needles', 'agulha'), dolls: x('statues and dolls that move', 'estátua ou boneco que se mexe'), dark: x('the dark', 'escuro'),
   holes: x('clustered holes', 'buracos juntos'), illness: x('illness', 'doença'),
   flashes: x('flashing light', 'luz que pisca'), loud: x('loud sounds', 'som alto de repente'), chase: x('being chased', 'perseguição'),
   manipulation: x('manipulation', 'manipulação'), corpses: x('dead bodies', 'corpos de mortos'), trials: x('experiments on people', 'experimento em gente'), mind: x('losing one’s mind', 'perder a razão'),
@@ -33,6 +33,7 @@ export const CARES: Record<string, Care> = {
   '004': { line: ['death', 'dark'] },
   '005': {},
   '008': { line: ['illness', 'death', 'corpses'] },
+  '009': { line: ['death', 'corpses', 'closed', 'spiders'] },
   '015': { line: ['rats', 'insects', 'death', 'closed'] },
   '017': {},
   '018': {},
@@ -72,7 +73,7 @@ export const CARES: Record<string, Care> = {
   '330': { hush: true },
   '343': {},
   '348': { line: ['sad'] },
-  '354': { stop: ['deep'], line: ['death'] },
+  '354': { stop: ['deep', 'massacre'], line: ['mind'] },
   '423': { line: ['death'] },
   '426': { line: ['death'] },
   '458': {},
@@ -99,7 +100,7 @@ export const CARES: Record<string, Care> = {
   '939': { stop: ['horror', 'dark', 'loud'], line: ['death'] },
   '978': { line: ['sad'] },
   '990': { line: ['death', 'war'] },
-  '999': {},
+  '999': { line: ['death'] },
   '1000': { hush: true },
   '1025': { stop: ['illness'] },
   '1032': {},
@@ -118,10 +119,11 @@ export const CARES: Record<string, Care> = {
   '1440': { line: ['sad'] },
   '1471': { stop: ['chase'] },
   '1499': { stop: ['horror'], line: ['death'] },
+  '1504': { line: ['massacre', 'blood', 'sad'] },
   '1609': { line: ['sad', 'death'] },
   '1678': { stop: ['dark', 'chase'] },
   '1689': { stop: ['closed'] },
-  '1730': { line: ['death'] },
+  '1730': { stop: ['child', 'trials', 'corpses', 'horror'], line: ['chase'] },
   '1733': { hush: true },
   '1762': { line: ['sad', 'war'] },
   '1845': { line: ['war', 'death'] },
@@ -159,6 +161,7 @@ export const CARES: Record<string, Care> = {
   '3393': { hush: true },
   '3740': {},
   '4000': {},
+  '3812': { line: ['sad', 'death', 'mind'] },
   '4001': { stop: ['closed'], line: ['trials', 'death', 'blood', 'illness'] },
   '4205': { line: ['death', 'mind', 'sad'] },
   '4666': { stop: ['child', 'massacre', 'horror', 'chase'] },
@@ -169,6 +172,8 @@ export const CARES: Record<string, Care> = {
   '5140': { stop: ['corpses', 'dying'], line: ['heights'] },
   '6000': { line: ['insects'] },
   '6001': { line: ['sad'] },
+  '6820': { stop: ['horror', 'torture', 'bodies'], line: ['death', 'mind'] },
   '7179': { stop: ['suicide'], line: ['death', 'dying'] },
   '7999': { line: ['insects', 'sad'] },
+  '8000': { line: ['sad'] },
 }

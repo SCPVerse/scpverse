@@ -28,6 +28,8 @@
 .spf-w { color: var(--pi); font-weight: 600; }
 .spf-a { justify-self: start; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--pi); font-weight: 600; }
 .spf-a:hover { color: var(--pa); }
+/* a word inside the credit, wherever a page takes that sentence to: never dressed as the buttons beside it */
+.sp a.spf-cc { display: inline; min-height: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
 .sp-next { padding-bottom: clamp(72px, 12vh, 140px); }
 .nf { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(28px, 5vw, 72px); margin-top: 22px; }
 .nf-card { display: grid; align-content: start; gap: 8px; padding: 18px 0 20px; border-top: 1px solid var(--pl); text-decoration: none; }

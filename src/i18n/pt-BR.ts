@@ -332,6 +332,7 @@ export const ptBR: Dict = {
     libraries: 'Bibliotecas',
     fonts: 'Fontes',
     sounds: 'Sons',
+    voices: 'Falas',
     wiki: 'Fontes da SCP Wiki',
     notUsed: 'De fora, de propósito',
     colName: 'Nome',
@@ -341,6 +342,7 @@ export const ptBR: Dict = {
     uses: {
       cobe: 'O globo de pontos e o mapa plano',
       gsap: 'Animação',
+      three: 'Objetos e cenas em 3D',
       lenis: 'Rolagem suave na página do SCP-173',
       mediapipe: 'Ler a piscada pela câmera, só se você ligar (nada sai do navegador)',
       faceModel: 'Modelo que acha o rosto e os olhos na câmera',
@@ -359,6 +361,7 @@ export const ptBR: Dict = {
       caveat: 'SCP-1893, em aparelhos sem a Ink Free',
       garamond: 'Letra de livro, em aparelhos sem a Palatino',
       kenney: 'Cliques e chaves',
+      voices: 'As fitas, as chamadas e os personagens que falam. As vozes são feitas com IA e leem textos escritos pelo SCPVerse',
       synth: 'Som ambiente, bipes, alerta, zumbido da lâmpada, pedra raspando',
       scp173: 'Resumo e ficha de contenção do SCP-173',
       wikiGeneral: 'A Fundação, classes de objeto, Sites',

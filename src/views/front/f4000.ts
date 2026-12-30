@@ -10,5 +10,6 @@ const WAYS = [
 let at = Math.floor(Math.random() * 3)
 export const front: Front = {
   what: { get en() { return WAYS[at++ % 3].en }, get 'pt-BR'() { return WAYS[at++ % 3]['pt-BR'] } },
+  ours: x('The verses, the words, the things you find there and the ending are SCPVerse creations. Some things differ from the file.', 'Os versos, as palavras, as coisas que você encontra ali e o fim são criação do SCPVerse. Algumas coisas são diferentes da ficha.'),
   lay: 'left',
 }

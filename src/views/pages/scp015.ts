@@ -225,14 +225,16 @@ function mount(ctx: PageCtx) {
     if (S.wall < 2 && S.st !== 'back' && since >= 0 && since < 2.4 && V.zoom === 1) {
       // the knock, for whoever has no sound: big arcs going out of the gap, on both sides
       const [x, y] = laid.hole
+      // on an upright screen the gap can be near the edge: the same arcs, smaller, so that the widest still fits
+      const fit = W < H ? Math.min(1, Math.min(x, W - x) / (182 * u + 21)) : 1
       for (const b of BEATS) {
         const q = (since - b) / 1.4
         if (q < 0 || q > 1) continue
         g.lineCap = 'round'
-        const R = (calm ? 104 + b * 70 : 92 + q * 90) * u + 10
+        const R = ((calm ? 104 + b * 70 : 92 + q * 90) * u + 10) * fit
         const al = Math.sqrt(1 - q)
         // dark, red and pale: one of the three shows on any pipe
-        for (const [c, wd] of [[`rgb(28 42 39 / ${(al * 0.85).toFixed(2)})`, 21], [`rgb(216 69 47 / ${al.toFixed(2)})`, 15], [`rgb(255 240 205 / ${al.toFixed(2)})`, 5]] as const) for (const d of [Math.PI, 0]) ((g.strokeStyle = c), (g.lineWidth = wd), g.beginPath(), g.arc(x, y, R, d - 0.8, d + 0.8), g.stroke())
+        for (const [c, wd] of [[`rgb(28 42 39 / ${(al * 0.85).toFixed(2)})`, 21], [`rgb(216 69 47 / ${al.toFixed(2)})`, 15], [`rgb(255 240 205 / ${al.toFixed(2)})`, 5]] as const) for (const d of [Math.PI, 0]) ((g.strokeStyle = c), (g.lineWidth = wd * fit), g.beginPath(), g.arc(x, y, R, d - 0.8, d + 0.8), g.stroke())
       }
     }
     if (S.wall === 0) {

@@ -331,6 +331,7 @@ export const en = {
     libraries: 'Libraries',
     fonts: 'Typefaces',
     sounds: 'Sounds',
+    voices: 'Spoken lines',
     wiki: 'SCP Wiki sources',
     notUsed: 'Not used, on purpose',
     colName: 'Name',
@@ -340,6 +341,7 @@ export const en = {
     uses: {
       cobe: 'The dot globe and the flat map',
       gsap: 'Animation',
+      three: 'Objects and scenes in 3D',
       lenis: 'Smooth scrolling on the SCP-173 page',
       mediapipe: 'Reading your blinks on camera, only if you turn it on (nothing leaves the browser)',
       faceModel: 'The model that finds the face and eyes on camera',
@@ -358,6 +360,7 @@ export const en = {
       caveat: 'SCP-1893, on devices without Ink Free',
       garamond: 'Book letters, on devices without Palatino',
       kenney: 'Clicks and switches',
+      voices: 'The tapes, calls and characters that speak. The voices are made with AI, reading texts written by SCPVerse',
       synth: 'Room tone, beeps, alert, light hum, stone scrape',
       scp173: 'Summary and containment file of SCP-173',
       wikiGeneral: 'The Foundation, object classes, Sites',

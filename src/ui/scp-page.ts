@@ -162,7 +162,8 @@ export function fileMarkup(def: FileDef, L: Lang, short = false): string {
   const s = scpById(def.id)
   const list = (a: Text[]) => a.map((p) => `<p>${esc(p[L])}</p>`).join('')
   const cls = acsOpen(s.id)
-  const credit = S.credit[L].replace('{id}', s.id).replace('{author}', esc(authorIn(s.author, L)))
+  const licence = `<a class="spf-cc" href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer license">CC BY-SA 3.0${newTab()}</a>`
+  const credit = S.credit[L].replace('CC BY-SA 3.0', licence).replace('{id}', s.id).replace('{author}', () => esc(authorIn(s.author, L)))
   return `<section class="sp-file${short ? ' is-short' : ''}" aria-labelledby="spf-${s.id}">
           <header><h2 id="spf-${s.id}">${S[short ? 'from' : 'file'][L]}</h2><p class="spf-c">SCP-${s.id}${cls ? '' : ` · ${S.cls[L]} ${className(s)}`}</p>${cls ? acsBar(cls, L) : ''}</header>
           ${short ? '' : `<div class="spf-b"><div><h3>${S.about[L]}</h3>${list(def.file.about)}</div><div><h3>${S.contain[L]}</h3>${list(def.file.contain)}</div></div>`}
@@ -255,7 +256,7 @@ export function scpPage(def: PageDef): GameView {
       markSeen(s.id)
       if (!FIRST_PERSON.includes(def.id)) {
         // a height that somebody else asked for, ?fim=1 and the calm switch come first
-        if (back.was && !back.rewritten() && !tab.get('scpverse.y') && !new URLSearchParams(location.search).has('fim')) unhold = holdSpot(root, back.was.spot, back.start)
+        if (back.was && !back.rewritten() && !tab.get('scpverse.y') && !(['348', '2295'].includes(def.id) && new URLSearchParams(location.search).has('fim'))) unhold = holdSpot(root, back.was.spot, back.start)
         else back.start()
       }
       offLang = onLang(() => {
