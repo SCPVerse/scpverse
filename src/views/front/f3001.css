@@ -1,4 +1,0 @@
-/* Pieces of the desk are already missing, as they go missing in there. */
-.sfr.fr-3001.fr-3001 .fr-pic { aspect-ratio: 780 / 560; }
-.sfr.fr-3001.fr-3001 .fr-pic img { box-shadow: none; mask: linear-gradient(#000 0 0) 100.00% 100.00% / 28% 22% no-repeat, linear-gradient(#000 0 0) 100.00% 72.50% / 14% 20% no-repeat, linear-gradient(#000 0 0) 68.18% 100.00% / 12% 12% no-repeat, linear-gradient(#000 0 0) 0.00% 0.00% / 11% 16% no-repeat, linear-gradient(#000 0 0) 44.57% 0.00% / 8% 9% no-repeat, linear-gradient(#000 0 0) 100.00% 15.73% / 9% 11% no-repeat, linear-gradient(#000 0 0) 0.00% 80.46% / 7% 13% no-repeat, linear-gradient(#000 0 0); mask-composite: exclude; }
-@media (max-width: 860px) { .sfr.fr-3001.fr-3001 .fr-pic { aspect-ratio: auto; } }

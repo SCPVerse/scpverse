@@ -1,0 +1,69 @@
+/* root: .sp-458 */
+/* SCP-458: the canteen of Site-17 after lunch. Cream tiles, basil green, tomato red and plain cardboard. What people say
+   is written straight on the wall over their heads, each one in the colour of their clothes. */
+.sp-458 { --pg: #f4e9d0; --pi: #33241a; --pi2: #6a5140; --pa: #a8301f; --pl: rgb(51 36 26 / 0.24); --ph: 'Sofia Sans Extra Condensed', sans-serif; --pb: 'Sofia Sans', system-ui, sans-serif; }
+.sp-458 .sp-top { color: #33241a; } .sp-458 .sp-top :is(button, .sound-b, .lang) { background: #fffaf0; color: #33241a; border-color: #8a6a4c; } .sp-458 .sp-top a { color: #33241a; } .sp-458 .sp-top :is(a, button):hover { color: #a8301f; }
+.sp-458:has(.pz[data-st="end"]) .sp-top a { color: #fffdf4; } .sp-458:has(.pz[data-st="end"]) .sp-top a:hover { color: #ffd98a; }
+.pz { --ink: #33241a; --card: #d3a469; --red: #b5321f; --green: #25573a; position: relative; height: 100dvh; min-height: 620px; overflow: hidden; overflow: clip; background: #f1e4c8; color: var(--ink); user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: pan-y; }
+.pz [hidden] { display: none !important; } .pz-cv { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* a finger on the table plays; on the wall over it, it scrolls down to the file */
+.pz:not([data-st='end']) :is(.pz-cv, .pz-band, .pz-tub, .pz-act, .pz-act *) { touch-action: none; } .pz::before { content: ''; position: absolute; z-index: 1; inset: 0 0 auto; height: 42%; }
+.pz button { font-family: var(--pb); } .pz :focus-visible { outline: 4px solid #1b3f8f; outline-offset: 3px; box-shadow: 0 0 0 3px #fff; } .pz.is-hand :focus-visible { outline: none; box-shadow: none; }
+
+/* the menu on the wall */
+.pz-strip { position: absolute; left: 0; top: 0; height: 100%; will-change: transform; pointer-events: none; }
+.pz-board { position: absolute; left: 44px; top: 92px; width: 300px; padding: 16px 20px 18px; border: 9px solid #a5633a; border-radius: 4px; background: repeating-linear-gradient(#1f4a30 0 9px, #1b422b 9px 11px); color: #fffdf4; box-shadow: 0 6px 0 rgb(90 50 10 / 0.22); font-family: var(--ph); }
+.pz-board p { font-size: 25px; font-weight: 700; line-height: 1; color: #ffd98a; } .pz-board ul { margin: 6px 0 10px; padding: 0; list-style: none; } .pz-board li { display: flex; justify-content: space-between; gap: 12px; font-size: 23px; font-weight: 500; line-height: 1.24; } .pz-board li span { text-decoration: line-through 2px #ff9a80; color: #c9dccd; } .pz-board i { font-style: normal; color: #ffb3a0; }
+.pz-board h1 { margin: 0; padding-top: 9px; border-top: 2px solid rgb(255 255 255 / 0.3); font: 800 58px/0.9 var(--ph); letter-spacing: 0.01em; } .pz-board small { display: block; margin-top: 4px; font-size: 25px; font-weight: 600; line-height: 1; }
+.pz-tub { position: absolute; padding: 0; border: 0; background: none; cursor: pointer; pointer-events: auto; } .pz-tub span { position: absolute; left: 50%; bottom: 5px; transform: translateX(-50%); min-width: 74%; padding: 4px 9px 3px; border-radius: 3px; background: #fffdf4; color: var(--ink); font-size: 19px; font-weight: 700; line-height: 1.1; text-align: center; white-space: nowrap; box-shadow: 0 2px 0 rgb(40 50 46 / 0.35); transition: background 0.2s, color 0.2s; } .pz-tub:hover span { background: #ffe9b0; } .pz-tub.is-on span { background: var(--red); color: #fff; }
+
+/* the tray */
+.pz-band { position: absolute; left: 0; right: 0; z-index: 3; cursor: grab; } .pz.is-hand .pz-band, .pz.is-hand .pz-box { cursor: grabbing; }
+.pz-tray { position: absolute; left: 0; top: 0; height: 100%; padding: 0; border: 0; border-radius: 14px; background: none; cursor: inherit; touch-action: none; } .pz-tray span { position: absolute; left: 8%; top: 32%; width: 46%; display: grid; justify-items: center; gap: 0; color: #fffdf4; font-size: 20px; font-weight: 800; line-height: 1; transition: opacity 0.3s; } .pz.is-moved .pz-tray span { opacity: 0; }
+.pz:not(.is-moved) .pz-tray svg { animation: pz-go 1.3s ease-in-out infinite; } @keyframes pz-go { 50% { transform: translateX(9px); } }
+
+/* what is said, on the tiles */
+.pz-say { position: absolute; left: 0; top: 0; z-index: 2; width: max-content; margin: 0; font: 800 30px/1.14 var(--pb); text-align: center; text-wrap: balance; color: var(--red); pointer-events: none; text-shadow: 0 0 6px #f4e9d0, 0 0 6px #f4e9d0, 0 0 12px #f4e9d0, 0 0 18px #f4e9d0; } .pz-say:empty { display: none; }
+.pz-say[data-who="dalva"] { color: #1f5a3c; } .pz-say[data-who="ivo"] { color: #2a4152; } .pz-say[data-who="nestor"] { color: #74470a; } .pz-say.is-low { font-weight: 600; font-style: italic; }
+
+/* the box answers where it is drawn */
+.pz-box, .pz-cake { position: absolute; z-index: 3; padding: 0; border: 0; background: none; cursor: grab; touch-action: none; } .pz-cake { cursor: pointer; } .pz.is-busy :is(.pz-box, .pz-cake) { cursor: default; }
+.pz-b { min-height: 50px; padding: 11px 24px 10px; border: 0; border-radius: 6px; background: var(--red); color: #fff; font-size: 19px; font-weight: 800; line-height: 1.1; cursor: pointer; box-shadow: 0 4px 0 #6f170b; } .pz-b:hover { background: #c94230; } .pz-b:active { transform: translateY(3px); box-shadow: 0 1px 0 #6f170b; }
+.pz-b.is-low { background: #fffaf0; color: var(--ink); box-shadow: 0 4px 0 #a58a6a; } .pz-b.is-low:hover { background: #ffedc4; } .pz-b.is-low:active { box-shadow: 0 1px 0 #a58a6a; }
+.pz-act { position: absolute; z-index: 5; left: 50%; bottom: 24px; transform: translateX(-50%); display: flex; justify-content: center; gap: 14px; width: max-content; max-width: calc(100% - 28px); }
+.pz-pad { position: absolute; z-index: 4; left: calc(50% + min(43vh, 36vw) / 2 + 60px); top: 40%; width: min(270px, 25vw); padding: 0 18px 20px; background: linear-gradient(var(--red) 0 46px, transparent 46px), repeating-linear-gradient(#fffdf2 0 35px, #b9cbd8 35px 37px); box-shadow: 3px 5px 0 #e9e2cb, 6px 10px 0 #d8cfb4, 8px 16px 18px rgb(50 30 10 / 0.3); transform: rotate(2deg); }
+.pz-pad label { display: block; height: 46px; font: 800 24px/46px var(--ph); color: #fff; } .pz-pad input { width: 100%; height: 64px; padding: 0 2px; border: 0; background: none; color: #27406b; font: 600 22px/1 'Segoe Print', 'Patrick Hand', 'Bradley Hand', 'Chalkboard SE', cursive; user-select: text; -webkit-user-select: text; } .pz-pad input::placeholder { color: #6d7c96; opacity: 1; } .pz-pad input:focus-visible { outline-offset: -4px; } .pz-pad .pz-b { width: 100%; margin-top: 8px; font-size: 17px; }
+
+/* while something moves, nothing asks to be pressed */
+.pz-act { transition: opacity 0.2s; } .pz.is-busy .pz-act { opacity: 0; pointer-events: none; transition: opacity 0.2s 0.35s; }
+
+/* table three */
+.pz-mates button { position: absolute; z-index: 2; padding: 0; border: 0; border-radius: 12px; background: none; cursor: pointer; } .pz-mates span { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); padding: 5px 16px 4px; border-radius: 3px; background: #fffdf4; font-size: 19px; font-weight: 800; line-height: 1.15; color: var(--ink); box-shadow: 0 2px 0 rgb(10 30 16 / 0.4); } .pz-mates button:hover span { background: #ffe9b0; } .pz-mates .is-had span { background: #cfe0c8; }
+
+/* inside the lid */
+.pz-end { position: absolute; z-index: 8; inset: 0; overflow: auto; display: grid; align-items: center; justify-items: center; padding: 84px clamp(18px, 5vw, 72px) 30px; background: repeating-linear-gradient(90deg, rgb(255 255 255 / 0.05) 0 2px, transparent 2px 9px), linear-gradient(#2f7447, #235a37); color: #fffdf4; }
+.pz-in { display: grid; grid-template-columns: minmax(0, min(62vh, 560px)) minmax(0, 520px); gap: clamp(28px, 5vw, 84px); align-items: center; } .pz-lid { position: relative; margin: 0; transform: rotate(-2.2deg); box-shadow: 0 0 0 5px #8f5d2b, 10px 16px 0 rgb(8 30 14 / 0.35); } .pz-lid canvas { display: block; width: 100%; aspect-ratio: 1; }
+.pz-lid figcaption { position: absolute; left: 7%; right: 7%; bottom: 5.5%; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 16px; font: 600 17px/1.3 'Segoe Print', 'Patrick Hand', 'Bradley Hand', 'Chalkboard SE', cursive; color: #4b2a16; }
+.pz-tell h2 { font: 800 clamp(30px, 3.4vw, 50px)/1.06 var(--pb); text-wrap: balance; } .pz-tell h2:focus { outline: none; box-shadow: none; } .pz-tell .pz-by { margin-top: 8px; font-size: 18px; font-weight: 600; color: #d3e8c8; } .pz-tell .pz-cap { margin-top: 26px; font-size: 18px; font-weight: 700; } .pz-stains { display: block; width: 100%; height: 150px; margin: 8px 0 18px; } .pz-tell p { max-width: 46ch; font-size: 17px; line-height: 1.42; } .pz-tell .pz-b { margin-top: 24px; }
+
+/* in the hand */
+.pz.is-tall .pz-board { left: 12px; top: 64px; width: calc(100vw - 24px); max-width: 520px; padding: 6px 14px 7px; border-width: 6px; } .pz.is-tall .pz-board :is(p, ul) { display: none; } .pz.is-tall .pz-board h1 { display: flex; align-items: center; gap: 12px; padding: 0; border: 0; font-size: 38px; white-space: nowrap; } .pz.is-tall .pz-board small { margin: 0; font-size: 21px; white-space: normal; line-height: 0.98; }
+.pz.is-tall .pz-tub span { bottom: 13px; padding: 4px 6px 3px; font-size: 16px; } .pz.is-tall .pz-tray span { font-size: 16px; top: 34%; } .pz.is-tall .pz-tray svg { width: 30px; }
+.pz.is-tall .pz-act { bottom: 14px; gap: 9px; width: calc(100% - 24px); max-width: 520px; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); } .pz.is-tall .pz-act .pz-b { padding: 8px 8px 7px; font-size: 17px; }
+.pz.is-tall .pz-act[data-n="1"] { width: min(300px, 100% - 24px); }
+.pz.is-tall .pz-pad { left: 50%; top: 78px; width: min(330px, 100% - 40px); margin-left: calc(min(330px, 100% - 40px) / -2); visibility: hidden; transform: rotate(-1deg); } .pz.is-tall.is-pad .pz-pad { visibility: visible; }
+.pz.is-tall .pz-mates span { padding: 5px 9px 4px; font-size: 16px; }
+.pz.is-tall .pz-end { align-items: start; padding: 72px 18px 22px; } .pz.is-tall .pz-in { grid-template-columns: minmax(0, 1fr); gap: 18px; width: 100%; max-width: 480px; } .pz.is-tall .pz-lid { width: min(100%, 35vh, 100dvh - 440px); margin: 4px auto 0; } .pz.is-tall .pz-lid figcaption { font-size: 14px; bottom: 4%; } .pz.is-tall .pz-tell h2 { font-size: 25px; } .pz.is-tall .pz-stains { height: 92px; margin: 4px 0 8px; } .pz.is-tall .pz-tell :is(.pz-by, .pz-cap) { margin-top: 4px; font-size: 15px; } .pz.is-tall .pz-tell .pz-cap { margin-top: 12px; } .pz.is-tall .pz-tell p { font-size: 15px; line-height: 1.34; } .pz.is-tall .pz-tell .pz-b { width: 100%; margin-top: 14px; }
+@media (prefers-reduced-motion: reduce) { .pz *, .pz-tray svg { animation: none !important; transition: none !important; } }
+.calm .pz *, .calm .pz-tray svg { animation: none !important; transition: none !important; }
+/* the offer of sound stays off what the hand needs */
+@media (max-width: 479px) { body:has(> #app > .sp-458) > .gate-offer { inset: auto 10px 6px auto; } body:has(> #app > .sp-458) > .gate-offer button { min-width: 44px; min-height: 44px; padding: 0 10px; gap: 8px; font-size: 15px; } }
+
+/* phone on its side (844x390) and the smallest phone (320 wide) */
+@media (orientation: landscape) and (max-height: 480px) {
+  .pz { min-height: 340px; }
+  .pz-board { top: 64px; padding: 8px 14px 9px; border-width: 6px; } .pz-board :is(p, ul) { display: none; } .pz-board h1 { padding: 0; border: 0; font-size: 44px; } .pz-say { font-size: 20px; }
+}
+@media (max-width: 340px) {
+  .pz { min-height: 540px; }
+}

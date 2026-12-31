@@ -1,3 +1,0 @@
-/* The way back to the questions, on the side-by-side table. */
-.cmp a.cm-b { display: inline-flex; align-items: center; text-decoration: none; }
-@media (max-width: 760px) { .cm-do { flex-wrap: wrap; } .cmp a.cm-b { flex: 1 0 100%; justify-content: center; } }

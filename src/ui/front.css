@@ -1,5 +1,5 @@
 /* The page that opens a game (front.ts). Colours, letters and their weight come from the page itself (--pg --pi --pi2 --pa --ph
-   --pb and its rules for h1); size and place come from here. Each page dresses its own in src/views/front/fNNN.css. */
+   --pb and its rules for h1); size and place come from here. Each page dresses its own in src/scp/NNN/front.css. */
 .sfr { --fr-r: 7fr; }
 .sfr main { padding: 0; }
 .sfr .fr-h { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, var(--fr-r)); min-height: min(100svh, 980px); }

@@ -1,0 +1,92 @@
+/* root: .rd-3003 */
+/* SCP-3003 to read: sand and warm grey, the dark green of a wing case on the walls, and one red, which only the canvas has (the bandana). */
+.rd-3003 {
+  --pg: #ebe2d1; --pi: #28231d; --pi2: #554b3f; --pa: #1f5a42; --pl: #b9aa8f; --ph: 'Archivo', sans-serif; --pb: 'EB Garamond', serif;
+  --deep: #dccfb6; --green: #1f5a42;
+  background: var(--pg); color: var(--pi); font: 400 23px/1.5 'EB Garamond', serif;
+}
+html[data-light='dark'] .rd-3003 { --pg: #1b1814; --pi: #ece2d0; --pi2: #bdb09b; --pa: #8fc7aa; --pl: #544a3d; --deep: #26211b; --green: #8fc7aa; }
+.rd-3003 :is(p, h1, h2) { margin: 0; }
+.rd-3003 .h-part { width: min(1240px, 100% - 160px); margin: 0 auto; padding: 84px 0; }
+.rd-3003 .h-part p { text-wrap: pretty; }
+.rd-3003 .h-strip { display: block; width: 100%; height: 330px; background: var(--deep); }
+html[data-light='dark'] .rd-3003 .h-strip { filter: brightness(0.74) saturate(0.95); }
+.rd-3003 .h-strip.is-decks { height: 430px; } .rd-3003 .h-strip.is-tight { height: 350px; } .rd-3003 .h-strip.is-feet { height: 210px; }
+.rd-3003 .h-strip:is(.is-far, .is-many, .is-join, .is-feet) { background: #cbbca0; } .rd-3003 .h-strip.is-last { height: 440px; }
+.rd-3003 .h-sign { margin-top: 30px !important; font: 600 32px/1.2 'Caveat', cursive; text-align: right; }
+
+.rd-3003 .h-part.is-open { padding: 104px 0 52px; }
+.rd-3003 h1 { font: 700 20px/1.3 'Archivo', sans-serif; color: var(--pi2); } .rd-3003 h1 span { margin-left: 0.7em; font-weight: 500; }
+.rd-3003 .h-first { display: grid; grid-template-columns: 1.15fr 1fr; gap: 72px; align-items: end; margin-top: 26px; }
+.rd-3003 .h-lead { font-size: 60px; line-height: 1.06; letter-spacing: -0.012em; } .rd-3003 .h-what { font-size: 25px; line-height: 1.42; }
+.rd-3003 .h-three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 54px; }
+.rd-3003 .h-who { max-width: 46em; margin-top: 60px !important; padding-top: 22px; border-top: 1px solid var(--pl); font: 400 19px/1.55 'Archivo', sans-serif; color: var(--pi2); }
+.rd-3003 .is-beetle { display: grid; grid-template-columns: 104px minmax(0, 40em); gap: 56px; align-items: center; justify-content: center; padding-top: 10px; font: 400 20px/1.55 'Archivo', sans-serif; }
+.rd-3003 .h-beetle { width: 100px; } .rd-3003 .is-beetle p + p { margin-top: 14px; }
+html[data-light='dark'] .rd-3003 .h-beetle { padding: 14px; box-sizing: content-box; margin: -14px; border-radius: 6px; background: #cbbca0; }
+.rd-3003 .is-city { display: grid; grid-template-columns: 1fr 1.3fr; gap: 72px; font: 500 25px/1.44 'Archivo', sans-serif; } .rd-3003 .is-city p + p { font-size: 20px; font-weight: 400; line-height: 1.6; }
+/* the streets: a column as narrow as they are */
+.rd-3003 .is-streets { width: min(400px, 100% - 48px); } .rd-3003 .is-streets p + p { margin-top: 24px; }
+.rd-3003 .is-lumps { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 72px; padding-top: 74px; border-top: 1px solid var(--pl); } .rd-3003 .is-lumps p:nth-child(3) { grid-column: 2; } .rd-3003 .is-lumps .h-sign { grid-column: 2; margin-top: 0 !important; }
+.rd-3003 .is-life { font: 400 21px/1.5 'Archivo', sans-serif; } .rd-3003 .is-life p { max-width: 33em; } .rd-3003 .is-life p + p { margin-top: 26px; }
+.rd-3003 .is-life p:nth-child(even) { margin-left: auto; } .rd-3003 .is-life p:first-child { font-size: 34px; line-height: 1.24; font-weight: 600; max-width: 22em; }
+.rd-3003 .is-rant { display: grid; grid-template-columns: 1fr 1fr; gap: 50px 72px; border-top: 1px solid var(--pl); } .rd-3003 .is-rant > div:first-child p + p { margin-top: 22px; }
+.rd-3003 .h-loves p { font-style: italic; font-size: 27px; line-height: 1.34; } .rd-3003 .h-loves p + p { margin-top: 24px; padding-left: 34px; } .rd-3003 .h-loves p:nth-child(3) { padding-left: 68px; }
+.rd-3003 .h-next { grid-column: 1 / -1; width: min(36em, 100%); margin: 0 auto; }
+.rd-3003 .is-price { width: min(820px, 100% - 160px); } .rd-3003 .is-price > div:first-child { font: 400 20px/1.58 'Archivo', sans-serif; } .rd-3003 .is-price p + p { margin-top: 18px; }
+.rd-3003 .h-boone { margin-top: 62px; font-size: 30px; line-height: 1.38; } .rd-3003 .h-boone p + p { margin-top: 26px; }
+.rd-3003 .is-past { padding: 74px 0 50px; border-top: 1px solid var(--pl); font: 600 36px/1.25 'Archivo', sans-serif; } .rd-3003 .is-past p + p { margin-top: 12px; font-weight: 400; }
+.rd-3003 .is-joined { display: grid; grid-template-columns: repeat(3, 1fr); gap: 54px; padding: 60px 0; font: 400 20px/1.55 'Archivo', sans-serif; }
+.rd-3003 h2 { max-width: 13em; font: 800 64px/1.04 'Archivo', sans-serif; letter-spacing: -0.02em; color: var(--green); }
+.rd-3003 .h-two { columns: 2; column-gap: 72px; margin-top: 46px; font: 400 20px/1.56 'Archivo', sans-serif; } .rd-3003 .h-two p { break-inside: avoid; margin-bottom: 22px; }
+.rd-3003 .is-ahead { width: min(760px, 100% - 160px); font: 400 22px/1.5 'Archivo', sans-serif; } .rd-3003 .is-ahead p + p { margin-top: 28px; } .rd-3003 .is-ahead p:nth-child(3) { font-size: 38px; line-height: 1.18; font-weight: 700; margin: 44px 0; }
+
+/* the elevator: one lamp, two people standing, and what they say goes by between them */
+.rd-3003 .h-lift { position: relative; background: radial-gradient(ellipse 90% 460px at 50% 0, #57503f, transparent), #2a2620; color: #f1e8d6; }
+.rd-3003 .h-in { width: min(700px, 100% - 48px); margin: 0 auto; padding: 92px 0 40px; font-size: 25px; } .rd-3003 .h-in p + p { margin-top: 16px; }
+.rd-3003 .h-half { font: 400 18px/1.5 'Archivo', sans-serif; color: #cfc2ab; }
+.rd-3003 .h-shaft { display: grid; grid-template-columns: minmax(230px, 1fr) minmax(0, 620px) minmax(230px, 1fr); width: min(1500px, 100%); margin: 0 auto; }
+.rd-3003 .h-side { position: sticky; top: max(90px, 50vh - 280px); height: min(600px, 100vh - 130px); } .rd-3003 .h-side canvas { display: block; width: 100%; height: 100%; }
+.rd-3003 .h-panel { display: block; width: 74px; } .rd-3003 .h-side .h-panel { position: absolute; right: 14px; top: 10%; width: 92px; }
+.rd-3003 .h-both { display: none; }
+.rd-3003 .h-talk { padding: 60px 0 70px; font-size: 26px; line-height: 1.42; }
+.rd-3003 .h-say + .h-say { margin-top: 38px; } .rd-3003 .h-say.is-late { margin-top: 96px !important; }
+.rd-3003 .h-say b { font: 700 17px/1.5 'Archivo', sans-serif; color: #cfc2ab; } .rd-3003 .is-it b { color: #a9dcc2; }
+.rd-3003 .h-talk .h-hush { margin: 130px 0; color: #cfc2ab; font-style: italic; }
+.rd-3003 .h-end { margin-top: 90px !important; font: 700 60px/1.1 'Archivo', sans-serif; letter-spacing: -0.015em; text-wrap: balance; }
+.rd-3003 .h-in.is-out { padding: 30px 0 80px; }
+.rd-3003 .is-gone { padding: 80px 0 90px; width: min(820px, 100% - 48px); } .rd-3003 .h-gone { font-size: 44px; line-height: 1.16; }
+
+.rd-3003 .h-foot { width: min(1240px, 100% - 160px); margin: 0 auto; padding: 60px 0 80px; border-top: 1px solid var(--pl); font: 400 18px/1.55 'Archivo', sans-serif; }
+.rd-3003 .h-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; } .rd-3003 .h-nextname { font-weight: 700; color: var(--pi2); }
+.rd-3003 .rp-next { display: block; padding: 10px 0 22px; margin-bottom: 26px; border-bottom: 1px solid var(--pl); text-underline-offset: 4px; } .rd-3003 .rp-next b { font-size: 24px; } .rd-3003 .rp-next .rp-nn { font-size: 24px; } .rd-3003 .rp-next .rp-nw { display: block; margin-top: 4px; }
+.rd-3003 .h-small { margin-top: 44px; font-size: 16px; color: var(--pi2); } .rd-3003 .h-small p + p { margin-top: 12px; } .rd-3003 .h-links { display: flex; flex-wrap: wrap; gap: 4px 28px; }
+
+@media (max-width: 1080px) {
+  .rd-3003 .h-shaft { display: block; width: 100%; } .rd-3003 .h-side { display: none; }
+  .rd-3003 .h-talk { width: min(640px, 100% - 48px); margin: 0 auto; }
+  /* the lamp's glow ends above that band, or the solid band shows as a box over it */
+  .rd-3003 .h-lift { background: radial-gradient(ellipse 90% 236px at 50% 0, #57503f, transparent), #2a2620; }
+  /* no room at the sides: the two stay at the top all through the talk, in a solid band from edge to edge that the lines roll behind; with the bar of the site back, under it */
+  .rd-3003 .h-both { display: block; position: sticky; top: 0; z-index: 2; padding-top: 8px; background: #2a2620; border-bottom: 1px solid #6e6354; }
+  .rd-3003[data-bar='on'] .h-both { top: calc(53px + env(safe-area-inset-top, 0px)); }
+  .rd-3003 .h-both canvas { display: block; width: min(520px, 100%); height: 104px; margin: 0 auto; } .rd-3003 .h-both .h-panel { position: absolute; right: calc(50% - 244px); top: 28px; width: 40px; }
+  .rd-3003 .h-three, .rd-3003 .is-joined { grid-template-columns: 1fr; gap: 24px; }
+}
+@media (max-width: 760px) {
+  .rd-3003 { font-size: 20px; }
+  .rd-3003 :is(.h-part, .is-price, .is-ahead, .h-foot) { width: calc(100% - 44px); padding: 56px 0; }
+  .rd-3003 .h-strip { height: 214px; } .rd-3003 .h-strip.is-decks { height: 300px; } .rd-3003 .h-strip.is-tight { height: 270px; } .rd-3003 .h-strip.is-feet { height: 150px; } .rd-3003 .h-strip.is-last { height: 290px; }
+  .rd-3003 .h-part.is-open { padding: 92px 0 30px; } .rd-3003 h1 { font-size: 17px; } .rd-3003 .h-first { grid-template-columns: 1fr; gap: 18px; margin-top: 14px; } .rd-3003 .h-lead { font-size: 36px; } .rd-3003 .h-what { font-size: 20px; }
+  .rd-3003 .h-who { margin-top: 38px !important; font-size: 17px; } .rd-3003 .h-sign { margin-top: 22px !important; font-size: 28px; }
+  .rd-3003 .is-beetle { grid-template-columns: 1fr; gap: 22px; padding-top: 0; font-size: 18px; } .rd-3003 .is-city, .rd-3003 .is-lumps, .rd-3003 .is-rant, .rd-3003 .h-cols { grid-template-columns: 1fr; gap: 24px; } .rd-3003 .is-city { font-size: 21px; } .rd-3003 .is-city p + p { font-size: 18px; }
+  .rd-3003 .is-lumps :is(p:nth-child(3), .h-sign) { grid-column: 1; } .rd-3003 .is-streets { width: min(290px, 100% - 44px); }
+  .rd-3003 .is-life { font-size: 18px; } .rd-3003 .is-life p:first-child { font-size: 26px; } .rd-3003 .h-loves p { font-size: 23px; } .rd-3003 .h-loves p + p { padding-left: 16px; } .rd-3003 .h-loves p:nth-child(3) { padding-left: 32px; } .rd-3003 .h-next { grid-column: 1; }
+  .rd-3003 .is-price > div:first-child, .rd-3003 .is-joined, .rd-3003 .h-two { font-size: 18px; } .rd-3003 .h-boone { margin-top: 40px; font-size: 24px; } .rd-3003 .is-past { padding: 50px 0 34px; font-size: 27px; } .rd-3003 .is-joined { padding: 40px 0; }
+  .rd-3003 h2 { font-size: 42px; } .rd-3003 .h-two { columns: 1; margin-top: 30px; } .rd-3003 .is-ahead { font-size: 19px; } .rd-3003 .is-ahead p:nth-child(3) { font-size: 28px; margin: 34px 0; }
+  .rd-3003 .h-in { width: calc(100% - 44px); padding: 64px 0 20px; font-size: 21px; }
+  .rd-3003 .h-talk { width: calc(100% - 44px); padding: 34px 0 40px; font-size: 21px; } .rd-3003 .h-say + .h-say { margin-top: 28px; } .rd-3003 .h-say.is-late { margin-top: 72px !important; } .rd-3003 .h-talk .h-hush { margin: 90px 0; } .rd-3003 .h-end { font-size: 44px; }
+  .rd-3003 .is-gone { width: calc(100% - 44px); padding: 50px 0 60px; } .rd-3003 .h-gone { font-size: 32px; }
+  .rd-3003 .h-both .h-panel { right: 22px; }
+}
+.rd-3003 .rp-kin span { display: block; }

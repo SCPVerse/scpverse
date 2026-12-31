@@ -1,7 +1,0 @@
-/* The words are printed on the lid of a pizza box, with its fold and its tab. */
-.sfr.fr-458.is-full .fr-t { --pi2: #4a3423; background: #d3a469; box-shadow: inset 0 0 0 12px #d3a469, inset 0 0 0 14px #b07c40; }
-.sfr.fr-458.is-full .fr-t { padding: clamp(30px, 3vw, 44px); }
-@media (min-width: 861px) {
-  .sfr.fr-458.is-full .fr-t { position: relative; justify-self: end; width: min(38%, 500px); margin-right: clamp(14px, 1.6vw, 24px); }
-  .sfr.fr-458.is-full .fr-t::after { content: ''; position: absolute; left: 34%; right: 34%; top: 100%; height: 26px; background: #bf8f55; clip-path: polygon(0 0, 100% 0, 88% 100%, 12% 100%); }
-}

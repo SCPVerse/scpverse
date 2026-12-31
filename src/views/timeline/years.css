@@ -1,0 +1,36 @@
+/* root: .tl; night: years */
+/* S32: the calendar at the end of the timeline. A pale wall after the long blue strip. */
+.yr { position: relative; scroll-margin-top: 56px; background: #dfe3df; color: #1b1d1c; font: 400 17.5px/1.5 'Archivo', system-ui, sans-serif; }
+.yr :focus-visible { outline-color: #1b1d1c; }
+.yr-t { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 420px); gap: clamp(24px, 6vw, 90px); align-items: center; max-width: 1180px; margin: 0 auto; padding: clamp(28px, 5vw, 70px) clamp(16px, 4vw, 48px); }
+.yr .yr-h { font-size: clamp(2.7rem, 6.6vw, 5.8rem); font-weight: 800; font-stretch: 70%; line-height: 0.94; text-wrap: balance; }
+.yr-t p { margin-top: 18px; max-width: 44ch; font-size: 1.15rem; }
+.yr-c { position: relative; min-width: 0; container-type: inline-size; }
+.yr-s { position: relative; background: #fffdf7; text-align: center; box-shadow: 0 1px 0 #cfd2cc, 0 4px 0 #f6f4ee, 0 5px 0 #cfd2cc, 0 8px 0 #f6f4ee, 0 26px 44px rgb(30 40 35 / 0.3); }
+.yr-s i { display: block; height: 46px; background: #c22f1d radial-gradient(circle, #dfe3df 6px, transparent 6.6px) 0 0 / 44px 46px; }
+.yr-s b { display: block; padding: 0.02em 0 0.1em; font-size: 37cqi; font-weight: 800; font-stretch: 62%; line-height: 1; letter-spacing: -0.03em; }
+.yr-s.is-torn { position: absolute; inset: 0; z-index: 2; pointer-events: none; box-shadow: none; }
+.yr-n { display: grid; grid-template-columns: 56px 1fr 56px; gap: 8px; margin-top: 26px; }
+.yr-n button { min-height: 56px; background: #1b1d1c; color: #fffdf7; font-weight: 700; font-size: 17px; display: grid; place-items: center; }
+.yr-n button:disabled { background: #8f9691; }
+.yr-n button:not(:disabled):hover { background: #c22f1d; }
+.yr-m { scroll-margin-top: 56px; max-width: 1180px; margin: 0 auto; padding: 10px clamp(16px, 4vw, 48px) 90px; }
+.yr-m .yr-g { font-size: clamp(1.8rem, 3.8vw, 3.1rem); font-weight: 800; font-stretch: 74%; line-height: 1.02; text-wrap: balance; max-width: 24ch; }
+.yr-m .yr-g:focus { outline: none; }
+.yr-l { margin-top: 34px; }
+.yr-l > li { display: grid; grid-template-columns: 150px minmax(0, 1fr) 96px; gap: 14px 34px; padding: 22px 0; border-top: 2px solid #1b1d1c; align-items: start; }
+.yr-l > li > b { font-size: 3.4rem; font-weight: 800; font-stretch: 64%; line-height: 0.85; }
+.yr-l p + p { margin-top: 10px; }
+.yr-l p { max-width: 62ch; }
+.yr-l small { font-size: 15px; color: #4b524e; }
+.yr-l .cv { display: block; aspect-ratio: 2 / 3; }
+.yr-l .cov, .yr-3 .cov { display: block; width: 100%; height: 100%; }
+.yr-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 24px 0 0; }
+.yr-3 a { display: grid; grid-template-columns: 104px 1fr; gap: 16px; align-items: start; text-decoration: none; color: inherit; }
+.yr-3 .cv { aspect-ratio: 2 / 3; display: block; }
+.yr-3 b { display: block; line-height: 1.2; font-size: 1.15rem; }
+.yr-3 a:hover b { text-decoration: underline; }
+.yr-3 span { display: block; margin-top: 6px; font-size: 1rem; }
+.yr-m section { margin-top: 60px; }
+@media (max-width: 760px) { .yr-t { grid-template-columns: minmax(0, 1fr); } .yr-l > li { grid-template-columns: minmax(0, 1fr) 76px; } .yr-l > li > b { grid-column: 1 / -1; } .yr-3 { grid-template-columns: minmax(0, 1fr); } }
+html[data-light='dark'] .yr .yr-s { color: #1b1d1c; }

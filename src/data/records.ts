@@ -1,6 +1,6 @@
 // J3/U13: how each thing kept about the visitor reads in words, in their folder. Pages save with record() from src/ui/game.ts
 // as rec.<id>.<what>; the id is the room's slug ("scp-3008", "dispatch").
-import { about4000 } from '../views/pages/scp4000-about'
+import { about4000 } from '../scp/4000/about'
 import type { Lang } from '../i18n'
 import { getNote } from '../store'
 

@@ -1,0 +1,4 @@
+/* root: everywhere */
+.sfr.fr-003.is-full .fr-t { width: min(28.5vw, 520px); padding-inline: 0; margin-left: clamp(18px, 4vw, 64px); background: none; }
+.sfr.fr-003.is-full .fr-t h1 { font-size: clamp(2.6rem, 4.5vw, 5.2rem); }
+@media (max-width: 860px) { .sfr.fr-003.is-full .fr-t { width: auto; margin: 0; padding-inline: 18px; } }

@@ -1,6 +1,0 @@
-/* His cube, from the helicopter. Nobody films the inside: the lit squares are his steps on the floor. */
-@media (min-width: 861px) {
-  .sfr.fr-096.is-full .fr-h { --pi: #fff; --pi2: #dfe3e6; color: #fff; }
-  .sfr.fr-096.is-full .fr-t { background: none; }
-  .sfr.fr-096.is-full .fr-pic::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #14181c 0 24%, #14181ce0 38%, transparent 58%); }
-}

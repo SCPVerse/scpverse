@@ -1,4 +1,4 @@
-// The gatehouse tray. Takes exactly what site/src/views/contact.ts sends.
+// The gatehouse tray. Takes exactly what site/src/views/contact/index.ts sends.
 import { Fail, json, notElsewhere, readJson, text, textOrNull } from './http.ts'
 import { take } from './limits.ts'
 import { DAY, HOUR, type Ctx } from './types.ts'

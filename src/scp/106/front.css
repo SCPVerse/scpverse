@@ -1,0 +1,5 @@
+/* root: everywhere */
+/* The words are on the wall itself. */
+.sfr.fr-106.is-full .fr-t { background: none; }
+/* small screen on its side: the stain at the left would sit under the words */
+@media (min-width: 861px) and (max-width: 1150px) and (min-aspect-ratio: 5/4) { .sfr.fr-106 .fr-pic img { object-position: 0 60% !important; } }

@@ -1,0 +1,151 @@
+/* root: .sp-3309 */
+/* SCP-3309: a mint desk by a window in the morning. Violet copying ink, which light really does eat; graphite for what the
+   visitor says; one coral slip. The violet leaves the page little by little and the graphite never does. */
+.sp-3309 { --pg: #c9ddd0; --pi: #1f2d29; --pi2: #435650; --pa: #4b2292; --pl: rgb(31 45 41 / 0.26); --ph: 'Sofia Sans', system-ui, sans-serif; --pb: 'Sofia Sans', system-ui, sans-serif; }
+.wg { --rh: 58px; --ink: #1f2d29; position: relative; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1.02fr) minmax(0, 1fr); gap: 18px clamp(28px, 5vw, 84px); height: 100svh; min-height: 640px; max-height: 1040px; padding: 78px clamp(24px, 5.4vw, 92px) 34px; overflow: hidden; color: var(--ink); user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+  background: linear-gradient(104deg, transparent 8%, rgb(255 255 240 / 0.42) 8.2% 27%, transparent 27.2% 30%, rgb(255 255 240 / 0.42) 30.2% 49%, transparent 49.2%), #c9ddd0; transition: background-color 1.6s, color 1.2s; }
+.wg [hidden] { display: none; }
+.wg button { -webkit-tap-highlight-color: transparent; color: inherit; font: inherit; }
+.wg :focus-visible { outline: 3px solid #4b2292; outline-offset: 2px; }
+.wg-t { align-self: end; font-size: clamp(40px, 4.8vw, 72px); font-weight: 900; line-height: 0.92; letter-spacing: -0.035em; }
+.wg-t span { display: block; margin-top: 8px; font-size: clamp(18px, 1.5vw, 22px); font-weight: 600; line-height: 1.2; letter-spacing: 0; }
+.wg-say { align-self: end; min-height: 4.4em; display: flex; flex-direction: column; justify-content: flex-end; font-size: clamp(19px, 1.6vw, 23px); font-weight: 600; line-height: 1.28; text-wrap: pretty; }
+.wg-say b { font-size: 16px; font-weight: 500; color: #435650; transition: color 1.2s; }
+.wg-say.is-new span { animation: wg-in 320ms ease-out; }
+@keyframes wg-in { from { opacity: 0; transform: translateY(6px); } }
+
+/* the sheet, and what is typed on it */
+.wg-sheet { position: relative; min-height: 0; }
+.wg-paper { --ph: clamp(130px, 13vw, 200px); position: relative; display: flex; flex-direction: column; align-items: flex-start; height: 100%; padding: clamp(24px, 3.4vh, 40px) clamp(24px, 2.8vw, 46px); background: #fcfaff; box-shadow: 0 1px 0 #ded5ee, 0 18px 34px -18px rgb(31 45 41 / 0.55); rotate: -0.8deg; font-family: 'Courier Prime', monospace; color: #4b2292; }
+.wg-sheet.is-new .wg-paper { animation: wg-sheet 620ms cubic-bezier(0.2, 0.8, 0.3, 1); }
+@keyframes wg-sheet { from { transform: translate(-30%, 30%) rotate(-9deg); opacity: 0; } }
+.wg-photo { position: absolute; right: clamp(20px, 2.4vw, 38px); top: clamp(20px, 3vh, 34px); width: var(--ph); padding: 8px 8px 24px; background: #fff; box-shadow: 0 0 0 1px #ded5ee, 0 8px 14px -8px rgb(31 45 41 / 0.5); rotate: 3deg; }
+.wg-photo svg { display: block; width: 100%; background: #f6f2fb; } .wg-photo svg > * { transition: opacity 2.4s ease; }
+[data-left='2'] .wg-photo svg > * { opacity: 0.78; } [data-left='1'] .wg-photo svg > * { opacity: 0.56; } [data-left='0'] .wg-photo svg > * { opacity: 0.32; }
+.wg-reg { font-size: 17px; font-weight: 700; white-space: nowrap; }
+/* its number went first */
+.wg-reg i { display: inline-block; width: 0.62em; height: 0.9em; margin-left: 2px; vertical-align: -0.1em; background: #4b2292; opacity: 0.13; filter: blur(2.5px); }
+.wg-line { display: block; width: fit-content; max-width: calc(100% + 10px); margin: 12px 0 0 -10px; padding: 8px 10px; border: 0; background: none; text-align: left; font: 700 clamp(18px, 1.5vw, 22px)/1.36 'Courier Prime', monospace !important; cursor: default; }
+.wg-line:not(:disabled) { cursor: grab; touch-action: none; }
+.wg-line:not(:disabled):hover { background: #ece4f8; }
+.wg-line.is-next { background: #ece4f8; box-shadow: 0 10px 14px -10px rgb(75 34 146 / 0.6); }
+.wg-line.is-up i { opacity: 0.2; transition-duration: 120ms; transition-delay: 0s; }
+.wg-line i, .wg-by i { font-style: normal; transition: opacity 1.5s ease var(--d); }
+.wg-line.is-gone i { opacity: 0.2; }
+.wg-line:is([data-s='0'], [data-s='1']) { max-width: calc(100% - var(--ph) - 6px); }
+.wg-reg, .wg-by { max-width: calc(100% - var(--ph) - 20px); }
+.wg-by { order: -1; margin-top: 4px; font-size: 17px; line-height: 1.3; } .wg-reg { order: -2; }
+.sp-3309:is([data-st='away'], [data-st='end']) :is(.wg-line i, .wg-by i, .wg-reg, .wg-photo svg > *) { opacity: 0; }
+.wg-reg { transition: opacity 1.6s ease; }
+.wg-fly { position: fixed; z-index: 30; padding: 8px 10px; background: #f1eafb; color: #4b2292; font: 700 clamp(18px, 1.5vw, 22px)/1.36 'Courier Prime', monospace; box-shadow: 0 18px 26px -12px rgb(31 45 41 / 0.6); pointer-events: none; }
+.wg-mote { position: absolute; z-index: 20; font: 700 19px/1 'Courier Prime', monospace; color: #4b2292; pointer-events: none; opacity: 0; animation: wg-mote 2.2s ease-in; }
+@keyframes wg-mote { 12% { opacity: 0.75; } to { opacity: 0; transform: translate(var(--x), var(--y)) rotate(var(--r)); } }
+
+/* the note */
+.wg-note { position: absolute; right: -10px; bottom: 20px; width: min(420px, 88%); padding: 20px 24px 18px; background: #f9b9a3; color: #3d1a10; box-shadow: 0 14px 22px -14px rgb(31 45 41 / 0.7); rotate: 1.4deg; font-size: 19px; line-height: 1.34; transition: opacity 600ms, translate 600ms; }
+.wg-note::before { content: ''; position: absolute; right: 38px; top: -24px; width: 14px; height: 38px; border: 3px solid #435650; border-radius: 9px; }
+.wg-may { position: relative; display: block; width: 100%; min-height: 50px; margin-top: 8px; padding: 10px 0 6px; border: 0; border-bottom: 2px dashed #8c4a36; background: none; text-align: left; font-size: 21px !important; font-weight: 700 !important; cursor: pointer; }
+.wg-may span { display: inline-block; opacity: 0.66; transition: opacity 200ms; } .wg-may:hover span, .wg-may:focus-visible span { opacity: 0.9; }
+.wg-may::after { content: ''; position: absolute; left: -15px; bottom: 5px; width: 8px; height: 44px; border-radius: 3px 3px 5px 5px; background: linear-gradient(#e4664a 9%, #e9a92c 9% 78%, #f3e1bd 78% 93%, #1f2d29 93%); clip-path: polygon(0 0, 100% 0, 100% 80%, 50% 100%, 0 80%); rotate: -14deg; transform-origin: 50% 100%; animation: wg-pen 2.6s ease-in-out infinite; }
+@keyframes wg-pen { 50% { translate: 3px -5px; } }
+.is-asked .wg-may { border-bottom-color: transparent; } .is-asked .wg-may span { opacity: 1; animation: wg-write 1s linear; } .is-asked .wg-may::after { left: 100%; opacity: 0; animation: none; transition: left 1s linear, opacity 200ms 1s; }
+@keyframes wg-write { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 -2px 0 0); } }
+.wg-yes { display: none; padding-top: 6px; font-size: 20px; font-weight: 600; font-style: italic; line-height: 1.3; } .wg-yes b { display: block; font-size: 17px; font-weight: 500; font-style: normal; }
+.wg-note.is-yes .wg-yes { display: block; animation: wg-in 500ms ease-out; } .is-yes > p:first-child { display: none; }
+
+/* the card. What is in graphite stays */
+.wg-desk { position: relative; align-self: start; min-width: 0; }
+.wg-card { --mx: 64%; --my: 58%; position: relative; z-index: 2; padding: 14px 22px 18px; background: linear-gradient(#e4664a 0 0) 0 50px / 100% 2px no-repeat, #fffdf5; box-shadow: 0 1px 0 #e6e0cc, 0 20px 34px -18px rgb(31 45 41 / 0.6); rotate: 0.5deg; transition: background-color 1.6s, box-shadow 1.6s, rotate 200ms; }
+.wg-card h2 { height: 36px; margin-bottom: 8px; font-size: 19px; font-weight: 700; line-height: 32px; }
+.wg-card.is-over { rotate: 0deg; box-shadow: 0 0 0 3px #4b2292, 0 26px 40px -18px rgb(31 45 41 / 0.6); }
+.wg-lay { display: grid; place-items: center; min-height: 58px; margin-top: 8px; border: 2px dashed #8fa89c; font-size: 18px; font-weight: 600; color: #435650; }
+.is-empty .wg-lay { min-height: 150px; }
+.sp-3309[data-st='ask'] .is-empty { min-height: 230px; }
+.wg-row { display: grid; grid-template-columns: 1fr 26px; align-items: center; gap: 8px; width: 100%; height: var(--rh); padding: 0; border: 0; border-bottom: 1px solid #bcd3dc; background: none; text-align: left; touch-action: none; cursor: ns-resize; }
+.wg-dr { display: block; height: 100%; overflow: hidden; }
+.wg-tr { display: block; position: relative; height: 100%; }
+.wg-tr :is(b, i) { position: absolute; left: 0; right: 0; top: 0; display: flex; align-items: center; height: 100%; font-size: clamp(20px, 1.75vw, 25px); font-weight: 700; font-style: normal; line-height: 1.12; color: #1f2d29; }
+.wg-tr i:first-child { top: -100%; } .wg-tr i:last-child { top: 100%; }
+.wg-row.is-theirs b { font: 700 clamp(17px, 1.4vw, 20px)/1.15 'Courier Prime', monospace; color: #4b2292; }
+.wg-row.is-paling b { opacity: 0.42; transition: opacity 5s ease; }
+.wg-row.is-hole { background: repeating-linear-gradient(90deg, transparent 0 8px, #cdbde8 8px 14px) 0 78% / calc(100% - 40px) 2px no-repeat; }
+.wg-ud { width: 20px; height: 32px; fill: none; stroke: #6d8279; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.wg-row:is(:hover, .is-theirs) .wg-ud { stroke: #1f2d29; }
+.is-nudge .wg-tr { animation: wg-nudge 1.5s ease-in-out 2; }
+@keyframes wg-nudge { 30% { transform: translateY(-15px); } 60% { transform: none; } 80% { transform: translateY(9px); } }
+.wg-slot { animation: wg-in 260ms ease-out; } .wg-slot + .wg-slot { margin-top: 8px; }
+.wg-own { display: block; margin-top: 12px; font-size: 16px; font-weight: 600; color: #435650; }
+.wg-own input { display: block; width: 100%; height: 46px; margin-top: 2px; padding: 0 8px; border: 0; border-bottom: 2px solid #1f2d29; border-radius: 0; background: #eef5ee; color: #1f2d29; font: 700 20px/1 'Sofia Sans', sans-serif; user-select: text; -webkit-user-select: text; }
+:is(.wg-keep, .wg-next) { display: block; min-height: 52px; margin-top: 14px; padding: 0 26px; border: 0; background: #1f2d29; color: #fffdf5 !important; font-size: 19px !important; font-weight: 700 !important; cursor: pointer; }
+:is(.wg-keep, .wg-next):hover { background: #4b2292; }
+.wg-next { position: relative; z-index: 3; margin-top: 24px; }
+
+/* what stays */
+.wg-told { position: relative; padding: 6px 0 4px; animation: wg-in 900ms ease-out; } .wg-told:focus { outline: none; }
+.wg-told p { font-size: clamp(21px, 1.9vw, 27px); font-weight: 700; line-height: 1.32; text-wrap: pretty; } .wg-told p + p { margin-top: 8px; }
+.wg-told .wg-mine { font-style: italic; overflow-wrap: anywhere; } .wg-told .wg-first { margin-top: 18px; padding-top: 12px; border-top: 1px solid #bcd3dc; font-size: 18px; font-weight: 500; color: #435650; }
+.wg-gap { display: inline-block; width: 6.4em; height: 0.9em; vertical-align: -0.1em; border-bottom: 2px dashed #cdbde8; }
+/* the chair: warm where the hand is */
+.wg-card::after { content: ''; position: absolute; inset: 0; background: radial-gradient(circle 190px at var(--mx) var(--my), rgb(240 112 60 / 0.46), rgb(247 170 90 / 0.2) 55%, transparent); mix-blend-mode: multiply; opacity: 0; transition: opacity 1.4s; pointer-events: none; }
+.sp-3309[data-st='end'] [data-f='chair'] .wg-card::after, .sp-3309[data-st='end'] .wg[data-f='chair'] .wg-card::after { opacity: 0.62; animation: wg-warm 5s ease-in-out infinite; }
+.sp-3309[data-st='end'] .wg[data-f='chair'] .wg-card.is-hand::after { opacity: 1; animation: none; transition-duration: 400ms; }
+@keyframes wg-warm { 50% { opacity: 0.9; } }
+/* the lamp: the desk goes to evening and the card does not */
+.sp-3309[data-st='end'] .wg[data-f='lamp'] { --ink: #fdf3d8; background-color: #22383a; background-image: none; } .sp-3309[data-st='end'] .wg[data-f='lamp'] .wg-say b { color: #cfe0d6; }
+.sp-3309[data-st='end'] .wg[data-f='lamp'] .wg-paper { background: #6f8286; box-shadow: none; transition: background 1.6s; } .sp-3309[data-st='end'] .wg[data-f='lamp'] .wg-photo { background: #82959a; box-shadow: none; } .sp-3309[data-st='end'] .wg[data-f='lamp'] .wg-photo svg { background: #72868b; } .sp-3309[data-st='end'] .wg[data-f='lamp'] .wg-note { background: #bb8c7e; }
+.sp-3309[data-st='end'] .wg[data-f='lamp'] .wg-card { background-color: #ffeeb0; box-shadow: 0 0 50px 14px rgb(255 214 110 / 0.55), 0 0 170px 50px rgb(255 196 80 / 0.34); color: #1f2d29; }
+.sp-3309[data-st='end'] .wg[data-f='lamp'] .wg-next { background: #fdf3d8; color: #1f2d29 !important; }
+.sp-3309:has(.wg[data-f='lamp'])[data-st='end'] .sp-top { color: #fdf3d8; } .sp-3309:has(.wg[data-f='lamp'])[data-st='end'] .sp-top :is(.lang-b:not(.is-on), .sound-b, .mn-b) { background-color: #c9ddd0; color: #1f2d29; }
+/* the letter box: something came */
+.wg-post { position: absolute; z-index: 1; right: 26px; bottom: -76px; width: 190px; height: 110px; padding: 0; border: 0; background: none; rotate: 3deg; cursor: pointer; animation: wg-post 900ms 1.3s cubic-bezier(0.2, 0.8, 0.3, 1) both; }
+@keyframes wg-post { from { transform: translateY(var(--from, -112px)); } }
+.wg-post svg { position: absolute; inset: 0; width: 100%; height: 110px; filter: drop-shadow(0 6px 8px rgb(31 45 41 / 0.3)); } .wg-post b { position: absolute; left: 0; right: 0; top: 7px; text-align: center; font-size: 17px; font-weight: 700; color: #3d1a10; }
+.wg-post span { position: absolute; left: 8px; right: 8px; bottom: 26px; padding: 14px 12px; background: #fffdf5; box-shadow: 0 8px 14px -8px rgb(31 45 41 / 0.6); font-size: 18px; font-weight: 700; line-height: 1.24; color: #1f2d29; text-align: left; visibility: hidden; opacity: 0; transition: opacity 400ms, transform 500ms; transform: translateY(30px); }
+.wg-post.is-open { z-index: 3; cursor: default; } .wg-post.is-open span { visibility: visible; opacity: 1; transform: none; }
+
+/* a laptop: everything still fits, the button moves beside the line */
+@media (min-width: 861px) and (max-height: 800px) {
+  .wg { --rh: clamp(43px, 6.4vh, 52px); min-height: 600px; gap: 14px clamp(28px, 5vw, 84px); padding: 70px clamp(24px, 5.4vw, 92px) 20px; }
+  .wg-t { font-size: clamp(38px, 4vw, 54px); } .wg-t span { margin-top: 4px; font-size: 18px; } .wg-say { min-height: 3.9em; font-size: 19px; }
+  .wg-paper { --ph: clamp(108px, 10.8vw, 148px); padding: 20px 26px; } .wg-line { margin-top: 5px; } .wg-line, .wg-fly { font-size: 18px !important; line-height: 1.3 !important; } .wg-photo { top: 18px; right: 20px; }
+  .wg-card { padding-bottom: 14px; } .wg-own { margin-top: 8px; padding-right: 200px; } .wg-keep { position: absolute; right: 22px; bottom: 14px; min-height: 46px; margin: 0; padding: 0 18px; font-size: 18px !important; } .wg-next { margin-top: 16px; }
+  .wg-tr :is(b, i) { font-size: 20px; } .wg-told p { font-size: 21px; }
+  .sp-3309:not([data-st='ask'], [data-st='end']) .wg-note { opacity: 0; translate: 0 40px; visibility: hidden; transition: opacity 500ms, translate 500ms, visibility 0s 500ms; }
+}
+@media (max-width: 860px), (max-aspect-ratio: 1 / 1) {
+  .wg { --rh: 46px; display: flex; flex-direction: column; gap: 8px; min-height: 600px; max-height: 900px; padding: 64px 12px 10px; }
+  .wg-t { align-self: flex-start; width: 168px; font-size: 32px; line-height: 1; } .wg-t span { margin-top: 2px; font-size: 16px; line-height: 1.12; }
+  .wg-say { align-self: stretch; min-height: 0; justify-content: flex-start; font-size: 17.5px; line-height: 1.22; } .sp-3309:not([data-st='ask']) .wg-say b { display: none; } .wg-say b { font-size: 15px; }
+  .wg-sheet { flex: 1 1 0; }
+  .wg-paper { --ph: 88px; height: auto; min-height: 100%; padding: 12px 14px 14px; rotate: -0.5deg; }
+  .wg-photo { right: 8px; top: 8px; padding: 4px 4px 12px; transition: width 700ms 1.4s; } [data-left='0'] .wg-photo { width: 46px; padding-bottom: 6px; } .sp-3309[data-st='end'] .wg-photo { width: 88px; padding-bottom: 12px; } .wg-reg { font-size: 15px; } .wg-by { order: 1; max-width: none; margin-top: 6px; font-size: 15px; }
+  .wg-line[data-s='1'] { max-width: calc(100% + 6px); } .wg-line.is-gone[data-s='0'] ~ .wg-line[data-s='1'], .wg-line.is-gone[data-s='0'] ~ .is-gone[data-s='1'] ~ .wg-line[data-s='2'] { max-width: calc(100% - var(--ph) - 2px); }
+  .wg-line, .wg-fly { font-size: 16px !important; line-height: 1.22 !important; } .wg-line { margin: 4px 0 0 -6px; padding: 4px 6px; min-height: 46px; max-height: 92px; overflow: hidden; transition: max-height 700ms ease, min-height 700ms ease; }
+  .wg-line.is-gone { min-height: 0; max-height: 25px; transition-delay: 1.6s; } [data-left='0'] .wg-line.is-gone { max-height: 0; padding-block: 0; margin-top: 0; }
+  .wg-note { right: 0; left: 4px; bottom: 8px; width: auto; padding: 16px 18px 14px; font-size: 18px; } .wg-yes { font-size: 19px; }
+  .sp-3309:not([data-st='ask']) .wg-note { opacity: 0; translate: 0 40px; visibility: hidden; transition: opacity 500ms, translate 500ms, visibility 0s 500ms; }
+  .sp-3309[data-st='ask'] .wg-desk { display: none; }
+  .wg-desk { align-self: stretch; flex: none; }
+  .wg-card { padding: 4px 14px 10px; background: linear-gradient(#e4664a 0 0) 0 0 / 100% 3px no-repeat, #fffdf5; rotate: none; } .wg-card h2 { display: none; }
+  .is-empty .wg-lay { min-height: 84px; } .wg-lay { min-height: 48px; font-size: 17px; }
+  .wg-tr :is(b, i) { font-size: 18.5px; line-height: 1.08; } .wg-row.is-theirs b { font-size: 16px; line-height: 1.08; }
+  .wg-slot + .wg-slot { margin-top: 0; }
+  .wg-own { margin-top: 6px; font-size: 15px; line-height: 1.2; } .wg-own input { height: 40px; font-size: 18px; }
+  .wg-keep { width: 100%; min-height: 46px; margin-top: 8px; } .wg-next { width: 100%; min-height: 48px; margin-top: 12px; }
+  .wg-told { padding-top: 10px; } .wg-told p { font-size: 20px; line-height: 1.26; } .wg-told p + p { margin-top: 5px; } .wg-told .wg-first { margin-top: 10px; padding-top: 8px; font-size: 16px; }
+  .wg-post { --from: 74px; right: 18px; bottom: auto; top: -60px; transition: top 500ms; } .wg-post.is-open { top: -104px; width: 262px; } .wg-post span { bottom: 12px; }
+}
+.calm .wg *, .calm .wg { animation: none !important; } .calm .wg-line i, .calm .wg-by i { transition-duration: 300ms; transition-delay: 0s; }
+@media (prefers-reduced-motion: reduce) { .wg, .wg * { animation: none !important; } .wg-line i, .wg-by i { transition-duration: 300ms; transition-delay: 0s; } }
+/* a tablet standing up */
+@media (min-width: 600px) and (max-width: 860px), (min-width: 600px) and (max-aspect-ratio: 1 / 1) {
+  .wg { --rh: 56px; gap: 14px; min-height: 860px; max-height: 1180px; padding: 78px 34px 26px; } .wg-t { width: auto; font-size: 54px; } .wg-t span { font-size: 20px; } .wg-say { font-size: 22px; }
+  .wg-paper { --ph: 176px; padding: 24px 30px; } .wg-photo { right: 24px; top: 22px; padding: 7px 7px 22px; } .sp-3309[data-st='end'] .wg-photo { width: 176px; padding-bottom: 22px; } [data-left='0'] .wg-photo { width: 110px; padding-bottom: 14px; } .wg-reg, .wg-by { font-size: 17px; }
+  .wg-line, .wg-fly { font-size: 21px !important; line-height: 1.34 !important; } .wg-line { margin-top: 10px; max-height: 130px; } .wg-line.is-gone { max-height: 34px; } .wg-line[data-s='1'] { max-width: calc(100% - var(--ph) - 6px); }
+  .wg-note { left: auto; right: -8px; bottom: 26px; width: 440px; font-size: 20px; } .wg-card { padding: 10px 26px 20px; } .wg-tr :is(b, i) { font-size: 23px; } .wg-row.is-theirs b { font-size: 19px; } .wg-own { font-size: 16px; } .wg-own input { height: 48px; font-size: 21px; } .wg-told p { font-size: 25px; } .wg-told .wg-first { font-size: 18px; }
+}
+/* a short phone: by the time the card is full, what shows of the sheet is blank */
+@media (max-width: 860px) and (max-height: 720px) { .sp-3309[data-st='bring'] .wg-by { opacity: 0; transition: opacity 600ms; } .sp-3309[data-st='bring'] [data-left='0'] :is(.wg-reg, .wg-by, .wg-photo) { opacity: 0; transition: opacity 1.2s 1s; } }
+@media (max-width: 379px) { .wg-t { width: 150px; font-size: 29px; } .wg-reg { font-size: 14px; } }
+/* on a phone the offer of sound sits beside the title, where nothing is ever touched */
+@media (max-width: 479px) { body:has(> #app > .sp-3309) > .gate-offer { inset: 64px 10px auto auto; } body:has(> #app > .sp-3309) > .gate-offer button { min-width: 44px; min-height: 44px; padding: 0 10px; gap: 8px; font-size: 15px; } }

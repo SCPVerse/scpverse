@@ -11,8 +11,8 @@ import { bindTopbar, calmToggle, langSwitch } from './topbar'
 import { icons } from './icons'
 import { beta as BETA } from '../data/beta'
 import { rating } from './rating'
-import { BOOT, runBoot } from './boot'
-import { gateBar, gateEye, gateMan, gateMark, liveGate } from './place-gate'
+import { frameGate, gateArt, PHONE } from './gate-art'
+import { liveGate } from './place-gate'
 
 let resolveEntered: () => void = () => {}
 const entered = new Promise<void>((r) => (resolveEntered = r))
@@ -72,12 +72,6 @@ function offerSound(): void {
 
 /** P4: a page of an SCP is the first thing this person sees of the site. SCP-2521 and SCP-055 are left alone. */
 const newHere = () => /^\/(scp|file)\//.test(pageAt()) && !/\/(2521|055)$/.test(pageAt()) && !getNote('first.step', 0) && !getNote('trail.hi', 0) && !Object.keys(getNote<Record<string, number>>('been', {})).length && Object.keys(getMine().seen).length < 2
-
-/** The gatehouse at the end of the road, with the intern on duty. The colours are in gate.css: dusk, or night with the light off. */
-export const gateArt = `<svg class="gate-art" viewBox="0 0 1440 900" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><path class="g-m1" d="M0 610 150 500l110 70 190-170 170 150 150-110 190 150 180-190 210 170 90-60 240 150v330H0z"/>${gateEye}<path class="g-m2" d="M0 700 210 600l180 80 260-130 230 120 220-90 340 130 260-90v290H0z"/><path class="g-gr" d="M-900 742h3200v1400H-900z"/><path class="g-rd" d="M600 1700Q640 1060 760 900q70-90 210-158h92q-30 70-20 158 30 400 170 800z"/>
-  <path d="M880 470h430v274H880z" fill="#fff3da"/><path d="M1236 470h74v274h-74z" fill="#e2c9a0"/><path d="M846 472 886 404h420l38 68z" fill="#1f4f60"/><path d="M1300 404h6l38 68h-44z" fill="#173b48"/><path d="M930 520h208v136H930z" fill="#24333c"/><path class="g-li" d="M930 520h208v136H930z" fill="#ffd27a"/>
-  <clipPath id="gt-w"><path d="M930 500h208v156H930z"/></clipPath><g clip-path="url(#gt-w)">${gateMan}</g><path d="M916 652h236v18H916z" fill="#8f1f10"/><path d="M1176 540h84v204h-84z" fill="#24140f"/><path d="M1260 540l40 16v204l-40-16z" fill="#8f1f10"/><circle cx="1270" cy="652" r="5" fill="#ffd27a"/>
-  <path d="M724 742V640h18v102z" fill="#24333c"/>${gateBar}${gateMark}<g data-g="sign"><path class="g-sg" d="M932 420h326v36H932z" fill="#fff3da"/><text x="1095" y="446" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="800" font-size="25" fill="#24140f" data-i18n="gate.sign"></text></g></svg>`
 
 /** C7: the second day. The gatehouse is shown once more, and he knows who it is. */
 const BACK = {
@@ -144,11 +138,14 @@ export function showGate(skip: boolean, show = false): void {
   const small = matchMedia('(max-width: 720px)')
   const crop = () => {
     const a = el.querySelector('.gate-art')!
-    a.setAttribute('viewBox', small.matches ? '836 392 500 372' : '0 0 1440 900')
-    a.setAttribute('preserveAspectRatio', small.matches ? 'xMidYMax meet' : 'xMaxYMax slice')
+    if (small.matches) {
+      a.setAttribute('viewBox', PHONE)
+      return a.setAttribute('preserveAspectRatio', 'xMidYMax meet')
+    }
+    const box = (q: string) => el.querySelector(q)!.getBoundingClientRect()
+    const right = Math.max(...['.gate-word', '.gate-lead', '.gate-actions'].map((q) => { const r = document.createRange(); r.selectNodeContents(el.querySelector(q)!); return r.getBoundingClientRect().right }))
+    frameGate(a, el.clientWidth, el.clientHeight, right, box('.gate-more').bottom, box('.gate-foot').height + 22)
   }
-  crop()
-  small.addEventListener('change', crop)
   let sound = saved !== 'quiet' || show
   let asking = false
   const refresh = () => {
@@ -173,8 +170,11 @@ export function showGate(skip: boolean, show = false): void {
     b.innerHTML = `${sound ? icons.soundOn : icons.soundOff}<span>${t().gate[sound ? 'soundOn' : 'soundOff']}</span>`
   }
   refresh()
+  crop()
+  window.addEventListener('resize', crop)
+  void document.fonts?.ready.then(crop)
   const live = liveGate(el, reduced)
-  const offLang = onLang(refresh)
+  const offLang = onLang(() => { refresh(); crop() })
   const offTop = bindTopbar(el)
 
   if (!reduced) gsap.fromTo(el.querySelectorAll('.gate-word, .gate-lead, .gate-actions, .gate-more'), { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, stagger: 0.08, ease: 'expo.out', clearProps: 'transform,opacity' })
@@ -185,12 +185,12 @@ export function showGate(skip: boolean, show = false): void {
     startAudio(sound)
     if (sound) live.hear()
   })
-  void import('../views/minute').catch(() => {})
+  void import('../views/first').catch(() => {})
 
   // the notices open in silence
-  el.querySelectorAll('.gate-foot a').forEach((a) => a.addEventListener('click', () => enter(false)))
-  /** `day`: through the gatehouse and straight to a page, with no machine to start up. */
-  const enter = (withSound: boolean, day = false, to = '/first') => {
+  el.querySelectorAll('.gate-foot a').forEach((a) => a.addEventListener('click', () => enter(false, false, '/', false)))
+  /** Through the gatehouse. `day`: straight to a page; without it, up to the globe. */
+  const enter = (withSound: boolean, day = false, to = '/first', stamped = true) => {
     startAudio(withSound)
     setNote('gate', withSound ? 'sound' : 'quiet')
     playUi('open')
@@ -202,7 +202,7 @@ export function showGate(skip: boolean, show = false): void {
       el.remove()
       document.body.classList.remove('gate-open')
     }
-    small.removeEventListener('change', crop)
+    window.removeEventListener('resize', crop)
     if (day) {
       el.querySelectorAll('button').forEach((b) => (b.disabled = true))
       live.hear()
@@ -220,15 +220,20 @@ export function showGate(skip: boolean, show = false): void {
       return resolveEntered()
     }
     ;(document.getElementById('main') as HTMLElement | null)?.focus({ preventScroll: true })
-    if (reduced || BOOT === 'c') {
+    // a notice opens at once: whoever reads the small print is not coming in yet
+    if (reduced || !stamped) {
       resolveEntered()
       if (reduced) done()
-      else gsap.to(el, { clipPath: 'inset(0 0 100% 0)', duration: 0.9, ease: 'expo.inOut', onComplete: done })
+      else gsap.to(el, { opacity: 0, duration: 0.35, ease: 'power2.out', onComplete: done })
       return
     }
-    // The gate goes dark, the terminal boots behind it, then the picture powers on.
-    gsap.to(el, { opacity: 0, duration: 0.22, ease: 'power2.in', onComplete: done })
-    void runBoot().then(resolveEntered)
+    // up to the globe by the same door as everybody (30/12/2026: a black terminal used to play here, in a style of its own)
+    el.querySelectorAll('button').forEach((k) => (k.disabled = true))
+    live.hear()
+    void live.leave(back ? BACK[getLang()].stamp : undefined).then(() => {
+      resolveEntered()
+      gsap.to(el, { opacity: 0, duration: 0.6, ease: 'power2.out', onComplete: done })
+    })
   }
   el.querySelector('.gate-day')!.addEventListener('click', () => {
     if (!back) return enter(sound, true)
@@ -242,6 +247,7 @@ export function showGate(skip: boolean, show = false): void {
     asking = true
     refresh()
     el.classList.add('is-asking')
+    crop()
     el.querySelector<HTMLElement>('select')!.focus({ preventScroll: true })
   })
   el.querySelector('.gate-actions')!.addEventListener('change', (e) => setNote('years.at', Number((e.target as HTMLSelectElement).value)))

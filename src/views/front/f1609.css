@@ -1,3 +1,0 @@
-/* The heap of chips that covers the bed also covers the edge between the picture and the page. */
-.sfr.sfr.fr-1609 .fr-t { position: relative; padding-top: 52px !important; }
-.sfr.sfr.fr-1609 .fr-t::before { content: ''; position: absolute; inset: -34px 0 auto; height: 64px; background: url(/capa/1609-chips.svg) 50% 0 repeat-x; }

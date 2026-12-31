@@ -1,8 +1,0 @@
-/* The sash window of that house, with the shutter the Foundation put on the street side pulled half up. */
-.sfr.fr-1171 main { padding: 0; }
-.sfr.fr-1171 { background: repeating-linear-gradient(#e9dfc4 0 74px, #ddd0ab 74px 76px); }
-.sfr.fr-1171.is-card .fr-pic { box-sizing: border-box; aspect-ratio: 1.24; padding: 0; background: #fffaf0; box-shadow: 0 0 0 3px #17302f; }
-.sfr.fr-1171.is-card .fr-pic img { inset: 22% 4% 6%; width: 92%; height: 72%; box-shadow: 0 0 0 3px #17302f; }
-.sfr.fr-1171.is-card .fr-pic::before { content: ''; position: absolute; z-index: 1; inset: 3% 2.5% auto; height: 21%; background: repeating-linear-gradient(#a8b9a6 0 calc(20% - 3px), #17302f calc(20% - 3px) 20%); box-shadow: 0 0 0 3px #17302f; }
-.sfr.fr-1171.is-card .fr-pic::after { content: ''; position: absolute; left: -4%; right: -4%; bottom: -22px; height: 22px; background: #fffaf0; box-shadow: 0 0 0 3px #17302f; }
-@media (max-width: 860px) { .sfr.fr-1171.is-card .fr-h { grid-template-rows: auto auto; } .sfr.fr-1171.is-card .fr-pic { width: min(76vw, 40svh); aspect-ratio: 1.24; margin: 76px auto 34px; } .sfr.fr-1171.is-card .fr-pic::after { height: 14px; bottom: -14px; } }

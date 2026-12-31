@@ -1,0 +1,20 @@
+/* root: everywhere */
+/* C6: the gatehouse at night, and the sheet the intern hands over. */
+.so-s { --gs1: #131a38; --gs2: #33406e; --g0: #2a3462; --gz: #202a54; --g1: #323d70; --g2: #3a4478; --gs: #8f9cc4; --gg: #1d1a22; --gr: #272838; position: relative; isolation: isolate; overflow: hidden; min-height: calc(100dvh - 56px); padding: clamp(20px, 5vh, 56px) clamp(16px, 5vw, 84px) 60px; background: var(--gg) linear-gradient(var(--gs1), var(--gs2) 760px, var(--gg) 760px); color: #f4f1e6; font: 500 18px/1.45 'Archivo', system-ui, sans-serif; }
+.so-s > .gate-art { position: absolute; inset: 0 0 auto; height: min(100dvh, 900px); }
+.so .g-nt { opacity: 0.52; } .so .g-star { opacity: 1; } .so .g-sun { opacity: 0; }
+.so :focus-visible { outline: 3px solid #ffd68a; outline-offset: 3px; }
+.so-in { width: min(100%, 540px); display: grid; gap: 24px; }
+.so-t h1 { font: 800 clamp(2.5rem, 4.6vw, 4.4rem)/0.97 'Archivo', sans-serif; letter-spacing: -0.03em; text-wrap: balance; } .so-t p { margin-top: 14px; max-width: 26em; font-size: clamp(18px, 1.5vw, 21px); }
+.so-p { padding: 22px 26px 20px; background: #fffaf0; color: #26150f; box-shadow: 0 22px 50px rgb(0 0 0 / 0.4); rotate: -0.8deg; }
+.so-org { display: flex; align-items: center; gap: 12px; padding-bottom: 12px; border-bottom: 3px solid #26150f; } .so-org svg { width: 42px; height: 42px; fill: currentColor; color: #26150f; --ins-d: #26150f; } .so-org b { font: 800 18px/1.1 'Archivo', sans-serif; }
+.so-p h2 { margin-top: 14px; font: 850 30px/1 'Archivo', sans-serif; letter-spacing: -0.01em; } .so-who { display: flex; flex-wrap: wrap; gap: 2px 18px; margin-top: 8px; font-size: 16px; } .so-who b { overflow-wrap: anywhere; }
+.so-p ol { list-style: none; margin: 16px 0 0; padding: 0; } .so-p li { display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 14px; padding: 12px 0; border-top: 1px solid rgb(38 21 15 / 0.25); } .so-p li > .acx-mini { align-self: start; } .so-p li .acx-d { width: 38px; height: 38px; }
+.so-p h3 { font: 850 17px/1.2 'Archivo', sans-serif; } .so-p li p { font-size: 18px; line-height: 1.35; }
+.so-p .so-r { color: #a3271a; font-weight: 700; font-style: italic; } .so-p .so-ok { padding-top: 14px; border-top: 3px solid #26150f; } .so-src { margin-top: 8px; font-size: 14px; }
+.so-a { display: flex; flex-wrap: wrap; gap: 12px; } .so-a :is(a, button) { display: inline-flex; align-items: center; min-height: 54px; padding: 0 22px; border: 2px solid #ffd68a; color: #ffd68a; font: 700 18px/1.15 'Archivo', sans-serif; text-decoration: none; background: #14141d; } .so-a > :first-child { background: #ffd68a; color: #26150f; } .so-a :is(a, button):hover { background: #a3271a; border-color: #a3271a; color: #fff8ea; } .so-a p { flex: 1 1 100%; } .so-a p:empty { display: none; }
+@media (max-width: 1000px) {
+  .so-s { padding-top: 0; background: var(--gg); } .so-s > .gate-art { position: relative; inset: auto; width: calc(100% + 2 * clamp(16px, 5vw, 84px)); height: clamp(150px, 27dvh, 280px); margin: 0 calc(-1 * clamp(16px, 5vw, 84px)); background: linear-gradient(var(--gs1), var(--gs2)); }
+  .so-in { width: min(100%, 620px); margin: 18px auto 0; } .so-p { padding: 18px 16px; rotate: none; } .so-a :is(a, button) { flex: 1 1 100%; justify-content: center; }
+}
+@media print { .so-s > .gate-art, .so-t, .so-a { display: none; } .so-p { box-shadow: none; rotate: none; } }

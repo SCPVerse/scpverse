@@ -1,0 +1,69 @@
+/* root: .sp-2521 */
+/* SCP-2521: road-sign blue, white figures, and one that is not white */
+.sp-2521 { --pg: #0b4da0; --pi: #fff; --pi2: #fff; --pa: #ffd23e; --pl: rgb(255 255 255 / 0.5); }
+.sp-2521 .sp-back span, .sp-2521 .sound-l { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.sp-2521 .lang { display: none; }
+.sp-2521 .sound-b, .sp-2521 .sp-back { min-width: 48px; min-height: 48px; justify-content: center; }
+.sp-2521 svg { fill: #fff; }
+.sp-2521 .sp-top svg { fill: none; }
+.sp-2521 .fav-b.is-on svg { fill: currentColor; }
+.sp-2521 .it path:first-child { fill: #050b16; }
+.it .it-a { fill: none; stroke: #050b16; stroke-width: 11; stroke-linecap: round; }
+.it .it-e { fill: #fff; }
+.sp-2521 .ln { fill: none; stroke: #0b4da0; stroke-width: 7; stroke-linecap: round; }
+.sp-2521 .ar { fill: none; stroke: #fff; stroke-width: 15; stroke-linecap: square; }
+.sp-2521 .pen { stroke: #fff; stroke-width: 12; stroke-linecap: round; }
+.sp-2521 .sw { fill: none; stroke: #fff; stroke-width: 8; stroke-linecap: round; }
+.sp-2521 .bx path { fill: none; stroke: #fff; stroke-width: 15; }
+.no circle, .no path { fill: none; stroke: #ff3b2f; stroke-width: 20; }
+.ok circle { fill: #fff; }
+.ok path { fill: none; stroke: #0b7a3c; stroke-width: 14; stroke-linecap: square; }
+.gone { fill: none; stroke: #fff; stroke-width: 4; stroke-dasharray: 9 9; }
+.gone * { fill: none; }
+.w-h { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; align-content: end; min-height: 100dvh; padding: 90px clamp(16px, 4vw, 48px) 0; overflow: hidden; }
+.w-h h1 { width: min(660px, 84vw); }
+.w-h { position: relative; }
+.w-more { position: absolute; left: 50%; bottom: 16px; translate: -50% 0; width: 56px; height: 56px; border-radius: 50%; background: #fff; display: grid; place-items: center; }
+.sp-2521 .w-more svg { width: 56px; fill: none; stroke: #0b4da0; stroke-width: 7; stroke-linecap: square; }
+.w-id { display: block; width: 100%; height: auto; }
+.w-h > svg { width: min(1300px, 170vw); margin-top: 2vh; max-height: 78dvh; }
+.w-s { display: grid; place-items: center; min-height: 84dvh; padding: 30px clamp(12px, 5vw, 70px); border-top: 16px solid #fff; cursor: pointer; }
+.w-s:nth-of-type(odd) { background: #093f86; }
+.w-s:focus-visible { outline: 6px solid #ffd23e; outline-offset: -14px; }
+.w-s svg { width: min(1180px, 100%); max-height: 74dvh; }
+.w-cl { padding: clamp(40px, 9vh, 96px) clamp(16px, 5vw, 70px); border-top: 16px solid #fff; background: #093f86; }
+.w-two { display: grid; grid-template-columns: 1fr 1fr; border-top: 16px solid #fff; }
+.w-two > div { position: relative; min-height: 82dvh; }
+.w-k { display: grid; align-content: end; padding: 26px; overflow: clip; grid-template-columns: minmax(0, 1fr); background: #0b4da0; border-right: 16px solid #fff; transition: background 900ms; }
+.w-k.is-gone { background: #050b16; }
+.w-k.is-gone .w-in { opacity: 0; }
+.w-air { position: absolute; inset: 0; }
+.w-air svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.w-air path { fill: none; stroke: #050b16; stroke-width: 26; stroke-linecap: round; }
+.w-air b { position: absolute; left: 0; top: 0; font: 800 clamp(70px, 10vw, 150px)/0.8 'Archivo', sans-serif; }
+.w-in { position: relative; display: flex; align-items: center; gap: 18px; transition: opacity 500ms; }
+.w-in svg { width: 84px; flex: none; }
+.w-in input { flex: 1; min-width: 0; height: 84px; padding: 0 22px; border: 0; background: #fff; color: #0b4da0; font: 800 44px/1 'Archivo', sans-serif; }
+.w-d { background: #0b7a3c; }
+.w-d canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: crosshair; }
+/* on a touch screen the two sides scroll the page: the drawing keeps the middle, and the canvas keeps its size */
+.w-edge { display: none; position: absolute; top: 0; bottom: 0; left: 0; width: 44px; touch-action: pan-y; background: rgb(0 0 0 / 0.14) linear-gradient(#fff, #fff) center / 4px 56px no-repeat; }
+.w-edge + .w-edge { left: auto; right: 0; }
+@media (pointer: coarse) { .w-edge { display: block; } }
+.w-hint { position: absolute; left: 50%; top: 44%; translate: -50% -50%; width: min(64%, 340px); overflow: visible; pointer-events: none; opacity: 0.5; }
+.sp-2521 .w-hint .tr { fill: none; stroke: #fff; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+.w-rub { position: absolute; left: 24px; bottom: 26px; width: 92px; height: 84px; display: grid; place-items: center; background: #fff; }
+.w-rub svg { width: 56px; fill: #0b7a3c; }
+.sp-2521 .w-rub .ln { stroke: #fff; }
+.w-okk { position: absolute; right: 24px; bottom: 26px; width: 96px; opacity: 0; transition: opacity 300ms; pointer-events: none; }
+.is-ok .w-okk { opacity: 1; }
+.w-n { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 16px solid #fff; }
+.w-n a { display: grid; place-items: center; min-height: 190px; }
+.w-n a + a { border-left: 16px solid #fff; }
+.w-n a:hover { background: #050b16; }
+.w-n svg { width: 110px; }
+.w-op { pointer-events: none; position: fixed; inset: 0; z-index: 40; background: #050b16; display: grid; place-items: center; }
+.w-op svg { grid-area: 1 / 1; width: min(46vw, 46dvh); opacity: 0; }
+.sp-2521 .w-op .ln { stroke: #050b16; }
+.w-op .fg { stroke: #050b16; stroke-width: 9; }
+@media (max-width: 760px) { .w-s { min-height: 46dvh; padding: 24px 10px; } .w-two { grid-template-columns: 1fr; } .w-two > div { min-height: 62dvh; } .w-k { border-right: 0; border-bottom: 16px solid #fff; } .w-h > svg { width: 210vw; } .w-n a { min-height: 130px; } .w-n svg { width: 78px; } .w-s, .w-two, .w-n { border-top-width: 10px; } }

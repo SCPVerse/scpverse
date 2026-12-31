@@ -1,0 +1,86 @@
+/* root: .sp-586 */
+/* SCP-586: a storeroom at four in the afternoon. Ochre wall in the sun, cream paper, wine apron. Blue belongs to the pencil and to
+   what it wrote; pale green belongs to the one piece of metal that does nothing. */
+.sp-586 { --pg: #eecb91; --pi: #3c2118; --pi2: #5d3a26; --pa: #7d2b3a; --pl: rgb(60 33 24 / 0.45); --ph: 'Archivo', system-ui, sans-serif; --pb: 'Sofia Sans', system-ui, sans-serif; background: #fbf3df; }
+.sp-ctl > button, .sp-ctl .mn-b, .sp-l > a.sp-back { background-color: rgb(251 243 223 / 0.9); }
+.sp-back { min-height: 44px; padding: 0 14px 0 10px; } .sp-ctl .sound-l { font-size: 14px; }
+.st { position: relative; height: 100svh; min-height: 600px; max-height: 1080px; overflow: hidden; background: #eecb91; color: #3c2118; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.st [hidden] { display: none; }
+.st button { -webkit-tap-highlight-color: transparent; }
+.st-back, .st-front { position: absolute; inset: 0; width: 100%; height: 100%; }
+.st-front { z-index: 5; pointer-events: none; }
+.st-back text { font-family: var(--pb); fill: #6b3f26; }
+.st-pad { position: absolute; z-index: 3; touch-action: none; cursor: default; }
+.st-line, .st-th { position: absolute; padding: 0; border: 0; border-radius: 10px; background: none; }
+.st-line { z-index: 2; pointer-events: none; } .st-th { z-index: 4; cursor: pointer; touch-action: pan-y; }
+.st-th[data-id='self'] { touch-action: none; } .is-held .st-th { pointer-events: none; } .st[data-end] .st-th { pointer-events: none; }
+.st :focus-visible { outline: 3px solid #7d2b3a; outline-offset: 2px; } .st-say:focus-visible { outline: none; }
+
+.st-head { position: absolute; z-index: 1; left: max(36px, 4vw); top: 82px; pointer-events: none; }
+.st-head p { font-size: 18px; font-weight: 700; line-height: 1.2; }
+.st-head h1 { margin-top: 2px; font-weight: 800; font-size: clamp(24px, 2.9vw, 48px); line-height: 1; letter-spacing: -0.025em; max-width: 9em; }
+
+/* what she says, and what she is thinking of */
+.st-bub { position: absolute; z-index: 1; display: flex; align-items: center; gap: 8px 12px; padding: 10px 14px; border-radius: 20px; background: #fffaf0; pointer-events: none; }
+.st-bub::after { content: ''; position: absolute; right: -17px; bottom: 34px; border: 10px solid transparent; border-left: 18px solid #fffaf0; border-right: 0; }
+.st-pic { flex: none; width: clamp(76px, 7.4vw, 124px); } .st-pic svg { display: block; width: 100%; height: auto; } .st-pic:empty { display: none; }
+.st-say { font-size: clamp(18px, 1.6vw, 24px); font-weight: 600; line-height: 1.22; text-wrap: balance; }
+.st-bub.is-new { animation: st-pop 260ms cubic-bezier(0.2, 1.2, 0.4, 1); }
+@keyframes st-pop { from { transform: scale(0.95); opacity: 0.5; } }
+.st-again { position: absolute; z-index: 6; padding: 0 14px; border: 2px solid #7d2b3a; border-radius: 4px; background: #7d2b3a; color: #fff6e2; font: 700 17px/1.1 var(--pb); cursor: pointer; } .st-again:hover { background: #5f1d2a; }
+.st[data-end] .form { visibility: hidden; }
+
+/* the pencil's work */
+.ink path, .guide, .live, .links path, .loops path, .cut, .sign path { fill: none; stroke: #2347b5; stroke-linecap: round; stroke-linejoin: round; }
+.ink path { stroke-width: 1.9; }
+.live { stroke-width: 3; } .links path { stroke-width: 2.6; opacity: 0.62; } .loops path { stroke-width: 3.4; } .cut { stroke-width: 2.6; } .sign path { stroke-width: 2; }
+.guide { stroke-width: 2.4; stroke-dasharray: 0.1 9; opacity: 0.5; }
+/* the last line: no dots to write on, but dots and a point that lead to the one on the sheet */
+.guide.to { stroke-width: 4; stroke-dasharray: 0.1 10; opacity: 1; } .guide.head { stroke-width: 4; stroke-dasharray: none; opacity: 1; }
+.loops .is-new, .cut.is-new, .sign .is-new { stroke-dasharray: 1.02 1.1; animation: s586-draw 620ms ease-out backwards; } .sign .is-new { animation-duration: 900ms; } .cut.is-new { animation-duration: 420ms; }
+@keyframes s586-draw { from { stroke-dashoffset: 1.02; } to { stroke-dashoffset: 0; } }
+.arm, .grip { visibility: hidden; } .is-hers .arm, .is-hers .grip { visibility: visible; }
+.arm path { fill: none; stroke-linecap: round; } .arm-a { stroke: #8a5638; } .arm-b { stroke: #f3e3c3; }
+/* waiting for a hand, the pencil shows the way it goes */
+.pen-in { animation: st-nudge 2.6s ease-in-out infinite; } .is-busy .pen-in, .is-off .pen-in, .st[data-end] .pen-in { animation: none; }
+@keyframes st-nudge { 0%, 55%, 100% { transform: none; } 72%, 86% { transform: translate(var(--nx, 30px), var(--ny, 0)); } }
+
+/* the shelf looks at the pencil */
+.pu { transform: translate(var(--gx, 0), var(--gy, 0)); transition: transform 90ms linear; }
+.ey-ok, .mo-ok { visibility: hidden; } .is-ok :is(.ey-ok, .mo-ok) { visibility: visible; } .is-ok :is(.ey, .mo, .zz) { visibility: hidden; }
+.th-in { transform-origin: 0 0; transition: transform 160ms ease-out; } .is-near .th-in { transform: translateY(-5px) scale(1.06); }
+.is-glad .th-in { animation: st-hop 520ms cubic-bezier(0.3, 0, 0.4, 1); } @keyframes st-hop { 0%, 100% { transform: none; } 18% { transform: scale(1.08, 0.88); } 48% { transform: translateY(-15px) scale(0.96, 1.06); } 80% { transform: scale(1.05, 0.94); } }
+.is-no .th-in { animation: st-no 560ms ease-in-out; } @keyframes st-no { 20%, 60% { transform: rotate(-6deg); } 40%, 80% { transform: rotate(6deg); } }
+.steam { opacity: 0.8; } .zz { animation: st-zz 3.4s ease-in-out infinite; } @keyframes st-zz { 50% { transform: translate(3px, -5px); } }
+/* the storekeeper */
+.lids, .m { visibility: hidden; } .st[data-mood='flat'] :is(.m-flat, .lids), .st[data-mood='talk'] .m-talk, .st[data-mood='ok'] .m-ok, .st[data-mood='odd'] .m-odd { visibility: visible; }
+.brow { transition: transform 160ms; } .st[data-mood='odd'] .brow { transform: translateY(-7px); } .st[data-mood='flat'] .brow { transform: translateY(4px); }
+.st:is([data-step='2'], [data-step='3'], [data-step='4'], [data-step='5'], [data-step='6'], [data-step='7']) .spare { visibility: hidden; }
+.is-off :is(.zz, .st) { animation: none; }
+
+.st:not(.is-wide) .st-head { left: 12px; right: 12px; top: 62px; display: flex; align-items: baseline; gap: 9px; } .st:not(.is-wide) .st-head p { font-size: 16px; } .st:not(.is-wide) .st-head h1 { margin: 0; max-width: none; font-size: clamp(19px, 5.3vw, 34px); }
+.st:not(.is-wide) .st-bub { padding: 4px 12px; gap: 10px; border-radius: 16px; } .st:not(.is-wide) .st-bub::after { right: auto; left: -13px; bottom: 26px; border: 8px solid transparent; border-right: 14px solid #fffaf0; border-left: 0; }
+.st:not(.is-wide) .st-pic { width: auto; height: 92%; } .st:not(.is-wide) .st-pic svg { height: 100%; width: auto; max-width: 30vw; } .st:not(.is-wide) .st-say { font-size: clamp(16.5px, 4.5vw, 25px); line-height: 1.16; }
+.st:not(.is-wide) .st-again { font-size: 16px; padding: 0 10px; }
+.calm .sp-586 .st *, .calm .sp-586 .st { animation: none !important; transition: none !important; }
+@media (prefers-reduced-motion: reduce) { .st *, .st { animation: none !important; transition: none !important; } }
+/* the offer of sound waits under the first lines, where nothing is written yet */
+body:has(> #app > .sp-586) > .gate-offer { inset: auto auto 8px 16px; } @media (max-width: 479px) { body:has(> #app > .sp-586) > .gate-offer button { min-height: 44px; min-width: 44px; padding: 0 10px; font-size: 15px; } }
+
+/* ------------------------------------------------ the back of the sheet */
+.bk, .sp-next { background: #fbf3df; color: #3c2118; --pi: #3c2118; --pi2: #5d3a26; --pa: #7d2b3a; --pl: rgb(60 33 24 / 0.4); max-width: none; }
+.bk { position: relative; border-top: 14px solid #8a4c2f; }
+.bk-in { max-width: 1180px; margin: 0 auto; padding: clamp(48px, 8vh, 92px) clamp(20px, 4vw, 48px) 0; }
+.hws { display: flex; flex-wrap: wrap; gap: 0 0.42em; } .hw { height: 1.55em; width: calc(1.55em * var(--w)); overflow: visible; fill: none; stroke: #2347b5; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.bk h2 { font-size: clamp(27px, 4.4vw, 56px); line-height: 1; } .bk h3 { font-size: 24px; line-height: 1; }
+.bk header p { max-width: 62ch; margin-top: 18px; font-size: 21px; line-height: 1.45; }
+.bk-parts { display: grid; grid-template-columns: 1fr 1.25fr; gap: 0 clamp(36px, 6vw, 88px); margin-top: 48px; }
+.bk-parts > section { padding: 22px 0 34px; border-top: 2px solid #b99a6a; } .bk-parts p { max-width: 58ch; margin-top: 10px; font-size: 19px; line-height: 1.48; }
+.slip { padding-bottom: 1px; background: linear-gradient(#2347b5, #2347b5) 0 100% / 100% 3px no-repeat; }
+.bk-fig { margin: 18px 0 0; } .bk-fig svg { display: block; width: min(100%, 380px); height: auto; } .bk-fig figcaption { margin-top: 6px; max-width: 40ch; font-size: 17px; line-height: 1.4; color: #5d3a26; }
+.bk-bar { margin-top: 26px; } .bk-bar .acx { margin-top: 14px; max-width: 900px; }
+.bk-foot { display: grid; gap: 9px; max-width: 80ch; margin-top: 48px; padding-top: 22px; border-top: 2px solid #b99a6a; font-size: 16px; line-height: 1.45; color: #4d2f1f; }
+.bk-foot .spf-a { color: #3c2118; } .bk-foot .spf-a:hover, .sp-next a:hover { color: #7d2b3a; }
+.bk :focus-visible, .sp-next :focus-visible { outline: 3px solid #7d2b3a; outline-offset: 3px; }
+.sp-next { padding-left: max(20px, calc(50vw - 542px)); padding-right: max(20px, calc(50vw - 542px)); }
+@media (max-width: 860px) { .bk-parts { grid-template-columns: 1fr; margin-top: 34px; } .bk header p { font-size: 19px; } .bk-parts p { font-size: 18px; } }

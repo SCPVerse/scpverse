@@ -52,10 +52,9 @@ Made with TypeScript, Vite, SVG, canvas and three.js, without a framework.
 
 | What | Where |
 |---|---|
-| An SCP with a game | `src/views/pages/scpNNN.ts` and `.css` |
-| An SCP to read | `src/views/read/rNNN.ts` |
+| Everything about one SCP | `src/scp/NNN/`: `page.ts` is a game, `read.ts` a page to read |
 | The rooms: monitor, files, tapes, cameras | `src/views/` |
-| Lists of SCPs, rooms, trails and tapes | `src/data/` |
+| Lists of rooms, trails and tapes | `src/data/` |
 | The two languages | `src/i18n/` |
 | Sound and voices | `src/audio/`, `public/audio/` |
 | The server | `servidor/` |

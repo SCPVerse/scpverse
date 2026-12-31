@@ -1,0 +1,46 @@
+/* root: .sp-1762 */
+/* SCP-1762: daylight, thin letters, coloured paper */
+.sp-1762 { --pg: #f1f4f6; --pi: #20233a; --pi2: #4d5270; --pa: #c22a1c; --pl: rgb(32 35 58 / 0.26); --ph: 'Archivo', sans-serif; --pb: 'Sofia Sans', sans-serif; color-scheme: light; }
+.d-stage { position: relative; height: 100svh; min-height: 640px; overflow: hidden; background: #f7f3e9; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.d-cv { position: absolute; inset: 0; width: 100%; height: 100%; }
+.d-words { position: absolute; z-index: 1; width: min(36vw, 470px); font-size: 24px; line-height: 1.34; }
+.d-words:focus { outline: none; }
+.d-say { min-height: 1.4em; }
+.d-again { min-height: 48px; margin-top: 8px; font-weight: 700; font-size: 20px; color: var(--pa); text-decoration: underline; text-underline-offset: 6px; }
+.d-hot { position: absolute; z-index: 1; border-radius: 8px; }
+.d-hot:focus-visible { outline: 2px solid #c22a1c; outline-offset: 4px; }
+/* what they wrote, each time on something else */
+.d-sheet { position: absolute; inset: 0; z-index: 3; display: grid; place-items: center; padding: 84px 18px 24px; background: rgb(248 246 240 / 0.74); }
+.d-sheet:focus { outline: none; }
+.d-in { position: relative; width: min(590px, 100%); max-height: 100%; overflow: auto; padding: clamp(28px, 4.4vw, 54px) clamp(24px, 4.4vw, 58px) 26px; color: var(--c); background: var(--b); box-shadow: 0 30px 60px rgb(32 35 58 / 0.34); animation: d-up 520ms cubic-bezier(0.16, 1, 0.3, 1); }
+@keyframes d-up { from { opacity: 0; transform: translateY(46px) rotate(-3deg) scale(0.86); } }
+.d-on { font-size: 16px; opacity: 0.86; }
+.d-text { margin-top: 12px; font: 400 clamp(19px, 1.8vw, 24px)/1.48 'Courier Prime', monospace; text-wrap: pretty; }
+.d-put { min-height: 48px; margin-top: 18px; font-weight: 700; font-size: 18px; text-decoration: underline; text-underline-offset: 6px; }
+.d-put:focus-visible { outline-color: currentColor; }
+.d-land { display: none; }
+.is-paper .d-in { --c: #2a2f4a; --b: linear-gradient(112deg, transparent 49.8%, rgb(60 70 110 / 0.12) 50%, transparent 50.6%), linear-gradient(24deg, transparent 39.8%, rgb(60 70 110 / 0.1) 40%, transparent 40.6%), #fffdf6; clip-path: polygon(0 1%, 97% 0, 100% 96%, 3% 100%); }
+.is-bark .d-in { --c: #fbe6c8; --b: repeating-linear-gradient(94deg, rgb(30 10 0 / 0.3) 0 3px, transparent 3px 17px, rgb(255 210 160 / 0.08) 17px 20px, transparent 20px 31px), #6d4125; clip-path: polygon(2% 6%, 12% 0, 38% 3%, 66% 0, 93% 4%, 100% 20%, 97% 62%, 100% 90%, 82% 100%, 44% 97%, 10% 100%, 0 82%, 3% 40%); }
+.is-bark .d-text { font-weight: 700; }
+.is-linen .d-in { --c: #6a2333; --b: repeating-linear-gradient(0deg, rgb(120 90 50 / 0.13) 0 1px, transparent 1px 4px), repeating-linear-gradient(90deg, rgb(120 90 50 / 0.13) 0 1px, transparent 1px 4px), #f1e6cf; border-block: 5px dashed #c8b083; }
+.is-slate .d-in { --c: #f0f4fa; --b: linear-gradient(160deg, rgb(255 255 255 / 0.1), transparent 40%), #37404f; border-radius: 6px; clip-path: polygon(0 0, 92% 0, 100% 9%, 100% 100%, 6% 100%, 0 93%); }
+.is-hide .d-in { --c: #2b1206; --b: radial-gradient(circle at 30% 20%, #cf9159, transparent 60%), radial-gradient(circle at 80% 80%, #a7642f, transparent 55%), #bd7d45; border-radius: 34px 18px 44px 22px / 22px 40px 20px 46px; }
+.is-hide .d-text { font-weight: 700; }
+.is-kami .d-in { --c: #20233a; --b: linear-gradient(45deg, transparent 49.7%, rgb(211 32 44 / 0.35) 50%, transparent 50.3%), linear-gradient(-45deg, transparent 49.7%, rgb(211 32 44 / 0.35) 50%, transparent 50.3%), linear-gradient(90deg, transparent 49.8%, rgb(211 32 44 / 0.28) 50%, transparent 50.2%), #fffaf2; border: 12px solid #d3202c; text-align: center; padding-block: 90px 60px; }
+.is-kami .d-text { font-size: clamp(28px, 3.4vw, 44px); font-weight: 700; }
+.is-parchment .d-in { --c: #3f2613; --b: radial-gradient(circle at 84% 24%, rgb(130 60 30 / 0.3) 0 9%, transparent 13%), radial-gradient(circle at 16% 82%, rgb(130 60 30 / 0.24) 0 12%, transparent 17%), radial-gradient(circle at 50% 50%, #efdcae, #d9ba7c); clip-path: polygon(1% 3%, 20% 0, 52% 2%, 80% 0, 99% 3%, 98% 30%, 100% 64%, 97% 98%, 70% 100%, 36% 98%, 4% 100%, 0 70%, 2% 34%); }
+.is-scroll .d-in { --c: #33241a; --b: repeating-linear-gradient(0deg, rgb(110 80 30 / 0.14) 0 2px, transparent 2px 7px), repeating-linear-gradient(90deg, rgb(110 80 30 / 0.1) 0 2px, transparent 2px 9px), #e6d3a0; border-block: 18px solid #a77b3c; border-radius: 10px; padding-top: 24px; }
+.is-scroll .d-land { display: block; width: 100%; height: clamp(110px, 20vh, 190px); margin-top: 12px; }
+.is-crystal .d-in { --c: #fff; --b: linear-gradient(126deg, #5a2a9c 0 30%, #8f52da 30% 52%, #6a34b4 52% 74%, #a869ee 74%); clip-path: polygon(16% 0, 78% 3%, 100% 34%, 92% 88%, 60% 100%, 12% 94%, 0 46%); text-align: center; padding-block: 74px 54px; }
+.is-crystal .d-text { font-size: clamp(28px, 3.4vw, 44px); font-weight: 700; }
+.is-book .d-in { --c: #2f2013; --b: linear-gradient(90deg, rgb(90 60 30 / 0.34), transparent 9%), repeating-linear-gradient(0deg, transparent 0 34px, rgb(120 90 50 / 0.12) 34px 35px), #f3e8cd; border: 14px solid #5b2f1b; border-left-width: 30px; border-radius: 6px 12px 12px 6px; }
+.sp-1762 .sp-file h2, .sp-1762 .sp-next h2, .sp-1762 .nf-id { font-weight: 300; letter-spacing: -0.02em; }
+@media (max-width: 819px) {
+  .d-stage { min-height: 600px; }
+  .d-words { right: 18px; width: auto; font-size: 17px; line-height: 1.34; }
+  .d-text { font-size: 18px; line-height: 1.4; }
+}
+@media (prefers-reduced-motion: reduce) { .d-in { animation: none; } }
+html.calm .d-in { animation: none; }
+/* ordinary phones: the offer of sound stands clear of the controls */
+@media (min-width: 380px) and (max-width: 479px) { body:has(> #app > .sp-1762) > .gate-offer { inset: 345px 10px auto auto; } body:has(> #app > .sp-1762) > .gate-offer button { min-width: 44px; min-height: 44px; padding: 0 10px; gap: 8px; font-size: 15px; } }

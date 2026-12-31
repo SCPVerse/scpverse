@@ -1,4 +1,4 @@
-// SCP-096 on the move. The whole hunt lives here, so it goes on whatever page is open; src/views/pages/scp096.ts
+// SCP-096 on the move. The whole hunt lives here, so it goes on whatever page is open; src/scp/096/page.ts
 // only draws it. Two hunts, never both: "her" (it runs to the woman who saw the photograph, and the visitor works
 // from the control room) and "you" (the visitor looked too, and it comes to them first). On the other pages a small
 // seal goes along, in a spot the page is not using: the time and somebody running. When there is news, or when it is
@@ -13,44 +13,13 @@ import { focusEnd } from './here'
 import { hush, note } from '../audio/sound'
 import { hasSfx, sfx, voice } from '../audio/samples'
 import { getNote, setNote } from '../store'
+import { AUTO, BAG, clock, DOOR, FAR, kmAt, type Post, POSTBY, RAIN, ROAD, SLOW, TOWNS, WET, WHO } from './chase-road'
+export { BAG, clock, DOOR, ENV, FAR, kmAt, type Post, POSTBY, RAIN, ROAD, SLOW, TOWNS, WHO } from './chase-road'
 
 const KEY = 'scpverse.096'
 const SHAPE = 5 // hunts saved by an older version are dropped
 const READ = 12 // seconds on a file before it is remembered
 const HOME = '/scp/096'
-
-// ------------------------------------------------------------------ the route
-/** One second in the room is a minute out there. Everything below is in minutes after 17:30. */
-export const TOWNS = [
-  { name: 'Alto da Cinza', at: 64, need: 24 },
-  { name: 'Vau do Sino', at: 172, need: 56 },
-  { name: 'Moinho Velho', at: 226, need: 30 },
-] as const
-/** Rain reaches the third town here, and the helicopters cannot land in it any more. */
-export const RAIN = 96
-const WET = 10
-export const ROAD = 118
-/** The desk rings her if the visitor does not. */
-const AUTO = 130
-/** The archive's print comes to the table, face down. */
-export const ENV = 156
-export const BAG = 262
-export const POSTBY = 268
-export const SLOW = 284
-export const DOOR = 290
-export const WHO = 'Ivone Prado'
-export type Post = '' | 'bridge' | 'road' | 'door'
-const KM = [[0, 0], [64, 205], [118, 410], [172, 640], [226, 885], [284, 1187], [290, 1190]]
-export const FAR = 1190
-export function kmAt(t: number): number {
-  for (let i = 1; i < KM.length; i++) if (t <= KM[i][0]) return KM[i - 1][1] + ((KM[i][1] - KM[i - 1][1]) * (t - KM[i - 1][0])) / (KM[i][0] - KM[i - 1][0])
-  return FAR
-}
-export function clock(t: number, L: Lang): string {
-  const m = 17 * 60 + 30 + Math.floor(t)
-  const mm = String(m % 60).padStart(2, '0')
-  return L === 'en' ? `${Math.floor(m / 60)}:${mm}` : `${Math.floor(m / 60)}h${mm}`
-}
 
 // ------------------------------------------------------------------ what is kept
 interface Snap { t: number; gone: number[]; busy: number }

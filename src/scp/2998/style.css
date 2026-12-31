@@ -1,0 +1,42 @@
+/* root: .rd-2998 */
+/* SCP-2998: grey grain with nothing in it, and black bands with coloured subtitles. No glow, no flicker: two sheets of grain slide past each other. */
+.rd-2998 { --pg: #0c0d0f; --pi: #f1f1ec; --pi2: #d4d5d2; --pa: #ffe14a; --pl: rgb(241 241 236 / .35); --ph: 'Archivo', sans-serif; --pb: 'Archivo', sans-serif; color-scheme: dark; background: #3a3c40; font: 500 27px/1.36 var(--pb); }
+.rd-2998 .c-film { position: relative; isolation: isolate; overflow: clip; }
+.rd-2998 .c-grain { position: fixed; z-index: -1; inset: 0; overflow: hidden; background: #3a3c40; } .rd-2998 .c-grain i { position: absolute; inset: -512px; background: var(--grain) 0 0 / 512px; image-rendering: pixelated; animation: r2998-slide 34s linear infinite; } .rd-2998 .c-grain i + i { opacity: .5; background-size: 384px; animation: r2998-back 47s linear infinite; }
+@keyframes r2998-slide { to { transform: translate3d(512px, -512px, 0); } }
+@keyframes r2998-back { to { transform: translate3d(-384px, 384px, 0); } }
+.rd-2998 .c-pic { position: relative; min-height: 250px; padding: 46px 6vw; }
+.rd-2998 .c-band { padding: 22px 6vw 26px; background: #0a0b0c; text-align: center; } .rd-2998 .c-band p { max-width: 1010px; margin: 0 auto; text-wrap: balance; } .rd-2998 .c-band p + p { margin-top: 10px; }
+.rd-2998 .c-band i { font-style: normal; font-weight: 400; opacity: .82; }
+.rd-2998 h2 { display: inline-block; padding: 8px 18px 9px; background: #0a0b0c; color: #f1f1ec; font: 700 30px/1.15 var(--ph); }
+.rd-2998 .is-me { color: #ffe14a; } .rd-2998 .is-doc { color: #e9eaea; } .rd-2998 .is-boy { color: #ffb37a; } .rd-2998 .is-maria { color: #7fe3ef; } .rd-2998 .is-david { color: #9be38a; } .rd-2998 .is-whit { color: #f3f3ee; } .rd-2998 .is-shell { color: #ff9d9d; } .rd-2998 .is-pray { color: #d9c2ff; } .rd-2998 .is-narr { color: #ffffff; }
+.rd-2998 .is-two .c-band { display: grid; justify-content: center; } .rd-2998 .is-two .c-band p { margin: 0; text-align: left; } .rd-2998 .is-two .c-band p + p { margin-top: 10px; }
+
+/* the first screen is one whole shot: the title in the grain, the subtitles at the foot */
+.rd-2998 .is-first { display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; } .rd-2998 .is-first .c-pic { flex: 1; display: grid; place-items: center; padding-top: 90px; }
+.rd-2998 h1 { padding: 18px 34px 22px; background: #0a0b0c; color: #f1f1ec; font: 800 clamp(34px, 5vw, 68px)/1.06 var(--ph); text-align: center; text-wrap: balance; } .rd-2998 h1 span { display: block; margin-bottom: 8px; font-size: 24px; font-weight: 500; }
+.rd-2998 .is-first .c-band { padding-bottom: 40px; } .rd-2998 .is-first .c-band p:first-child { font-size: 34px; font-weight: 700; }
+/* what the others saw: a set in a room, held by a phone, all of it the same grain, blown up */
+.rd-2998 .c-phone { width: min(470px, 82vw); margin: 0 auto; padding: 14px 40px 14px 20px; border-radius: 34px; background: #0a0b0c; rotate: -5deg; }
+.rd-2998 .c-room { position: relative; height: 230px; overflow: hidden; border-radius: 12px; background: #1d1f23; } .rd-2998 .c-room i { position: absolute; left: 0; right: 0; bottom: 0; height: 40px; background: #121316; }
+.rd-2998 .c-set { position: absolute; z-index: 1; left: 21%; top: 26px; width: 58%; height: 158px; border: 12px solid #4a3f38; border-radius: 20px; background: var(--grain) 0 0 / 1400px; image-rendering: pixelated; filter: blur(1.5px); rotate: 3deg; }
+/* one black bar for each of the 23 notes */
+.rd-2998 .c-bars { display: flex; flex-wrap: wrap; gap: 12px 14px; max-width: 1010px; margin: 30px auto 14px; } .rd-2998 .c-bars b { flex: var(--w) 0 calc(var(--w) * 6px); height: 36px; padding-right: 7px; background: #0a0b0c; color: #c9cbca; text-align: right; font-size: 15px; font-weight: 500; line-height: 24px; } .rd-2998 .c-bars sup { font-size: 15px; vertical-align: baseline; line-height: 1; }
+.rd-2998 .is-black .c-band { height: 92px; }
+.rd-2998 .c-mix { width: fit-content; max-width: 100%; margin: 46px auto 0; padding: 4px 16px 6px; background: #0a0b0c; color: #d9c2ff; text-align: center; }
+.rd-2998 .is-last { display: flex; flex-direction: column; min-height: 88vh; } .rd-2998 .is-last .c-pic { flex: 1; } .rd-2998 .is-last .c-band p:first-child { font-size: 34px; font-weight: 700; } .rd-2998 .is-last .c-band .c-soon { margin-top: 26px; color: #d4d5d2; font-size: 17px; font-weight: 400; }
+
+/* the end credits of a film: one column, in the middle, on black */
+.rd-2998 .c-roll { display: grid; gap: 64px; padding: 120px 6vw 130px; background: #0a0b0c; color: #e4e5e2; text-align: center; font-size: 17px; font-weight: 400; line-height: 1.55; } .rd-2998 .c-roll > * { width: 100%; max-width: 720px; min-width: 0; margin: 0 auto; }
+.rd-2998 .c-roll [data-rp="bar"] { text-align: left; } .rd-2998 .c-roll ul { padding: 0; list-style: none; } .rd-2998 .c-roll li { margin: 12px 0; } .rd-2998 .rp-lh { color: #fff; font-size: 21px; } .rd-2998 .rp-kin span { display: block; }
+.rd-2998 .c-cred p + p { margin-top: 16px; } .rd-2998 .c-li .rp-a { margin: 0 12px; } .rd-2998 .rp-next { padding: 20px 0; color: #ffe14a; font-size: 21px; text-underline-offset: 5px; } .rd-2998 .rp-nw { display: block; color: #e4e5e2; font-size: 17px; }
+
+@media (max-width: 700px) {
+  .rd-2998 { font-size: 20px; }
+  .rd-2998 .c-pic { min-height: 170px; padding: 30px 18px; } .rd-2998 .c-band { padding: 18px 16px 20px; } .rd-2998 h2 { font-size: 24px; } .rd-2998 h1 { padding: 14px 18px 18px; } .rd-2998 h1 span { font-size: 19px; }
+  .rd-2998 .is-first .c-band p:first-child, .rd-2998 .is-last .c-band p:first-child { font-size: 25px; } .rd-2998 .is-two .c-band { display: block; }
+  .rd-2998 .c-room { height: 180px; } .rd-2998 .c-set { height: 120px; } .rd-2998 .c-bars b { flex-basis: calc(var(--w) * 3px); height: 32px; } .rd-2998 .c-bars { gap: 8px 10px; margin: 22px auto 6px; } .rd-2998 .is-black .c-band { height: 60px; } .rd-2998 .c-mix { margin-top: 26px; }
+}
+/* calm: the grain is a photograph of itself */
+.calm .rd-2998 .c-grain i { animation: none; }
+@media (prefers-reduced-motion: reduce) { .rd-2998 .c-grain i { animation: none !important; } }

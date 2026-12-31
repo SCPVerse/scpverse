@@ -1,0 +1,32 @@
+/* root: .sp-426 */
+/* SCP-426: a 1950s kitchen in the morning */
+.sp-426 { --pg: #ffd65c; --pi: #2a120b; --pi2: #5a2c18; --pa: #a5200f; --pl: rgb(42 18 11 / 0.3); --pb: 'Archivo', system-ui, sans-serif; }
+.to { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 0 4vw; min-height: min(100dvh, 980px); padding: 96px clamp(18px, 4vw, 64px) 0; background: linear-gradient(transparent calc(100% - 190px), #2a8f83 calc(100% - 190px), #2a8f83 calc(100% - 172px), #1f7067 0), repeating-linear-gradient(90deg, #f3bf33 0 3px, transparent 3px 96px), repeating-linear-gradient(#f3bf33 0 3px, transparent 3px 96px), #ffd65c; overflow: hidden; }
+.to-x { padding-bottom: 210px; }
+.to h1 { font-size: clamp(2.9rem, 6.8vw, 6.4rem); font-weight: 800; font-stretch: 74%; line-height: 0.92; }
+.to-p { margin: 18px 0 6px; font-size: clamp(1.15rem, 1.7vw, 1.5rem); font-weight: 600; max-width: 30ch; line-height: 1.35; }
+.to-r { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.to-r button { min-height: 58px; padding: 0 24px; font: 700 18px/1.1 'Archivo', sans-serif; }
+.to-b { background: #c42a18; color: #fff8e6; box-shadow: 0 5px 0 #7c1408; }
+.to-b:hover { background: #a5200f; }
+.to-b:active { translate: 0 4px; box-shadow: 0 1px 0 #7c1408; }
+.to-b[aria-disabled='true'] { cursor: default; background: #7c1408; box-shadow: 0 1px 0 #7c1408; translate: 0 4px; }
+.to-c { background: #fff8e6; color: #2a120b; }
+.to-c:hover { background: #fff; }
+.to-d { display: flex; gap: 6px; margin-top: 26px; }
+.to-d i { width: 34px; height: 12px; background: #e0a71f; }
+.to-d i.is-on { background: #c42a18; }
+.to-s { margin-top: 8px; min-height: 3em; max-width: 34ch; font-weight: 600; font-size: 1.1rem; }
+.to-body { align-self: end; padding-bottom: 62px; max-width: 760px; }
+.to-body svg { display: block; width: 100%; height: auto; overflow: visible; }
+.to-l { position: absolute; left: clamp(18px, 4vw, 64px); bottom: 14px; display: flex; gap: 14px; pointer-events: none; }
+.to-t { position: relative; width: clamp(150px, 13.5vw, 196px); aspect-ratio: 260 / 270; rotate: -2deg; }
+.to-t:nth-child(2) { rotate: 3deg; }
+.to-t svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.to-t span { position: absolute; inset: 24% 17% 7%; display: grid; place-items: center; text-align: center; font: 700 clamp(14px, 1.15vw, 17px)/1.18 'Archivo', sans-serif; color: #4e2106; }
+.fp-pill { position: fixed; z-index: 70; right: 16px; bottom: 16px; display: flex; align-items: center; gap: 14px; padding: 8px 8px 8px 18px; background: #ffd65c; color: #2a120b; font: 700 16px/1.2 'Archivo', sans-serif; box-shadow: 0 8px 24px rgb(0 0 0 / 0.4); }
+.fp-pill button { min-height: 44px; padding: 0 16px; background: #c42a18; color: #fff8e6; font-weight: 700; }
+@media (max-width: 860px) { .to { grid-template-columns: minmax(0, 1fr); } .to-x { padding-bottom: 20px; } .to-body { padding-bottom: 180px; justify-self: center; width: min(100%, 440px); } .to-t { width: 31vw; } .to-t:nth-child(3) { display: none; } .to-t { width: 41vw; } .to-t span { font-size: 15px; } }
+/* the note hangs on <body>, outside this page's root, so its rules have to start there */
+body > .fp-pill { position: fixed; z-index: 70; right: 10px; bottom: 16px; display: flex; align-items: center; gap: 14px; padding: 6px 6px 6px 16px; background: #ffd65c; color: #2a120b; font: 700 16px/1.2 'Archivo', sans-serif; box-shadow: 0 8px 24px rgb(0 0 0 / 0.4); }
+body > .fp-pill button { min-height: 44px; padding: 0 14px; background: #c42a18; color: #fff8e6; font-weight: 700; }

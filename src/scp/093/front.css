@@ -1,0 +1,128 @@
+/* root: everywhere */
+/* The disc takes another colour with each hand. The mirror has none to lose. */
+.sfr.fr-093.is-card .fr-pic { justify-self: center; width: min(100% - clamp(18px, 4vw, 64px), 104svh); margin-left: 0; aspect-ratio: 1330 / 1100; } .sfr.fr-093.is-card .fr-pic img { box-shadow: 0 0 0 10px #2f3b39, 8px 14px 0 10px #7b8683; }
+.sfr.fr-093.is-card .fr-pic::after { content: ''; position: absolute; left: 51.9%; top: 50.5%; width: 48%; aspect-ratio: 1; translate: -50% -50%; -webkit-mask: radial-gradient(closest-side, #000 92%, transparent); mask: radial-gradient(closest-side, #000 92%, transparent); pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) { html:not(.calm) .sfr.fr-093.is-card .fr-pic::after { animation: fr093-hue 32s ease-in-out infinite; } }
+@keyframes fr093-hue { 0%, 16%, 100% { backdrop-filter: hue-rotate(0deg) brightness(1); } 25%, 41% { backdrop-filter: hue-rotate(205deg) brightness(1); } 50%, 66% { backdrop-filter: hue-rotate(128deg) brightness(1.05); } 75%, 91% { backdrop-filter: hue-rotate(46deg) brightness(1.15); } }
+@media (max-width: 860px) { .sfr.fr-093.is-card .fr-h { grid-template-rows: auto auto; } .sfr.fr-093.is-card .fr-pic { width: min(100% - 76px, 44svh); margin: 80px 0 16px; aspect-ratio: 1330 / 1100; } }
+.sfr.fr-093 { --pi2: #1f2a29; }
+
+/* The page: the sheet of whoever checked the tapes (end.ts). One colour for each part; the camera's side is dark, the person's is paper. */
+.sfr.fr-093 { --rope: #ff6a13; --paper: #f4f1e6; }
+.sfr.fr-093 .fr-page { font: 400 clamp(18px, 1.3vw, 20px)/1.55 var(--pb); color: #161c1b; }
+.sfr.fr-093 .fr-page :is(p, h2, h3, ol, ul) { margin: 0; padding: 0; } .sfr.fr-093 .fr-page :is(ol, ul) { list-style: none; }
+.sfr.fr-093 .rv-defs { position: absolute; }
+.sfr.fr-093 .rv-disc { --d: #d1321f; display: block; width: 100%; height: auto; overflow: visible; } .sfr.fr-093 .rv-disc circle { transition: fill 500ms; }
+.sfr.fr-093 .is-c1 { --c: #1f4f9e; --t: #f4f7ff; --im: #0b2148; --d: #2f6bd0; } .sfr.fr-093 .is-c2 { --c: #1c6334; --t: #f2fbf4; --im: #0a2b15; --d: #2f9a4c; }
+.sfr.fr-093 .is-c3 { --c: #5a3d92; --t: #f8f4ff; --im: #231443; --d: #8a5fd0; } .sfr.fr-093 .is-c4 { --c: #e3b02a; --t: #2a1d00; --im: #3a2900; --d: #f2c02c; }
+.sfr.fr-093 .is-c5 { --c: #8c1f10; --t: #fff3ec; --im: #2a0704; --d: #ff3a1c; }
+
+.sfr.fr-093 .rv-n { white-space: nowrap; }
+
+/* the two columns */
+.sfr.fr-093 .rv-two { display: grid; grid-template-columns: 1fr 1fr; }
+.sfr.fr-093 :is(.rv-cam, .rv-per) { padding: clamp(18px, 2.2vw, 32px) clamp(18px, 2.6vw, 40px) clamp(22px, 2.6vw, 38px); }
+.sfr.fr-093 .rv-cam { background: repeating-linear-gradient(transparent 0 3px, rgb(255 255 255 / 0.035) 3px 5px), var(--im, #0a2b15); color: #efede8; }
+.sfr.fr-093 .rv-per { background: var(--paper); color: #161c1b; }
+.sfr.fr-093 .rv-two b { display: block; margin-bottom: 10px; font: 800 clamp(22px, 1.8vw, 27px)/1 var(--ph); }
+.sfr.fr-093 .rv-two p { max-width: 30ch; font-size: clamp(20px, 1.75vw, 27px); line-height: 1.34; text-wrap: pretty; }
+
+/* the opening, on the steel table */
+.sfr.fr-093 .rv-open { padding: clamp(28px, 5vw, 80px) 0 clamp(44px, 6vw, 96px); background: #8f9997; }
+.sfr.fr-093 .rv-open > .rv-two { width: min(100%, 1500px); margin: 0 auto; } .sfr.fr-093 .rv-open .rv-two p { max-width: 21ch; font: 800 clamp(2rem, 4.3vw, 4.4rem)/1.03 var(--ph); }
+.sfr.fr-093 .rv-in { display: grid; grid-template-columns: minmax(0, 330px) minmax(0, 720px); gap: clamp(28px, 5vw, 84px); align-items: center; justify-content: center; margin-top: clamp(36px, 5vw, 76px); padding: 0 18px; }
+.sfr.fr-093 .rv-in .rv-disc { filter: drop-shadow(0 14px 10px rgb(0 0 0 / 0.35)); }
+.sfr.fr-093 .rv-what { font-size: clamp(20px, 1.7vw, 25px); line-height: 1.42; text-wrap: pretty; }
+.sfr.fr-093 .rv-nav { margin-top: 26px; } .sfr.fr-093 .rv-nav > p { font-weight: 700; }
+.sfr.fr-093 .rv-nav ol { display: flex; flex-wrap: wrap; gap: 4px 26px; margin-top: 8px; }
+.sfr.fr-093 .rv-nav button { display: inline-flex; align-items: center; gap: 9px; min-height: 48px; padding: 0 2px; border: 0; background: none; color: #161c1b; font: 700 20px/1 var(--pb); cursor: pointer; }
+.sfr.fr-093 .rv-nav i { width: 30px; height: 30px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 2px #161c1b; transition: transform 240ms; } .sfr.fr-093 .rv-nav small { font: 400 16px/1 var(--pb); }
+.sfr.fr-093 .rv-nav button:hover span, .sfr.fr-093 .rv-nav [aria-current] span { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; } .sfr.fr-093 .rv-nav .is-going i { transform: scale(1.35); }
+.sfr.fr-093 .fr-page :is(button, a, input):focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+
+/* a part */
+.sfr.fr-093 .rv-part { background: var(--c); color: var(--t); }
+.sfr.fr-093 .rv-head { display: flex; align-items: center; gap: clamp(16px, 3vw, 44px); width: min(100% - 36px, 1160px); margin: 0 auto; padding: clamp(74px, 7vw, 110px) 0 clamp(26px, 3.4vw, 52px); }
+.sfr.fr-093 .rv-head .rv-disc { --d: inherit; flex: none; width: clamp(92px, 13vw, 200px); } .sfr.fr-093 .rv-head h2 { font: 800 clamp(3.6rem, 11vw, 10rem)/0.86 var(--ph); letter-spacing: -0.02em; text-wrap: balance; } .sfr.fr-093 .rv-head p { margin-top: 12px; font-size: clamp(19px, 1.7vw, 25px); line-height: 1.3; }
+.sfr.fr-093 .rv-run { position: relative; isolation: isolate; overflow: clip; display: grid; grid-template-columns: minmax(0, 1fr) 250px 660px 250px minmax(0, 1fr); row-gap: clamp(22px, 2.4vw, 34px); padding-bottom: clamp(44px, 5vw, 80px); }
+.sfr.fr-093 .rv-run > * { grid-column: 2 / 5; min-width: 0; } .sfr.fr-093 .rv-t { grid-column: 3; text-wrap: pretty; }
+.sfr.fr-093 .rv-run > .rv-two { margin-block: clamp(8px, 1vw, 16px); }
+
+/* the cable: down the margin, until it turns off at a right angle (blue) or is unhooked (violet) */
+.sfr.fr-093 .is-c2 .rv-run::before { content: ''; position: absolute; z-index: -1; inset: 0 auto 0 calc(50% - 356px); width: 5px; background: var(--rope); }
+.sfr.fr-093 .rv-run > :is(.rv-turn, .rv-end) { grid-column: 3; position: relative; z-index: -1; display: block; height: 26px; margin-left: -26px; }
+.sfr.fr-093 :is(.rv-turn, .rv-end)::before { content: ''; position: absolute; left: 0; bottom: 13px; width: 5px; height: 9000px; background: var(--rope); }
+.sfr.fr-093 .rv-turn::after { content: ''; position: absolute; left: 0; bottom: 10px; width: 100vw; height: 5px; background: var(--rope); }
+.sfr.fr-093 .rv-end { margin-bottom: 34px; } .sfr.fr-093 .rv-end::after { content: ''; position: absolute; left: -14px; bottom: -46px; width: 34px; height: 66px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 66' fill='none' stroke-linecap='round'%3E%3Cpath d='M16.500 0V9M9 14Q16 2 24 14' stroke='%23ff6a13' stroke-width='6'/%3E%3Cpath d='M24 26V20Q22 12 15 13 7 14 7 24V48Q7 61 17 61 27 60 27 48V44' stroke='%23e4e2dd' stroke-width='5'/%3E%3Cpath d='M24.500 27L27 43' stroke='%239d9b96' stroke-width='4'/%3E%3C/svg%3E") no-repeat; }
+
+/* the pictures */
+.sfr.fr-093 .rv-run > .rv-pic { position: relative; grid-column: 1 / 6; justify-self: center; width: min(100%, 1500px, 165svh); background: var(--im); }
+.sfr.fr-093 .rv-pic > svg { display: block; width: 100%; height: auto; } .sfr.fr-093 .rv-pic > .is-n { display: none; }
+.sfr.fr-093 .rv-pic::after { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(transparent 0 3px, rgb(0 0 0 / 0.07) 3px 5px); pointer-events: none; }
+.sfr.fr-093 .rv-pic + .rv-two { margin-top: calc(-1 * clamp(22px, 2.4vw, 34px)); } .sfr.fr-093 .rv-run > .rv-pic:not(.is-glass, .is-low):has(+ .rv-two) + .rv-two { grid-column: 1 / 6; justify-self: center; width: min(100%, 1500px, 165svh); }
+.sfr.fr-093 .rv-run > .rv-pic.is-glass { grid-column: 3; width: min(100%, 560px); box-shadow: 0 0 0 9px #2f3b39, 6px 10px 0 9px #7b8683; margin-block: 16px; }
+.sfr.fr-093 .rv-lift { position: relative; overflow: hidden; } .sfr.fr-093 .rv-lift > svg { display: block; width: 100%; height: auto; }
+.sfr.fr-093 .rv-p { position: absolute; left: var(--x, 50%); bottom: 5%; width: 9.4%; translate: -50% 0; transition: left 520ms cubic-bezier(0.3, 0, 0.3, 1); } .sfr.fr-093 .rv-p svg { display: block; width: 100%; height: auto; overflow: visible; } .sfr.fr-093 .rv-p.is-him { bottom: 1%; transition-duration: 160ms; }
+.sfr.fr-093 .rv-run > .rv-move { grid-column: 3; display: grid; justify-items: center; gap: 4px; font-weight: 700; } .sfr.fr-093 .rv-move input { width: min(100%, 460px); height: 44px; margin: 0; accent-color: #2a1d00; cursor: grab; }
+.sfr.fr-093 .rv-beam { animation: fr093-beam 9s ease-in-out infinite; } @keyframes fr093-beam { 0%, 30%, 100% { opacity: 0; } 55%, 75% { opacity: 0.9; } }
+.sfr.fr-093 .rv-spin { transform: translateX(-220px); animation: fr093-spin 34s linear infinite; } @keyframes fr093-spin { from { transform: translateX(0); } to { transform: translateX(-640px); } }
+.sfr.fr-093 .rv-face { transform: translateX(var(--o)); opacity: 0.35; transition: transform 2.4s ease-in-out, opacity 2.4s; } .sfr.fr-093 .is-seen .rv-face { transform: none; opacity: 1; }
+
+/* the papers they brought back */
+.sfr.fr-093 .rv-run > .rv-paper { grid-column: 2 / 5; justify-self: center; width: min(100%, 780px); margin-block: 14px; padding: clamp(26px, 4vw, 56px) clamp(20px, 5vw, 66px); background: var(--paper); color: #1d1a15; font: 400 clamp(17px, 1.25vw, 19px)/1.6 'Courier Prime', monospace; box-shadow: 0 10px 22px rgb(0 0 0 / 0.28); }
+.sfr.fr-093 .rv-paper h3 { margin-bottom: 0.7em; font: 700 clamp(24px, 2.4vw, 34px)/1.1 'Courier Prime', monospace; text-wrap: balance; } .sfr.fr-093 .rv-paper p + p { margin-top: 0.9em; }
+.sfr.fr-093 .rv-paper.is-news { background: #ddd5bd; box-shadow: none; clip-path: polygon(0 1%, 9% 0, 22% 1.2%, 40% 0, 63% 1%, 82% 0, 100% 1.4%, 99% 22%, 100% 48%, 98.600% 71%, 100% 99%, 84% 100%, 61% 98.600%, 38% 100%, 17% 98.800%, 0 100%, 1.200% 74%, 0 44%, 1% 20%); } .sfr.fr-093 .rv-paper.is-news h3 { padding-bottom: 0.35em; border-bottom: 5px double #1d1a15; font-size: clamp(30px, 4vw, 52px); }
+.sfr.fr-093 .rv-paper.is-diary { background: linear-gradient(90deg, rgb(90 60 20 / 0.34), transparent 26px), #efe6cc; border-radius: 2px 12px 12px 2px; }
+.sfr.fr-093 .rv-paper.is-ledger { background: repeating-linear-gradient(transparent 0 31px, #b9c9cf 31px 32px), linear-gradient(90deg, transparent 30px, #c98b86 30px 32px, transparent 32px), #f7f5ec; line-height: 32px; } .sfr.fr-093 .rv-paper.is-ledger p + p { margin-top: 0; } .sfr.fr-093 .rv-paper.is-ledger h3 { margin-bottom: 32px; line-height: 32px; } .sfr.fr-093 .rv-paper.is-ledger { padding-left: clamp(44px, 6vw, 66px); }
+.sfr.fr-093 .rv-paper.is-notes { border-top: 22px solid #3a2900; }
+.sfr.fr-093 .rv-paper:is(.is-print, .is-joke, .is-agent) { background: radial-gradient(circle at 12px 14px, var(--c) 5px, transparent 5.500px) 0 0 / 100% 28px, radial-gradient(circle at calc(100% - 12px) 14px, var(--c) 5px, transparent 5.500px) 0 0 / 100% 28px, #eef2ea; padding-inline: clamp(38px, 6vw, 72px); box-shadow: none; }
+.sfr.fr-093 .rv-sign { display: block; width: min(280px, 80%); margin: 26px auto 0; }
+.sfr.fr-093 .rv-words { display: grid; grid-template-columns: repeat(3, 1fr); padding: clamp(18px, 3vw, 40px) !important; background: #10201a; color: #a8f0c4; font: 700 clamp(19px, 2.9vw, 42px)/1.5 'Martian Mono', monospace; }
+.sfr.fr-093 .rv-words li:nth-child(5) { color: #ffd36b; } .sfr.fr-093 .rv-words li:nth-child(2), .sfr.fr-093 .rv-words li:nth-child(6) { color: #ff9c86; }
+.sfr.fr-093 .rv-run > .rv-log { grid-column: 2 / 5; } .sfr.fr-093 .rv-log .rv-two + .rv-two b { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .sfr.fr-093 .rv-log .rv-two + .rv-two > * { padding-top: 0; } .sfr.fr-093 .rv-log .rv-per p { font: 400 clamp(17px, 1.3vw, 20px)/1.5 'Courier Prime', monospace; } .sfr.fr-093 .rv-log .rv-two:nth-child(2) .rv-per p { opacity: 0.94; }
+.sfr.fr-093 .rv-log .rv-cam p { font-size: clamp(22px, 2.5vw, 38px); }
+.sfr.fr-093 .rv-run > .rv-two.is-alone { grid-template-columns: 6fr 1fr; } .sfr.fr-093 .is-alone .rv-cam p { max-width: 40ch; font-size: clamp(21px, 2.3vw, 34px); } .sfr.fr-093 .is-alone .rv-per { padding-inline: 12px; }
+.sfr.fr-093 .is-late p:last-child { padding-bottom: 60px; } .sfr.fr-093 .rv-part.is-c5 .rv-t:last-child { padding-top: 26px; font: 800 clamp(2rem, 4vw, 3.6rem)/1.08 var(--ph); }
+
+/* a side with nothing to say: a silent track */
+.sfr.fr-093 .rv-mute { display: block; height: 3px; margin-top: 14px; background: currentColor; opacity: 0.4; }
+.sfr.fr-093 .rv-next small { font: 400 17px/1.3 var(--pb); }
+.sfr.fr-093 .rv-back { display: inline-flex; align-items: center; min-height: 48px; margin-top: 10px; padding: 0; border: 0; background: none; color: #161c1b; font: 700 20px/1.2 var(--pb); text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; cursor: pointer; }
+
+/* to the next hand: the disc goes to the mirror, takes the colour, and the part opens from there */
+.sfr.fr-093 .rv-next { display: grid; justify-items: center; gap: 8px; width: min(100% - 36px, 460px); margin: 0 auto; padding: 0 0 18px; border: 0; background: none; color: inherit; font: 700 clamp(19px, 1.5vw, 23px)/1.3 var(--pb); cursor: pointer; }
+.sfr.fr-093 .rv-glass { position: relative; display: block; width: min(100% - 70px, 340px); margin-left: 70px; } .sfr.fr-093 .rv-glass > svg:first-child { display: block; width: 100%; height: auto; filter: drop-shadow(0 12px 9px rgb(0 0 0 / 0.35)); }
+.sfr.fr-093 .rv-disc.is-go { position: absolute; left: -26%; top: 36%; width: 38%; transition: transform 700ms cubic-bezier(0.45, 0, 0.2, 1); filter: drop-shadow(0 7px 5px rgb(0 0 0 / 0.4)); }
+.sfr.fr-093 .rv-next:hover .is-go { transform: translate(14%, -4%) rotate(20deg); } .sfr.fr-093 .rv-next.is-going .is-go { transform: translate(150%, -13%) rotate(180deg); }
+.sfr.fr-093 .is-to2.is-going .is-go { --d: #2f9a4c; } .sfr.fr-093 .is-to3.is-going .is-go { --d: #8a5fd0; } .sfr.fr-093 .is-to4.is-going .is-go { --d: #f2c02c; } .sfr.fr-093 .is-to5.is-going .is-go { --d: #ff3a1c; }
+.sfr.fr-093 .rv-next b { font: 800 clamp(2.4rem, 4vw, 3.8rem)/1 var(--ph); text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 7px; }
+.sfr.fr-093 .rv-src { width: min(100% - 36px, 1160px); margin: 0 auto !important; padding: 18px 0 22px !important; font-size: 16px; line-height: 1.4; } .sfr.fr-093 .rv-src a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 6px; color: inherit; font-weight: 700; text-underline-offset: 4px; }
+.sfr.fr-093 .rv-left { display: grid; grid-template-columns: 1fr 1fr; gap: 34px clamp(30px, 5vw, 80px); width: min(100% - 36px, 1160px); margin: 0 auto; padding: 34px 0 20px; border-top: 3px solid currentColor; } .sfr.fr-093 .rv-left h3 { margin-bottom: 12px; font: 800 clamp(26px, 2.4vw, 34px)/1.1 var(--ph); } .sfr.fr-093 .rv-left li { margin-bottom: 12px; line-height: 1.45; } .sfr.fr-093 .rv-left li a { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; min-height: 44px; color: inherit; text-underline-offset: 4px; } .sfr.fr-093 .rv-left li span { display: block; }
+
+/* the end: the steel table, a brass mirror at each side, and the disc between them */
+.sfr.fr-093 .fr-end { padding-bottom: clamp(48px, 5vw, 76px); background: linear-gradient(#f6f8f7 0 5px, transparent 5px), repeating-linear-gradient(transparent 0 17px, rgb(255 255 255 / 0.07) 17px 19px), #8f9997; }
+.sfr.fr-093 .fr-end .fr-a { position: relative; display: flex; flex-flow: row nowrap; justify-content: space-between; align-items: flex-start; gap: 24px; width: min(100%, 1240px); }
+.sfr.fr-093 .fr-end :is(.fr-go, .fr-tp) { flex: 0 1 380px; width: auto; align-content: start; }
+.sfr.fr-093 .fr-end :is(.fr-go, .fr-tp) > svg { box-sizing: border-box; height: 250px; padding: 26px; background: linear-gradient(118deg, #eef5f4 0 24%, #c6d3d1 24% 40%, #dfe9e7 40% 62%, #b7c6c4 62%); box-shadow: 0 0 0 9px #c39a3f, 0 0 0 12px #7a5a18, 4px 18px 12px 10px rgb(0 0 0 / 0.3); rotate: none; filter: none; overflow: hidden; margin-bottom: 18px; }
+.sfr.fr-093 .fr-end .fr-a::after { content: ''; position: absolute; left: 50%; top: 80px; width: clamp(76px, 10vw, 120px); aspect-ratio: 1; translate: -50% 0; border-radius: 50%; background: radial-gradient(circle, #d1321f 0 9%, #5e130a 9% 13%, #d1321f 13% 30%, #7a1a0e 30% 34%, #d1321f 34% 52%, #7a1a0e 52% 56%, #d1321f 56% 68%, #5e130a 68%); box-shadow: 0 9px 8px rgb(0 0 0 / 0.38); }
+@media (max-width: 860px) {
+  .sfr.fr-093 .fr-end .fr-a { flex-direction: column; align-items: center; gap: 0; } .sfr.fr-093 .fr-end :is(.fr-go, .fr-tp) { flex: none; width: min(300px, 78vw); } .sfr.fr-093 .fr-end :is(.fr-go, .fr-tp) > svg { height: 190px; }
+  .sfr.fr-093 .fr-end .fr-tp { order: 3; } .sfr.fr-093 .fr-end .fr-a::after { position: static; order: 2; width: 88px; translate: none; margin: 30px 0 38px; }
+}
+@media (max-width: 1200px) {
+  .sfr.fr-093 .rv-run { grid-template-columns: minmax(34px, 1fr) 0 minmax(0, 660px) 0 minmax(22px, 1fr); } .sfr.fr-093 .rv-run > :is(.rv-two, .rv-log, .rv-words) { grid-column: 1 / 6; }
+  .sfr.fr-093 .is-c2 .rv-run::before { left: max(12px, 50% - 346px); } .sfr.fr-093 .rv-run > :is(.rv-turn, .rv-end) { margin-left: -22px; }
+}
+@media (max-width: 720px) {
+  .sfr.fr-093 .rv-two { grid-template-columns: minmax(0, 1fr); } .sfr.fr-093 .rv-two p { max-width: none; }
+  .sfr.fr-093 .rv-in { grid-template-columns: minmax(0, 1fr); } .sfr.fr-093 .rv-in > .rv-disc { width: 150px; margin: 0 auto; } .sfr.fr-093 .rv-nav ol { display: grid; grid-template-columns: auto auto; justify-content: start; column-gap: 34px; } .sfr.fr-093 .rv-nav li:last-child { grid-column: 1 / -1; }
+  .sfr.fr-093 .rv-pic > .is-w { display: none; } .sfr.fr-093 .rv-pic > .is-n { display: block; } .sfr.fr-093 .rv-pic > svg:only-child { height: 74vw; } .sfr.fr-093 .rv-pic.is-low > svg:only-child { height: 50vw; } .sfr.fr-093 .rv-pic.is-glass > svg:only-child { height: auto; }
+  .sfr.fr-093 .rv-run > .rv-paper { grid-column: 1 / 6; width: calc(100% - 24px); }
+  .sfr.fr-093 .rv-lift > svg { height: 74vw; } .sfr.fr-093 .rv-p { width: 15%; }
+  .sfr.fr-093 .rv-log .rv-two { grid-template-columns: 1fr 1fr; } .sfr.fr-093 .rv-log .rv-two > * { padding-inline: 14px; }
+  .sfr.fr-093 .rv-words { grid-template-columns: repeat(2, 1fr); }
+  .sfr.fr-093 .rv-left { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 380px) { .sfr.fr-093 .rv-head { gap: 12px; } .sfr.fr-093 .rv-head .rv-disc { width: 78px; } .sfr.fr-093 .rv-head h2 { font-size: 3.1rem; } }
+html.calm .sfr.fr-093 :is(.rv-beam, .rv-spin) { animation: none; } html.calm .sfr.fr-093 .rv-beam { opacity: 0.8; } html.calm .sfr.fr-093 :is(.rv-p, .rv-face, .rv-disc, .rv-disc circle, .rv-nav i) { transition: none; }
+@media (prefers-reduced-motion: reduce) { .sfr.fr-093 :is(.rv-beam, .rv-spin) { animation: none; } .sfr.fr-093 .rv-beam { opacity: 0.8; } .sfr.fr-093 :is(.rv-p, .rv-face, .rv-disc, .rv-disc circle, .rv-nav i) { transition: none; } }

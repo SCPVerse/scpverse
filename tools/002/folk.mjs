@@ -1,7 +1,7 @@
 // A worker in overalls, always from behind or far away, four guards, and a small monkey: soft shapes joined and turned into one skin.
 import { THREE, V, at } from './geo.mjs'
 import { noise } from './noise.mjs'
-import { carve, ball, limb, tube } from '../../src/views/pages/sdf.ts'
+import { carve, ball, limb, tube } from 'src/ui/sdf.ts'
 
 const mesh = (prims, cell, bump) => {
   const lo = [9, 9, 9], hi = [-9, -9, -9]; for (const p of prims) if (!p.cut) for (let k = 0; k < 3; k++) { lo[k] = Math.min(lo[k], p.b[k] - p.b[3] - 0.03); hi[k] = Math.max(hi[k], p.b[k] + p.b[3] + 0.03) }

@@ -22,7 +22,11 @@ export interface World {
   found?: Text
   waiting?: Text
   stat?: [Text, Text]
+  /** Y6: what is going on in the five rooms under the globe, and three stories to start with. */
+  rooms?: Record<string, Text>
+  first?: First[]
 }
+export interface First { k: string; name: string; by: string; line: Text; gore?: true }
 
 export const worlds: World[] = [
   { id: 'ours', name: t('ours', 'o nosso'), line: t('Nobody knows about any of this.', 'Ninguém sabe de nada disso.') },
@@ -45,6 +49,18 @@ export const worlds: World[] = [
       'pt-BR': ['A lua não se mexeu', 'Torre norte: três velas trocadas', 'Bateram na porta. Não abrimos', 'Uivos, a duas ruas daqui', 'O relógio diz que é meio-dia', 'O pão acabou antes da fila', 'A criança perguntou o que é sombra', 'Cortinas fechadas na rua inteira', 'Uma coisa grande passou sobre o telhado', 'Ninguém conta mais os dias'],
     },
     every: [3400, 4200], found: t('Something woke up', 'Algo acordou'), waiting: t('Waiting for dawn', 'Esperando amanhecer'), stat: [t('Dawn', 'Amanhecer'), t('never', 'nunca')],
+    rooms: {
+      dispatch: t('The phone is dead. Somebody is knocking.', 'O telefone está mudo. Alguém bate à porta.'),
+      cameras: t('No screens any more. One window, and one person at it.', 'Não há mais telas. Uma janela, e uma pessoa nela.'),
+      shift: t('It is noon. The second shift is on.', 'É meio-dia. O segundo turno já entrou.'),
+      daily: t('A murder last night. It had claws.', 'Um crime ontem à noite. Tinha garras.'),
+      bench: t('It came out of the hill at Glastonbury.', 'Saiu da colina de Glastonbury.'),
+    },
+    first: [
+      { k: 'the-tale-of-vanessa', name: 'The Tale of Vanessa, Witch of the Cemetery', by: 'MoreMuffins', line: t('A traveller hears somebody humming in a graveyard. White flowers grow on the stones.', 'Um viajante ouve alguém cantarolar num cemitério. Nas lápides crescem flores brancas.') },
+      { k: 'stained-glass', name: 'Stained Glass', by: 'Fish^12', line: t('Mr. Filia finds an old man in a church, and works out what he spent his life on.', 'O senhor Filia encontra um velho numa igreja e descobre no que ele gastou a vida.') },
+      { k: 'the-red-catalyst', name: 'The Red Catalyst', by: 'Marceline_Raynes', line: t('Two brothers who no longer speak sit up with their dead mother. One is a politician. One is a vampire.', 'Dois irmãos que não se falam velam a mãe. Um é político. O outro é vampiro.') },
+    ],
   },
   {
     id: 'masquerade', name: t('Broken Masquerade', 'Broken Masquerade'), hub: 'https://scp-wiki.wikidot.com/broken-masquerade-hub', by: 'DrEverettMann, Cyantreuse',
@@ -59,6 +75,18 @@ export const worlds: World[] = [
       'pt-BR': ['{site} abre as portas para escolas às terças', 'Pesquisa: 41% querem a própria anomalia', 'Ministro diz que “sempre desconfiou”', 'Vizinhos do {site} pedem indenização', 'Força-tarefa {mtf} é o assunto do dia', 'Seguradoras deixam de cobrir “fato improvável”', 'Protesto em frente ao {site} chega ao dia {n}', 'Trânsito: evite a estrada do {site}', 'Especialista explica o que NÃO fazer se encontrar uma', 'Tempo: sol, com chance de olhos'],
     },
     every: [1700, 1800], found: t('Breaking news', 'Última hora'), waiting: t('On air', 'No ar'), stat: [t('Who knows', 'Quem sabe'), t('everyone', 'todos')],
+    rooms: {
+      dispatch: t('A school is calling. They want to visit on Tuesday.', 'É uma escola. Eles querem visitar na terça.'),
+      cameras: t('The wall is on television, live.', 'A parede de telas está na TV, ao vivo.'),
+      shift: t('The crowd outside does not go home at night.', 'A multidão lá fora não vai embora de noite.'),
+      daily: t('Families want somebody back.', 'Famílias querem alguém de volta.'),
+      bench: t('Behind glass now, with a rope and a class.', 'Agora atrás do vidro, com corda e uma turma.'),
+    },
+    first: [
+      { k: 'ripped-from-the-headlines', name: 'Ripped From the Headlines', by: 'DrEverettMann', gore: true, line: t('The day the secret gets out, a man flips through the channels. He has waited for this all his life.', 'No dia em que o segredo vaza, um homem troca de canal sem parar. Ele esperou por isso a vida toda.') },
+      { k: 'six-letters-addressed', name: 'Six Letters Addressed to the SCP Foundation (and One Letter Home)', by: 'ahbonjour', line: t('A family finds its lost daughter in a newspaper photograph. The Foundation answers with a form.', 'Uma família acha a filha perdida numa foto de jornal. A Fundação responde com um formulário.') },
+      { k: 'no-esteemed-deed', name: 'No Highly Esteemed Deed is Commemorated Here', by: 'stormbreath', line: t('A television crew goes down into a cave that used to be secret. The pots in it are bombs, 1,400 years old.', 'Uma equipe de TV desce numa caverna que era secreta. Os potes lá dentro são bombas de 1.400 anos.') },
+    ],
   },
   {
     id: 'adastra', name: t('Ad Astra Per Aspera', 'Ad Astra Per Aspera'), hub: 'https://scp-wiki.wikidot.com/ad-astra-per-aspera-hub', by: 'NatVoltaic',
@@ -79,6 +107,18 @@ export const worlds: World[] = [
       'pt-BR': ['Sem resposta', 'Sem resposta', 'Vento', 'Uma porta está batendo em algum lugar do prédio', 'Semáforos ainda trocando em 114 cidades', 'Mensagem na fila. Destinatário: nenhum', 'Um cachorro passou pela câmera 3', 'Sem resposta'],
     },
     every: [6500, 5000], found: t('Signal, and nobody to answer', 'Sinal, e ninguém para atender'), waiting: t('Nobody listening', 'Ninguém escutando'), stat: [t('People on Earth', 'Pessoas na Terra'), t('0', '0')],
+    rooms: {
+      dispatch: t('It rang once. There is nobody left on Earth to call you.', 'Tocou uma vez. Não sobrou ninguém na Terra para ligar.'),
+      cameras: t('Camera 3 is still on. A dog walks past.', 'A câmera 3 continua ligada. Passa um cachorro.'),
+      shift: t('Somebody left one light on.', 'Alguém deixou uma luz acesa.'),
+      daily: t('The last case, still sealed.', 'O último caso, ainda lacrado.'),
+      bench: t('The plant came in by the window.', 'A planta entrou pela janela.'),
+    },
+    first: [
+      { k: 'scp-4774', name: 'SCP-4774, The Ninth Planet', by: 'MaliceAforethought', line: t('There may be one more planet. Finding out, either way, is forbidden.', 'Talvez exista mais um planeta. É proibido descobrir se sim ou se não.') },
+      { k: 'scp-3841', name: 'SCP-3841, Death & Rebirth', by: 'NatVoltaic', line: t('A dead world twelve light-years away. One skeleton lies across two of its continents.', 'Um mundo morto a doze anos-luz. Um esqueleto só ocupa dois continentes dele.') },
+      { k: '25-12-2047', name: '25/12/2047', by: 'NatVoltaic', line: t('Two miners reach an asteroid near Uranus. It is Christmas Day, and one of them is not in the mood.', 'Dois mineradores chegam a um asteroide perto de Urano. É Natal, e um deles não está para festa.') },
+    ],
   },
 ]
 

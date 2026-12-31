@@ -1,0 +1,117 @@
+/* root: .rd-140 */
+/* SCP-140 to read: a closed book lying in a vault, seen by the edges of its leaves, in a light that never changes. */
+.rd-140 { --pg: #a9b0b6; --pi: #111417; --pi2: #2b3136; --pa: #0b2f52; --pl: rgb(17 20 23 / 0.45); --ph: 'Palatino Linotype', Palatino, 'Book Antiqua', 'EB Garamond', Georgia, serif; --pb: 'Palatino Linotype', Palatino, 'Book Antiqua', 'EB Garamond', Georgia, serif;
+  background: linear-gradient(#a9b0b6, #a9b0b6 60vh, #9aa2a8); font-size: 22px; line-height: 1.52; }
+.rd-140 p { margin: 0; }
+.rd-140 .l-book { position: relative; width: min(1180px, 100vw - 72px); margin: 0 auto; padding-top: 74px; }
+
+/* the front board, seen from a little above, and its thickness */
+.rd-140 .l-cover { position: relative; margin: 0 -18px; padding: 30px 90px 24px; display: flex; align-items: center; justify-content: space-between; gap: 32px; color: #f4f1e8; clip-path: polygon(34px 0, calc(100% - 34px) 0, 100% 100%, 0 100%);
+  background: repeating-linear-gradient(90deg, rgb(255 255 255 / 0.035) 0 1px, #0000 1px 4px), repeating-linear-gradient(rgb(255 255 255 / 0.035) 0 1px, #0000 1px 4px), linear-gradient(#24262a, #15171a); }
+.rd-140 h1 { margin: 0; font: 700 44px/1.06 'Palatino Linotype', Palatino, 'Book Antiqua', 'EB Garamond', Georgia, serif; }
+.rd-140 .l-tag { flex: none; width: 254px; padding: 9px 14px 11px; background: #e9e6da; color: #15171a; font: 600 16px/1.3 'Archivo', sans-serif; } .rd-140 .l-tag b { display: block; font-size: 24px; font-weight: 800; line-height: 1.15; }
+.rd-140 .l-board { height: 20px; margin: 0 -18px; background: linear-gradient(#3b3e43, #0d0e10 30%, #050506); box-shadow: 0 9px 12px -4px rgb(17 20 23 / 0.6); position: relative; z-index: 2; border-radius: 0 0 3px 3px; }
+.rd-140 .l-board.is-low { height: 24px; border-radius: 3px 3px 5px 5px; box-shadow: 0 20px 26px -6px rgb(17 20 23 / 0.65); }
+
+/* the block: shut leaves, and the ones that part to be read */
+.rd-140 .l-block { position: relative; background: #fbfaf5; box-shadow: inset 12px 0 16px -12px rgb(17 20 23 / 0.5), inset -12px 0 16px -12px rgb(17 20 23 / 0.5); }
+.rd-140 .l-gap { display: block; width: 100%; filter: drop-shadow(0 5px 5px rgb(17 20 23 / 0.28)) drop-shadow(0 -3px 4px rgb(17 20 23 / 0.16)); }
+.rd-140 .l-open { position: relative; padding: 44px 60px 48px; }
+.rd-140 .l-say { width: min(680px, 100%); margin-left: 13%; display: grid; gap: 20px; } .rd-140 .is-r .l-say { margin-left: 34%; }
+.rd-140 .is-old { color: #5b3f27; } .rd-140 .is-new { color: #0e0f14; }
+.rd-140 .l-end { display: grid; gap: 8px; margin-bottom: 14px; }
+.rd-140 .l-fim { font: italic 700 104px/0.95 'Palatino Linotype', Palatino, 'Book Antiqua', 'EB Garamond', Georgia, serif; letter-spacing: -0.02em; }
+.rd-140 .l-last { font-size: 33px; line-height: 1.32; text-wrap: balance; }
+/* the same line as before, in the old brown: only what the ink changed is black */
+.rd-140 .is-new > .l-say > .l-last { color: #5b3f27; } .rd-140 .l-last b { color: #0a0b10; font-weight: 700; text-shadow: 0 0 3px rgb(10 11 16 / 0.5); }
+.rd-140 .is-stop .l-say { font-size: 27px; line-height: 1.5; }
+.rd-140 .is-blank { height: 200px; padding: 0; }
+
+.rd-140 .l-spill { position: relative; } .rd-140 .l-ink { position: absolute; left: 6%; top: -34px; width: min(900px, 90%); height: 368px; overflow: visible; mix-blend-mode: multiply; }
+
+/* a leaf that starts with one larger sentence */
+.rd-140 .l-lead { font-size: 31px; line-height: 1.3; text-wrap: balance; }
+
+/* the historian's room: what was written there is gone. Ten sheets, two of them still with ink, and new ink at that */
+.rd-140 .l-block { isolation: isolate; }
+.rd-140 .is-room .l-say { width: min(800px, 100%); } .rd-140 .is-room p { max-width: 680px; }
+.rd-140 .l-dry { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 12px; padding: 14px 0 18px; }
+.rd-140 .l-dry i { aspect-ratio: 0.72; background: #fffefa; border: 1.5px solid #a9a598; box-shadow: 2px 3px 5px rgb(17 20 23 / 0.2); transform: rotate(-1.4deg); }
+.rd-140 .l-dry i:nth-child(3n) { transform: rotate(1.8deg) translateY(4px); } .rd-140 .l-dry i:nth-child(4n + 1) { transform: rotate(0.6deg) translateY(-5px); }
+.rd-140 .l-dry i:nth-child(4), .rd-140 .l-dry i:nth-child(7) { background: linear-gradient(#0e0f14, #0e0f14) 50% 16% / 46% 4px no-repeat, linear-gradient(#fffefa 0 30%, #0000 30% 88%, #fffefa 88%), linear-gradient(90deg, #fffefa 0 14%, #0000 14% 86%, #fffefa 86%), repeating-linear-gradient(#0e0f14 0 2px, #fffefa 2px 8px); }
+
+.rd-140 .l-nb { white-space: nowrap; } .rd-140 .l-hand span { display: inline-block; }
+
+/* his note, alone on the leaf */
+.rd-140 .is-note { min-height: 560px; padding-top: 70px; } .rd-140 .is-note .l-say { gap: 74px; }
+.rd-140 .is-note p { max-width: 480px; } .rd-140 .is-note .l-hand { max-width: none; margin-left: 12%; font: italic 400 54px/1.3 'Fondamento', cursive; color: #6b6459; transform: rotate(-2deg); transform-origin: 0 50%; }
+
+/* the same signature twice: inside the black cover, and on the contract */
+.rd-140 .is-made .l-say { width: min(840px, 100%); } .rd-140 .is-made p { max-width: 680px; }
+.rd-140 .l-same { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; margin-top: 16px; align-items: start; }
+.rd-140 .l-same figure { margin: 0; display: grid; } .rd-140 .l-sign { grid-area: 1 / 1; align-self: end; display: block; width: 78%; margin: 0 11% 34px; color: #0e0f14; overflow: visible; }
+.rd-140 .l-same figure::before { content: ''; grid-area: 1 / 1; height: 280px; box-shadow: 0 5px 9px rgb(17 20 23 / 0.3); }
+.rd-140 .l-flap::before { background: #dcd6c6; border: solid #15171a; border-width: 14px 0 14px 16px; }
+.rd-140 .l-deal::before { border: 1.5px solid #a9a598; background: linear-gradient(#55524a, #55524a) 50% calc(100% - 28px) / 78% 1.5px no-repeat, linear-gradient(90deg, #fffefa 0 11%, #0000 11% 89%, #fffefa 89%), linear-gradient(#fffefa 0 24px, #0000 24px var(--l-low, 122px), #fffefa var(--l-low, 122px)), repeating-linear-gradient(#aaa69a 0 3px, #fffefa 3px 14px); }
+.rd-140 figcaption { padding-top: 12px; font: 600 17px/1.35 'Archivo', sans-serif; }
+
+/* the dig: one line to a leaf, and the leaf the missile reached is not whole */
+.rd-140 .is-dig { padding: 40px 60px 42px; } .rd-140 .is-dig p { font-size: 30px; line-height: 1.32; text-wrap: balance; }
+.rd-140 .is-torn .l-say { width: min(560px, 100%); }
+.rd-140 .l-tear { position: absolute; z-index: -1; right: 0; top: -36px; width: 36%; height: calc(100% + 72px); }
+.rd-140 .l-tear path { vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.rd-140 .tr-under { fill: #d3cdbd; } .rd-140 .tr-shade { fill: rgb(42 37 26 / 0.11); } .rd-140 .tr-words { fill: none; stroke: rgb(14 15 20 / 0.3); stroke-width: 3px; }
+.rd-140 .tr-lip { fill: none; stroke: #9d9687; stroke-width: 7px; } .rd-140 .tr-hair { fill: none; stroke: #fffefa; stroke-width: 1.2px; } .rd-140 .tr-fibre { fill: #fffefa; stroke: #fffefa; stroke-width: 4px; }
+
+/* the ribbon */
+.rd-140 .l-tape { position: absolute; z-index: 1; left: 5.5%; top: -4px; width: 26px; height: 240px; background: linear-gradient(90deg, #a56d0c, #d89a26 30%, #c98a1b 70%, #9a640a); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 15px), 0 100%); }
+
+/* the only desk in the vault */
+.rd-140 .l-desk { width: min(1180px, 100vw - 72px); margin: 0 auto; padding: 96px 0 110px; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 48px 64px; align-items: start; }
+.rd-140 .l-small { display: grid; gap: 14px; font-size: 17px; line-height: 1.5; } .rd-140 .l-links { display: grid; justify-items: start; }
+.rd-140 .rp-left { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); grid-template-rows: auto 1fr; grid-auto-flow: column; gap: 0 64px; font-size: 17px; line-height: 1.5; } .rd-140 .rp-lh { font-size: 22px; } .rd-140 .rp-left ul { padding-left: 1.1em; } .rd-140 .rp-left .rp-kin { padding: 0; list-style: none; } .rd-140 .rp-kin span { display: block; }
+.rd-140 .rp-next { grid-column: 1 / -1; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 28px; align-items: baseline; padding: 22px 0 0; border-top: 2px solid #111417; text-decoration: none; }
+.rd-140 .rp-next b { grid-row: span 2; font-size: 50px; line-height: 1.1; } .rd-140 .rp-nn { font-size: 25px; font-weight: 700; } .rd-140 .rp-next:hover .rp-nn { text-decoration: underline; text-underline-offset: 4px; }
+
+@media (min-width: 600px) and (max-width: 860px) { .rd-140 .l-same figure::before { height: 230px !important; } }
+@media (max-width: 860px) {
+  .rd-140 .l-book { width: calc(100vw - 16px); padding-top: 68px; } .rd-140 .l-cover, .rd-140 .l-board { margin: 0 -5px; }
+  .rd-140 .l-cover { padding: 14px 26px 14px 30px; clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 100%, 0 100%); flex-wrap: wrap; gap: 10px; } .rd-140 h1 { font-size: 27px; }
+  .rd-140 .l-tag { width: 100%; padding: 6px 12px 7px; font-size: 15px; } .rd-140 .l-tag b { display: inline; font-size: 18px; margin-right: 6px; }
+  .rd-140 .l-board { height: 13px; } .rd-140 .l-open { padding: 20px 20px 30px 48px; } .rd-140 .l-say, .rd-140 .is-r .l-say { margin-left: 0; gap: 15px; } .rd-140 .is-r { padding-left: 62px; padding-right: 12px; }
+  .rd-140 { font-size: 19px; line-height: 1.5; } .rd-140 .l-fim { font-size: 72px; } .rd-140 .l-last { font-size: 23px; } .rd-140 .l-end { margin-bottom: 4px; gap: 6px; } .rd-140 .is-stop .l-say { font-size: 22px; }
+  .rd-140 .l-tape { left: 14px; width: 17px; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 10px), 0 100%); }
+  .rd-140 .l-ink { left: -4%; width: 108%; } .rd-140 .is-blank { height: 200px; }
+  .rd-140 .l-lead { font-size: 23px; } .rd-140 .is-old { padding-top: 12px; } .rd-140 .is-old .l-say { gap: 12px; }
+  .rd-140 .l-dry { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; padding: 8px 0 12px; }
+  .rd-140 .is-note { min-height: 460px; padding-top: 34px; } .rd-140 .is-note .l-say { gap: 56px; } .rd-140 .is-note .l-hand { margin-left: 0; font-size: 38px; }
+  .rd-140 .l-same { --l-low: 78px; gap: 12px; margin-top: 8px; } .rd-140 .l-same figure::before { height: 168px; } .rd-140 .l-sign { width: 84%; margin: 0 8% 30px; } .rd-140 .l-flap::before { border-width: 9px 0 9px 10px; } .rd-140 .l-flap .l-sign { margin-left: 11%; width: 82%; margin-right: 0; } .rd-140 figcaption { font-size: 15px; }
+  .rd-140 .is-dig { padding: 24px 20px 26px 48px; } .rd-140 .is-dig p { font-size: 23px; } .rd-140 .is-torn .l-say { width: 78%; } .rd-140 .l-tear { width: 27%; }
+  .rd-140 .rp-left { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-auto-flow: row; }
+  .rd-140 .l-desk { width: calc(100vw - 40px); grid-template-columns: minmax(0, 1fr); padding: 64px 0 110px; } .rd-140 .rp-next { grid-template-columns: minmax(0, 1fr); } .rd-140 .rp-next b { grid-row: auto; font-size: 42px; }
+}
+@media (max-width: 379px) { .rd-140 .is-note .l-hand { font-size: 33px; } .rd-140 { font-size: 17.5px; line-height: 1.45; } .rd-140 .l-cover { padding: 9px 22px 9px 26px; gap: 6px; } .rd-140 h1 { font-size: 24px; } .rd-140 .l-tag { font-size: 14px; padding: 4px 10px 5px; } .rd-140 .is-old { padding-top: 6px; } .rd-140 .is-old .l-say { gap: 9px; } .rd-140 .l-tape + .l-gap { height: 34px !important; } .rd-140 .l-fim { font-size: 54px; } .rd-140 .l-last { font-size: 20.5px; } }
+
+/* Dark: the lamp of the vault is out. Old rag paper in the shadow, the old ink still brown and the new ink the strongest thing on the leaf */
+html[data-light='dark'] .rd-140 { --pg: #1b1f22; --pi: #e6e3d9; --pi2: #b9b9b2; --pa: #a6cdf0; --pl: rgb(230 227 217 / 0.46); background: linear-gradient(#1b1f22, #1b1f22 60vh, #15181a); }
+html[data-light='dark'] .rd-140 .l-cover { color: #efebdf; background: repeating-linear-gradient(90deg, rgb(255 255 255 / 0.03) 0 1px, #0000 1px 4px), repeating-linear-gradient(rgb(255 255 255 / 0.03) 0 1px, #0000 1px 4px), linear-gradient(#0f1012, #060607); }
+html[data-light='dark'] .rd-140 .l-tag { background: #b7b29f; }
+html[data-light='dark'] .rd-140 .l-board { background: linear-gradient(#2b2e32, #08090a 30%, #020203); box-shadow: 0 9px 12px -4px rgb(0 0 0 / 0.7); } html[data-light='dark'] .rd-140 .l-board.is-low { box-shadow: 0 20px 26px -6px rgb(0 0 0 / 0.75); }
+html[data-light='dark'] .rd-140 .l-block { background: #3a352b; box-shadow: inset 12px 0 16px -12px rgb(0 0 0 / 0.7), inset -12px 0 16px -12px rgb(0 0 0 / 0.7); }
+html[data-light='dark'] .rd-140 .l-gap { filter: drop-shadow(0 5px 5px rgb(0 0 0 / 0.4)) drop-shadow(0 -3px 4px rgb(0 0 0 / 0.25)); }
+html[data-light='dark'] .rd-140 .l-gap path[fill='#f3f1ea'] { fill: #464034; } html[data-light='dark'] .rd-140 .l-gap path[stroke='#6d6a62'] { stroke: #0f0d09; } html[data-light='dark'] .rd-140 .l-gap path[stroke='#8f8b80'] { stroke: #1d1a13; } html[data-light='dark'] .rd-140 .l-gap path[stroke='#bcb8ac'] { stroke: #2c281f; }
+html[data-light='dark'] .rd-140 .is-old, html[data-light='dark'] .rd-140 .is-new > .l-say > .l-last { color: #d3a87c; } html[data-light='dark'] .rd-140 .is-new { color: #f4f0e4; } html[data-light='dark'] .rd-140 .l-last b { color: #fffdf6; text-shadow: 0 0 3px rgb(255 253 246 / 0.35); }
+/* black has little to stand against in the dark: the paper where it ran keeps a dull light, so the stain is still the first thing seen */
+html[data-light='dark'] .rd-140 .l-ink { mix-blend-mode: normal; } html[data-light='dark'] .rd-140 .l-ink g { fill: #07070b; }
+html[data-light='dark'] .rd-140 .l-ink { background: radial-gradient(ellipse 44% 44% at 48% 50%, rgb(180 169 140 / 0.44) 0 62%, rgb(180 169 140 / 0) 100%); }
+@media (max-width: 860px) { html[data-light='dark'] .rd-140 .l-ink { background: radial-gradient(ellipse 48% 24% at 48% 50%, rgb(180 169 140 / 0.44) 0 62%, rgb(180 169 140 / 0) 100%); } }
+html[data-light='dark'] .rd-140 .l-tape { background: linear-gradient(90deg, #6b4506, #a87318 30%, #966310 70%, #643f05); }
+html[data-light='dark'] .rd-140 .rp-next { border-top-color: #b9b9b2; }
+html[data-light='dark'] .rd-140 .l-dry i { background: #4b4537; border-color: #14120d; box-shadow: 2px 3px 5px rgb(0 0 0 / 0.35); }
+html[data-light='dark'] .rd-140 .l-dry i:nth-child(4), html[data-light='dark'] .rd-140 .l-dry i:nth-child(7) { background: linear-gradient(#f4f0e4, #f4f0e4) 50% 16% / 46% 4px no-repeat, linear-gradient(#4b4537 0 30%, #0000 30% 88%, #4b4537 88%), linear-gradient(90deg, #4b4537 0 14%, #0000 14% 86%, #4b4537 86%), repeating-linear-gradient(#f4f0e4 0 2px, #4b4537 2px 8px); }
+html[data-light='dark'] .rd-140 .is-note .l-hand { color: #b3aa97; }
+html[data-light='dark'] .rd-140 .l-sign { color: #f4f0e4; }
+html[data-light='dark'] .rd-140 .l-flap::before { background: #504938; border-color: #060607; }
+html[data-light='dark'] .rd-140 .l-deal::before { border-color: #14120d; background: linear-gradient(#b9b19c, #b9b19c) 50% calc(100% - 28px) / 78% 1.5px no-repeat, linear-gradient(90deg, #4b4537 0 11%, #0000 11% 89%, #4b4537 89%), linear-gradient(#4b4537 0 24px, #0000 24px var(--l-low, 122px), #4b4537 var(--l-low, 122px)), repeating-linear-gradient(#7d7561 0 3px, #4b4537 3px 14px); }
+html[data-light='dark'] .rd-140 .tr-under { fill: #221f18; } html[data-light='dark'] .rd-140 .tr-shade { fill: rgb(0 0 0 / 0.24); } html[data-light='dark'] .rd-140 .tr-words { stroke: rgb(244 240 228 / 0.22); }
+html[data-light='dark'] .rd-140 .tr-lip { stroke: #16130d; } html[data-light='dark'] .rd-140 .tr-hair { stroke: #8f866f; } html[data-light='dark'] .rd-140 .tr-fibre { fill: #8f866f; stroke: #8f866f; }

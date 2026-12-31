@@ -92,7 +92,7 @@ gone = json.load(open('tools/index-extra.json', encoding='utf-8'))['out']
 q = lambda s: "'" + s.replace("'", '’').replace('\\', '') + "'"
 day = datetime.date.fromtimestamp(os.path.getmtime(os.path.join(W, 'facil.html'))).isoformat()
 open('src/data/coverage.ts', 'w', encoding='utf-8', newline='').write(f"""// What exists on the SCP Wiki, counted on its own lists by tools/build-coverage.py. What the site has is counted
-// by the page itself (src/views/coverage.ts), from the data each room uses, so it never goes stale.
+// by the page itself (src/views/coverage/index.ts), from the data each room uses, so it never goes stale.
 export const READ_ON = '{day}'
 /** Sites and Areas: secure-facilities-locations. */
 export const PLACES = [{', '.join(map(q, fac))}]

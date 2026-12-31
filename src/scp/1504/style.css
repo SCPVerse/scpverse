@@ -1,0 +1,85 @@
+/* root: .rd-1504 */
+/* SCP-1504 to read: a printed form as wide as the screen. Two letters: Archivo is what the form has printed on it, and he speaks
+   in it; EB Garamond is what the staff filled in; Patrick Hand is Dr. Loyd by hand. The last sheet swaps the sizes, not the letters. */
+.rd-1504 {
+  --pg: #d9e2d9; --pi: #17241f; --pi2: #35453e; --pa: #1c4760; --pl: #7f9288; --ph: 'Archivo', sans-serif; --pb: 'Archivo', sans-serif;
+  --box: #e8eee6; --rule: #8b9d93; --e: #17241f; --fill: #14384f; --print: #35453e; --ink-h: #1f3f86; --photo: #c3d0c6;
+  --s0: #e3c3a6; --s1: #b98a67; --s2: #8a6044; --h0: #4a4138; --h1: #5c4431; --h2: #8d8f8a; --h3: #2c2f2f; --c0: #7f97a0; --c1: #90a08f; --c2: #a49a8c; --c3: #eef1ea;
+  background: var(--pg); color: var(--pi); font: 400 18px/1.45 'Archivo', sans-serif;
+}
+html[data-light='dark'] .rd-1504 {
+  --pg: #101a17; --pi: #e2ebe3; --pi2: #bccac0; --pa: #a9d3ea; --pl: #52675d;
+  --box: #18251f; --rule: #4b6056; --e: #17241f; --fill: #cfe4ee; --print: #b9c8be; --ink-h: #a9c0ff; --photo: #31443b;
+  --s0: #cdad91; --s1: #a47a5a; --s2: #7a553c; --c0: #67808a; --c1: #728372; --c2: #857c70; --c3: #ccd4cb; --h3: #15191a;
+}
+.rd-1504 :is(p, h1, h2) { margin: 0; }
+.rd-1504 .j-form { max-width: 1560px; margin: 0 auto; padding: 76px 32px 90px; }
+.rd-1504 .j-sheet { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1.5px; padding: 1.5px; background: var(--rule); }
+.rd-1504 .j-sheet + .j-sheet { margin-top: 72px; }
+.rd-1504 .j-box { grid-column: span var(--n); display: flex; flex-direction: column; min-width: 0; padding: 18px 26px 22px; background: var(--box); }
+.rd-1504 .j-nb { white-space: nowrap; }
+
+/* what is printed */
+.rd-1504 .j-lab { margin-bottom: 8px; font-size: 16px; line-height: 1.3; font-weight: 600; color: var(--print); }
+.rd-1504 .j-low { margin-top: auto; padding-top: 16px; font-size: 16px; line-height: 1.35; font-weight: 450; color: var(--print); }
+.rd-1504 .j-act { font-size: 20px; line-height: 1.4; color: var(--pi); text-wrap: pretty; }
+/* what is filled in */
+.rd-1504 .j-mid { max-width: 74ch; font: 400 22px/1.36 'EB Garamond', serif; color: var(--fill); text-wrap: pretty; } .rd-1504 .j-mid + .j-mid { margin-top: 12px; }
+.rd-1504 .j-big { max-width: 46ch; font: 400 33px/1.18 'EB Garamond', serif; color: var(--fill); text-wrap: pretty; }
+.rd-1504 .j-big + .j-mid { margin-top: 18px; }
+.rd-1504 .j-q { max-width: 64ch; margin-bottom: 14px; font: 400 27px/1.24 'EB Garamond', serif; color: var(--fill); text-wrap: pretty; } .rd-1504 .j-act + .j-big { margin-top: 10px; }
+.rd-1504 .j-hand { max-width: 78ch; font: 400 23px/1.36 'Patrick Hand', cursive; color: var(--ink-h); text-wrap: pretty; } .rd-1504 .j-hand.is-l { max-width: 70ch; font-size: 28px; }
+
+.rd-1504 .is-head { flex-direction: row; align-items: baseline; justify-content: space-between; gap: 24px; padding-block: 14px; } .rd-1504 h2 { font: 700 21px/1.25 'Archivo', sans-serif; } .rd-1504 .j-no { flex: none; font-size: 16px; color: var(--print); }
+
+/* sheet 1 */
+.rd-1504 .is-1 :is(.is-k, .is-t, .is-u) { padding-block: 14px; } .rd-1504 h1 { font: 700 28px/1.1 'Archivo', sans-serif; } .rd-1504 .is-t .j-low { padding-top: 4px; } .rd-1504 :is(.is-k, .is-u) .j-mid { font-size: 26px; line-height: 1.15; }
+.rd-1504 .is-photo { grid-row: span 2; } .rd-1504 .j-photo { flex: 1; min-height: 0; display: grid; } .rd-1504 .j-photo .j-ph { width: 100%; max-width: 170px; align-self: start; }
+.rd-1504 .j-ph { display: block; background: var(--photo); outline: 1.5px solid var(--rule); }
+.rd-1504 .is-photo { padding-right: 18px; } .rd-1504 .is-name { min-height: 210px; } .rd-1504 .is-xl { max-width: none; font-size: clamp(40px, 5vw, 76px); line-height: 1.02; letter-spacing: -0.015em; }
+.rd-1504 s { text-decoration-thickness: 2px; }
+
+/* sheet 2 */
+.rd-1504 .is-act { justify-content: center; } .rd-1504 .is-act .j-act { font-size: 24px; }
+
+/* sheet 3 */
+.rd-1504 .j-tick { display: flex; flex-direction: column; } .rd-1504 .j-yn { display: flex; gap: 26px; margin-top: 4px; font-size: 18px; } .rd-1504 .j-yn span { display: inline-flex; align-items: center; gap: 9px; }
+.rd-1504 .j-yn i { position: relative; width: 20px; height: 20px; border: 1.5px solid var(--print); } .rd-1504 .is-on { font-weight: 700; } .rd-1504 .is-on i::before, .rd-1504 .is-on i::after { content: ''; position: absolute; left: -5px; top: 8px; width: 28px; height: 3px; border-radius: 2px; background: var(--ink-h); rotate: 47deg; } .rd-1504 .is-on i::after { rotate: -41deg; }
+.rd-1504 .j-smudge { width: min(560px, 100%); margin-top: 14px; }
+
+/* sheet 4 */
+.rd-1504 .is-body { grid-row: span 3; } .rd-1504 .j-body { width: 100%; max-height: 520px; margin: 10px auto 24px; }
+.rd-1504 .j-ln { fill: none; stroke: var(--print); stroke-width: 1.6; } .rd-1504 .j-out { fill: var(--pg); stroke: var(--print); stroke-width: 2.4; stroke-linejoin: round; } .rd-1504 .j-body .j-out + .j-out { fill: var(--pg); } .rd-1504 .j-body [fill='var(--e)'] { fill: var(--pi); }
+.rd-1504 .j-two { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 34px; align-items: center; } .rd-1504 .j-two svg { width: 100%; }
+
+/* sheet 5: the sizes change places. Loyd is the small line, and the man fills the box in the letter he always had */
+.rd-1504 .is-5 .is-loyd { margin: 0 0 18px; padding: 0; } .rd-1504 .is-loyd span { font-weight: 600; margin-right: 6px; }
+.rd-1504 .j-his { max-width: 20ch; font: 800 clamp(36px, 3.7vw, 58px)/1.02 'Archivo', sans-serif; letter-spacing: -0.025em; color: var(--pi); text-wrap: balance; }
+.rd-1504 .j-his.is-loud { max-width: 24ch; font-size: clamp(40px, 5.2vw, 84px); line-height: 0.98; } .rd-1504 .j-his + .j-act { margin-top: 22px; }
+.rd-1504 .is-crowd { padding: 26px 26px 34px; } .rd-1504 .j-room { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 10px; } .rd-1504 .j-room .j-ph { width: 100%; }
+.rd-1504 .j-his.is-last { max-width: 25ch; margin-top: 34px; font-size: clamp(38px, 5.2vw, 84px); line-height: 0.99; }
+.rd-1504 .is-5 .is-end .is-loyd { margin: 0; }
+
+/* the foot of the form */
+.rd-1504 .j-foot .j-box { padding-block: 26px 28px; } .rd-1504 .is-cred { font-size: 17px; } .rd-1504 .is-cred p + p { margin-top: 12px; } .rd-1504 .j-li .rp-a { margin-right: 24px; } .rd-1504 .rp-kin span { display: block; }
+.rd-1504 .is-next { padding: 0; } .rd-1504 .rp-next { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 26px; text-decoration: none; } .rd-1504 .rp-next b { font: 700 40px/1 'Archivo', sans-serif; } .rd-1504 .j-then { font-size: 16px; line-height: 1.3; font-weight: 600; } .rd-1504 .rp-nn { font-size: 22px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; } .rd-1504 .rp-next:hover { background: var(--pg); }
+
+@media (max-width: 1099px) {
+  .rd-1504 .j-form { padding: 106px 20px 90px; } .rd-1504 .j-box { padding-inline: 20px; }
+  .rd-1504 .is-2 .j-box, .rd-1504 .is-5 .j-box, .rd-1504 .is-4 .j-box, .rd-1504 .j-foot .j-box { grid-column: 1 / -1; } .rd-1504 .is-body { grid-row: auto; } .rd-1504 .is-act { min-height: 90px; }
+  .rd-1504 .j-body { max-height: 400px; } .rd-1504 .j-his { max-width: 24ch; }
+  .rd-1504 .is-1 .j-big:not(.is-xl) { font-size: 28px; }
+}
+@media (max-width: 699px) {
+  .rd-1504 .j-form { padding: 98px 12px 70px; } .rd-1504 .j-sheet + .j-sheet { margin-top: 48px; } .rd-1504 .j-box { grid-column: 1 / -1; padding: 14px 16px 16px; }
+  .rd-1504 .j-lab { margin-bottom: 5px; font-size: 15px; } .rd-1504 .j-low { padding-top: 10px; font-size: 15px; }
+  .rd-1504 .j-big { font-size: 27px; } .rd-1504 .j-q { font-size: 23px; } .rd-1504 .j-mid { font-size: 20px; } .rd-1504 .j-hand { font-size: 21px; } .rd-1504 .j-hand.is-l { font-size: 24px; } .rd-1504 .is-act .j-act { font-size: 21px; }
+  /* the first screen of a phone: name, what he is and the photograph, before any scrolling */
+  .rd-1504 .is-1 .is-t { grid-column: 1 / 8; order: -4; padding-block: 11px; } .rd-1504 .is-1 .is-u { grid-column: 8 / -1; order: -3; padding-block: 11px; } .rd-1504 h1 { font-size: 23px; } .rd-1504 .is-u .j-mid { font-size: 21px; }
+  .rd-1504 .is-1 .is-name { order: -2; min-height: 0; } .rd-1504 .is-xl { font-size: 41px; }
+  .rd-1504 .is-1 .is-photo { grid-column: 1 / 6; grid-row: auto; order: -1; padding: 12px; } .rd-1504 .is-1 .is-what { grid-column: 6 / -1; order: -1; } .rd-1504 .is-1 .is-what .j-big { font-size: 22px; line-height: 1.16; } .rd-1504 .is-1 .is-k { order: 1; } .rd-1504 .is-from { order: 2; }
+  .rd-1504 .j-two { grid-template-columns: minmax(0, 1fr); gap: 14px; } .rd-1504 .j-two svg { width: 120px; } .rd-1504 .j-body { max-height: 340px; }
+  .rd-1504 .is-ev { padding-bottom: 6px; margin-bottom: -1.5px; } .rd-1504 .is-yn { padding-top: 6px; }
+  .rd-1504 .is-next { padding: 0; } .rd-1504 .rp-next { padding: 20px 16px; }
+  .rd-1504 .j-room { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; } .rd-1504 .is-crowd { padding: 14px 14px 22px; } .rd-1504 .j-his.is-last { margin-top: 22px; font-size: 36px; } .rd-1504 .j-his { font-size: 34px; } .rd-1504 .j-his.is-loud { font-size: 39px; }
+}

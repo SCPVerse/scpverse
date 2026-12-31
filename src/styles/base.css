@@ -132,20 +132,6 @@ ol, ul { padding: 0; list-style: none; }
 .chan-b { bottom: 0; }
 .chan-line { position: absolute; left: 0; right: 0; top: 50%; z-index: 1; height: 2px; margin-top: -1px; background: #fff6e0; box-shadow: 0 0 18px 4px rgb(255 214 150 / 0.7); opacity: 0; }
 
-/* Item 1: boot sequence (src/ui/boot.ts) */
-.boot { position: fixed; inset: 0; z-index: 80; pointer-events: auto; cursor: progress; }
-.boot-bar { position: absolute; left: 0; right: 0; height: 50.2%; background: #050403; }
-.boot-t { top: 0; }
-.boot-b { bottom: 0; }
-.boot-line { position: absolute; left: 0; right: 0; top: 50%; z-index: 2; height: 2px; margin-top: -1px; background: #fff6e0; box-shadow: 0 0 18px 4px rgb(255 214 150 / 0.7); opacity: 0; }
-.boot-lines {
-  position: absolute; z-index: 1; left: clamp(20px, 8vw, 120px); top: clamp(40px, 18vh, 200px); width: min(560px, calc(100vw - 40px));
-  font: 400 13px/2 var(--f-mono); color: var(--text-2);
-}
-.boot-lines li { display: flex; justify-content: space-between; gap: 16px; border-bottom: 1px dashed var(--line); }
-.boot-lines li:first-child { color: var(--amber); font-weight: 600; letter-spacing: 0.06em; }
-.boot-lines .bl-s { color: var(--amber); }
-
 /* Item 6: micro-interactions (src/ui/micro.ts) */
 :is(.micro-a, .micro-b) :is(.ghost-b, .seg-b, .lang-b, .sound-b, .site-b, .btn-173, .alert-dismiss) { transition-property: color, background-color, border-color, transform; transition-duration: 160ms, 160ms, 160ms, 90ms; }
 :is(.micro-a, .micro-b) :is(.ghost-b, .seg-b, .lang-b, .sound-b, .site-b, .btn-173):active { transform: translateY(1px); }
@@ -183,16 +169,6 @@ html.calm .cell-grain { animation: none !important; }
 
 /* I2 gate: the logo sits above the name */
 
-/* I2 boot: the logo draws itself beside the rows */
-.boot-logo {
-  position: absolute; z-index: 1; right: clamp(20px, 10vw, 180px); top: 50%; translate: 0 -50%;
-  width: min(34vh, 300px); aspect-ratio: 1; --ins-d: var(--amber);
-}
-.boot-logo.is-drawing path { stroke: var(--amber); stroke-width: 1.4; fill: var(--amber); }
-.boot-logo.is-lit { filter: drop-shadow(0 0 22px rgb(255 181 71 / 0.45)); transition: filter 600ms; }
-@media (max-width: 720px) {
-  .boot-logo { right: 50%; translate: 50% 0; top: auto; bottom: 12vh; width: 42vw; }
-}
 /* I10: in Portuguese the gate shows the Lusophone branch logo (SCP-PT-BR, by Dr_Grom after Silvacrest), in its own colours */
 /* phones: one language button, the one that changes something; it makes room for the radio */
 @media (max-width: 720px) { .lang-b.is-on { display: none; } .lang-b { min-width: 42px; } }

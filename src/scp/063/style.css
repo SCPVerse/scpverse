@@ -1,0 +1,80 @@
+/* root: .sp-063 */
+/* SCP-063: an old tiled bathroom, sea green and white, with everything leaning towards one cup. */
+.sp-063 { --pg: #e9efe4; --pi: #1b3240; --pi2: #46606a; --pa: #1f3f77; --pl: rgb(27 50 64 / 0.32); --ph: 'Big Shoulders Stencil', 'Archivo', sans-serif; --pb: 'Sofia Sans', system-ui, sans-serif; }
+.sp-063 .sp-back, .sp-063 .sp-top { color: var(--pi); }
+.tb { position: relative; height: 100dvh; min-height: 560px; overflow: hidden; background: #d5e0db; color: #1f3f77; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+.tb-cv { position: absolute; inset: 0; width: 100%; height: 100%; }
+.tb-work { position: absolute; inset: 0 0 25%; z-index: 2; touch-action: none; outline-offset: -5px; }
+.tb.is-held .tb-work { cursor: none; }
+.sp-063 .tb-work:focus-visible { outline: 3px solid #1f3f77; }
+/* with a mouse or a finger, the brush itself says where you are */
+.sp-063 .tb.is-hand .tb-work:focus { outline: none; }
+
+.tb-brush, .tb-plant, .tb-arm { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; transform-origin: 0 0; }
+.tb-brush { z-index: 4; width: 80px; height: 290px; margin: -70px 0 0 -40px; transform-origin: 40px 70px; filter: drop-shadow(5px 9px 3px rgb(30 44 40 / 0.3)); }
+.tb-brush.is-glide { transition: transform 0.12s ease-out; }
+.tb-brush.is-give { transition: transform 0.6s cubic-bezier(0.3, 0.8, 0.3, 1); }
+.tb-plant { z-index: 1; width: 120px; height: 180px; margin: -170px 0 0 -60px; transform-origin: 60px 170px; }
+.tb-leaves { transform-origin: 0 6px; }
+.tb-plant.is-hit .tb-leaves { animation: tb-leaf 0.7s ease-out; }
+@keyframes tb-leaf { 25% { transform: rotate(5deg); } 55% { transform: rotate(-3.5deg); } 80% { transform: rotate(1.5deg); } }
+
+.tb-glass { position: absolute; z-index: 5; left: 0; top: 0; width: 10px; height: 10px; overflow: visible; pointer-events: none; transform-origin: 0 0; }
+.tb:not([data-st='cup']) .tb-glass { display: none; }
+.tb-take { position: absolute; z-index: 5; left: 0; top: 0; width: 84px; height: 200px; margin: -120px 0 0 -42px; padding: 0; border: 0; background: none; cursor: pointer; touch-action: none; }
+.sp-063 .tb-take:focus-visible { outline: 3px solid #1f3f77; outline-offset: -2px; border-radius: 12px; }
+.tb[data-st='cup'] .tb-brush { transition: none; }
+.tb[data-st='cup']:has(.tb-take:hover) .tb-b, .tb[data-st='cup']:has(.tb-take.is-hint) .tb-b { transform: translateY(-12px); }
+.tb-b { transition: transform 0.25s ease-out; }
+
+/* his voice, on the front of the sink */
+.tb-say { position: absolute; z-index: 5; left: 50%; bottom: 0; height: 21.5%; width: min(700px, 100% - 40px); translate: -50% 0; margin: 0; display: grid; align-content: start; padding-top: clamp(4px, 1.4vh, 18px); text-align: center; text-wrap: balance; font: 600 clamp(19px, 2.9vh, 27px)/1.26 'Sofia Sans', sans-serif; pointer-events: none; }
+.tb-say[hidden] { display: none; }
+.tb-say span { animation: tb-in 0.35s ease-out; }
+@keyframes tb-in { from { opacity: 0; transform: translateY(5px); } }
+
+.tb-give, .tb-again { min-height: 48px; padding: 10px 22px; border: 0; border-radius: 26px; background: #1f3f77; color: #fff; font: 700 18px/1.15 'Sofia Sans', sans-serif; cursor: pointer; touch-action: manipulation; }
+.tb-give:hover, .tb-again:hover { background: #16305e; }
+.sp-063 :is(.tb-give, .tb-again):focus-visible { outline: 3px solid #1f3f77; outline-offset: 3px; }
+.tb-give { position: absolute; z-index: 6; left: 50%; bottom: 22px; translate: -50% 0; }
+.tb-give[hidden] { display: none; }
+
+/* fine dust, until somebody brushes */
+.tb-dust i { position: absolute; left: calc(50% + var(--cup, -22.8vh) + var(--x)); top: 52%; width: 3px; height: 3px; border-radius: 50%; background: #7da394; opacity: 0; animation: tb-dust 4.6s linear infinite; animation-delay: var(--d); }
+.tb-dust i:nth-child(1) { --x: -34px; --d: 0s; } .tb-dust i:nth-child(2) { --x: 26px; --d: -1.3s; } .tb-dust i:nth-child(3) { --x: 44px; --d: -2.4s; } .tb-dust i:nth-child(4) { --x: -16px; --d: -3.1s; } .tb-dust i:nth-child(5) { --x: 58px; --d: -3.9s; }
+@keyframes tb-dust { 0% { opacity: 0; transform: none; } 12% { opacity: 0.9; } 70% { opacity: 0.9; } 100% { opacity: 0; transform: translate(-6px, 21vh); } }
+.tb.is-done .tb-dust { display: none; }
+
+.tb-arm { width: 220px; height: 210px; margin: -80px 0 0 -150px; transform-origin: 150px 80px; transform: translate(var(--ax), var(--ay)) scale(var(--as, 1), var(--ak, 1)); visibility: hidden; opacity: 0; }
+.tb-arm.is-back { z-index: 3; filter: drop-shadow(4px 10px 4px rgb(30 24 20 / 0.32)); }
+.tb-arm.is-front { z-index: 5; }
+.tb[data-st='end'] .tb-arm { visibility: visible; opacity: 1; transition: opacity 0.25s 0.3s; }
+
+/* the repair slip, in his own hand */
+.tb-slip { position: absolute; z-index: 6; left: 50%; bottom: 26px; translate: -50% 0; rotate: -1.2deg; width: min(360px, 100% - 44px); padding: 18px 24px 20px; background: #fbf4d8; color: #1f3f77; box-shadow: 0 2px 0 #d9cc9c, 0 16px 26px rgb(30 44 40 / 0.3); animation: tb-slip 0.5s cubic-bezier(0.2, 0.8, 0.3, 1); }
+.tb-slip[hidden] { display: none; }
+.sp-063 .tb-slip:focus { outline: none; }
+.sp-063 .tb-slip h2 { margin: 0 0 8px; padding-bottom: 8px; border-bottom: 2px solid #1f3f77; font: 800 18px/1.2 'Archivo', sans-serif; }
+.tb-slip ul { margin: 0 0 14px; padding: 0; list-style: none; columns: 2; column-gap: 18px; font: italic 600 18px/1.35 'Sofia Sans', sans-serif; }
+.tb-slip ul:has(li:nth-child(-n + 3):last-child) { columns: 1; }
+.tb-slip li { break-inside: avoid; padding: 2px 0; animation: tb-in 0.3s ease-out backwards; animation-delay: calc(0.35s + var(--i) * 0.16s); }
+.tb-slip s { text-decoration-thickness: 3px; }
+.tb-again { width: 100%; }
+@keyframes tb-slip { from { opacity: 0; transform: translateY(40px); } }
+
+.tb::after { content: ''; position: absolute; inset: 0; z-index: 9; background: #14242c; opacity: 0; pointer-events: none; transition: opacity 0.45s; }
+.tb.is-night::after { opacity: 1; }
+
+@media (max-width: 640px) {
+  .tb-say { font-size: clamp(17px, 2.75vh, 21px); line-height: 1.22; width: calc(100% - 28px); padding-top: 0; }
+  .tb-give { left: auto; right: 16px; bottom: 16px; translate: none; padding: 10px 12px; font-size: 17px; max-width: calc(100% - 208px); }
+  .tb-slip { bottom: 70px; padding: 14px 18px 16px; }
+  .tb-slip ul { font-size: 17px; }
+}
+@media (prefers-reduced-motion: reduce) { .tb-dust { display: none; } .tb-say span, .tb-slip, .tb-slip li { animation: none; } .tb-brush.is-give, .tb-brush.is-glide, .tb-b { transition: none; } }
+.calm .tb-dust { display: none; } .calm :is(.tb-say span, .tb-slip, .tb-slip li) { animation: none; } .calm :is(.tb-brush, .tb-b, .tb-arm) { transition: none !important; }
+
+/* phone on its side (844x390) and the smallest phone (320 wide) */
+@media (orientation: landscape) and (max-height: 480px) {
+  .tb { min-height: 340px; }
+}

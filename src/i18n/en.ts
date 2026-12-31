@@ -42,16 +42,6 @@ export const en = {
     horror: 'Horror fiction: expect scares and flashing lights.',
     notice: 'Before you go in',
   },
-  boot: {
-    node: 'SCPVERSE EARTH MONITOR · NODE 03',
-    memory: 'Memory check',
-    grid: 'Sensor grid',
-    relays: '{n} relays',
-    uplinks: 'Site uplinks',
-    sun: 'Day and night model',
-    feed: 'Signal feed',
-    ready: 'READY',
-  },
   monitor: {
     roof: 'The globe stands on the roof of the Site. The rooms are right below.', down: 'Go down into the Site',
     day1: 'New here? One minute is enough', firstP: 'Keep an eye on it. The first signal of the day is yours.', stop: 'Next stop on your trail:',

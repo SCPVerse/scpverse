@@ -1,0 +1,68 @@
+/* root: everywhere */
+/* The reader of /tale/antimemetics/<slug>. The part opens on the cover of a cloth folder, and the text is the paper in it. */
+.tad { --pg: #f5f0e3; --pi: #1b2930; --pi2: #4a5a61; --pa: #1c5a74; --pl: rgb(27 41 48 / 0.22); --ph: 'Sofia Sans', system-ui, sans-serif; --pb: 'Sofia Sans', system-ui, sans-serif; --cl: #23566b; --cl2: #1b4557; }
+.tad .sp-top { --pi: #fff3da; --pa: #ffd98a; --pg: #23566b; --pl: rgb(255 243 218 / 0.4); color: #fff3da; }
+.tad-h { padding: clamp(92px, 13vh, 132px) clamp(20px, 5vw, 48px) 0; background: var(--cl); color: #fff3da; }
+.tad-h > div { position: relative; max-width: 660px; margin: 0 auto; padding-bottom: 40px; }
+.tad-h a { color: inherit; text-underline-offset: 0.18em; }
+.tad-no { font-size: 18px; line-height: 1.45; }
+.tad-h h1 { margin: 10px 0 14px; font-weight: 800; font-size: clamp(36px, 5.6vw, 62px); line-height: 1.02; letter-spacing: -0.02em; overflow-wrap: break-word; }
+.tad-by { font-weight: 650; font-size: 18px; }
+.tad-has, .tad-pt { margin-top: 8px; font-size: 18px; line-height: 1.45; }
+.tad-pt a { display: inline-block; padding: 9px 0; }
+.tad-line { min-height: 48px; margin-top: 20px; padding: 10px 20px; border: 0; border-radius: 3px; background: #ffd45c; color: #1b2930; font: 700 17px/1.25 var(--pb); text-align: left; cursor: pointer; }
+.tad-line:hover { background: #ffe08a; }
+/* the edge of the folder, and the shadow it drops on the first sheet */
+.tad-h { box-shadow: inset 0 -6px 0 var(--cl2); }
+.tad-p { padding: 0 clamp(20px, 5vw, 48px) clamp(56px, 10vh, 110px); background: linear-gradient(rgb(27 41 48 / 0.16), transparent 14px); }
+.tad-t { max-width: 660px; margin: 0 auto; padding-top: clamp(34px, 6vh, 60px); font: 400 20px/1.62 'EB Garamond', Georgia, 'Times New Roman', serif; hanging-punctuation: first; overflow-wrap: break-word; }
+.tad-t p + p, .tad-t blockquote + p, .tad-t p + blockquote, .tad-t blockquote > * + * { margin-top: 0.86em; }
+.tad-t a { color: var(--pa); text-underline-offset: 0.16em; }
+.tad-t strong { font-weight: 700; }
+.tad-t blockquote { margin-inline: 0; padding: 18px 22px; background: rgb(27 41 48 / 0.055); border-block: 1px solid var(--pl); }
+.tad-t blockquote blockquote { padding: 12px 16px; }
+.tad-t p.cut { margin: 1.5em 0; text-align: center; font-size: 1.3em; line-height: 1; }
+.tad-t p.cut + * { margin-top: 0; }
+.tad-t p.mid { text-align: center; }
+.tad-t .gap { height: 1.4em; }
+.tad-t .tt { font: 400 0.9em/1.5 'Courier Prime', 'Courier New', monospace; }
+.tad-t .ink { background: currentColor; color: var(--pi); word-break: break-all; }
+.tad-t sup { font-size: 0.72em; line-height: 0; }
+.tad-t sup a { padding: 10px; margin: -10px -6px; }
+.tad-t .notes { margin-top: 2.4em; padding-top: 1.2em; border-top: 1px solid var(--pl); font-size: 0.94em; }
+.tad-t .notes h2 { margin-bottom: 0.7em; font: 700 18px/1.2 var(--pb); }
+.tad-t .notes blockquote { margin-top: 0.9em; }
+.tad-t [id^='note-'], .tad-t [id^='ref-'] { scroll-margin-top: 90px; }
+/* the black shape people paint on walls: a drawing of the original, on a white field there as well */
+.tad-t .block { display: grid; place-items: center; margin: 1.6em 0; }
+.tad-t .block::before { content: ''; width: 108px; height: 200px; background: #000; }
+.tad-t .block.is-tall::before { width: 210px; height: 392px; }
+.tad-t .block.is-white::before { background: #fff; }
+.tad-way { display: grid; gap: 14px; max-width: 660px; margin: clamp(56px, 9vh, 90px) auto 0; }
+.tad-way a[class] { display: grid; gap: 2px; padding: 16px 22px 18px; color: inherit; text-decoration: none; }
+.tad-way small, .tad-way span { font-size: 16px; line-height: 1.35; }
+.tad-way b { font-weight: 800; font-size: clamp(22px, 3.4vw, 30px); line-height: 1.12; letter-spacing: -0.01em; }
+.tad-way a.tad-nx { padding-block: 22px 24px; border-radius: 3px; background: var(--cl); color: #fff3da; }
+.tad-way a.tad-nx:hover { background: var(--cl2); }
+.tad-way a.tad-pv { padding-inline: 0; }
+.tad-way .tad-pv b { font-size: 20px; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.16em; }
+.tad-end { font-weight: 650; font-size: 20px; } .tad-end a { display: inline-block; padding: 10px 0; color: var(--pa); }
+.tad-cr { display: grid; gap: 6px; max-width: 660px; margin: 40px auto 0; padding-top: 20px; border-top: 1px solid var(--pl); color: var(--pi2); font-size: 16px; line-height: 1.5; }
+.tad-cr a { color: var(--pi); text-underline-offset: 0.16em; } .tad-cr p:nth-child(2) a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 650; }
+html[data-light='dark'] .tad { --pg: #142029; --pi: #e3e0d2; --pi2: #a9b4b5; --pa: #93cbe0; --pl: rgb(227 224 210 / 0.24); --cl: #1a4354; --cl2: #12323f; }
+html[data-light='dark'] .tad .sp-top { --pg: #1a4354; }
+html[data-light='dark'] .tad-p { background: linear-gradient(rgb(0 0 0 / 0.34), transparent 14px); }
+html[data-light='dark'] .tad-t blockquote { background: rgb(227 224 210 / 0.07); }
+/* at night the black needs something to be black against, and the white one still has to be lost in white */
+html[data-light='dark'] .tad-t .block { padding: 26px 0; background: #dfe2dc; }
+html[data-light='dark'] .tad-t .block.is-white { background: #fff; }
+@media (max-width: 720px) {
+  .tad-h { padding-top: 84px; } .tad-h > div { padding-bottom: 30px; }
+  .tad-t { font-size: 19px; line-height: 1.58; }
+  .tad-t blockquote { padding: 14px 16px; margin-inline: -4px; }
+  .tad-t .block.is-tall::before { width: 170px; height: 318px; }
+}
+@media print { .tad-h, .tad-way, .tad .sp-top { display: none; } .tad-t { max-width: none; } }
+/* whoever is on a reading trail (src/ui/trail-next.ts): the sign of the trail lies on the same paper */
+.tad-p .trn { max-width: 660px; margin: clamp(40px, 7vh, 70px) auto 0; padding: 0; background: none; }
+.tad-p .trn + .tad-way { margin-top: 28px; }

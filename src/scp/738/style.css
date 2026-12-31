@@ -1,0 +1,138 @@
+/* root: .sp-738 */
+/* SCP-738: a bare concrete cell in daylight colours, and in the middle of it a cardinal's furniture. Royal purple, mahogany,
+   brass and one long sheet of parchment. The velvet is a variable because it can be sold. */
+.sp-738 { --pg: #cbc6bb; --pi: #2a1636; --pi2: #554463; --pa: #5a2183; --pl: rgb(42 22 54 / 0.36); --ph: 'Palatino Linotype', Palatino, 'Book Antiqua', 'EB Garamond', 'Noto Serif', Georgia, serif; --pb: 'Sofia Sans', system-ui, sans-serif; --v: #5f2a8c; --vl: #8a55b8; --vd: #3f1863; --skin: #f6ebcd; --ink: #2a1636; }
+.sp-738.no-purple { --v: #8b8883; --vl: #aeaba5; --vd: #64615d; --pa: #45413d; --pi: #2b2926; --pi2: #57534e; --ink: #2b2926; }
+.sp-738 .sp-back, .sp-738 .sp-top { color: var(--pi); }
+.dd { position: relative; height: 100dvh; min-height: 600px; overflow: hidden; color: var(--pi); font-family: var(--pb); background: #cbc6bb; user-select: none; -webkit-user-select: none; --edge: 56%; --sw: min(640px, 100% - 20px); }
+.dd button { font: 700 18px/1.2 var(--pb); color: inherit; background: none; border: 0; border-radius: 0; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.dd :is(button, [role='button'], .dd-pad):focus-visible { outline: 3px solid var(--pa); outline-offset: 3px; }
+.dd svg { display: block; width: 100%; height: auto; overflow: visible; }
+
+/* the cell and what stands in it */
+.dd-world { position: absolute; inset: 0; transform-origin: 50% 62%; transition: transform 1100ms cubic-bezier(0.3, 0, 0.2, 1); }
+.dd[data-st='room'] .dd-world { transform: scale(0.72); } .dd[data-far] .dd-world { transform: scale(0.86); }
+.dd-wall { position: absolute; inset: -30% -30% 40%; background: linear-gradient(#b9b3a7 0 3px, transparent 3px) 0 0 / 100% 190px, linear-gradient(90deg, #b9b3a7 0 3px, transparent 3px) 50% 0 / 340px 100%, #cbc6bb; }
+.dd-floor { position: absolute; inset: 58% -30% -40%; background: #a49c8f; border-top: 14px solid #8c8478; }
+.dd-clock { position: absolute; left: 13%; top: 15%; width: 104px; } @media (min-width: 701px) { .dd[data-st='room'] .dd-clock { left: 22%; } } .dd-hh, .dd-mh { transform: rotate(var(--r, 0deg)); transition: transform 1500ms cubic-bezier(0.4, 0, 0.2, 1); }
+.dd-glass { position: absolute; right: 9%; top: 13%; width: 268px; }
+.dd-throne { position: absolute; left: 50%; bottom: calc(100% - var(--edge) - 34px); height: min(47vh, 440px); aspect-ratio: 400 / 470; translate: -50% 0; }
+.dd-throne > div { position: absolute; inset: 0; transition: transform 420ms ease-in, visibility 0s 420ms; } .dd-throne svg { position: absolute; inset: 0; height: 100%; }
+.dd-front { transform: scaleX(0); visibility: hidden; }
+.dd.is-turned .dd-front { transform: none; visibility: visible; transition: transform 460ms ease-out 420ms, visibility 0s 420ms; } .dd.is-turned .dd-rear { transform: scaleX(0); visibility: hidden; }
+.dd-who { position: absolute; inset: 0; transition: opacity 700ms, transform 700ms; } .dd-who.is-off { opacity: 0; } .dd.is-near .dd-who { transform: translateY(6px) scale(1.035); transform-origin: 50% 100%; }
+.dd-tongue { animation: dd-tongue 2.6s ease-in-out infinite; transform-origin: 200px 228px; } @keyframes dd-tongue { 0%, 70%, 100% { transform: scaleY(0); } 80%, 90% { transform: none; } }
+
+/* the desk */
+.dd-desk { position: absolute; left: 50%; top: var(--edge); bottom: -40%; width: max(1180px, 116%); translate: -50% 0; background: repeating-linear-gradient(178.6deg, transparent 0 23px, rgb(56 16 8 / 0.2) 23px 25px, transparent 25px 61px, rgb(190 100 62 / 0.14) 61px 64px), linear-gradient(#7c3421, #64261a 40%, #52200f); border-top: 9px solid #c99b3a; box-shadow: 0 -3px 0 #8b6420, 0 6px 0 rgb(48 14 8 / 0.42) inset; }
+/* its front, which nobody sees once they are sitting */
+.dd-desk::after { content: ''; position: absolute; inset: 25% 0 0; border-top: 7px solid #91452c; background: linear-gradient(#c99b3a 0 0) 50% 8% / 92% 3px no-repeat, linear-gradient(90deg, transparent 4%, #5a2114 4% 32%, transparent 32% 36%, #5a2114 36% 64%, transparent 64% 68%, #5a2114 68% 96%, transparent 96%) 0 56px / 100% 60% no-repeat, #43170f; opacity: 0; transition: opacity 500ms 300ms; } .dd[data-st='room'] .dd-desk::after { opacity: 1; transition: none; }
+.dd-dwr { position: absolute; bottom: calc(100% - var(--edge) - 60px); width: 188px; } .dd-dwr.is-l { left: calc(50% - 470px); } .dd-dwr.is-r { right: calc(50% - 470px); transform: scaleX(-1); }
+.dd-dw { transition: transform 420ms var(--ease-out); } .dd-dw.is-open { transform: translateY(13px) scale(1.05); transform-origin: 50% 50%; }
+.dd-well { position: absolute; width: 74px; left: calc(50% + 352px); top: calc(var(--edge) + 74px); }
+
+/* the straight chair, seen from behind it */
+.dd-chair { position: absolute; z-index: 6; left: 50%; bottom: -14px; width: min(236px, 34vh); translate: -50% 0; padding: 0 !important; transition: transform 900ms cubic-bezier(0.4, 0, 0.3, 1), opacity 500ms 300ms, visibility 0s 900ms; }
+.dd:not([data-st='room']) .dd-chair { transform: translateY(70%) scale(1.900); opacity: 0; visibility: hidden; pointer-events: none; }
+.dd-chair b { position: absolute; left: 50%; top: 33%; translate: -50% 0; min-height: 50px; padding: 13px 30px; background: var(--skin); color: var(--pi); font: 700 21px/1.15 var(--pb); white-space: nowrap; box-shadow: 0 4px 0 #3a120b; }
+.dd-title { position: absolute; z-index: 3; left: clamp(28px, 6vw, 92px); top: 96px; width: 400px; margin: 0; transition: opacity 400ms; } .dd-title span { display: block; font: 600 20px/1.2 var(--pb); margin-bottom: 4px; } .dd-title { font: 700 clamp(40px, 4.6vw, 68px)/0.98 var(--ph); letter-spacing: -0.015em; }
+.dd:not([data-st='room']) .dd-title { opacity: 0; pointer-events: none; }
+
+/* who is speaking */
+.dd-say { position: absolute; z-index: 5; left: calc(50% + min(15.5vw, 232px)); top: 13%; width: min(330px, 27vw); margin: 0; font: italic 500 24px/1.28 var(--ph); color: var(--pi); text-wrap: pretty; opacity: 0; transition: opacity 260ms; } .dd-say.is-on { opacity: 1; }
+.dd[data-st='deal'] .dd-glass, .dd[data-st='offer'] .dd-glass, .dd[data-st='sign'] .dd-glass, .dd[data-st='done'] .dd-glass { opacity: 0; } .dd-glass { transition: opacity 500ms; }
+.dd-guard { position: absolute; z-index: 8; left: calc(50% + 230px); bottom: 74.5%; width: 300px; margin: 0; padding: 11px 15px 12px; background: #23393b; color: #eef6f2; font: 500 18px/1.32 var(--pb); opacity: 0; visibility: hidden; transition: opacity 260ms, visibility 0s 260ms; } .dd-guard b { display: block; font-size: 15px; font-weight: 600; color: #b9d6ce; } .dd-guard.is-on { opacity: 1; visibility: visible; transition: opacity 260ms; }
+.dd:not([data-st='room']) .dd-guard { bottom: auto; left: clamp(18px, 3.4vw, 52px); top: calc(15% + 128px); width: min(262px, 21vw); }
+
+/* what comes out of the drawers */
+.dd-things { position: absolute; z-index: 4; inset: calc(var(--edge) + 1%) 0 0; pointer-events: none; }
+.dd .dd-thing { position: absolute; left: var(--x); top: 0; width: 196px; margin-left: -98px; padding: 0; text-align: center; pointer-events: auto; touch-action: none; cursor: grab; opacity: 0; visibility: hidden; transform: translate(var(--fx), -70px) scale(0.3); transition: transform 760ms cubic-bezier(0.2, 0.8, 0.3, 1), opacity 300ms, visibility 0s 760ms; } .dd-thing:active { cursor: grabbing !important; }
+.dd-thing.is-out { opacity: 1; visibility: visible; transform: translate(0, var(--dy, 0px)); transition: transform 760ms cubic-bezier(0.2, 0.8, 0.3, 1), opacity 300ms; } .dd-thing.is-held { transition: none; } .dd-thing svg { height: 178px; }
+.dd-thing b { text-wrap: balance; display: inline-block; margin-top: 2px; padding: 7px 13px 8px; background: var(--skin); font-size: 18px; line-height: 1.18; box-shadow: 0 3px 0 #3a120b; }
+.dd-got { position: absolute; z-index: 3; left: calc(50% - 440px); top: calc(var(--edge) + 11%); width: 118px; opacity: 0; transition: opacity 500ms, transform 900ms cubic-bezier(0.2, 0.8, 0.3, 1); pointer-events: none; } .dd-got.is-on { opacity: 1; }
+.dd-steam { animation: dd-steam 4s ease-in-out infinite; animation-delay: calc(var(--n) * -1.3s); } @keyframes dd-steam { 0%, 100% { transform: none; } 50% { transform: translate(3px, -5px); } }
+
+/* the contract. It is always the same sheet, and the pile behind it is everything that has already been written */
+.dd-pile { position: absolute; z-index: 2; bottom: 10%; width: 250px; height: calc(var(--n) * 1px); max-height: 62vh; background: repeating-linear-gradient(#fbf3dc 0 4px, #cdbb8d 4px 6px); opacity: 0; transition: height 900ms ease-out, opacity 300ms; } .dd-pile.is-l { left: calc(50% - 512px); transform: skewX(-1.5deg); } .dd-pile.is-r { right: calc(50% - 496px); transform: skewX(1.2deg); } .dd-pile.is-on { opacity: 1; box-shadow: 0 12px 0 -4px rgb(42 15 10 / 0.34); }
+.dd-pile::before { content: ''; position: absolute; left: 0; right: 0; bottom: 100%; height: 26px; background: #f6ebcd; clip-path: polygon(5% 0, 96% 0, 100% 100%, 0 100%); }
+.dd-sheet { position: absolute; z-index: 4; left: 50%; bottom: 122px; width: var(--sw); min-height: 246px; translate: -50% 0; padding: 14px 32px 20px; background: var(--skin); color: var(--ink); box-shadow: 0 1px 0 #fff8e4 inset, 0 12px 0 -5px rgb(42 15 10 / 0.36); transform-origin: 50% 0; transition: transform 560ms cubic-bezier(0.2, 0.8, 0.3, 1), opacity 260ms, visibility 0s 560ms; transform: translateY(-40px) scale(0.2, 0.05); opacity: 0; visibility: hidden; display: flex; flex-direction: column; }
+.dd-sheet::before, .dd-sheet::after { content: ''; position: absolute; left: -7px; right: -7px; height: 13px; background: linear-gradient(#fffaea, #e2d2a3 60%, #b9a570); border-radius: 7px; } .dd-sheet::before { top: -7px; } .dd-sheet::after { bottom: -7px; }
+.dd-sheet.is-on { transform: none; opacity: 1; visibility: visible; transition: transform 560ms cubic-bezier(0.2, 0.8, 0.3, 1), opacity 260ms; }
+.dd[data-far] .dd-sheet { transform: translateY(-34px) scale(0.86); pointer-events: none; } .dd[data-far] .dd-sheet .dd-w { text-decoration-color: transparent; }
+.dd-ph { display: flex; justify-content: space-between; align-items: center; min-height: 26px; font: 600 16px/1 var(--pb); color: #6b5836; } .dd .dd-ph button { min-height: 44px; margin: -9px 0 -9px -8px; padding: 0 8px; font-size: 16px; color: var(--ink); text-decoration: underline 2px; text-underline-offset: 4px; }
+.dd-text { flex: 1; font: italic 500 23px/33px var(--ph); } .dd-text p { margin: 0 0 9px; text-wrap: pretty; }
+.dd-w { cursor: pointer; text-decoration: underline 2.5px; text-decoration-color: var(--v); text-underline-offset: 5px; font-weight: 700; -webkit-box-decoration-break: clone; box-decoration-break: clone; transition: background 160ms; border-radius: 3px; } .dd-w.is-pick { background: var(--v); color: #fffaf0; text-decoration-color: transparent; box-shadow: 0 0 0 4px var(--v); }
+.dd-sheet.is-busy .dd-w { text-decoration-color: transparent; font-weight: 500; } .dd-t { opacity: 1; } .dd-t.is-wet { opacity: 0; }
+/* what somebody wants more is written larger */
+.dd-price { transition: font-size 400ms; } .dd-text[data-tier='2'] .dd-price { font-size: 1.090em; } .dd-text[data-tier='3'] .dd-price { font-size: 1.160em; }
+.dd-line { position: relative; height: 52px; margin-top: 4px; border-bottom: 2px solid var(--ink); } .dd-line::before { content: '×'; position: absolute; left: 2px; bottom: 1px; font: 500 28px/1 var(--ph); } .dd-pad { position: absolute; inset: -22px 0 -12px 0; width: 100% !important; height: calc(100% + 34px) !important; touch-action: none; pointer-events: none; } .dd-pad path { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.dd[data-st='sign'] .dd-pad { pointer-events: auto; cursor: crosshair; } .dd[data-st='sign'] .dd-line { background: rgb(95 42 140 / 0.1); }
+.dd-quill { position: absolute; z-index: 5; left: 0; top: 0; width: 66px; pointer-events: none; transform: translate(var(--qx, 300px), var(--qy, 0px)); transition: transform 90ms linear, opacity 300ms; } .dd-quill.is-rest { transition: transform 700ms cubic-bezier(0.3, 0, 0.2, 1), opacity 300ms; }
+.dd-fall { position: absolute; z-index: 6; pointer-events: none; font: italic 500 23px/33px var(--ph); white-space: pre; } .dd-gap { display: inline-block; width: 0.560em; } .dd-gap.is-word { width: 3.2em; }
+
+/* your side of the desk */
+.dd-hand { position: absolute; z-index: 7; left: 50%; bottom: 0; translate: -50% 0; width: min(980px, 100% - 20px); height: 106px; display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: 10px; } .dd-hand:empty { pointer-events: none; }
+.dd-hand button, .dd .dd-rep button { min-height: 52px; padding: 6px 22px; background: var(--skin); color: var(--ink); box-shadow: 0 4px 0 #3a120b; transition: translate 90ms; } .dd-hand button:active, .dd-rep button:active { translate: 0 3px; }
+.dd .dd-hand .is-main { background: var(--v); color: #fff; box-shadow: 0 4px 0 #24103a; } .dd .dd-hand .is-flat { background: none; box-shadow: 0 0 0 2px #f0dfb6 inset; color: #fdf3da; }
+.dd-hand p { margin: 0; flex-basis: 100%; text-align: center; font-size: 19px; font-weight: 600; color: #fdf3da; }
+
+/* the observation room writes it down */
+.dd-rep { position: absolute; z-index: 9; left: 50%; bottom: 4%; width: min(660px, 100% - 20px); translate: -50% 0; padding: 24px 34px 26px; background: #fdfcf7; color: #1f1d1b; box-shadow: 0 14px 0 -6px rgb(42 15 10 / 0.4); font: 400 18px/26px 'Courier Prime', 'Courier New', monospace; transform: translateY(116%); visibility: hidden; transition: transform 800ms cubic-bezier(0.2, 0.8, 0.3, 1), visibility 0s 800ms; } .dd[data-st='end'] .dd-rep { transform: none; visibility: visible; transition: transform 800ms cubic-bezier(0.2, 0.8, 0.3, 1); }
+.dd-rep h2 { margin: 0 0 10px; font: 700 18px/26px 'Courier Prime', 'Courier New', monospace; border-bottom: 2px solid #1f1d1b; } .dd-rep p { margin: 0 0 10px; }
+.dd-env { display: flex; align-items: center; gap: 18px; margin-top: 14px; padding-top: 14px; border-top: 1px dashed #8d877c; } .dd-env > span { flex: none; width: 104px; } .dd-env p { flex: 1; margin: 0; } .dd .dd-env button { background: #a51c27; color: #fff; box-shadow: 0 4px 0 #5e0c13; flex: none; }
+.dd-rep:focus { outline: none; }
+/* the lower half of every letter is gone, line by line */
+.is-half .dd-cut { color: transparent; background: repeating-linear-gradient(#1f1d1b 0 13px, transparent 13px 26px); -webkit-background-clip: text; background-clip: text; } .dd-text.is-cut p, .dd-text.is-cut .dd-w { color: transparent; background: repeating-linear-gradient(var(--ink) 0 17.5px, transparent 17.5px 33px); -webkit-background-clip: text; background-clip: text; }
+
+/* everything goes back into the drawers by itself */
+.dd.is-gone .dd-sheet { transform: translate(-300px, -190px) rotate(-14deg) scale(0.08); opacity: 0; transition: transform 300ms ease-in, opacity 120ms 200ms, visibility 0s 320ms; visibility: hidden; } .dd.is-gone .dd-pile { height: 0; opacity: 0; transition: height 340ms ease-in, opacity 100ms 280ms; } .dd.is-gone .dd-quill { opacity: 0; }
+
+@media (hover: hover) { .dd-w:hover { background: rgb(95 42 140 / 0.16); } .dd-w.is-pick:hover { background: var(--v); } .dd-chair:hover b, .dd-hand button:hover { background: #fffaf0; } .dd .dd-hand .is-main:hover { background: var(--vd); } .dd .dd-hand .is-flat:hover { background: rgb(253 243 218 / 0.14); } .dd-thing:hover b { background: #fffaf0; } .dd .dd-env button:hover { background: #7f1019; } }
+.sp-738 .sp-file h2, .sp-738 .sp-next h2 { font-family: var(--ph); font-size: clamp(34px, 4vw, 52px); }
+
+/* wide, but not very */
+@media (max-width: 1080px) { .dd-dwr.is-l { left: 1%; } .dd-dwr.is-r { right: 1%; } .dd-got { left: 3%; } .dd-pile.is-l { left: 2%; } .dd-pile.is-r { right: 2%; } .dd-well { display: none; } }
+
+/* standing up, in one hand */
+@media (max-width: 700px) {
+  .dd { --edge: 42.5%; }
+  .dd-wall { background-size: 100% 130px, 190px 100%, auto; }
+  .dd-throne { height: 25vh; min-height: 160px; bottom: calc(100% - var(--edge) - 20px); }
+  .dd-clock { left: 14px; top: 18.5%; width: 56px; } .dd-glass { right: 10px; top: 18.5%; width: 92px; } .dd[data-st='room'] .dd-clock { left: -2%; } .dd[data-st='room'] .dd-glass { right: -8%; top: 17%; width: 122px; }
+  .dd-dwr { width: 96px; bottom: calc(100% - var(--edge) - 30px); } .dd-dwr.is-l { left: -26px; } .dd-dwr.is-r { right: -26px; }
+  .dd-title { left: 18px; right: 18px; top: 66px; bottom: auto; width: auto; font-size: 36px; } .dd-title span { font-size: 17px; margin-bottom: 1px; }
+  .dd-chair { width: 172px; bottom: -6px; } .dd-chair b { font-size: 19px; padding: 13px 24px; }
+  .dd-say { left: 16px; right: 16px; top: 64px; width: auto; font-size: 18.5px; line-height: 1.22; text-align: center; text-wrap: balance; }
+  .dd-guard, .dd:not([data-st='room']) .dd-guard { left: 10px; right: 10px; top: 64px; bottom: auto; width: auto; padding: 8px 12px 9px; font-size: 17px; line-height: 1.24; } .dd[data-st='room'] .dd-guard { top: 146px; }
+  .dd-things { inset: calc(var(--edge) + 5%) 0 0; } .dd .dd-thing { width: 31%; margin-left: -15.5%; } .dd-thing svg { height: 104px; } .dd-thing b { font-size: 16px; padding: 7px 6px 8px; } .dd-hand p { font-size: 18px; }
+  .dd-got { left: 6px; top: calc(var(--edge) - 62px); width: 62px; }
+  .dd-pile { width: 46%; bottom: auto; top: auto; bottom: 50%; max-height: 20vh; height: calc(var(--n) * 0.420px); } .dd-pile.is-l { left: 4px; } .dd-pile.is-r { right: 4px; } .dd-pile::before { height: 14px; }
+  .dd-sheet { bottom: 148px; min-height: 0; top: calc(var(--edge) - 24px); padding: 9px 15px 12px; } .dd-text { min-height: 0; font-size: 17.5px; line-height: 25px; } .dd-text p { margin-bottom: 4px; } .dd-text[data-tier] .dd-price { font-size: 1em; } .dd-text.is-tight { font-size: 16px; line-height: 21.5px; } .dd-fall { font-size: 17.5px; line-height: 25px; } .dd-ph { font-size: 15px; min-height: 20px; } .dd .dd-ph button { font-size: 15px; }
+  .dd-line { height: 28px; margin-top: 2px; } .dd-line::before { font-size: 24px; } .dd-quill { width: 46px; }
+  .dd-text.is-cut p, .dd-text.is-cut .dd-w { background-image: repeating-linear-gradient(var(--ink) 0 13px, transparent 13px 25px); } .dd-text.is-tight.is-cut p, .dd-text.is-tight.is-cut .dd-w { background-image: repeating-linear-gradient(var(--ink) 0 11.3px, transparent 11.3px 21.5px); }
+  .dd-hand { height: 140px; width: calc(100% - 20px); gap: 8px; } .dd-hand button { min-height: 48px; padding: 5px 14px; font-size: 17px; } .dd-hand.is-pick button { flex: 1 1 100%; min-height: 44px; padding: 3px 12px; } .dd-hand.is-pick { gap: 5px; }
+  .dd-rep { bottom: 8px; padding: 11px 14px 13px; font-size: 15px; line-height: 19px; max-height: calc(100% - 72px); display: flex; flex-direction: column; } .dd-rep h2 { font-size: 15px; line-height: 21px; margin-bottom: 6px; } .dd-rep p { margin-bottom: 6px; } .is-half .dd-cut { background-image: repeating-linear-gradient(#1f1d1b 0 10.2px, transparent 10.2px 19px); }
+  .dd-lines { min-height: 0; overflow: auto; } .dd-env { flex: none; margin-top: 2px; padding-top: 7px; gap: 7px 10px; flex-wrap: wrap; } .dd-env > span { width: 52px; } .dd .dd-env button { flex: 1 1 100%; min-height: 48px; }
+}
+/* the offer of sound stays off what the hand needs */
+@media (max-width: 700px) { body:has(> #app > .sp-738) > .gate-offer { inset: 212px 8px auto auto; } body:has(> #app > .sp-738) > .gate-offer button { min-width: 44px; min-height: 44px; padding: 0 10px; gap: 8px; font-size: 15px; } }
+.calm .dd *, .calm .dd *::before, .calm .dd *::after { animation: none !important; transition: none !important; }
+@media (prefers-reduced-motion: reduce) { .dd *, .dd *::before, .dd *::after { animation: none !important; transition: none !important; } }
+.dd-arms, .dd-front > svg { position: absolute; inset: 0; }
+.dd.is-now, .dd.is-now * { transition: none !important; }
+/* what was asked for, once it has been paid */
+.dd-got.is-final { width: 176px; left: calc(50% - 570px); top: calc(var(--edge) + 5%); } .dd-got span { position: absolute; left: 86%; bottom: -8%; width: 42%; }
+@media (max-width: 1080px) { .dd-got.is-final { left: 3%; top: calc(var(--edge) - 90px); width: 120px; } }
+@media (max-width: 700px) { .dd-got.is-final { left: 12px; top: 74px; width: 92px; } } @media (max-width: 700px) { .dd:has(.dd-got.is-on.is-final) .dd-clock { opacity: 0; } } .dd.is-near .dd-hand p { opacity: 0; }
+.dd-well { transition: opacity 400ms; } .dd[data-st='offer'] .dd-well { opacity: 0; } .dd:not([data-st='room']) .dd-guard:not(.is-on) { transition: none; }
+/* the report is what the camera saw: nobody */
+.dd[data-st='end'] .dd-who { opacity: 0; } .dd-gap.is-word { height: 1em; vertical-align: -0.14em; background: linear-gradient(transparent 90%, rgb(42 22 54 / 0.26) 0); }
+.dd[data-st='sign'] .dd-w, .dd[data-st='done'] .dd-w { text-decoration-color: transparent; }
+@media (max-width: 700px) { .dd-w.is-pick { box-shadow: none; border-radius: 4px; } .dd .dd-thing { left: var(--xm); } .dd-thing b { display: block; margin: 2px 3px 0; } .dd[data-st='room'] .dd-guard { top: 51%; } }
+.dd-thing:not(.is-out) .dd-steam { animation: none; }
+@media (min-width: 701px) and (max-width: 1080px) { .dd-throne { height: min(42vw, 47vh, 440px); } .dd-say { left: calc(50% + 18.5vw); right: 16px; width: auto; font-size: 21px; } .dd-glass { width: 24vw; right: 3%; } .dd[data-st='room'] .dd-guard { left: auto; right: 16px; } .dd-guard { font-size: 17px; } }
+
+/* phone on its side (844x390) and the smallest phone (320 wide) */
+@media (orientation: landscape) and (max-height: 480px) {
+  .dd[data-st='room'] .dd-guard { bottom: auto; top: 64px; }
+}

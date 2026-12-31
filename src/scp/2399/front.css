@@ -1,0 +1,6 @@
+/* root: everywhere */
+/* The panel is the paper tape on which the orders are printed, with its two rows of holes. */
+.sfr.fr-2399.fr-2399 { --hole: radial-gradient(circle, #3a1a22 5px, transparent 5.8px); }
+.sfr.fr-2399.fr-2399 .fr-t { padding-inline: 60px; background: var(--hole) 8px 0 / 28px 28px repeat-y, var(--hole) calc(100% - 8px) 0 / 28px 28px repeat-y, var(--pg); }
+@media (max-width: 860px) { .sfr.fr-2399.fr-2399 .fr-t { padding-inline: 46px; } }
+@media (orientation: landscape) and (max-height: 480px) { .sfr.sfr.sfr.sfr.sfr.fr-2399 .fr-t { padding-inline: 46px; } }

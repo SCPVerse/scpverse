@@ -1,8 +1,9 @@
 // L2 to L4: the same sheets with the light off. Every rule that names a colour gets a twin right after it, inside
 // :where(html[data-light='dark']), so the order and the weight of the rules stay as they were written: paper turns to dark
 // paper, ink turns to light ink, the vivid colours stay. The hues stay too, so every page keeps its own family of colours.
-// Only the sheets listed here have two lights; the pages of the SCPs keep the world they have.
+// Only the sheets listed here have two lights, by the name their first line says (`/* root: .fl; night: files */`); the pages of the SCPs keep the world they have.
 import type { AcceptedPlugin, Rule } from 'postcss'
+import { HEAD } from './scope'
 
 interface Night {
   /** Rules that stay as they are (a lamp, a photograph, something that is dark on purpose), with everything inside them. */
@@ -14,15 +15,15 @@ interface Night {
 }
 const PAPER = { '#1d1a16': '#f4ead6', '#f1e7d0': '#1d1a16', '#fffaf0': '#2a2620', '#5c5243': '#c2b69f', '#4c4336': '#c2b69f', '#453c30': '#d2c7b0', '#6d6252': '#b5a98f', '#d8caa6': '#4a4235' }
 export const NIGHT: Record<string, Night> = {
-  files: { map: PAPER, keep: /\.mi-w|\.fi-s|\.ix-d\b|\.ix-dd|\.ix-dt|\.ix-dq|\.ix-p li a|\.cv-o/ },
+  files: { map: PAPER, keep: /\.mi-w|\.fi-s|\.ix-d\b|\.ix-dq|\.ix-p li a|\.cv-o/ },
   account: { map: PAPER, keep: /\.ac \.b/ },
   mtf: { keep: /\.on-a/, map: { '#dfe3dc': '#12201b', '#17201d': '#e6efe4', '#3b4742': '#a9bdb0' } },
-  factions: {}, contact: { map: { '#fffdf6': '#22303a', '#fffaf0': '#22303a' }, keep: /ct-win|ct-g/ }, coverage: { map: { '#9bb0a5': '#3c5148' } },
+  factions: { keep: /\.fq\b|\.fq-/ }, contact: { map: { '#fffdf6': '#22303a', '#fffaf0': '#22303a' }, keep: /ct-win|ct-g/ }, coverage: { map: { '#9bb0a5': '#3c5148' } },
   privacy: { keep: /aside/, map: { '#2f6b57': '#12281f' } },
   notice: { map: { '#e9b84a': '#2b2012', '#b98624': '#120c05' } },
   support: { keep: /sup-wall|sup-pl|sup-md|sup-big|sup-x|sup-give|sup-vel|sup-m\b|sup-ms|sup-ord|\[aria-pressed|:checked/ },
   timeline: { only: /^:where\([^)]*\) \.tl$|^\.tl(:where\([^)]*\))?$|topbar/, map: { '#1a35c8': '#0d1a52', '#fff4dc': '#fff4dc' } },
-  trails: { keep: /\.tr-ways|\.tr-bz/ }, find: { keep: /\.mon\b|\.bo\b|yr-s/ }, compare: {},
+  trails: { keep: /\.tr-ways|\.tr-bz|\.tr-bo|\.tr-3a/ }, find: { keep: /\.mon\b|\.bo\b/ }, years: { keep: /yr-s/ }, compare: {},
 }
 
 type V3 = [number, number, number]
@@ -68,8 +69,8 @@ const first = (v: string): V3 | null => {
 export function nightly(): AcceptedPlugin {
   return {
     postcssPlugin: 'scpverse-night',
-    Once(sheet, { result }) {
-      const name = (result.opts.from ?? '').replace(/\\/g, '/').split('?')[0].match(/([\w-]+)\.css$/)?.[1]
+    Once(sheet) {
+      const name = HEAD.exec(sheet.source?.input.css ?? '')?.[2]
       const set = name ? NIGHT[name] : undefined
       if (!set) return
       const on = 'dark'

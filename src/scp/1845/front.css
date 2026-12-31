@@ -1,0 +1,7 @@
+/* root: everywhere */
+/* A small request on the screen, and under it a signature so long that it runs off the page. The black bars are in the file. */
+.sfr.sfr.fr-1845 .fr-h { grid-template-rows: minmax(min(78svh, 760px), 1fr) auto; min-height: 100svh; }
+.sfr.fr-1845 { --fr-r: 7.4fr; } .fr-1845 .fr-t { padding-bottom: 26px; }
+.fr-1845 .fr-h::after { grid-area: 2 / 1 / 3 / -1; content: 'Eugênio II, Rei da Floresta, Senhor das Planícies, Duque do Grande Abeto e do Mato Rasteiro, Conde do Pântano, Margrave de ██ ███████, Guardião de Todos os Riachos e Rios...'; padding: 34px clamp(18px, 4vw, 64px) 44px; background: #f7ebcd; color: #7a2017; font: 400 clamp(38px, 7.4vw, 118px)/1.02 'Fondamento', 'EB Garamond', serif; text-wrap: pretty; }
+.fr-1845:lang(en) .fr-h::after { content: 'Eugenio the Second, King of the Forest, Lord of the Plains, Duke of the Grand Fir and the Undergrowth, Count of the Swamp, Margrave of ██ ███████, Warden of All the Streams and Rivers...'; }
+@media (max-width: 860px) { .sfr.sfr.fr-1845 .fr-h { grid-template-rows: clamp(300px, 49svh, 640px) auto auto; } .sfr.sfr.fr-1845 .fr-pic { margin-top: 70px; } .sfr.sfr.fr-1845 .fr-pic img { object-position: 0 34% !important; } .fr-1845 .fr-h::after { grid-area: 3 / 1; } }

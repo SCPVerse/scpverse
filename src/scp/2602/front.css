@@ -1,0 +1,5 @@
+/* root: everywhere */
+/* The red pencil of the report goes under the name too: it is one more thing that says it was a library. */
+.sfr.fr-2602.fr-2602 .fr-t h1 { text-decoration: underline; text-decoration-color: #ee7355; text-decoration-thickness: 5px; text-underline-offset: 0.16em; text-decoration-skip-ink: none; }
+.sfr.fr-2602.fr-2602 .fr-t h1 small { display: inline-block; width: 100%; }
+@media (max-width: 860px) { .sfr.fr-2602.fr-2602 .fr-pic img { inset: 58px 0 0; height: calc(100% - 58px); object-position: 40% 24% !important; } }

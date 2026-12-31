@@ -31,9 +31,9 @@ test('the rules of the joining are one file, the same on both sides', () => {
 
 test('a page that promises "it stays in this browser" has its notes left out', () => {
   const promise = /stays in (this|your) browser|only in this browser|(fica|ficam|está escrito[^'"]*)( só)?,? (só )?n(este|o seu) navegador/i
-  const files = readdirSync(new URL('views/', SRC), { recursive: true, encoding: 'utf8' }).filter((f) => /(^|[\\/])(scp|pv)\d+[^\\/]*\.ts$/.test(f))
+  const files = readdirSync(new URL('scp/', SRC), { recursive: true, encoding: 'utf8' }).filter((f) => /^\d+[\\/].*\.ts$/.test(f))
   const found = new Set<string>()
-  for (const f of files) if (promise.test(read(`views/${f.replaceAll('\\', '/')}`))) found.add(/(?:scp|pv)(\d+)/.exec(f.split(/[\\/]/).pop()!)![1])
+  for (const f of files) if (promise.test(read(`scp/${f.replaceAll('\\', '/')}`))) found.add(/^\d+/.exec(f)![0])
   assert.ok(found.size >= 8, [...found].join())
   for (const n of found) assert.ok(STAYS.test(`${n}.x`), `SCP-${n} promises it and join.ts lets it go: add it to STAYS`)
   assert.ok(STAYS.test('trail.x') && STAYS.test('create.list') && STAYS.test('contact.draft') && STAYS.test('sync.rev'))

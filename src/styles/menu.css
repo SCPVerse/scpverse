@@ -14,7 +14,9 @@
 .mn-f input { flex: 1; min-width: 0; min-height: 46px; padding: 0 12px; border: 0; background: none; color: #1c1813; font: 500 17px/1 'Archivo', sans-serif; outline-offset: -3px !important; }
 .mn-f input::placeholder { color: #6a5f4c; opacity: 1; }
 .mn-f button { width: 48px; display: grid; place-items: center; background: #1c1813; color: #f3e9d3; }
-.mn-h:not(:empty) { margin-bottom: 14px; padding-bottom: 14px; border-bottom: 2px solid #1c1813; } .mn-h h2 { font: 800 20px/1.1 'Archivo', sans-serif; } .mn-h p { margin-top: 6px; font-size: 18px; line-height: 1.35; } .mn-h ul { margin: 10px 0 0; padding-left: 20px; list-style: disc; font-size: 16px; line-height: 1.4; } .mn-h li + li { margin-top: 6px; }
+.mn-h:not(:empty) { margin-bottom: 14px; padding-bottom: 14px; border-bottom: 2px solid #1c1813; } .mn-h h2 { font: 800 20px/1.1 'Archivo', sans-serif; } .mn-h p { font-size: 18px; line-height: 1.35; } .mn-h ul { margin: 10px 0 0; padding-left: 20px; list-style: disc; font-size: 16px; line-height: 1.4; } .mn-h li + li { margin-top: 6px; }
+/* two elements in the selector: a page's own `.rd-NNN p { margin: 0 }` ties with `.mn-h p`, comes later and glued the title to the text */
+.mn-h h2 + p { margin-top: 6px; }
 .mn-s { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .mn-s .lang { grid-column: 1 / -1; }
 .mn-p .mn-s .sound-b, .mn-p .mn-s .lang-b { min-height: 46px; color: #1c1813; background: none; border-color: #1c1813; font: 600 15px/1.15 'Archivo', sans-serif; letter-spacing: 0; border-radius: 0; text-align: left; }
 .mn-p .mn-s .sound-l { display: inline !important; position: static !important; width: auto !important; height: auto !important; clip-path: none !important; overflow: visible !important; }
@@ -41,7 +43,9 @@
 .sp-top:has(.mn-p:not([hidden])), .p173-top:has(.mn-p:not([hidden])), .topbar:has(.mn-p:not([hidden])) { z-index: 44; }
 .cap { position: fixed; left: 50%; bottom: 24px; z-index: 58; translate: -50% 0; max-width: calc(100vw - 32px); padding: 10px 16px; background: #0b0a08; color: #fff; font: 600 18px/1.3 'Archivo', system-ui, sans-serif; opacity: 0; pointer-events: none; transition: opacity 180ms; }
 .cap.is-on { opacity: 1; }
-.gl { display: inline; font: inherit; color: inherit; text-align: inherit; text-decoration: underline dotted; text-decoration-thickness: 2px; text-underline-offset: 0.2em; cursor: help; }
+.gl { display: inline; font: inherit; color: inherit; text-align: inherit; text-decoration: underline dotted; text-decoration-thickness: 2px; text-underline-offset: 0.2em; cursor: help; position: relative; }
+/* a word is lower than a finger: the place to touch goes a little past it */
+.gl::before { content: ''; position: absolute; inset: -5px -4px; }
 .gl-p { position: fixed; z-index: 57; max-width: min(340px, calc(100vw - 24px)); padding: 12px 16px; background: #1c1813; color: #fff6e3; font: 500 16px/1.4 'Archivo', system-ui, sans-serif; box-shadow: 0 12px 34px rgb(0 0 0 / 0.4); }
 /* the end of every plain page */
 .ft { padding: 26px clamp(16px, 4vw, 48px) 34px; border-top: 1px solid color-mix(in srgb, currentColor 30%, transparent); font: 500 16px/1.5 'Archivo', system-ui, sans-serif; }
@@ -110,7 +114,7 @@ dialog.bt-d { color-scheme: light; }
 .sf-i { margin-top: 18px; min-height: 180px; } .sf-i img { display: block; width: min(100%, 52dvh); height: auto; margin: 0 auto; }
 .prv > .topbar.topbar { color: #f3f7ee; }
 /* when the content notice appears (src/ui/care-ask.ts) */
-.mn-w p { margin-bottom: 8px; font: 600 16px/1.25 'Archivo', sans-serif; }
+.mn-p .mn-w p { margin-bottom: 8px; font: 600 16px/1.25 'Archivo', sans-serif; }
 .cw-o { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid #1c1813; } .cw-o button { min-height: 50px; padding: 4px 8px; color: #1c1813; font: 600 15px/1.15 'Archivo', sans-serif; } .cw-o button + button { border-left: 1px solid #1c1813; } .cw-o button:hover { background: #fffaf0; } .cw-o button[aria-pressed='true'] { background: #1c1813; color: #f3e9d3; }
 /* Dark, on a page to read and on the content notice: the panel takes the night of the site (.gate, .lib). Pages with a game keep the cream one */
 html[data-light='dark'] :is(.sp[class*=' rd-'], .cnt) .mn-p { background: #1a2142; color: #f4f1e6; color-scheme: dark; }

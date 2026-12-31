@@ -76,3 +76,13 @@ test('the plain address is in English, and /pt in front is the same page in Port
   for (const p of ['/pt/scp/9999', '/pt/scp/abc', '/pt/constructor', '/pt/pt', '/ptx']) assert.deepEqual([p, (await get(p)).status], [p, 404])
   assert.equal((await get('/pt/assets/x.js')).text, 'Not found')
 })
+
+test('a story of the wiki in Portuguese says that its address is the one of the wiki, and the shelf of stories keeps its own', async () => {
+  const pt = files['/data/cards/pt.json'] as Record<string, unknown>
+  const all = { ...files, '/data/cards/pt.json': { ...pt, 'tale/antimemetics': ['Estante', 'Contos.', 'og/pt/t.jpg', 'tale/antimemetics'], 'tale/antimemetics/ojai': ['Ojai, de qntm', 'Um conto.', 'og/pt/t.jpg', 'tale/antimemetics/ojai'] } }
+  const one = await get('/pt/tale/antimemetics/ojai', 'GET', {}, all), shelf = await get('/pt/tale/antimemetics', 'GET', {}, all)
+  assert.equal(one.status, 200)
+  assert.deepEqual(one.text.match(/rel="(?:canonical|alternate)"[^>]*/g), ['rel="canonical" href="https://scp-wiki.wikidot.com/ojai" /'])
+  assert.match(one.text, /<title>Ojai, de qntm<\/title>/)
+  assert.match(shelf.text, /canonical" href="https:\/\/scpverse\.com\/pt\/tale\/antimemetics"/)
+})

@@ -1,0 +1,113 @@
+/* root: .rd-048 */
+/* SCP-048 to read: a workshop wall in the morning, the plate of the number hanging on it, and its back in bare steel. */
+.rd-048 { --pg: #efcf83; --pi: #17254d; --pi2: #3b4568; --pa: #17254d; --pl: rgb(23 37 77 / 0.4); --ph: 'Archivo', sans-serif; --pb: 'Sofia Sans', sans-serif; --blue: #1f3c88; --cut: #20262a; font-size: 19px; line-height: 1.5; }
+.rd-048 main { position: relative; isolation: isolate; padding: 92px clamp(14px, 4vw, 48px) 84px; }
+.rd-048 main > * { max-width: 1180px; margin-inline: auto; }
+.rd-048 p { margin: 0; } .rd-048 p + p { margin-top: 12px; }
+.rd-048 h2 { margin: 0 0 8px; font-weight: 800; font-size: 25px; line-height: 1.1; letter-spacing: -0.01em; }
+
+/* the sun through the window, thrown on the wall */
+.rd-048 .v-sun { position: absolute; z-index: -1; inset: 0; max-width: none; overflow: hidden; pointer-events: none; }
+.rd-048 .v-sun i { position: absolute; width: 640px; height: 780px; left: 48%; top: -60px; transform: skew(-24deg, 9deg); background: linear-gradient(90deg, #0000 47.5%, var(--pg) 47.5% 52.500%, #0000 52.500%), linear-gradient(#0000 31%, var(--pg) 31% 34%, #0000 34% 65%, var(--pg) 65% 68%, #0000 68%), #fae6ab; }
+.rd-048 .v-sun i + i { left: -160px; top: auto; bottom: 40px; }
+
+.rd-048 .v-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 60px; align-items: center; }
+.rd-048 .v-hang.is-loose { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.rd-048 .v-e { display: block; width: 100%; overflow: visible; filter: drop-shadow(-14px 20px 0 rgb(122 82 20 / 0.34)); }
+.rd-048 .v-hang .v-e { transform-origin: 50% 6%; will-change: transform; }
+.rd-048 h1 { margin: 0 0 20px; font-weight: 850; font-size: clamp(42px, 5vw, 70px); line-height: 0.96; letter-spacing: -0.03em; }
+.rd-048 .v-lead { font-size: clamp(21px, 1.900vw, 26px); line-height: 1.45; font-weight: 550; }
+
+/* the back. The blue at the rim is enamel that ran over the edge; the four holes are holes */
+.rd-048 .v-back { margin-top: 62px; filter: drop-shadow(-14px 20px 0 rgb(122 82 20 / 0.34)); }
+.rd-048 .v-steel { --lx: 30%; --o: 44px; --h: 13px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 58px 34px; padding: 82px clamp(74px, 8vw, 104px) 74px; border-radius: 34px; color: var(--cut);
+  background: linear-gradient(100deg, #0000 calc(var(--lx) - 26%), rgb(255 255 255 / 0.75) var(--lx), #0000 calc(var(--lx) + 26%)), repeating-linear-gradient(0.6deg, rgb(30 40 46 / 0.05) 0 1px, #0000 1px 3px, rgb(255 255 255 / 0.12) 3px 4px, #0000 4px 7px), linear-gradient(160deg, #ccd2d3, #bcc4c6 60%, #c8ced0);
+  box-shadow: inset 0 0 0 6px var(--blue), inset 0 0 0 7px rgb(255 255 255 / 0.5);
+  --q: #0000 var(--h), #000 calc(var(--h) + 0.700px);
+  -webkit-mask: radial-gradient(circle at var(--o) var(--o), var(--q)) 0 0 / 50.200% 50.200% no-repeat, radial-gradient(circle at calc(100% - var(--o)) var(--o), var(--q)) 100% 0 / 50.200% 50.200% no-repeat, radial-gradient(circle at var(--o) calc(100% - var(--o)), var(--q)) 0 100% / 50.200% 50.200% no-repeat, radial-gradient(circle at calc(100% - var(--o)) calc(100% - var(--o)), var(--q)) 100% 100% / 50.200% 50.200% no-repeat;
+  mask: radial-gradient(circle at var(--o) var(--o), var(--q)) 0 0 / 50.200% 50.200% no-repeat, radial-gradient(circle at calc(100% - var(--o)) var(--o), var(--q)) 100% 0 / 50.200% 50.200% no-repeat, radial-gradient(circle at var(--o) calc(100% - var(--o)), var(--q)) 0 100% / 50.200% 50.200% no-repeat, radial-gradient(circle at calc(100% - var(--o)) calc(100% - var(--o)), var(--q)) 100% 100% / 50.200% 50.200% no-repeat; }
+.rd-048 .v-steel :is(p, h2) { text-shadow: 0 1px 0 rgb(255 255 255 / 0.75); }
+
+/* letters cut with a steel point: a dark groove with light on its lower lip */
+.rd-048 .v-w { display: block; width: auto; height: var(--s, 80px); max-width: 100%; overflow: visible; aspect-ratio: var(--r); }
+.rd-048 :is(.v-w, .v-t) path { fill: none; stroke-linecap: round; stroke-linejoin: round; } .rd-048 .v-in { stroke: #333c41; } .rd-048 .v-lo { stroke: #fff; opacity: 0.85; } .rd-048 .v-pt { fill: #262d31; }
+.rd-048 .is-deep .v-in { stroke: #4a5459; stroke-linecap: square; } .rd-048 .is-new .v-in { stroke: #151a1d; }
+.rd-048 .v-w .v-c1 { stroke: #59646a; stroke-width: 0.36; } .rd-048 .v-w .v-c2 { stroke: #fdfefe; stroke-width: 0.22; }
+.rd-048 .v-end { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 34px 44px; align-items: center; }
+.rd-048 .v-words { display: flex; flex-wrap: wrap; align-items: center; gap: 24px 48px; } .rd-048 .v-words .is-deep { --s: 100px; } .rd-048 .v-words .is-thin { --s: 62px; rotate: -4deg; } .rd-048 .v-words .is-hard { --s: 70px; } .rd-048 .v-words .is-quick { --s: 82px; rotate: 1.500deg; }
+.rd-048 .v-who { grid-column: 1 / 8; } .rd-048 .v-why { grid-column: 8 / -1; }
+.rd-048 .v-tal { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px 22px; align-items: center; margin-top: 18px; } .rd-048 .v-tal p { margin: 0; font-weight: 650; text-align: right; } .rd-048 .v-t { width: 100%; max-width: 190px; } .rd-048 .v-t path { stroke-width: 0.34; } .rd-048 .v-t .is-x { stroke: var(--blue); stroke-width: 0.44; }
+
+/* the three notes, held on the steel by magnets. Cortez: the index card of 048 from the drawer, written across its lines. O5-11: a typed carbon slip, then a whole typed sheet */
+.rd-048 .v-note { --ink: #17254d; position: relative; box-sizing: border-box; color: var(--ink); filter: drop-shadow(-6px 9px 0 rgb(20 28 34 / 0.24)); } .rd-048 .v-steel .v-note :is(p, b) { text-shadow: none; } .rd-048 .v-note p { margin: 0; }
+.rd-048 .v-mag { position: absolute; z-index: 2; top: -15px; left: calc(50% - 21px); width: 42px; height: 42px; border-radius: 50%; background: radial-gradient(circle at 34% 28%, #7d97dc 0 9%, #0000 11%), radial-gradient(circle, #2a4a9e 56%, #16306f 58%); box-shadow: -4px 6px 0 rgb(20 28 34 / 0.3); }
+.rd-048 .v-two { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: start; }
+.rd-048 .is-card { grid-column: 1 / 9; grid-row: 1; padding: 74px 44px 62px 40px; rotate: -1.600deg; background: radial-gradient(circle at 50% calc(100% - 24px), #7f898d 0 11px, #0000 12px), linear-gradient(#c5483c, #c5483c) 0 58px / 100% 2px no-repeat, repeating-linear-gradient(#0000 0 37px, #8fb2d4 37px 38px) 0 60px / 100% calc(100% - 112px) no-repeat, #f8f6ef; border-radius: 9px; font: 700 34px/38px 'Caveat', cursive; }
+.rd-048 .v-tab { position: absolute; left: 40px; top: 15px; font: 800 30px/1 'Archivo', sans-serif; color: #3d4f80; }
+.rd-048 .is-card > p:first-of-type { rotate: -1.400deg; } .rd-048 .is-card .v-sig { display: block; margin-top: 16px; text-align: right; font-size: 44px; line-height: 44px; rotate: -4deg; }
+.rd-048 .v-ink { display: inline-block; vertical-align: -5px; width: 5.200em; height: 0.86em; rotate: -1.500deg; background: linear-gradient(170deg, #2b3036, #101316 40%, #0a0c0e); clip-path: polygon(2% 9%, 24% 3%, 55% 7%, 97% 0, 99% 22%, 97.500% 38%, 100% 61%, 98% 92%, 71% 96%, 40% 93%, 12% 100%, 0 88%, 1.500% 60%, 0 31%); }
+.rd-048 .is-slip { z-index: 1; grid-column: 6 / -1; grid-row: 2; margin-top: -34px; padding: 40px 34px 24px; rotate: 1.200deg; background: linear-gradient(90deg, #0000 48%, rgb(255 255 255 / 0.28) 50%, #0000 52%), #bcd3ea; font: 400 20px/1.42 'Courier Prime', monospace; } .rd-048 .is-slip > p + p { margin-top: 10px; }
+.rd-048 :is(.is-slip, .is-sheet) .v-sig { font-weight: 700; text-align: right; }
+.rd-048 .v-five { grid-column: 1 / 6; grid-row: 2; align-self: end; padding: 0 24px 4px 0; }
+
+/* one word for which face this is: the front swings above, and this is what is behind it */
+.rd-048 .v-side { grid-column: 1 / -1; margin: -30px 0 -32px; font-weight: 800; font-size: 20px; line-height: 1.2; }
+
+/* the boat: the freshest cut, and the only one left in peace */
+.rd-048 .v-again { margin-bottom: 18px; font-weight: 700; }
+.rd-048 .v-boat { grid-column: 1 / -1; } .rd-048 .v-boat .v-w { --s: 150px; margin-bottom: 40px; }
+.rd-048 .is-sheet { width: min(760px, 88%); margin-left: auto; padding: 58px 64px 44px; rotate: -0.700deg; background: linear-gradient(#0000 calc(33.300% - 1px), rgb(23 37 77 / 0.13) 33.300%, rgb(255 255 255 / 0.9) calc(33.300% + 2px), #0000 calc(33.300% + 14px)), linear-gradient(#0000 calc(66.600% - 1px), rgb(23 37 77 / 0.13) 66.600%, rgb(255 255 255 / 0.9) calc(66.600% + 2px), #0000 calc(66.600% + 14px)), #f2f4f5; font: 400 21px/1.52 'EB Garamond', serif; font-size: 23px; } .rd-048 .is-sheet > p + p { margin-top: 14px; }
+.rd-048 .is-sheet .v-mag { left: 26px; } .rd-048 .is-sheet .v-mag + .v-mag { left: auto; right: 26px; }
+.rd-048 .v-last { grid-column: 1 / -1; display: grid; justify-items: end; } .rd-048 .v-last .v-w { --s: 78px; rotate: -3deg; } .rd-048 .v-last h2 { margin: 0; }
+
+/* the ledge, and the copy nobody came for */
+.rd-048 .v-ledge { position: relative; display: flex; align-items: flex-end; justify-content: space-between; gap: 30px; margin-top: 74px; padding: 0 26px 20px; }
+.rd-048 .v-ledge::after { content: ''; position: absolute; inset: auto 0 0; height: 20px; background: linear-gradient(#c98a4b, #a8672f); box-shadow: -10px 14px 0 rgb(122 82 20 / 0.34); }
+.rd-048 .v-wait { display: flex; align-items: center; } .rd-048 .v-wait .v-e { flex: none; width: 216px; filter: none; }
+.rd-048 .v-wait p { position: relative; margin-left: 14px; max-width: 190px; padding: 12px 16px 12px 30px; background: #fffdf4; color: #17254d; font-weight: 650; font-size: 18px; line-height: 1.25; rotate: 2deg; clip-path: polygon(14px 0, 100% 0, 100% 100%, 14px 100%, 0 50%); } .rd-048 .v-wait p::before { content: ''; position: absolute; left: 12px; top: calc(50% - 5px); width: 10px; height: 10px; border-radius: 50%; background: #d8ad58; }
+.rd-048 .v-tl { flex: 0 1 560px; min-width: 0; display: block; }
+
+.rd-048 .v-cls { margin-top: 88px; }
+.rd-048 .v-foot { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 40px 60px; align-items: center; margin-top: 74px; }
+.rd-048 .v-blue { padding: 34px clamp(28px, 4vw, 48px) 24px; border-radius: 20px; background: linear-gradient(120deg, rgb(255 255 255 / 0.13) 38%, #0000 38.200%), #1f3c88; color: #fdf6e2; font-size: 17px; line-height: 25px; box-shadow: inset 0 0 0 7px #1f3c88, inset 0 0 0 10px #f7efd8, -12px 16px 0 rgb(122 82 20 / 0.34); }
+.rd-048 .v-blue .rp-a { margin-right: 26px; } .rd-048 .v-blue :focus-visible { outline-color: #fdf6e2; }
+.rd-048 .rp-next { position: relative; display: grid; justify-items: center; gap: 4px; padding: 26px 30px 28px; border-radius: 20px; background: linear-gradient(140deg, #fffdf2, #f7efd8 55%, #e9ddbf); color: var(--blue); text-align: center; text-decoration: none; box-shadow: inset 0 0 0 7px #f7efd8, inset 0 0 0 11px var(--blue), 0 0 0 5px var(--blue), -14px 20px 0 rgb(122 82 20 / 0.34); will-change: transform; }
+.rd-048 .rp-next:focus-visible { outline: 4px solid #17254d; outline-offset: 10px; }
+.rd-048 .rp-next b { font: 850 clamp(44px, 4.700vw, 64px)/1 'Archivo', sans-serif; letter-spacing: -0.03em; white-space: nowrap; } .rd-048 .rp-nn { font-weight: 700; } .rd-048 .rp-nw { max-width: 26ch; color: #17254d; line-height: 1.35; } .rd-048 .rp-next:hover b { text-decoration: underline; text-decoration-thickness: 4px; text-underline-offset: 6px; }
+
+/* whole points on a wide screen: the enamel is drawn at its own size and no edge falls between two */
+@media (min-width: 1300px) { .rd-048 .v-top { grid-template-columns: 600px 520px; } .rd-048 .v-foot { grid-template-columns: 660px 460px; } }
+/* between the phone and the wide screen the two notes tighten, or the answer falls out of the window */
+@media (min-width: 900px) and (max-width: 1299px) { .rd-048 .is-card { grid-column: 1 / 10; padding: 66px 30px 48px; } .rd-048 .is-slip { grid-column: 5 / -1; margin-top: -40px; padding: 34px 28px 18px; font-size: 19px; } .rd-048 .v-five { grid-column: 1 / 5; } }
+@media (max-width: 899px) {
+  .rd-048 main { padding-top: 76px; }
+  .rd-048 .v-top, .rd-048 .v-foot { grid-template-columns: minmax(0, 1fr); } .rd-048 .v-hang { width: min(100%, 420px); margin-inline: auto; } .rd-048 .v-lead { font-size: 20px; }
+  .rd-048 .v-sun i { width: 420px; height: 560px; left: 20%; }
+  .rd-048 .v-e, .rd-048 .v-back { filter: drop-shadow(-7px 11px 0 rgb(122 82 20 / 0.34)); }
+  .rd-048 .v-steel { --o: 28px; --h: 9px; grid-template-columns: minmax(0, 1fr); gap: 46px; padding: 62px 26px 60px; border-radius: 24px; } .rd-048 .v-steel > section { grid-column: 1 / -1; }
+  .rd-048 .v-end { grid-template-columns: minmax(0, 1fr); } .rd-048 .v-side { margin: -18px 0 -22px; font-size: 18px; text-align: center; }
+  .rd-048 .v-words { gap: 16px 30px; } .rd-048 .v-words .is-deep { --s: 66px; } .rd-048 .v-words .is-thin { --s: 46px; } .rd-048 .v-words .is-hard { --s: 48px; } .rd-048 .v-words .is-quick { --s: 60px; }
+  .rd-048 .v-w { height: auto; width: min(100%, calc(var(--s, 80px) * var(--r))); }
+  .rd-048 .v-two { grid-template-columns: minmax(0, 1fr); margin-inline: -14px; } .rd-048 .v-two > * { grid-column: 1; grid-row: auto; } .rd-048 .is-card { padding: 66px 18px 50px; font-size: 27px; line-height: 30px; background-size: auto, 100% 2px, 100% calc(100% - 104px), auto; } .rd-048 .is-card .v-sig { margin-top: 10px; font-size: 34px; line-height: 34px; } .rd-048 .v-tab { left: 18px; } .rd-048 .is-slip { margin: -22px 0 0 14px; padding: 32px 18px 16px; font-size: 17px; line-height: 1.36; } .rd-048 .v-five { padding: 22px 14px 0; }
+  .rd-048 .is-sheet { width: auto; margin-inline: -14px; padding: 48px 20px 30px; font-size: 21px; line-height: 1.42; }
+  .rd-048 .v-ledge { flex-direction: column; align-items: center; gap: 26px; padding-inline: 10px; margin-top: 54px; } .rd-048 .v-tl { order: -1; width: calc(100% + 20px); flex: none; border-bottom: 14px solid #b87a3e; } .rd-048 .v-wait .v-e { width: 156px; }
+}
+@media (max-width: 480px) { .rd-048 .v-tal { grid-template-columns: minmax(0, 1fr); gap: 6px; } .rd-048 .v-tal p { text-align: left; } .rd-048 .v-tal svg + p { margin-top: 12px; } }
+
+/* Dark: the workshop is shut and the moon is at the same window. The wall loses its yellow, the enamel goes dull, and on dark steel it is the cut that shines */
+html[data-light='dark'] .rd-048 { --pg: #37301f; --pi: #f3e8cd; --pi2: #cfc3a4; --pa: #ffd98a; --pl: rgb(243 232 205 / 0.5); --blue: #3f63bd; --cut: #e9eef0; }
+html[data-light='dark'] .rd-048 .v-sun i { background: linear-gradient(90deg, #0000 47.5%, var(--pg) 47.5% 52.5%, #0000 52.5%), linear-gradient(#0000 31%, var(--pg) 31% 34%, #0000 34% 65%, var(--pg) 65% 68%, #0000 68%), #474637; }
+html[data-light='dark'] .rd-048 .v-e { filter: brightness(0.72) drop-shadow(-14px 20px 0 rgb(0 0 0 / 0.34)); } html[data-light='dark'] .rd-048 .v-back { filter: drop-shadow(-14px 20px 0 rgb(0 0 0 / 0.34)); } html[data-light='dark'] .rd-048 .v-wait .v-e { filter: brightness(0.72); } html[data-light='dark'] .rd-048 .v-tl { filter: brightness(0.66); }
+html[data-light='dark'] .rd-048 .v-steel { background: linear-gradient(100deg, #0000 calc(var(--lx) - 26%), rgb(176 200 236 / 0.17) var(--lx), #0000 calc(var(--lx) + 26%)), repeating-linear-gradient(0.6deg, rgb(0 0 0 / 0.12) 0 1px, #0000 1px 3px, rgb(255 255 255 / 0.025) 3px 4px, #0000 4px 7px), linear-gradient(160deg, #384147, #2b3338 60%, #343d42); box-shadow: inset 0 0 0 6px var(--blue), inset 0 0 0 7px rgb(255 255 255 / 0.18); }
+html[data-light='dark'] .rd-048 .v-steel :is(p, h2) { text-shadow: 0 1px 0 rgb(0 0 0 / 0.6); }
+html[data-light='dark'] .rd-048 .v-in { stroke: #c3ced3; } html[data-light='dark'] .rd-048 .v-lo { stroke: #05080a; } html[data-light='dark'] .rd-048 .v-pt { fill: #dfe7ea; } html[data-light='dark'] .rd-048 .is-deep .v-in { stroke: #929fa5; } html[data-light='dark'] .rd-048 .is-new .v-in { stroke: #f4f8f9; }
+html[data-light='dark'] .rd-048 .v-w .v-c1 { stroke: #171d21; } html[data-light='dark'] .rd-048 .v-w .v-c2 { stroke: #eef3f5; } html[data-light='dark'] .rd-048 .v-t .is-x { stroke: #9ab4ff; }
+html[data-light='dark'] .rd-048 .v-note { --ink: #14203f; filter: drop-shadow(-6px 9px 0 rgb(0 0 0 / 0.34)); } html[data-light='dark'] .rd-048 .is-card { background-color: #bdb9ab; } html[data-light='dark'] .rd-048 .is-slip { background-color: #8da7c4; } html[data-light='dark'] .rd-048 .is-sheet { background-color: #b9bfc3; background-blend-mode: multiply; } html[data-light='dark'] .rd-048 .v-tab { color: #2b3a66; }
+html[data-light='dark'] .rd-048 .v-ledge::after { background: linear-gradient(#7d5129, #5c3516); box-shadow: -10px 14px 0 rgb(0 0 0 / 0.34); }
+html[data-light='dark'] .rd-048 .v-wait p { background: #cfc6aa; } html[data-light='dark'] .rd-048 .v-wait p::before { background: #6b5320; }
+html[data-light='dark'] .rd-048 .v-blue { background: linear-gradient(120deg, rgb(255 255 255 / 0.07) 38%, #0000 38.2%), #1a2f69; box-shadow: inset 0 0 0 7px #1a2f69, inset 0 0 0 10px #c2b896, -12px 16px 0 rgb(0 0 0 / 0.34); }
+html[data-light='dark'] .rd-048 .rp-next { background: linear-gradient(140deg, #d3cab0, #c6bc9d 55%, #b3a884); color: #182f6c; box-shadow: inset 0 0 0 7px #c6bc9d, inset 0 0 0 11px #1f3c88, 0 0 0 5px #1f3c88, -14px 20px 0 rgb(0 0 0 / 0.34); } html[data-light='dark'] .rd-048 .rp-next:focus-visible { outline-color: #f3e8cd; }
+@media (max-width: 899px) {
+  html[data-light='dark'] .rd-048 .v-e { filter: brightness(0.72) drop-shadow(-7px 11px 0 rgb(0 0 0 / 0.34)); } html[data-light='dark'] .rd-048 .v-back { filter: drop-shadow(-7px 11px 0 rgb(0 0 0 / 0.34)); } html[data-light='dark'] .rd-048 .v-wait .v-e { filter: brightness(0.72); } html[data-light='dark'] .rd-048 .v-tl { border-bottom-color: #a8703a; }
+}
+.rd-048 .rp-left { margin: 14px 0 6px; } .rd-048 .rp-kin { padding: 0; list-style: none; } .rd-048 .rp-kin li { margin: 0 0 8px; } .rd-048 .rp-kin a { min-height: 44px; box-sizing: border-box; padding: 12px 0 5px; line-height: 1.35; } .rd-048 .rp-kin li > span { display: block; }

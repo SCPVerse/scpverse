@@ -1,0 +1,31 @@
+/* root: everywhere; night: notice */
+/* Before you go in: three boards by the front door, the loud one first. */
+.ntc { min-height: 100dvh; background: #e9b84a; color: #2a1710; font: 500 18px/1.5 'Sofia Sans', system-ui, sans-serif; }
+.ntc .topbar { background: #3b1a14; color: #fff3dc; border: 0; }
+.ntc .ft { background: #3b1a14; color: #fff3dc; border: 0; }
+.ntc main:focus { outline: none; }
+.ntc :focus-visible { outline: 3px solid #1c4f8a; outline-offset: 2px; }
+.ntc h1, .ntc h2 { font-family: 'Archivo', system-ui, sans-serif; font-weight: 800; text-wrap: balance; }
+.ntc-g { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; max-width: 1080px; margin: 0 auto; padding: 52px 28px 84px; }
+.ntc h1 { grid-column: 1 / -1; font-size: clamp(2.5rem, 6vw, 4.2rem); line-height: 1; }
+.ntc section { padding: 28px 30px 30px; box-shadow: 0 10px 0 #b98624; }
+.ntc h2 { font-size: 27px; line-height: 1.12; }
+.ntc ul { display: grid; gap: 14px; margin-top: 18px; }
+.ntc li, .ntc section > p { max-width: 62ch; }
+.ntc section > p { margin-top: 20px; font-weight: 700; }
+.ntc-a { grid-column: 1 / -1; background: #a8281e; color: #fff6e6; }
+.ntc-a h2 { font-size: clamp(1.9rem, 4vw, 2.7rem); }
+.ntc-a ul { font-size: 20px; }
+.ntc-b, .ntc-o { background: #fff6e2; }
+.ntc section a { color: #1c4f8a; font-weight: 700; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.ntc-r { margin-top: 24px; } .ntc-r .rt { font-weight: 700; } .ntc-c { margin-top: 22px; }
+.ntc-c .sound-b { min-height: 48px; padding: 0 18px; background: #fff6e2; color: #2a1710; border: 0; font: 700 17px/1 'Sofia Sans', system-ui, sans-serif; }
+/* everywhere else a small screen hides the name of this button; here the text above talks about it */
+.ntc-c .sound-b .sound-l { display: inline; position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
+.ntc-c .sound-b[aria-pressed='true'] { background: #f6cf5c; }
+.ntc-a :focus-visible { outline-color: #fff6e6; }
+@media (max-width: 760px) {
+  .ntc-g { grid-template-columns: minmax(0, 1fr); gap: 22px; padding: 30px 14px 60px; }
+  .ntc section { padding: 22px 20px 24px; }
+  .ntc-a ul { font-size: 18px; }
+}

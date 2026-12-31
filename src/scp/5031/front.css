@@ -1,0 +1,4 @@
+/* root: everywhere */
+/* the bar lies over the picture */
+.sfr.fr-5031.is-left :is(.sp-back, .sp-ctl > button, .mn-b) { background: #26363f; color: #fff6e6; border-color: #8fa3ab; }
+.sfr.fr-5031.is-left .sp-top .sp-back { padding: 0 12px; }

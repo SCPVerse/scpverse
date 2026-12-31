@@ -1,4 +1,4 @@
-// node tools/002/caixas.mjs   Where each thing is in the photographs, in percent of the frame (for src/views/pages/scp002-see.ts).
+// node tools/002/caixas.mjs   Where each thing is in the photographs, in percent of the frame (for src/scp/002/see.ts).
 import { THREE } from './geo.mjs'
 import { BASE, CAM, NEW, room } from './room.mjs'
 import { FIELD, field } from './field.mjs'

@@ -1,0 +1,49 @@
+/* root: .sp-529 */
+/* SCP-529: butter-yellow wall, cream linoleum, a grey cat and one black with nothing in it */
+.sp-529 { --pg: #4a2a17; --pi: #fff3d6; --pi2: #ecd3a6; --pa: #ffcf5e; --pl: rgb(255 243 214 / 0.32); --ph: 'Archivo', sans-serif; --pb: 'Sofia Sans', system-ui, sans-serif; }
+.sp-529 .sp-top { --pg: #f7dc8c; --pi: #38200f; --pi2: #5a3a1e; --pa: #8a2f1b; --pl: rgb(56 32 15 / 0.45); color: var(--pi); }
+.j-stage { position: relative; height: 100svh; min-height: 600px; overflow: hidden; background: #f2c95c; color: #38200f; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.j-cv, .j-wall { position: absolute; inset: 0; width: 100%; height: 100%; }
+.j-stage.is-hand { cursor: none; } .j-stage.is-hand .j-pet, .j-stage.is-hand .j-box { cursor: none; }
+.j-pet, .j-box { position: absolute; z-index: 1; border-radius: 28px; touch-action: none; }
+.j-pet:focus-visible, .j-box:focus-visible { outline: 3px dashed #38200f; outline-offset: 0; }
+.j-text { position: absolute; z-index: 2; left: clamp(18px, 4.5vw, 72px); top: clamp(84px, 13vh, 128px); width: min(25vw, 380px); pointer-events: none; }
+.j-text button { pointer-events: auto; }
+.j-text h1 { font-weight: 800; font-size: clamp(38px, 3.9vw, 62px); line-height: 0.98; letter-spacing: -0.02em; }
+.j-say { margin-top: 20px; min-height: 5.6em; font-size: 20px; line-height: 1.38; font-weight: 500; text-wrap: pretty; }
+.j-say:focus { outline: none; }
+.j-do { display: flex; flex-wrap: wrap; gap: 10px; }
+.j-do button { min-height: 48px; padding: 8px 20px; background: #38200f; color: #fff3d6; font-weight: 700; font-size: 17px; text-align: left; border-radius: 24px; }
+.j-do button:hover { background: #8a2f1b; }
+.j-do button[hidden] { display: none; }
+/* what only a keyboard needs, shown while it is there */
+.j-keys { position: absolute; z-index: 3; left: 50%; bottom: 14px; translate: -50% 0; display: flex; gap: 8px; pointer-events: none; opacity: 0; }
+.j-keys:focus-within { opacity: 1; pointer-events: auto; }
+.j-keys button { min-height: 44px; padding: 6px 16px; border-radius: 22px; background: #38200f; color: #fff3d6; font-size: 16px; font-weight: 600; }
+/* the sheet on the wall */
+.j-sheet { position: absolute; z-index: 0; right: clamp(18px, 4vw, 64px); top: clamp(92px, 14vh, 140px); width: clamp(218px, 17vw, 262px); padding: 26px 18px 18px; rotate: 1.4deg; background: #fffdf3; color: #2d2a3c; box-shadow: 0 2px 0 rgb(120 70 10 / 0.25), 0 9px 16px rgb(110 60 6 / 0.22); pointer-events: none;
+  font: 400 16px/1.36 'Segoe Print', 'Patrick Hand', 'Bradley Hand', 'Chalkboard SE', 'Fredoka', cursive; }
+.j-sheet::before { content: ''; position: absolute; left: 50%; top: -13px; width: 86px; height: 26px; translate: -50% 0; rotate: -2deg; background: rgb(205 196 160 / 0.82); }
+.j-sheet h2 { font: inherit; font-size: 19px; font-weight: 700; line-height: 1.2; text-decoration: underline; text-underline-offset: 5px; }
+.j-sheet ul { margin: 10px 0 12px; padding: 0; list-style: none; display: grid; gap: 5px; }
+.j-sheet .is-mine { color: #1d4fa0; }
+.j-sheet .is-new { clip-path: inset(0 100% 0 0); animation: j-write 2.2s 0.5s linear forwards; }
+@keyframes j-write { to { clip-path: inset(0 -4% 0 0); } }
+.calm .j-sheet .is-new { animation: none; clip-path: none; }
+@media (prefers-reduced-motion: reduce) { .j-sheet .is-new { animation: none; clip-path: none; } }
+.j-sheet p { color: #b3261a; font-weight: 700; }
+.sp-529 .sp-file h2, .sp-529 .sp-next h2 { letter-spacing: -0.01em; }
+@media (max-width: 819px) {
+  .j-stage { min-height: 580px; }
+  .j-text { left: 18px; right: 18px; top: 66px; width: auto; }
+  .j-text h1 { font-size: 31px; }
+  .j-say { margin-top: 6px; font-size: 17.5px; line-height: 1.3; min-height: 0; max-width: 330px; }
+  .j-do { margin-top: 8px; } .j-do button { min-height: 44px; font-size: 16px; padding: 6px 16px; }
+  .j-sheet { right: 14px; top: 222px; width: 186px; padding: 16px 12px 10px; font-size: 14px; line-height: 1.28; }
+  .j-sheet h2 { font-size: 15px; } .j-sheet ul { margin: 5px 0 6px; gap: 2px; } .j-sheet .is-old { display: none; }
+  .j-stage.is-end .j-sheet { top: 236px; }
+  .j-keys { flex-wrap: wrap; width: 94%; justify-content: center; }
+}
+@media (max-width: 819px) and (max-height: 720px) { .j-sheet .is-staff:nth-child(n + 2) { display: none; } .j-sheet { top: 200px; } }
+/* ordinary phones: the offer of sound stands clear of the controls */
+@media (min-width: 380px) and (max-width: 479px) { body:has(> #app > .sp-529) > .gate-offer { inset: 164px auto auto 10px; } body:has(> #app > .sp-529) > .gate-offer button { min-width: 44px; min-height: 44px; padding: 0 10px; gap: 8px; font-size: 15px; } }

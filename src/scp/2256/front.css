@@ -1,0 +1,9 @@
+/* root: everywhere */
+/* As tall and thin as they were. And looking straight at the picture makes them go, as on the beach. */
+.sfr.fr-2256.fr-2256 { --fr-r: 4fr; }
+.sfr.fr-2256.fr-2256 .fr-t h1 { max-width: 4em; margin-bottom: 1.5em; font: 250 clamp(4rem, 6.6vw, 6.6rem)/0.86 'Sofia Sans Extra Condensed', sans-serif; letter-spacing: 0.01em; transform: scaleY(1.75); transform-origin: 0 0; }
+.sfr.fr-2256.fr-2256 .fr-t h1 small { margin-bottom: 0; transform: scaleY(0.571); transform-origin: 0 0; }
+.sfr.fr-2256.fr-2256 .fr-pic img { transition: opacity 1.4s; } .sfr.fr-2256.fr-2256 .fr-pic:hover img { opacity: 0.22; transform: none; }
+@media (max-width: 860px) { .sfr.fr-2256.fr-2256 .fr-t h1 { max-width: none; margin-bottom: 0.8em; font-size: clamp(3rem, 14vw, 4.6rem); } }
+@media (prefers-reduced-motion: reduce) { .sfr.fr-2256.fr-2256 .fr-pic img { transition: none; } } html.calm .sfr.fr-2256.fr-2256 .fr-pic img { transition: none; }
+@media (orientation: portrait) and (max-width: 480px) and (max-height: 700px) { .sfr.sfr.fr-2256.fr-2256 .fr-t h1 { margin-bottom: 1em; } }

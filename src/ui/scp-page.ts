@@ -1,5 +1,5 @@
 // The frame every bespoke SCP page shares: top bar, the page's own experience, a short file,
-// credit and the next file (S6). Look, motion and sound belong to each page (src/views/pages/*).
+// credit and the next file (S6). Look, motion and sound belong to each page (src/scp/NNN).
 import { pageAt, playing } from '../address'
 import { labelOf } from '../data/label'
 import { cassetteFor } from '../views/tapes/cassette'
@@ -65,6 +65,7 @@ const S = {
   credit: { en: 'Based on “SCP-{id}” by {author}, from the SCP Wiki, under CC BY-SA 3.0. This page is under the same licence.', 'pt-BR': 'Baseado em “SCP-{id}”, de {author}, da SCP Wiki, sob CC BY-SA 3.0. Esta página usa a mesma licença.' },
   tape: { en: 'Watch the recovered tape', 'pt-BR': 'Ver a fita recuperada' },
   support: { en: 'Support SCPVerse', 'pt-BR': 'Apoiar o SCPVerse' },
+  tale: { en: 'Read the long story this file is part of', 'pt-BR': 'Ler a história longa de que esta ficha faz parte' },
   original: { en: 'Read the original article', 'pt-BR': 'Ler o artigo original' },
   inEnglish: { en: '', 'pt-BR': ' (em inglês)' },
   newTab: { en: ' (opens in a new tab)', 'pt-BR': ' (abre em outra aba)' },
@@ -169,6 +170,7 @@ export function fileMarkup(def: FileDef, L: Lang, short = false): string {
           ${short ? '' : `<div class="spf-b"><div><h3>${S.about[L]}</h3>${list(def.file.about)}</div><div><h3>${S.contain[L]}</h3>${list(def.file.contain)}</div></div>`}
           <footer><p>${credit}</p><p>${esc(def.ours[L])}</p>${def.warn ? `<p class="spf-w">${esc(def.warn[L])}</p>` : ''}
             ${TAPES.includes(s.id) && !short ? `<a class="spf-a" href="/tape/${s.id}">${S.tape[L]}${icons.arrow}</a>` : ''}
+            ${s.id === '055' || s.id === '2256' ? `<a class="spf-a" href="/tale/antimemetics">${S.tale[L]}${icons.arrow}</a>` : ''}
             <a class="spf-a" href="${wikiUrl(s)}" target="_blank" rel="noopener noreferrer">${S.original[L]}${S.inEnglish[L]}${newTab()}${icons.external}</a>
             <a class="spf-a" href="/support">${S.support[L]}</a></footer>
         </section>`

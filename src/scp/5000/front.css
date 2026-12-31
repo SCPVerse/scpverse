@@ -1,0 +1,8 @@
+/* root: everywhere */
+/* The six lights on the chest of the suit. Nothing charges them, and three are already out. */
+.sfr.fr-5000.is-side { --pa: #b23608; --pg: #ccd2ca; }
+.sfr.fr-5000.is-side .fr-t h1 { color: #b23608; font-weight: 900; }
+.sfr.fr-5000.is-side .fr-t::before { content: ''; width: 196px; height: 42px; background: linear-gradient(90deg, #f0642a 0 20px, transparent 20px 30px, #f0642a 30px 50px, transparent 50px 60px, #f0642a 60px 80px, transparent 80px 90px, #56615f 90px 110px, transparent 110px 120px, #56615f 120px 140px, transparent 140px 150px, #56615f 150px 170px, transparent 0) 13px 11px / 170px 20px no-repeat, #232d31; }
+/* the bar lies over the picture */
+.sfr.fr-5000.is-side :is(.sp-back, .sp-ctl > button, .mn-b) { background: #ccd2ca; color: #1c2529; border-color: #414d4b; }
+.sfr.fr-5000.is-side .sp-top .sp-back { padding: 0 12px; }

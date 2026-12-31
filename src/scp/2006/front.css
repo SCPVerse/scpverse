@@ -1,0 +1,6 @@
+/* root: everywhere */
+/* The picture is cut like the burst around a shout in an old comic: this is what a scare looks like to him. */
+.sfr.fr-2006.fr-2006 .fr-pic { margin-left: -5vw; clip-path: polygon(100% 0, 100% 100%, 5% 100%, 11% 91%, 0% 83%, 10% 72%, 3% 64%, 12% 52%, 0% 45%, 11% 33%, 2% 26%, 10% 14%, 4% 8%, 9% 0%); }
+@media (max-width: 860px) { .sfr.fr-2006.fr-2006 .fr-pic { margin-left: 0; clip-path: polygon(0 0, 100% 0, 100% 90%, 90% 100%, 82% 88%, 70% 97%, 61% 86%, 48% 100%, 40% 89%, 29% 98%, 21% 87%, 10% 100%, 0% 91%); } }
+@media (min-width: 861px) { .sfr.fr-2006.fr-2006 .sp-top .sp-l a { color: #fff3d6; } }
+@media (min-width: 861px) { .sfr.fr-2006.fr-2006 .fr-t { padding-right: 6vw; } }

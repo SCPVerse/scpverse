@@ -1,0 +1,6 @@
+/* root: everywhere */
+/* On this page a word that came out wrong is underlined in blue. The name of the object is one of them. */
+.sfr.fr-586.is-left .fr-t h1 { text-decoration: underline wavy #2b50b8 3px; text-underline-offset: 0.14em; }
+.sfr.fr-586.is-left .fr-t h1 small { display: inline-block; width: 100%; }
+.sfr.fr-586.is-left .fr-t { padding-bottom: 48px; }
+.fr-586 { --fr-r: 8fr; }

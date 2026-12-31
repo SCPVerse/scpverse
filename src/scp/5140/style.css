@@ -1,0 +1,84 @@
+/* root: .rd-5140 */
+/* SCP-5140 to read: a topographic map. Bone paper, blue contour lines and shade, one orange for the route and the bodies.
+   Each line of text sits on a contour line: map.ts turns the words and draws the ground around them. */
+.rd-5140 { --pg: #a9c6d9; --pi: #1f3442; --pi2: #3f5666; --pa: #b03a08; --pl: rgb(31 52 66 / 0.4); --ph: Georgia, 'Times New Roman', serif; --pb: Georgia, 'Times New Roman', serif; --ink: #1c2f3c; --or: #b03a08; --lh: 34px;
+  background: #f1ecdf; color: var(--ink); font: 21px/1.5 Georgia, 'Times New Roman', serif; }
+.rd-5140 p, .rd-5140 h1, .rd-5140 h2, .rd-5140 h3, .rd-5140 ul { margin: 0; }
+.rd-5140 .m-map { position: relative; isolation: isolate; line-height: var(--lh); padding: 40px max(28px, 50vw - 620px) 150px; overflow: clip; }
+.rd-5140 .m-relief { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; } .rd-5140 .m-relief canvas { position: absolute; left: 0; width: 100%; } .rd-5140 .m-relief .m-shade { top: 0; height: 100%; mask-image: linear-gradient(#0000, #000 190px); }
+.rd-5140 .m-w { display: inline-block; }
+.rd-5140 [data-way], .rd-5140 [data-top] { position: absolute; width: 0; height: 0; } .rd-5140 .m-start { left: 50%; top: 0; }
+
+/* first screen: the mountain from below. The words fill it, so each line is wider than the one above; two floats give the slope */
+.rd-5140 .m-peak { --top: 92; --slope: 1.06; --in: 0.76; --h: 1040px; position: relative; height: var(--h); overflow: hidden; background: linear-gradient(#9fbfd4, #cfdfe6 62%, #f1ecdf 92%); } .rd-5140 .m-peak canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.rd-5140 .m-in { position: relative; width: min(1240px, 100% - 48px); height: calc(var(--h) - var(--top) * 1px); margin: calc(var(--top) * 1px) auto 0; text-align: center; }
+.rd-5140 .m-fl, .rd-5140 .m-fr { width: 50%; height: 100%; } .rd-5140 .m-fl { float: left; shape-outside: polygon(0 0, 100% 0, calc(100% - var(--in) * 816px) 816px, 0 816px); } .rd-5140 .m-fr { float: right; shape-outside: polygon(0 0, calc(var(--in) * 816px) 816px, 100% 816px, 100% 0); }
+.rd-5140 .m-in p { font-size: 23px; line-height: 1.42; margin-top: 14px; text-wrap: wrap; } .rd-5140 .m-in .m-where { margin: 0; font-size: 21px; font-style: italic; } .rd-5140 .m-in h1 + p { font-size: 27px; line-height: 1.34; margin-top: 20px; } .rd-5140 .m-id { white-space: nowrap; }
+.rd-5140 h1 { font-weight: 400; letter-spacing: -0.035em; } .rd-5140 h1 span { display: block; font-size: 112px; line-height: 0.94; } .rd-5140 h1 span + span { font-size: 138px; } .rd-5140 h1.is-en span + span { white-space: nowrap; font-size: 104px; }
+.rd-5140 .m-t { position: relative; } .rd-5140 .m-by { display: none; left: -13px; top: 30px; } .rd-5140 .m-by.is-low { top: calc(100% - 10px); }
+.rd-5140 .m-t p + p { margin-top: var(--lh); }
+
+/* the key, printed on a white label */
+.rd-5140 .m-key { position: relative; width: min(980px, 100%); margin: 30px auto 0; padding: 34px 42px 38px; background: #fbf8f0; border: 2px solid var(--ink); outline: 1px solid var(--ink); outline-offset: 5px; line-height: 1.45; }
+.rd-5140 .m-key h2 { font-size: 34px; line-height: 1.15; font-weight: 400; } .rd-5140 .m-key > p { max-width: 38em; margin-top: 14px; } .rd-5140 .m-key [data-rp='bar'] { margin-top: 28px; }
+.rd-5140 .m-key ul { display: flex; flex-wrap: wrap; gap: 8px 38px; padding: 0; margin-top: 18px; list-style: none; font-style: italic; } .rd-5140 .m-key li { display: flex; align-items: center; gap: 12px; }
+.rd-5140 .k-dot { width: 13px; height: 13px; border-radius: 50%; background: #c2430e; } .rd-5140 .k-way { width: 54px; height: 4px; background: repeating-linear-gradient(90deg, #c2430e 0 13px, #0000 13px 20px); } .rd-5140 .k-top { border: 10px solid #0000; border-top: 0; border-bottom: 17px solid var(--ink); }
+.rd-5140 .m-north { position: absolute; right: 42px; top: 32px; width: 56px; font: 700 26px Georgia, serif; } .rd-5140 .m-north text { fill: currentColor; }
+
+/* one stretch of the climb: the words on one side, the bodies on the other */
+.rd-5140 .m-leg { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 90px; align-items: center; margin-top: 130px; } .rd-5140 .m-leg.is-34 { margin-top: 150px; }
+.rd-5140 .m-f { position: relative; height: 430px; } .rd-5140 .is-34 .m-f { height: 560px; } .rd-5140 .is-19 .m-f, .rd-5140 .is-1 .m-f { order: -1; }
+.rd-5140 .m-d { position: absolute; inset: 0 6%; }
+.rd-5140 .m-leg h2 { font-size: 128px; line-height: calc(var(--lh) * 4); font-weight: 400; font-style: italic; letter-spacing: -0.04em; color: var(--or); font-variant-numeric: lining-nums; }
+.rd-5140 .m-leg.is-1 { align-items: start; } .rd-5140 .is-1 .m-f { height: 570px; } .rd-5140 .m-top { left: 50%; top: 86%; } .rd-5140 .m-shovel { position: absolute; left: 50%; top: 86%; width: 270px; translate: -43% -80%; }
+
+/* the way down: the map goes white, and only the radio is left. Smith on the left, base on the right, the route between them */
+.rd-5140 .m-radio { margin: 90px calc(-1 * max(28px, 50vw - 620px)) 0; padding: 190px max(28px, 50vw - 520px) 200px; background: linear-gradient(#fbfcfb00, #fbfcfb 150px, #fbfcfb calc(100% - 150px), #fbfcfb00); line-height: 1.45; font-size: 24px; }
+.rd-5140 .r-in > header { max-width: 620px; margin: 0 auto 40px; text-align: center; } .rd-5140 .m-radio h2 { font-size: 84px; line-height: 1; font-weight: 400; letter-spacing: -0.03em; margin-bottom: 18px; }
+.rd-5140 .r-b { color: #3f5666; font-size: 21px; }
+.rd-5140 .r-two { display: grid; grid-template-columns: minmax(0, 1fr) 120px minmax(0, 0.8fr); padding: 34px 0; background: repeating-linear-gradient(#c2430e 0 15px, #0000 15px 25px) calc((100% - 120px) / 1.8 + 60px) 0 / 3.4px 100% no-repeat; } .rd-5140 .r-two .r-b { grid-column: 3; margin-top: 74px; } .rd-5140 .r-two.is-back { background: none; padding: 0; } .rd-5140 .is-back .r-s { padding-top: 34px; } .rd-5140 .r-back { width: 120px; height: 260px; }
+.rd-5140 .r-alone { display: grid; grid-template-columns: 190px minmax(0, 560px); justify-content: center; gap: 70px; align-items: center; margin-top: 110px; } .rd-5140 .r-tank { width: 100%; } .rd-5140 .m-radio h3 { font-size: 60px; line-height: 1.05; font-weight: 400; letter-spacing: -0.02em; margin-bottom: 16px; } .rd-5140 .r-alone .r-b { margin-top: 24px; }
+.rd-5140 .r-last { margin-top: 130px; } .rd-5140 .r-last > p:first-child { max-width: 620px; margin-inline: auto; } .rd-5140 .r-lost { margin-top: 34px; font-size: 78px; line-height: 1.12; letter-spacing: -0.025em; text-align: center; } .rd-5140 .r-lost > span[aria-hidden] { display: block; } .rd-5140 .r-lost i { font-style: normal; opacity: 0.13; }
+.rd-5140 .r-b.is-end { max-width: 620px; margin: 60px auto 0; }
+
+.rd-5140 .m-down { display: grid; grid-template-columns: 370px minmax(0, 1fr); gap: 52px; align-items: center; margin-top: 30px; padding: 34px 48px 34px 34px; background: #fbf8f0; border: 2px solid var(--ink); line-height: 1.5; }
+.rd-5140 .m-det { display: block; width: 100%; background: #f1ecdf; } .rd-5140 .m-names { font: italic 21px Georgia, serif; fill: #1c2f3c; paint-order: stroke; stroke: #f1ecdf; stroke-width: 5px; } .rd-5140 .is-pencil { fill: #4a4e52; font-size: 19px; }
+.rd-5140 .m-down h2 { font-size: 52px; line-height: 1.1; font-weight: 400; margin-bottom: 14px; } .rd-5140 .m-two { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; margin: 26px 0; } .rd-5140 .m-two h3 { margin-bottom: 8px; padding-top: 12px; border-top: 2px solid currentColor; font-size: 21px; line-height: 1.25; }
+
+.rd-5140 .m-24 { display: grid; grid-template-columns: auto minmax(0, 520px); justify-content: center; gap: 56px; align-items: center; width: fit-content; margin: 130px auto 0; padding: 30px 48px; background: #fbf8f0; border: 2px solid var(--ink); line-height: 1.5; } .rd-5140 .m-24 h2 { font-variant-numeric: lining-nums; font-size: 112px; line-height: 1; font-weight: 400; font-style: italic; letter-spacing: -0.04em; } .rd-5140 .m-24 p + p { margin-top: 16px; }
+
+/* the sheet from the plane, laid over everything */
+.rd-5140 .m-scan { position: relative; width: min(1180px, 100% + 24px); margin: 90px auto 0; left: -12px; padding: 26px 26px 44px; background: #10283b; color: #eaf2f4; rotate: -1.4deg; box-shadow: 0 3px 4px rgb(16 32 46 / 0.5), 0 34px 60px rgb(16 32 46 / 0.45); line-height: 1.4; transition: translate 900ms cubic-bezier(0.3, 0, 0.2, 1), rotate 900ms cubic-bezier(0.3, 0, 0.2, 1), box-shadow 900ms; }
+.rd-5140 .m-scan.is-up { translate: 40px 110px; rotate: 5deg; box-shadow: 0 60px 90px rgb(16 32 46 / 0.3); }
+.rd-5140 .m-scan canvas { display: block; width: 100%; aspect-ratio: 16 / 10; } .rd-5140 .m-scan > p { padding: 0 20px; margin-top: 20px; font-size: 23px; }
+.rd-5140 .m-scan .m-45 { display: grid; grid-template-columns: auto minmax(0, 13em); gap: 36px; align-items: center; margin-top: 22px; font-size: 32px; line-height: 1.25; } .rd-5140 .m-45 b { font-variant-numeric: lining-nums; font-size: clamp(130px, 21vw, 300px); line-height: 0.92; font-weight: 400; letter-spacing: -0.06em; }
+
+.rd-5140 .m-foot { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); grid-template-rows: auto 1fr; gap: 60px; align-items: start; padding: 72px max(28px, 50vw - 560px) 100px; background: #dfe7ea; font-size: 18px; line-height: 1.5; } .rd-5140 .m-foot > div { display: grid; gap: 14px; }
+.rd-5140 .rp-next { display: grid; gap: 5px; padding: 24px 28px 28px; background: #fbf8f0; border: 2px solid var(--ink); text-decoration: none; font-size: 21px; line-height: 1.4; } .rd-5140 .rp-next b { font-size: 46px; line-height: 1.1; font-weight: 400; color: var(--or); } .rd-5140 .rp-nn { font-weight: 700; } .rd-5140 .rp-next:hover { background: #fff; } .rd-5140 .rp-next:hover .rp-nn { text-decoration: underline; } .rd-5140 a:focus-visible { outline: 3px solid var(--or); outline-offset: 4px; }
+/* what the file has besides: a second key of the map. A dot for each fact, as for a body; the files tied to it stand along the route */
+.rd-5140 .rp-left { grid-column: 1; grid-row: 1 / span 2; padding: 30px 34px 14px; background: #fbf8f0; border: 2px solid var(--ink); outline: 1px solid var(--ink); outline-offset: 5px; font-size: 19px; line-height: 1.45; } .rd-5140 .m-foot > :is(.rp-next, .rp-left + div) { grid-column: 2; }
+.rd-5140 .rp-lh { font-size: 30px; line-height: 1.15; font-weight: 400; } .rd-5140 .rp-left ul { list-style: none; margin: 14px 0 34px; padding: 0; } .rd-5140 .rp-left li { position: relative; margin: 0; padding: 7px 0 7px 34px; } .rd-5140 .rp-left li::before { content: ''; position: absolute; left: 3px; top: 15px; width: 13px; height: 13px; border-radius: 50%; background: #c2430e; }
+.rd-5140 .rp-kin { background: repeating-linear-gradient(#c2430e 0 13px, #0000 13px 20px) 8px 0 / 3.4px 100% no-repeat; } .rd-5140 .rp-left .rp-kin li { padding: 0 0 14px 34px; } .rd-5140 .rp-left .rp-kin li::before { left: -1px; top: 14px; width: 0; height: 0; border-radius: 0; background: none; border: 11px solid #0000; border-top: 0; border-bottom: 18px solid var(--ink); } .rd-5140 .rp-kin a { font-weight: 400; } .rd-5140 .rp-kin b { color: var(--or); } .rd-5140 .rp-kin span { display: block; }
+.rd-5140 .m-li { display: flex; flex-wrap: wrap; gap: 0 26px; }
+
+@media (max-width: 1000px) {
+  .rd-5140 .m-by { display: block; } .rd-5140 .m-t { width: 100%; }
+  .rd-5140 .m-leg, .rd-5140 .m-down, .rd-5140 .m-24, .rd-5140 .m-foot { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+  .rd-5140 .m-leg { row-gap: 40px; margin-top: 70px; } .rd-5140 .is-19 .m-f, .rd-5140 .is-1 .m-f { order: 0; } .rd-5140 .is-1 .m-f { height: 300px; } .rd-5140 .m-f { height: 330px; } .rd-5140 .is-34 .m-f { height: 420px; } .rd-5140 .m-t { max-width: 600px; margin-inline: auto; }
+  .rd-5140 .m-foot > :is(.rp-next, .rp-left, .rp-left + div) { grid-area: auto; }
+  .rd-5140 .m-det { max-width: 420px; margin: 0 auto; } .rd-5140 .m-24 { gap: 16px; }
+}
+@media (max-width: 640px) {
+  .rd-5140 { --lh: 30px; font-size: 19px; } .rd-5140 .m-map { padding: 104px 24px 110px; }
+  .rd-5140 .m-peak { --top: 84; --slope: 0.82; --in: 0.8; --h: 960px; } .rd-5140 .m-in p { font-size: 19px; } .rd-5140 .m-in h1 + p { font-size: 21px; margin-top: 16px; } .rd-5140 .m-in .m-where { font-size: 18px; } .rd-5140 h1 span { font-size: 64px; } .rd-5140 h1 span + span { font-size: 82px; } .rd-5140 h1.is-en span + span { font-size: 60px; }
+  .rd-5140 .m-radio { font-size: 20px; margin: 60px -24px 0; padding: 130px 24px 190px; } .rd-5140 .m-radio h2 { font-size: 54px; } .rd-5140 .r-b { font-size: 19px; }
+  .rd-5140 .r-two { grid-template-columns: minmax(0, 1fr); padding: 26px 0 26px 34px; background-position: 4px 0; } .rd-5140 .r-two .r-b { grid-column: 1; margin-top: 18px; padding-left: 34px; } .rd-5140 .r-two.is-back { padding-left: 34px; position: relative; } .rd-5140 .is-back .r-s { padding: 26px 0; } .rd-5140 .r-back { position: absolute; left: -18.3px; top: 0; width: 48px; }
+  .rd-5140 .r-alone { grid-template-columns: 84px minmax(0, 1fr); gap: 16px; align-items: start; margin-top: 70px; } .rd-5140 .m-radio h3 { font-size: 40px; } .rd-5140 .r-last { margin-top: 80px; } .rd-5140 .r-lost { font-size: 44px; text-align: left; margin-top: 24px; } .rd-5140 .r-b.is-end { margin-top: 40px; }
+  .rd-5140 .m-key { margin-top: 10px; padding: 24px 16px 22px; } .rd-5140 .m-key h2 { font-size: 29px; padding-right: 64px; } .rd-5140 .m-north { right: 18px; top: 18px; width: 44px; } .rd-5140 .m-key ul { display: grid; padding-right: 60px; }
+  .rd-5140 .m-leg h2 { font-size: 104px; } .rd-5140 .m-shovel { width: 210px; }
+  .rd-5140 .m-down { margin-top: 80px; padding: 14px 14px 26px; gap: 26px; } .rd-5140 .m-dt { padding: 0 6px; } .rd-5140 .m-down h2 { font-size: 42px; } .rd-5140 .m-two { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .rd-5140 .m-24 { margin-top: 80px; padding: 22px 20px 26px; } .rd-5140 .m-24 h2 { font-size: 84px; }
+  .rd-5140 .m-scan { width: calc(100% + 28px); left: -14px; margin-top: 70px; padding: 12px 12px 34px; } .rd-5140 .m-scan canvas { aspect-ratio: 3 / 4; } .rd-5140 .m-scan > p { padding: 0 8px; font-size: 20px; } .rd-5140 .m-scan .m-45 { grid-template-columns: minmax(0, 1fr); gap: 14px; font-size: 26px; } .rd-5140 .m-45 b { font-size: 44vw; }
+  .rd-5140 .m-foot { padding: 50px 20px 90px; gap: 36px; } .rd-5140 .rp-left { padding: 24px 16px 6px; } .rd-5140 .rp-lh { font-size: 27px; }
+}
+@media (prefers-reduced-motion: reduce) { .rd-5140 .m-scan { transition: none; } }

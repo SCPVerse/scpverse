@@ -2,7 +2,7 @@
 // gets the page that answers it, and only then the files. The names and the lines come from rooms.ts, so a new room is found by
 // itself; SAY only adds the other words people use for it (plain, no accents, both languages).
 import { getLang, type Lang } from '../i18n'
-import { rooms } from './rooms'
+import { inside, rooms } from './rooms'
 import { WORDS } from './words'
 import { NO, one, plain } from './plain'
 
@@ -12,11 +12,11 @@ const x = (en: string, pt: string): Two => ({ en, 'pt-BR': pt })
 
 const SAY: Record<string, string> = {
   '/': 'globo mapa monitor inicio home alerta sinal globe map alert', '/cleaning': 'jogo jogar tarefa limpar primeiro dia 173 estatua game play clean first day job', '/dispatch': 'jogo jogar trabalhar equipe game play work',
-  '/cameras': 'jogo jogar trabalhar anomalia vigiar game play work watch', '/shift': 'jogo jogar trabalhar noite turno game play work night', '/daily': 'jogo jogar diario dia adivinhar game play daily today guess', '/bench': 'jogo jogar trabalhar lupa game play work',
+  '/cameras': 'jogo jogar trabalhar anomalia vigiar game play work watch', '/shift': 'jogo jogar trabalhar noite turno game play work night', '/shift/day': 'jogo jogar trabalhar dia turno papeis documentos caixa carimbo game play work day papers please stamp boxes', '/daily': 'jogo jogar diario dia adivinhar game play daily today guess', '/bench': 'jogo jogar trabalhar lupa game play work',
   '/taste': 'teste quiz recomendar recomendacao sugestao gosto por onde comecar recommend suggestion test', '/tapes': 'video filme curta film movie', '/trails': 'ordem lista guia comecar por onde recomendacao order list guide start story historia antimemetics antimemetica wondertainment misters', '/compare': 'jogo casa game',
   '/create': 'jogo criar inventar escrever minha ficha scp proprio game create write own', '/board': 'jogo misterio game mystery', '/mtf': 'mtf ftm soldado equipe forca tarefa movel task force squad',
   '/factions': 'grupo faccao organizacao inimigo goi gdi group enemy faction', '/timeline': 'historia da wiki origem quando comecou primeiro scp 4chan history origin first', '/years': 'voltei parei anos sumido novidade back stopped new', '/archive': 'logo simbolo emblema insignia brasao symbol emblem',
-  '/tale/bees': 'historia conto tale story',
+  '/tale/bees': 'historia conto tale story', '/tale/antimemetics': 'historia conto livro ler divisao antimemetica marion wheeler qntm tale story book read',
 }
 const PAGES: Place[] = [
   { href: '/first', name: x('Everything in one minute', 'Tudo em um minuto'), line: x('For whoever has never heard of it: four sentences and three doors', 'Para quem nunca ouviu falar: quatro frases e três portas'), say: 'comecar comeco iniciante novato tutorial aprender begin beginner start new' },
@@ -44,7 +44,7 @@ const all: Place[] = [
   ...WORDS.flatMap((s) => s.words).map((w): Place => ({ href: `/words#${w.id}`, name: x(`What “${w.name.en}” means`, `O que quer dizer “${w.name['pt-BR']}”`), line: w.is, say: w.say, only: w.only })),
   ...DOORS.map(([id, en, pt, say]): Place => ({ href: `/factions/${id}`, name: x(en, pt), line: x('One of the other groups. Open its door', 'Uma das facções. Abra a porta dela'), say })),
   ...TEAMS.map(([id, n, say]): Place => ({ href: `/mtf/${id}`, name: x(`Task force ${n}`, `Força-tarefa ${n}`), line: x('Open its locker', 'Abra o armário dela'), say })),
-  ...rooms.filter((r) => !r.href.startsWith('/scp/') && r.href !== '/files').map((r): Place => ({ href: r.href, name: r.name, line: r.line, say: SAY[r.href] })),
+  ...[...rooms, ...inside].filter((r) => !r.href.startsWith('/scp/') && r.href !== '/files').map((r): Place => ({ href: r.href, name: r.name, line: r.line, say: SAY[r.href] })),
 ]
 const bag = new Map<Place, [string, string]>()
 const wordsOf = (p: Place): [string, string] => {

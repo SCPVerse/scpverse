@@ -50,8 +50,11 @@ export async function lostPage(c: Ctx): Promise<Response> {
   if (pt && /^\/(privacidade|termos)$/.test(path)) return new Response(null, { status: 301, headers: { Location: `${path}/` } })
   const L: Lang = pt ? 'pt-BR' : 'en', door = pt ? PT : ''
   const fill = (title: string, line: string, at: string, status: number, picture = pic[L]) => {
+    // the stories of the wiki that can be read here whole: the original comes first for a search (tools/pages.ts of the site does it in English)
+    const story = /^tale\/antimemetics\/([\w-]+)$/.exec(at)?.[1]
+    const text = story ? html.replace(/<link rel="(?:canonical|alternate)"[^>]*>\s*/g, '').replace('</head>', () => `<link rel="canonical" href="https://scp-wiki.wikidot.com/${story}" />\n  </head>`) : html
     const say: Record<string, string> = { TITLE: title, LINE: line, PATH: at, AT: door + at, PIC: picture, HERE: pt ? 'pt_BR' : 'en_US', THERE: pt ? 'en_US' : 'pt_BR' }
-    return page(c, shell.headers, html.replace(/%(TITLE|LINE|PATH|AT|PIC|HERE|THERE)%/g, (_, k: string) => esc(say[k])).replace(/<html lang="[^"]*"/, () => `<html lang="${L}"`), status)
+    return page(c, shell.headers, text.replace(/%(TITLE|LINE|PATH|AT|PIC|HERE|THERE)%/g, (_, k: string) => esc(say[k])).replace(/<html lang="[^"]*"/, () => `<html lang="${L}"`), status)
   }
   const all = pt ? (await data<Made>(c, 'pt'))?.body : undefined, made = all && Object.hasOwn(all, path.slice(1)) ? all[path.slice(1)] : undefined
   if (made) return fill(made[0], made[1], made[3], 200, made[2])

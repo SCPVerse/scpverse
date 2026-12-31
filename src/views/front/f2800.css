@@ -1,6 +1,0 @@
-/* Held up by two of his own spines, like the notices on the board. */
-.sfr.fr-2800.fr-2800 .fr-pic { width: min(100% - 4vw, 82svh); aspect-ratio: 1.08; margin: 92px 0 44px; transform: rotate(1.4deg); }
-.sfr.fr-2800.fr-2800 .fr-pic img { box-shadow: 0 0 0 12px #fffaf0, 0 0 0 15px var(--pi), 12px 18px 0 6px rgb(23 48 58 / 0.22); }
-.sfr.fr-2800.fr-2800 .fr-pic::before, .sfr.fr-2800.fr-2800 .fr-pic::after { content: ''; position: absolute; z-index: 1; top: -46px; left: 4%; width: 15px; height: 92px; background: linear-gradient(90deg, #d9e79a 40%, #8fae4f 40%); clip-path: polygon(50% 100%, 0 6%, 50% 0, 100% 6%); transform: rotate(24deg); transform-origin: 50% 100%; }
-.sfr.fr-2800.fr-2800 .fr-pic::after { left: auto; right: 4%; transform: rotate(-19deg); }
-@media (max-width: 860px) { .sfr.fr-2800.fr-2800 .fr-pic { width: auto; aspect-ratio: auto; margin: 84px 34px 14px; } .sfr.fr-2800.fr-2800 .fr-pic::before, .sfr.fr-2800.fr-2800 .fr-pic::after { top: -34px; height: 60px; width: 11px; } }

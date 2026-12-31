@@ -272,7 +272,7 @@ html.calm .brand-mark.is-pulse .ins { animation: none; }
 .alert.is-paper.is-typing .alert-teaser::after, .alert.is-paper.is-typing .alert-at:not(:empty)::after { color: #9c2414; }
 
 /* ---------------------------------------------------------------- round 3 */
-/* 5 + 12: overlays drawn in step with the globe (src/views/globe-fx.ts) */
+/* 5 + 12: overlays drawn in step with the globe (src/views/monitor/globe-fx.ts) */
 .gfx { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
 .gfx > * { position: absolute; left: 50%; top: 50%; translate: -50% -50%; border-radius: 50%; }
 .gfx-night { image-rendering: auto; }

@@ -2,7 +2,7 @@
 // Everything is drawn in code, in the grey-green of a cheap night camera.
 import type { Text } from '../../ui/scp-page'
 import { yuleNight } from '../../data/yule'
-import { BODY, HEAD } from '../scp173/art'
+import { BODY, HEAD } from '../../scp/173/statue'
 
 export interface FeedCtx {
   g: CanvasRenderingContext2D

@@ -109,10 +109,10 @@ html[data-light='dark'] .mon .wld-ours { background: linear-gradient(#131a38, #3
 .mon .stats > div { padding: 10px 20px; } .mon .stats dt { font: 500 16px/1.2 'Archivo', sans-serif; } .mon .stats dd { font: 800 21px/1 'Archivo', sans-serif; }
 .mon-day1 { display: inline-flex; align-items: center; min-height: 46px; margin-top: 16px; padding: 0 16px; background: var(--text); color: var(--bg); font: 700 17px/1.1 'Archivo', sans-serif; text-decoration: none; } .mon-day1:hover { background: var(--amber); } .mon:is(.is-alert, .is-flat) .mon-day1 { display: none; }
 .mon-id { white-space: nowrap; } .mon.is-green.is-alert .mon-t p { display: none; }
-/* the first files: turning, rhythm and reality come with the third */
-.mon.is-green .stage-ui { display: none; }
-/* the first time: the globe, one signal and one button */
-.mon.is-first :is(.stage-ui, .roof, .alert-send, .mon-cat) { display: none; } .mon.is-first .mon-stage { height: calc(100dvh - 56px); max-height: none; } .mon.is-first .alert-open { flex-basis: 100%; min-height: 56px; font-size: 19px !important; } .mon.is-first .mon-foot :is(.foot-coord, .foot-state) { display: none; }
+/* turning, rhythm and reality come after the first signal */
+.mon.is-early .stage-ui { display: none; }
+/* the first time: the same roof and the same rooms, with one signal and one big button */
+.mon.is-first :is(.alert-send, .mon-cat) { display: none; } .mon.is-first .alert-open { flex-basis: 100%; min-height: 56px; font-size: 19px !important; } .mon.is-first .mon-foot :is(.foot-coord, .foot-state) { display: none; }
 .mon .ln:hover, .mon .site-b.is-hot { background: var(--bg-3); }
 .mon .mon-foot { position: relative; padding: 26px clamp(18px, 5vw, 86px) 34px; border: 0; background: var(--earth); color: #e9d8c6; font: 500 16px/1.5 'Archivo', sans-serif; } .mon .mon-foot b { color: #fff; } .mon .mon-foot :is(.foot-state, .foot-link) { color: #ffd68a; letter-spacing: 0; text-transform: none; } .mon .led { background: #ffd68a; border-radius: 50%; }
 .mon .foot-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0; }
@@ -138,7 +138,7 @@ html[data-light='dark'] .mon .wld-ours { background: linear-gradient(#131a38, #3
 }
 @media (max-width: 900px) and (min-width: 721px) { .mon .stage { top: 205px; } .mon .stage-ui .ghost-b { padding: 0; } .roof-f { gap: 26px 22px; } }
 @media (max-width: 720px) {
-  .mon.is-first .mon-stage { display: flex; flex-direction: column; height: auto; min-height: calc(100dvh - 116px); } .mon.is-first .stage { flex: none; } .mon.is-first .mon-stage::after { content: ''; flex: 1; min-height: 40px; background: var(--wall); border-top: 9px solid var(--rim); } .mon.is-alert .mon-day1 { display: inline-flex; }
+  .mon.is-alert .mon-day1 { display: inline-flex; }
   .mon-sky { height: 100dvh; }
   .mon .mon-stage { height: auto; min-height: 0; max-height: none; }
   .mon-t { position: static; width: auto; padding: 10px 18px 0; } .mon-t h1 { font-size: clamp(2.3rem, 11vw, 2.8rem); } .mon-t p { margin-top: 8px; font-size: 17px; } .mon.is-alert .mon-t p { display: block; }

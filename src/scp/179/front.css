@@ -1,0 +1,7 @@
+/* root: everywhere */
+/* The eye of the telescope, and the line of her finger going on after the glass ends. */
+.sfr.sfr.fr-179 .fr-pic { align-self: center; justify-self: center; width: min(92%, 78svh, 760px); aspect-ratio: 1; margin: 84px 0 28px; overflow: visible; }
+.sfr.sfr.fr-179 .fr-pic img { border-radius: 50%; }
+.sfr.sfr.fr-179 .fr-h { overflow: hidden; }
+.sfr.sfr.fr-179 .fr-pic::after { content: ''; position: absolute; left: 43.4%; bottom: 87%; width: 3px; height: 100vh; background: repeating-linear-gradient(to top, #1d1411 0 14px, transparent 14px 24px); rotate: -2deg; transform-origin: 50% 100%; }
+@media (max-width: 860px) { .sfr.sfr.fr-179 .fr-h { grid-template-rows: auto auto; } .sfr.sfr.fr-179 .fr-pic { width: min(78vw, 40svh); margin: 70px 0 4px; } }

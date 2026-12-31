@@ -1,0 +1,28 @@
+/* root: everywhere */
+/* Y6: the five rooms and the first stories of the other worlds (world-rooms.ts, world-tales.ts). Our own world keeps roof.css as it is. */
+.mon:not([data-world='ours']) .mon-stage { height: calc(100dvh - 56px - 246px); }
+.mon:not([data-world='ours']) .roof-r a { display: flex; flex-direction: column; height: 208px; }
+.mon:not([data-world='ours']) .roof-r a svg { flex: 1; min-height: 0; height: auto; }
+.mon:not([data-world='ours']) .roof-r a > span { position: static; min-height: 76px; padding: 8px 11px 9px; } .roof-r small { display: block; margin-top: 2px; font: 500 15px/1.25 'Archivo', sans-serif; }
+.mon:not([data-world='ours']) .roof-r a::after { content: none; }
+.mon[data-world='nightfall'] .roof-r a > span { background: #2b0e10; color: #f8e2d8; } .mon[data-world='masquerade'] .roof-r a > span { background: #fff; color: #12233f; } .mon[data-world='adastra'] .roof-r a > span { background: #131b26; color: #dfe8f1; }
+.mon[data-world='nightfall'] .roof-r a:is(:hover, :focus-visible) > span { background: #ff8f73; color: #26090a; } .mon[data-world='masquerade'] .roof-r a:is(:hover, :focus-visible) > span { background: #c4101f; color: #fff; } .mon[data-world='adastra'] .roof-r a:is(:hover, :focus-visible) > span { background: #b4c9dd; color: #0b1019; }
+.roof-w { margin: 12px 0 0; padding: 26px clamp(6px, 1.6vw, 26px) 4px; border-top: 10px solid var(--frame); } .roof-w[hidden] { display: none; }
+.wt-h { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 24px; color: var(--wt-ink); } .wt-h h2 { font: 800 27px/1.1 'Archivo', sans-serif; } .wt-h p { font: 500 16px/1.4 'Archivo', sans-serif; } .wt-h a { color: inherit; font-weight: 700; text-underline-offset: 3px; }
+.mon[data-world='nightfall'] { --wt-ink: #f8e2d8; --wt-card: #1f0a0c; --wt-on: #ff8f73; } .mon[data-world='masquerade'] { --wt-ink: #12233f; --wt-card: #fff; --wt-on: #b30d1b; } .mon[data-world='adastra'] { --wt-ink: #dfe8f1; --wt-card: #131b26; --wt-on: #b4c9dd; }
+.wt-l { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 16px 0 26px; padding: 0; list-style: none; }
+.wt-l a { display: flex; flex-direction: column; height: 100%; background: var(--wt-card); color: var(--wt-ink); text-decoration: none; } .wt-l svg { display: block; width: 100%; aspect-ratio: 320 / 132; }
+.wt-b { display: grid; gap: 4px; padding: 14px 16px 18px; font: 500 17px/1.4 'Archivo', sans-serif; } .wt-b b { font: 800 20px/1.18 'Archivo', sans-serif; text-wrap: balance; } .wt-b small { font: 600 15px/1.3 'Archivo', sans-serif; opacity: 0.86; } .wt-b > span { margin-top: 5px; } .wt-b i { font: 700 15px/1.3 'Archivo', sans-serif; color: var(--wt-on); }
+.wt-l a:is(:hover, :focus-visible) b { color: var(--wt-on); text-decoration: underline; text-underline-offset: 4px; } .wt-l a:focus-visible { outline: 4px solid var(--wt-on); }
+/* what moves in the drawings, slowly; hover makes the phone ring */
+.roof .ringing { opacity: 1; } .mon[data-world='ours'] .roof .ringing { opacity: 1; }
+.wrm .a-pulse { animation: wrm-pulse var(--t, 4s) ease-in-out infinite alternate; } .wrm .a-blink { animation: wrm-blink 2.6s steps(1) var(--l, 0s) infinite; } .wrm .a-x { animation: wrm-x var(--t, 9s) ease-in-out infinite alternate; } .wrm .a-sway { transform-box: fill-box; animation: wrm-sway var(--t, 3s) ease-in-out infinite alternate; } .wrm .a-bob { animation: wrm-bob var(--t, 3s) ease-in-out infinite alternate; } .wrm .a-rise { animation: wrm-rise var(--t, 3s) linear var(--l, 0s) infinite; } .wrm .a-ring { animation: wrm-ring 2.4s linear infinite; }
+@keyframes wrm-pulse { from { opacity: var(--o, 0.6); } to { opacity: var(--p, 1); } } @keyframes wrm-blink { 0% { opacity: 1; } 55% { opacity: 0.25; } } @keyframes wrm-x { to { transform: translateX(var(--x, 10px)); } } @keyframes wrm-sway { from { rotate: calc(var(--r, 6deg) * -1); } to { rotate: var(--r, 6deg); } } @keyframes wrm-bob { to { transform: translateY(var(--y, -4px)); } } @keyframes wrm-rise { from { opacity: 0; } 40% { opacity: 1; } to { opacity: 0; transform: translateY(var(--y, -8px)); } } @keyframes wrm-ring { 0%, 34%, 100% { transform: none; } 4%, 12%, 20%, 28% { transform: rotate(-3deg); } 8%, 16%, 24%, 32% { transform: rotate(3deg); } }
+html.calm .wrm * { animation: none !important; } @media (prefers-reduced-motion: reduce) { .wrm * { animation: none !important; } }
+@media (max-width: 1180px) { .mon:not([data-world='ours']) .mon-stage { height: min(74dvh, 760px); } }
+@media (max-width: 1180px) and (min-width: 721px) { .mon:not([data-world='ours']) .roof-r a:nth-child(n+4) { display: none; } }
+@media (max-width: 1000px) { .wt-l { grid-template-columns: 1fr; } .wt-l a { flex-direction: row; } .wt-l svg { width: 42%; flex: none; aspect-ratio: auto; min-height: 132px; } }
+@media (max-width: 720px) {
+  .mon:not([data-world='ours']) .mon-stage { height: auto; } .mon:not([data-world='ours']) .roof-r a { height: 214px; flex-basis: 232px; }
+  .roof-w { margin-top: 0; padding: 22px 14px 0; } .wt-l a { flex-direction: column; } .wt-l svg { width: 100%; aspect-ratio: 320 / 120; min-height: 0; }
+}

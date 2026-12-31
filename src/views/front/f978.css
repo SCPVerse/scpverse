@@ -1,3 +1,0 @@
-/* You are holding it: the room is what it is pointed at, and the words are written on its black back, with the red sides and the red shutter. */
-.sfr.fr-978.is-wide .fr-t { --pi: #fff; --pi2: #d3d0dc; background: #1b1a24; color: #fff; border-inline: clamp(12px, 3vw, 46px) solid #d3202b; border-top: 6px solid #34323f; }
-.sfr.fr-978 :is(.sp-back, .sp-ctl > *) { background-color: #c5cade; }

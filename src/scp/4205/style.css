@@ -1,0 +1,110 @@
+/* root: .rd-4205 */
+/* SCP-4205: a dark wall, and only the glass has light. Amber belongs to the eyes and to nothing else. */
+.rd-4205 { --pg: #18303a; --pi: #e6edf4; --pi2: #b5c6d3; --pa: #a9d2ec; --pl: rgb(214 228 245 / .3); --ph: 'EB Garamond', Georgia, serif; --pb: 'Sofia Sans', system-ui, sans-serif; color-scheme: dark; font: 400 20px/1.5 var(--pb); }
+.rd-4205 .w-inks { position: absolute; }
+.rd-4205 .w-house { position: relative; }
+.rd-4205 h1 { position: absolute; z-index: 2; top: 76px; left: 0; right: 0; text-align: center; font: 500 21px/1.2 var(--pb); color: var(--pi2); }
+
+/* a room: words, glass, words. The glass is always in the middle of the screen, where the eyes are */
+.rd-4205 .w-room { --e: 250px; position: relative; display: grid; grid-template-columns: minmax(0, 1fr) var(--gw, 460px) minmax(0, 1fr); gap: clamp(32px, 4.2vw, 64px); padding: 90px max(36px, 50vw - 660px); background: var(--wall, #18303a); }
+.rd-4205 .w-room p { max-width: 24em; text-wrap: pretty; } .rd-4205 .w-room p + p { margin-top: 18px; }
+.rd-4205 .w-a { align-self: start; justify-self: end; padding-top: 46px; } .rd-4205 .w-b { align-self: end; padding-bottom: 46px; }
+.rd-4205 .w-m { position: relative; align-self: center; }
+.rd-4205 .w-g { position: relative; height: var(--gh, 600px); border: 15px solid var(--wood, #dfe5ea); box-shadow: 0 0 110px 10px rgb(120 160 225 / .16), 0 14px 0 -4px rgb(0 0 0 / .28); background: #0e1f42; }
+.rd-4205 .w-in { position: absolute; inset: 0; clip-path: inset(0); }
+.rd-4205 .w-v { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* one place of the screen for every pair: clip-path cuts a fixed child and does not become its container */
+.rd-4205 .w-e { position: fixed; left: 50vw; top: 43vh; width: var(--e); translate: -50% -50%; pointer-events: none; }
+.rd-4205.is-still .w-e { position: absolute; left: 50%; top: 45%; }
+.rd-4205 .w-bar, .rd-4205 .w-cross { position: absolute; left: 0; right: 0; top: 66%; height: 13px; background: var(--wood, #dfe5ea); }
+.rd-4205 .w-cross::before { content: ''; position: absolute; left: calc(50% - 5px); width: 10px; top: calc((var(--gh, 600px) - 30px) * -.66); height: calc(var(--gh, 600px) - 30px); background: inherit; }
+
+/* the living room */
+.rd-4205 .is-living { --gw: 560px; --gh: 660px; --wall: repeating-linear-gradient(90deg, #18303a 0 34px, #1b3640 34px 68px); padding-top: 124px; }
+.rd-4205 .is-living :is(.w-a, .w-b) p:first-child { font-size: 33px; line-height: 1.2; font-weight: 600; letter-spacing: -.01em; }
+.rd-4205 .is-living .w-b { align-self: start; padding-top: 250px; }
+.rd-4205 .w-cur { position: absolute; top: -34px; bottom: -46px; left: -58px; width: 112px; background: repeating-linear-gradient(90deg, #3d5b66 0 11px, #345059 11px 20px, #29424b 20px 27px); clip-path: polygon(0 0, 100% 0, 82% 44%, 70% 62%, 92% 100%, 0 100%); } .rd-4205 .w-cur.is-r { left: auto; right: -58px; scale: -1 1; }
+
+/* the glass at work, the mirror, the school door */
+.rd-4205 .is-f99 { --gw: 480px; --gh: 640px; --wall: linear-gradient(#0000 calc(100% - 120px), #1a2230 0), #262f3e; --wood: #7f8ea1; }
+.rd-4205 .is-gena { --gw: 430px; --gh: 560px; --wall: linear-gradient(#0000 62%, #223a3c 0), #2c484a; --wood: #a8b8b6; --e: 230px; } .rd-4205 .is-gena .w-g { border-width: 9px; }
+.rd-4205 .is-lorna { --gw: 500px; --gh: 640px; --wall: linear-gradient(#54303c 3px, #0000 3px) 0 0 / 100% 34px, linear-gradient(90deg, #54303c 3px, #0000 3px) 0 0 / 92px 68px, linear-gradient(90deg, #54303c 3px, #0000 3px) 46px 34px / 92px 68px, #44262f; --wood: #8f9db0; }
+.rd-4205 .is-lorna p { background: #44262f; box-shadow: 0 0 0 10px #44262f; }
+.rd-4205 .w-leaf { position: absolute; top: 0; bottom: 0; right: 13%; width: 9px; background: var(--wood); } .rd-4205 .w-leaf::after { content: ''; position: absolute; right: 24px; top: 52%; width: 12px; height: 150px; border-radius: 8px; background: #dbe3ec; }
+.rd-4205 .w-cake { position: absolute; left: -96px; bottom: -34px; width: 210px; }
+
+/* the car */
+.rd-4205 .is-marcus { --gw: min(640px, 47vw); --e: 230px; --wall: linear-gradient(#0000 74%, #1c1e22 0), #24272c; column-gap: 28px; }
+.rd-4205 .w-auto { position: relative; } .rd-4205 .w-car { display: block; width: 100%; }
+.rd-4205 .w-auto .w-g { position: absolute; left: 14%; top: 9.700%; width: 72%; height: 39%; border: 0; box-shadow: none; background: none; }
+.rd-4205 .w-auto .w-in { clip-path: polygon(11.300% 7%, 30% 1%, 50% 0, 70% 1%, 88.700% 7%, 100% 100%, 0 100%); }
+.rd-4205 .w-wip { position: absolute; left: 14%; top: 9.700%; width: 72%; height: 39%; pointer-events: none; clip-path: polygon(11.300% 7%, 88.700% 7%, 100% 100%, 0 100%); }
+.rd-4205 .is-marcus .w-a { padding-top: 0; } .rd-4205 .is-marcus .w-b { padding-bottom: 0; }
+
+.rd-4205 .is-theo { --gw: 380px; --gh: 560px; --e: 220px; --wall: linear-gradient(#0000 88%, #14211f 0), #22332f; --wood: #6d5a4c; }
+.rd-4205 .w-blinds { display: flex; gap: 22px; margin-bottom: 26px; } .rd-4205 .w-blind { width: 128px; }
+
+/* home again */
+.rd-4205 .is-bed { --gw: 460px; --gh: 620px; --wall: #302a47; } .rd-4205 .w-quilt { position: absolute; left: -70px; right: -70px; bottom: -92px; height: 104px; border-radius: 40px 60px 0 0; background: linear-gradient(#6d6690 0 26px, #564f78 26px); }
+.rd-4205 .is-bed .w-b { padding-bottom: 110px; }
+.rd-4205 .is-kitchen { --gw: 500px; --gh: 540px; --wall: linear-gradient(#16282c 2px, #0000 2px) 0 0 / 100% 72px, linear-gradient(90deg, #16282c 2px, #0000 2px) calc(50% + 36px) 0 / 72px 100%, #214046; }
+.rd-4205 .is-kitchen p { background: #214046; box-shadow: 0 0 0 8px #214046; }
+.rd-4205 .is-kitchen .w-m::after { content: ''; display: block; height: 20px; margin: 0 -34px; background: #eef2f6; }
+.rd-4205 .w-water { position: absolute; right: 8px; bottom: 18px; width: 104px; }
+
+/* the front door: a clean night in it. Nothing on the page points at that */
+.rd-4205 .is-front { --wall: linear-gradient(#0000 calc(100% - 26px), #221a26 0), #3b2f40; grid-template-columns: 1fr 1fr; align-items: center; padding-block: 70px 0; }
+.rd-4205 .w-door { --gh: 330px; --wood: #5d2733; position: relative; justify-self: end; width: 340px; height: 640px; padding: 34px 36px; background: linear-gradient(90deg, #0000 0 8%, #6c2f3d 8% 92%, #0000 92%) 0 420px / 100% 180px no-repeat, #7d3947; border: 12px solid #d9d3da; border-bottom: 0; }
+.rd-4205 .w-door .w-g { box-shadow: none; border-width: 10px; } .rd-4205 .w-slot { position: absolute; left: 50%; top: 392px; width: 110px; height: 16px; translate: -50% 0; background: #c3c7cf; border-radius: 3px; } .rd-4205 .w-knob { position: absolute; right: 12px; top: 384px; width: 24px; height: 24px; border-radius: 50%; background: #d4d8de; }
+
+.rd-4205 .is-shards { --gw: 500px; --wall: linear-gradient(#0000 66%, #14252d 0), repeating-linear-gradient(90deg, #18303a 0 34px, #1b3640 34px 68px); } .rd-4205 .w-shards { display: block; width: 100%; }
+.rd-4205 .is-phone { --gw: 330px; --gh: 760px; --e: 230px; --wall: #33293a; } .rd-4205 .w-phone { display: block; width: 180px; margin: 34px 0 0; }
+.rd-4205 .w-name { font-size: 44px; line-height: 1.1; font-weight: 700; } .rd-4205 .is-phone .w-b { align-self: center; padding: 0; }
+.rd-4205 .is-crib { --gw: 520px; --gh: 420px; --e: 290px; --wall: #4a3c46; --wood: #e9e2dc; } .rd-4205 .w-rail { position: absolute; left: -26px; right: -26px; bottom: -96px; height: 190px; background: linear-gradient(#cdbfb4 0 18px, #0000 18px calc(100% - 18px), #cdbfb4 calc(100% - 18px)), repeating-linear-gradient(90deg, #bcaca0 0 13px, #0000 13px 58px); }
+.rd-4205 .is-crib { padding-bottom: 150px; } .rd-4205 .is-crib p { font-size: 23px; } .rd-4205 .is-crib .w-b { padding-bottom: 80px; }
+
+/* the only page of day in his voice */
+.rd-4205 .w-sky { position: relative; background: linear-gradient(#5ea6dc, #9ccdec); color: #0a1c33; padding: 90px max(36px, 50vw - 660px) 100px; }
+.rd-4205 .w-say { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 50px; font-size: 24px; line-height: 1.4; } .rd-4205 .w-birds { display: block; width: 100vw; margin: 0 calc(50% - 50vw); } .rd-4205 .w-birds.is-tall { display: none; }
+.rd-4205 .w-bird { text-align: center; font-size: 46px; line-height: 1.1; font-weight: 600; letter-spacing: -.015em; }
+
+/* somebody else, in the morning */
+.rd-4205 .w-after { display: grid; grid-template-columns: minmax(0, 1fr) 340px minmax(0, 1fr); gap: 60px 64px; padding: 110px max(36px, 50vw - 640px) 120px; background: #f1ede4; color: #1c2530; font: 400 21px/1.5 var(--ph); --pi: #1c2530; --pa: #1c2530; --pl: rgb(28 37 48 / .3); }
+.rd-4205 .w-after header { grid-column: 1 / -1; max-width: 26em; } .rd-4205 .w-after h2 { font: 700 30px/1.15 var(--ph); } .rd-4205 .w-after header h2 { font-size: 46px; } .rd-4205 .w-after header p { margin-top: 10px; font-size: 25px; line-height: 1.35; }
+.rd-4205 .w-after :is(.w-dead, .w-lead) p + p, .rd-4205 .w-lead h2 + p { margin-top: 16px; } .rd-4205 .w-dead p:first-child { font-size: 30px; line-height: 1.2; font-weight: 700; }
+.rd-4205 .w-after .w-door { border-color: #fff; box-shadow: 0 0 0 1px #cfc7b8; } .rd-4205 .is-day .w-g { background: #cbe5f3; }
+.rd-4205 .w-lead { align-self: end; } .rd-4205 .w-fargo { grid-column: 1 / -1; justify-self: center; max-width: 30em; margin: 30px 0 20px; font-size: 28px; line-height: 1.35; } .rd-4205 .w-fargo p:first-child { font-weight: 700; } .rd-4205 .w-fargo p + p { margin-top: 8px; }
+.rd-4205 .w-cls { grid-column: 1 / -1; max-width: 860px; font-family: var(--pb); font-size: 17px; }
+.rd-4205 .w-after footer { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 64px; padding-top: 44px; border-top: 1px solid #b9b1a1; font: 400 17px/1.5 var(--pb); } .rd-4205 footer p + p { margin-top: 12px; } .rd-4205 .w-li .rp-a { margin-right: 24px; }
+.rd-4205 .rp-next { display: block; margin-bottom: 26px; padding: 18px 22px; background: #18303a; color: #e6edf4; text-decoration: none; font-size: 19px; } .rd-4205 .rp-next:hover { background: #24454f; } .rd-4205 .rp-nw { display: block; }
+
+@media (max-width: 1099px) {
+  .rd-4205 { font-size: 18.500px; }
+  .rd-4205 .w-room, .rd-4205 .w-room.is-living { --gh: 45vh; display: block; padding: 56px 24px 64px; } .rd-4205 .w-room { display: flex; flex-direction: column; gap: 0; --e: 200px; }
+  .rd-4205 .w-room.is-living { display: flex; --gh: 41vh; padding-top: 104px; }
+  .rd-4205 h1 { top: 68px; font-size: 18px; }
+  .rd-4205 .w-room > .w-m { order: -1; align-self: stretch; width: 100%; max-width: 560px; margin: 0 auto 30px; }
+  .rd-4205 .w-room > :is(.w-a, .w-b) { align-self: stretch; justify-self: auto; padding: 0 !important; width: 100%; max-width: 560px; margin: 0 auto; } .rd-4205 .w-room > .w-b { margin-top: 18px; }
+  .rd-4205 .w-room p { max-width: none; }
+  .rd-4205 .is-living :is(.w-a, .w-b) p:first-child { font-size: 25px; } .rd-4205 .is-living { flex-wrap: nowrap; }
+  .rd-4205 .w-e { top: 31vh; }
+  .rd-4205 .w-g { border-width: 11px; } .rd-4205 .w-cur { width: 62px; left: -34px; } .rd-4205 .w-cur.is-r { right: -34px; }
+  .rd-4205 .w-cake { width: 130px; left: -8px; bottom: -22px; } .rd-4205 .w-quilt { left: -24px; right: -24px; bottom: -34px; height: 60px; } .rd-4205 .is-bed > .w-m { margin-bottom: 60px; }
+  .rd-4205 .w-blinds { gap: 14px; } .rd-4205 .w-blind { width: 88px; }
+  .rd-4205 .w-water { width: 78px; }
+  .rd-4205 .w-room.is-front { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 22px; padding: 40px 24px 0; } .rd-4205 .is-front .w-door { --gh: 172px; width: 170px; height: 330px; padding: 18px; border-width: 8px; border-bottom: 0; background-position: 0 224px; background-size: 100% 90px; } .rd-4205 .is-front .w-slot { top: 202px; width: 60px; height: 11px; } .rd-4205 .is-front .w-knob { top: 200px; right: 5px; width: 15px; height: 15px; }
+  .rd-4205 .is-phone > .w-m { max-width: 250px; } .rd-4205 .w-phone { width: 120px; } .rd-4205 .w-name { font-size: 36px; }
+  .rd-4205 .w-rail { left: -24px; right: -24px; bottom: -40px; height: 100px; } .rd-4205 .is-crib > .w-m { margin-bottom: 70px; } .rd-4205 .is-crib p { font-size: 21px; }
+  .rd-4205 .w-sky { padding: 64px 24px 72px; } .rd-4205 .w-say { grid-template-columns: 1fr; gap: 18px; font-size: 21px; max-width: 560px; margin: 0 auto 20px; } .rd-4205 .w-bird { font-size: 33px; }
+  .rd-4205 .w-after { grid-template-columns: minmax(0, 1fr); gap: 44px; padding: 64px 24px 90px; } .rd-4205 .w-after .w-door { justify-self: center; } .rd-4205 .w-after header h2 { font-size: 36px; } .rd-4205 .w-after header p { font-size: 22px; } .rd-4205 .w-fargo { font-size: 24px; margin: 0; }
+  .rd-4205 .w-after footer { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+}
+@media (max-width: 600px) { .rd-4205 .w-birds.is-wide { display: none; } .rd-4205 .w-birds.is-tall { display: block; } }
+/* on a phone the two sentences that say what this is come together, right under the window */
+@media (max-width: 1099px) {
+  .rd-4205 .is-living > :is(.w-a, .w-b) { display: contents; } .rd-4205 .is-living p { order: 2; width: 100%; max-width: 560px; margin: 18px auto 0; } .rd-4205 .is-living :is(.w-a, .w-b) p:first-child { order: 1; margin-top: 0; } .rd-4205 .is-living .w-b p:first-child { margin-top: 12px; }
+}
+@media (max-width: 1099px) {
+  .rd-4205 .w-cur { bottom: -14px; } .rd-4205 .w-shards { width: min(100%, 420px); margin: 0 auto; }
+  .rd-4205 .w-after .w-door { --gh: 220px; width: 230px; height: 400px; padding: 22px; background-position: 0 290px; background-size: 100% 90px; } .rd-4205 .w-after .w-slot { top: 262px; width: 80px; height: 13px; } .rd-4205 .w-after .w-knob { top: 256px; right: 6px; width: 18px; height: 18px; }
+}

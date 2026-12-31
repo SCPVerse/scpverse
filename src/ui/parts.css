@@ -1,3 +1,9 @@
 /* Global sheet of src/ui/parts.ts: only what must win over the layout of each page. */
 .has-parts :is([data-part], [data-to-part])[hidden] { display: none !important; }
 .has-parts [data-part-h] { outline: none; }
+
+/* The passage of a part opened by hand (parts.ts): the new screen opens over the old one, from what was touched. The two
+   pictures stand still and only the circle grows, so each frame changes a ring of the screen and never the whole of it. */
+html.parts-pass::view-transition-old(root), html.parts-pass::view-transition-new(root) { mix-blend-mode: normal; animation: none; }
+html.parts-pass::view-transition-new(root) { animation: parts-pass 750ms cubic-bezier(0.4, 0, 0.6, 1) both; }
+@keyframes parts-pass { from { clip-path: circle(0 at var(--parts-x) var(--parts-y)); } to { clip-path: circle(var(--parts-r) at var(--parts-x) var(--parts-y)); } }

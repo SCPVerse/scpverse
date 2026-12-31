@@ -1,0 +1,71 @@
+/* root: .sp-1025 */
+/* SCP-1025: a hospital-green booth, one bright window, and a sheet of paper. The booth sours as the notes pile up. */
+.sp-1025 { --pg: #1d4a3e; --pi: #f3f0df; --pi2: #bcd2c5; --pa: #ffd98a; --pl: rgb(243 240 223 / 0.24); --pb: 'Archivo', system-ui, sans-serif; --blue: #1c3fae; --red: #a8281c; }
+.hy { position: relative; min-height: 100dvh; padding: 70px clamp(16px, 3vw, 44px) 24px; background: linear-gradient(#1d4a3e 0 calc(100% - 96px), #163a31 calc(100% - 96px)); transition: background-color 2s; }
+.hy::before { content: ''; position: absolute; inset: 0; background: #5a4a1c; opacity: 0; transition: opacity 2.4s; pointer-events: none; }
+.hy[data-wear='1']::before { opacity: 0.35; } .hy[data-wear='2']::before { opacity: 0.75; } .hy[data-wear='3']::before { opacity: 1; background: #6a2f1d; }
+.hy-b { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) clamp(310px, 27vw, 400px); gap: 0 clamp(22px, 3vw, 48px); max-width: 1380px; margin: 0 auto; align-items: start; }
+.hy-win { position: relative; grid-column: 1; border: 14px solid #dfe3d4; border-bottom-width: 18px; border-radius: 5px; background: #0f2a23; box-shadow: 0 0 0 3px #12322a, 0 16px 0 #12322a; }
+.hy-g { position: relative; display: block; width: 100%; height: clamp(300px, calc(100dvh - 240px), 680px); overflow: hidden; touch-action: pan-y; }
+.hy[data-state='watch'] .hy-g { touch-action: none; cursor: crosshair; }
+.hy-g canvas { display: block; width: 100%; height: 100%; }
+.hy-g:focus-visible { outline: 4px solid #ffd98a; outline-offset: -4px; }
+.hy-fog { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 2.6s; background: radial-gradient(ellipse at 50% 46%, transparent 42%, rgb(232 244 238 / 0.55) 74%, rgb(236 246 241 / 0.92)); }
+.hy[data-wear='1'] .hy-fog { opacity: 0.3; } .hy[data-wear='2'] .hy-fog { opacity: 0.6; } .hy[data-wear='3'] .hy-fog { opacity: 0.88; }
+/* what is said, along the lower edge of the glass */
+.hy-say { position: absolute; inset: auto 0 0; padding: 16px clamp(16px, 2vw, 28px) 18px; background: #12322a; color: #f7f4e4; font-size: clamp(17px, 1.5vw, 21px); font-weight: 600; line-height: 1.4; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 260ms, visibility 260ms; }
+.hy-say.is-on { opacity: 1; visibility: visible; }
+.hy-say.is-o5 { background: #f3f0df; color: #1b2a25; }
+.hy-sill { grid-column: 1; display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-top: 30px; }
+.hy-go { display: inline-flex; align-items: center; gap: 14px; min-height: 58px; padding: 0 26px 0 18px; border-radius: 6px; background: #f3f0df; color: #17332a; font-size: 18px; font-weight: 700; box-shadow: 0 5px 0 #9fae9d; }
+.hy-go i { width: 22px; height: 22px; border-radius: 50%; background: #b9452f; box-shadow: inset 0 -3px 0 rgb(0 0 0 / 0.22); }
+.hy-go:hover { background: #fffdf0; } .hy-go:active { translate: 0 4px; box-shadow: 0 1px 0 #9fae9d; }
+.hy-go.is-lit { background: #c3cfbf; translate: 0 4px; box-shadow: 0 1px 0 #9fae9d; cursor: default; } .hy-go.is-lit i { background: #5fc27a; }
+.hy-go.is-hint { outline: 4px solid #ffd98a; outline-offset: 5px; }
+.hy-pen { width: 190px; flex: 0 1 190px; min-width: 0; transition: opacity 300ms, translate 300ms; } .hy[data-state='watch'] .hy-pen { opacity: 0; translate: 0 -18px; }
+/* the chalk line, for whoever has no finger to point at it */
+.hy-chalk { min-height: 44px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; } .hy-chalk:not(:focus-visible) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+/* the sheet */
+.hy-p { grid-column: 2; grid-row: 1 / span 2; position: relative; margin-top: 26px; min-height: 540px; padding: 46px 26px 26px; background: #f8f4e6; color: #1f2a26; box-shadow: 0 0 0 12px #8a5f38, 0 18px 0 12px #6d4827; border-radius: 1px; }
+.hy-clip { position: absolute; left: 50%; top: -24px; width: 128px; height: 42px; margin-left: -64px; border-radius: 10px 10px 4px 4px; background: linear-gradient(#e3e8e5 0 34%, #aab5b0 34%); box-shadow: 0 3px 0 rgb(0 0 0 / 0.2); }
+.hy-p header { padding-bottom: 12px; border-bottom: 3px solid #1f2a26; }
+.hy-p h1 { font-size: 40px; font-weight: 800; line-height: 1; letter-spacing: -0.02em; } .hy-p header p { margin-top: 4px; font-weight: 600; font-size: 16px; }
+.hy-p dl > div { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 10px; padding: 9px 0; border-bottom: 1px solid #b9b7a4; }
+.hy-p dl > .is-page { grid-template-columns: minmax(0, 1fr); gap: 2px; min-height: 126px; }
+.hy-p dt, .hy-p h2 { font: 600 15px/1.5 var(--pb); color: #4b5650; } .hy-p dd { margin: 0; font-weight: 700; }
+.hy-n { min-height: 42px; } .hy-a { min-height: 2.9em; font-weight: 500; font-size: 15px; line-height: 1.45; color: #35413b; }
+.hy-p h2 { margin-top: 10px; }
+.hy-l { min-height: 190px; margin-top: 4px; } .hy-l li { padding: 1px 0; border-bottom: 1px solid #d5d2be; }
+.hy-p svg, .hy-4 svg { display: block; overflow: visible; max-width: none; }
+.hy-p path, .hy-4 path { fill: none; stroke: var(--blue); stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; } .hy-n path { stroke-width: 3; }
+.hy-l .is-red path { stroke: var(--red); stroke-width: 2.6; } :is(.hy-l, .hy-4) .is-wall path { stroke: #1f2a26; }
+.hy-p .is-new { animation: hy-ink 700ms linear both; } @keyframes hy-ink { from { clip-path: inset(-4px 100% -4px 0); } to { clip-path: inset(-4px -20px -4px 0); } }
+.hy-p.is-in > :not(.hy-clip) { animation: hy-in 520ms ease-out both; } @keyframes hy-in { from { opacity: 0; translate: 0 16px; } }
+/* the four recordings */
+.hy-e { position: relative; max-width: 1380px; margin: 0 auto; outline: none; } .hy-e h2 { font-size: clamp(26px, 3vw, 42px); font-weight: 800; line-height: 1.05; }
+.hy-f { margin: 10px 0 16px; min-height: 1.3em; font-size: clamp(19px, 2vw, 27px); font-weight: 600; line-height: 1.25; color: #ffd98a; }
+.hy-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.hy-4 article { min-width: 0; background: #f8f4e6; color: #1f2a26; } .hy-4 canvas { display: block; width: 100%; aspect-ratio: 8 / 5; background: #a9cfbb; border: 7px solid #dfe3d4; }
+.hy-4 h3 { padding: 10px 14px 8px; font-size: 19px; font-weight: 800; line-height: 1.15; border-bottom: 2px solid #1f2a26; }
+.hy-4 ol { padding: 4px 0 10px; } .hy-4 li { display: grid; align-items: center; min-height: 28px; padding: 1px 14px; transition: background 160ms; } .hy-4 li + li { border-top: 1px solid #dcd9c6; }
+.hy-4 li i { width: 26px; height: 2px; background: #c0bda9; } .hy-4 li.is-now { background: #ffe08c; } .hy-4 li.is-now i { background: #6b6548; }
+.hy-w { display: flex; align-items: center; gap: 22px; margin-top: 8px; } .hy-w input { flex: 1; min-width: 0; height: 44px; accent-color: #ffd98a; cursor: ew-resize; touch-action: pan-y; }
+.hy-r { min-height: 44px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; } .hy-r:hover { color: #ffd98a; }
+.hy-o { display: grid; grid-template-columns: 1.2fr 1fr; gap: 14px clamp(28px, 4vw, 64px); margin-top: 4px; font-size: 18px; line-height: 1.5; opacity: 0; visibility: hidden; transition: opacity 900ms; }
+.is-over .hy-o { opacity: 1; visibility: visible; } .hy-calm { font-weight: 700; font-size: 21px; line-height: 1.4; color: #fff6dc; }
+.hy-again { justify-self: start; align-self: end; min-height: 56px; padding: 0 28px; border-radius: 6px; background: #f3f0df; color: #17332a; font-size: 18px; font-weight: 700; box-shadow: 0 5px 0 #9fae9d; } .hy-again:hover { background: #fffdf0; }
+.is-over::before { opacity: 0 !important; }
+:root.calm .hy-p .is-new, :root.calm .hy-p.is-in > * { animation: none; } :root.calm .hy :is(.hy-fog, .hy-say, .hy-pen, .hy-o), :root.calm .hy::before { transition: none; }
+@media (prefers-reduced-motion: reduce) { .hy-p .is-new, .hy-p.is-in > :not(.hy-clip) { animation: none; } .hy-fog, .hy-say, .hy-pen, .hy-o, .hy::before { transition: none; } }
+@media (max-width: 900px) {
+  .hy { padding: 64px 12px 28px; } .hy-b { grid-template-columns: minmax(0, 1fr); } .hy-win { border-width: 8px; border-bottom-width: 10px; box-shadow: 0 0 0 2px #12322a, 0 8px 0 #12322a; } .hy-g { height: min(calc(100vw - 40px), 37dvh); min-height: 240px; }
+  .hy-say { padding: 10px 14px 12px; font-size: 16px; line-height: 1.35; } .hy-sill { margin-top: 16px; gap: 12px; } .hy-go { min-height: 50px; padding: 0 18px 0 14px; font-size: 17px; gap: 10px; } .hy-pen { flex-basis: 110px; }
+  .hy-p { grid-column: 1; grid-row: auto; margin-top: 26px; min-height: 0; padding: 20px 16px 14px; box-shadow: 0 0 0 5px #8a5f38; } .hy-clip { width: 84px; height: 24px; margin-left: -42px; top: -14px; }
+  .hy-p header { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding-bottom: 6px; border-bottom-width: 2px; } .hy-p h1 { font-size: 23px; white-space: nowrap; } .hy-p header p { margin: 0; font-size: 14px; line-height: 1.2; text-align: right; }
+  .hy-p dl { position: relative; } .hy-p dl > div:first-child { position: absolute; right: 0; top: 8px; display: block; padding: 0; border: 0; font-size: 15px; } .hy-p dl > .is-page { padding: 5px 0; min-height: 78px; } .hy-p :is(dt, h2) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } .hy-n { min-height: 34px; } .hy-a { min-height: 0; font-size: 14px; line-height: 1.35; } .hy-l { min-height: 182px; margin: 0; }
+  .hy-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .hy-4 canvas { border-width: 4px; } .hy-4 h3 { padding: 6px 8px 5px; font-size: 16px; }
+  .hy-4 ol { min-height: 50px; padding: 2px 0; } .hy-4 li { display: none; padding: 4px 8px; min-height: 46px; } .hy-4 li + li { border: 0; } .hy-4 li.is-now { display: grid; }
+  /* when the tape is over, each sheet shows everything written on it */
+  .is-done .hy-4 li:not(.is-blank) { display: grid; min-height: 34px; } .is-done .hy-4 li:not(.is-blank) + li:not(.is-blank) { border-top: 1px solid #dcd9c6; }
+  .hy-f { margin: 6px 0 10px; min-height: 1.3em; } .hy-w { gap: 12px; margin-top: 8px; } .hy-r { flex: none; max-width: 40%; } .hy-o { grid-template-columns: minmax(0, 1fr); margin-top: 10px; font-size: 17px; } .hy-calm { font-size: 19px; } .hy-again { width: 100%; }
+}

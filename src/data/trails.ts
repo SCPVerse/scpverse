@@ -13,8 +13,8 @@ export interface Step {
   mind?: Text
   /** The class would give the ending away: the trail does not print it. */
   hush?: true
-  /** A story of the wiki that is not a file: it has no number, no class and no page of ours. */
-  tale?: { title: string; author: string; url: string; pt?: { title: string; url: string } }
+  /** A story of the wiki that is not a file: it has no number and no class. */
+  tale?: { title: string; author: string; url: string; pt?: { title: string; url: string }; /** Where it can be read here, whole and in English. */ ours?: string }
   /** The mark falls off by itself and is never kept: nobody remembers having opened it. The trail ends without it. */
   slips?: true
 }
@@ -28,8 +28,10 @@ export interface Trail {
   color: string
   steps: Step[]
   end: { h: Text; p: Text }
+  /** A page of ours that goes on from where the trail ends. */
+  more?: { href: string; t: Text }
   /** Only on the trails that follow one story through several files: what holds them together, after the line
-   *  about there being no official version (`noOne` in views/trails.ts). */
+   *  about there being no official version (`noOne` in src/views/trails/index.ts). */
   story?: Text
   /** The view from the top: sky, sun, far hills, near hills. */
   view: [string, string, string, string]
@@ -178,11 +180,12 @@ export const TRAILS: Trail[] = [
     view: ['#d5dcdc', '#f6f1df', '#8fa9b0', '#35474f'],
     steps: [
       { id: '055', words: 937, slips: true, why: x('Everything on this trail starts here. People keep finding this file by chance, are alarmed for a few minutes, and forget it. Keep one name in mind, if you can: Bartholomew Hughes.', 'Tudo nesta trilha começa aqui. As pessoas acham esta ficha por acaso, se assustam por alguns minutos e esquecem. Guarde um nome, se conseguir: Bartholomew Hughes.') },
-      { id: 'we-need-to-talk-about-fifty-five', words: 2607, mind: x('a man is shot', 'um homem leva tiros'), tale: { title: 'We Need To Talk About Fifty-Five', author: 'qntm', url: 'https://scp-wiki.wikidot.com/we-need-to-talk-about-fifty-five', pt: { title: 'Nós Precisamos Falar Sobre O Cinquenta E Cinco', url: 'https://scp-pt-br.wikidot.com/we-need-to-talk-about-fifty-five' } }, why: x('Marion Wheeler can talk about SCP-055, because she takes a pill that keeps the memory in. Her boss swears that her division does not exist. Remember the pill, class W: it comes back at the next stop.', 'Marion Wheeler consegue falar do SCP-055, porque toma um comprimido que segura a lembrança. O chefe jura que a divisão dela não existe. Lembre do comprimido, classe W: ele volta na próxima parada.') },
+      { id: 'we-need-to-talk-about-fifty-five', words: 2604, mind: x('a man is shot', 'um homem leva tiros'), tale: { title: 'We Need To Talk About Fifty-Five', author: 'qntm', ours: '/tale/antimemetics/we-need-to-talk-about-fifty-five', url: 'https://scp-wiki.wikidot.com/we-need-to-talk-about-fifty-five', pt: { title: 'Nós Precisamos Falar Sobre O Cinquenta E Cinco', url: 'https://scp-pt-br.wikidot.com/we-need-to-talk-about-fifty-five' } }, why: x('Marion Wheeler can talk about SCP-055, because she takes a pill that keeps the memory in. Her boss swears that her division does not exist. Remember the pill, class W: it comes back at the next stop.', 'Marion Wheeler consegue falar do SCP-055, porque toma um comprimido que segura a lembrança. O chefe jura que a divisão dela não existe. Lembre do comprimido, classe W: ele volta na próxima parada.') },
       { id: '2256', words: 892, mind: x('a kind of animal dies out', 'uma espécie de animal se extingue'), why: x('A quiet stop, out at sea. The people of one Pacific island had something very close to the class W pill, so for hundreds of years only they could see these animals. Words go missing from the file as you read on.', 'Uma parada calma, em alto-mar. O povo de uma ilha do Pacífico tinha algo muito parecido com o comprimido classe W, e por centenas de anos só eles viram estes animais. Faltam palavras na ficha, cada vez mais, até o fim.') },
-      { id: '3125', words: 1982, mind: x('many deaths', 'muitas mortes'), why: x('It comes last because it is the heaviest, and because you already know the people in it: Hughes came up with a machine that could stop it, and Marion Wheeler signs one of the notes. A keypad stops you near the start of the page. The code is five digits, spelled out in the small line at the top.', 'Vem por último porque é a mais pesada e porque você já conhece as pessoas: Hughes pensou numa máquina capaz de parar isso, e Marion Wheeler assina uma das notas. Logo no começo da página, um teclado barra a leitura. O código tem cinco dígitos e está por extenso na linha pequena do alto, na página em inglês.') },
+      { id: '3125', words: 1982, mind: x('many deaths', 'muitas mortes'), why: x('It comes last because it is the heaviest, and because you already know the people in it: Hughes came up with a machine that could stop it, and Marion Wheeler signs a note. A keypad stops you near the start of the page. The code is five digits, spelled out in the small line at the top.', 'Vem por último porque é a mais pesada e porque você já conhece as pessoas: Hughes pensou numa máquina capaz de parar isso, e Marion Wheeler assina uma nota. Logo no começo da página, um teclado barra a leitura. O código tem cinco dígitos e está por extenso na linha pequena do alto.') },
     ],
     end: { h: x('What were we talking about?', 'Do que a gente estava falando mesmo?'), p: x('If you want to keep any of it, write it down in pencil. The third stop says why.', 'Se quiser guardar alguma coisa, anote a lápis. A terceira parada diz por quê.') },
+    more: { href: '/tale/antimemetics', t: x('Read the whole story', 'Ler a história inteira, em inglês') },
   },
   {
     // C4-c, 29/12/2026. What ties the stops: the tattoo is in all four; the list of twenty is printed in 909, 527 and 2933, and 920 points to the one in 909.

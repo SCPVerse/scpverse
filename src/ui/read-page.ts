@@ -1,6 +1,5 @@
-// A page to read: src/views/read/rNNN.ts exports view = () => readPage({ … }) and that is all it takes. The file name makes the
-// route /scp/NNN, the links from the card index and the square in /coverage (src/data/reads.ts); if src/views/pages/scpNNN.ts
-// exists, that one wins and this page is left alone.
+// A page to read: src/scp/NNN/read.ts exports view = () => readPage({ … }) and that is all it takes. The folder makes the
+// route /scp/NNN, the links from the card index and the square in /coverage (src/data/reads.ts).
 //
 // What comes from here: the bar at the top (back, monitor, keep, sound, settings with the languages), the page written again
 // when the language changes, and the PIECES. What does not: layout, colour, type, a card, an ending. The page starts empty.
@@ -14,9 +13,9 @@
 //                a ul of facts and .rp-kin (links). Empty when the page gives neither `left` nor `kin`
 //   A piece left out, or hidden, is said in the console while developing (and the photo test counts that as an error).
 //   mount(ctx)  only for a drawing or a light gesture; ctx is the one of scpPage. ctx.reduced: the whole page, standing still.
-// The style is rNNN.css, tied to .rd-NNN by tools/scope.ts. The root is also .sp, so --pg --pi --pi2 --pa --pl --ph --pb
+// The style is style.css beside it, tied to .rd-NNN by its first line (tools/scope.ts). The root is also .sp, so --pg --pi --pi2 --pa --pl --ph --pb
 // (src/styles/page.css) colour the bar at the top: set them. Links to the pieces are 44 px tall and plain (read-page.css).
-// On trial: src/views/prova/pvlerNAME.ts with trial: 'lerNAME' lives in .pv-lerNAME and opens at /prova/lerNAME.
+// On trial: src/trials/NAME/index.ts with trial: 'NAME' lives in .pv-NAME and opens at /prova/NAME.
 import './read-page.css'
 import { applyI18n, getLang, onLang, type Lang } from '../i18n'
 import { setPageScene, setScene, type SceneBuilder } from '../audio/sound'

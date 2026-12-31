@@ -44,16 +44,6 @@ export const ptBR: Dict = {
     horror: 'Ficção de terror: tem sustos e luz piscando.',
     notice: 'Antes de entrar',
   },
-  boot: {
-    node: 'SCPVERSE MONITOR DA TERRA · NÓ 03',
-    memory: 'Checagem de memória',
-    grid: 'Rede de sensores',
-    relays: '{n} relés',
-    uplinks: 'Conexão com os Sítios',
-    sun: 'Modelo de dia e noite',
-    feed: 'Feed de sinais',
-    ready: 'PRONTO',
-  },
   monitor: {
     roof: 'O globo fica no telhado do Sítio. As salas estão logo abaixo.', down: 'Descer para o Sítio',
     day1: 'Entenda tudo em um minuto', firstP: 'Fique de olho. O primeiro sinal do dia é seu.', stop: 'Próxima parada da sua trilha:',

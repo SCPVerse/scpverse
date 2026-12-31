@@ -1,3 +1,0 @@
-.sfr.fr-079.is-card { --fr-r: 7.6fr; }
-.sfr.fr-079.is-card .fr-pic { aspect-ratio: 960 / 552; margin-left: 0; } .sfr.fr-079.is-card .fr-pic img { box-shadow: none; }
-@media (max-width: 860px) { .sfr.fr-079.is-card .fr-h { grid-template-rows: auto auto; } .sfr.fr-079.is-card .fr-pic { margin: 76px 18px 6px; aspect-ratio: 960 / 552; } }

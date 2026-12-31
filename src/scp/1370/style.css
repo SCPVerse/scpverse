@@ -1,0 +1,49 @@
+/* root: .sp-1370 */
+/* SCP-1370: Gallery 27. Fern green iron, pale walls, clean glass, and red label tape for everything he says */
+.sp-1370 { --pg: #1f4a31; --pi: #f4efdf; --pi2: #cfe0cf; --pa: #ffc9a8; --pl: rgb(244 239 223 / 0.34); --ph: 'Archivo', sans-serif; --pb: 'Sofia Sans', system-ui, sans-serif; --pr: #b83321; --pd: #173a25; }
+.sp-1370 .sp-top { --pi: #173a25; --pg: #eef5ea; --pa: #a52a18; --pl: rgb(23 58 37 / 0.45); color: var(--pi); }
+.sp-1370 .sp-top :is(.sp-back, .tpc, .sp-ctl > *, .mn-b) { background-color: rgb(238 245 234 / 0.92); } /* the iron column passes behind them */
+.sp-1370 .sp-top :is(.sp-back, .tpc) { padding-inline: 10px; }
+.pb { position: relative; height: 100dvh; min-height: 560px; overflow: hidden; background: #d9e6d5; color: var(--pd); user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.pb-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pb :focus-visible { outline: 3px solid var(--pr); outline-offset: 3px; }
+/* painted on the wall */
+.pb-wall { position: absolute; left: 45%; top: 15%; width: min(50%, 760px); transition: opacity 500ms, visibility 500ms; } .sp-1370:not([data-st='case']) .pb-wall { opacity: 0; visibility: hidden; }
+.pb-wall h1 { font-weight: 900; font-size: clamp(56px, 9.4vw, 150px); line-height: 0.9; letter-spacing: -0.045em; } .pb-wall small { display: block; margin-bottom: 0.7em; font: 700 clamp(18px, 1.7vw, 24px)/1 var(--pb); letter-spacing: 0; }
+.pb-card { width: fit-content; max-width: 440px; margin-top: 26px; padding: 14px 20px 15px; background: #fbf7ea; font-size: 18px; line-height: 1.35; box-shadow: 0 2px 0 #b9cdbf, 0 8px 14px -8px rgb(23 58 37 / 0.5); } .pb-known:not(:empty) { margin-top: 8px; padding-top: 8px; border-top: 1px solid #cfc6ab; } .pb-known { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; overflow: hidden; }
+.pb-slip { width: min(400px, 100%); margin-top: 18px; padding: 14px 18px; rotate: -1.2deg; background: #f7dc7c; color: #33270a; font-size: 17px; line-height: 1.36; box-shadow: 0 8px 14px -8px rgb(23 58 37 / 0.6); } .pb-slip b { display: block; }
+/* label tape: raised white letters on red plastic */
+.pb-say { position: absolute; left: 50%; top: 92px; z-index: 5; width: max-content; max-width: min(820px, 74%); translate: -50% 0; text-align: center; font: 800 clamp(21px, 2.1vw, 31px)/1.62 var(--ph); letter-spacing: 0.035em; text-transform: uppercase; color: #fff; cursor: pointer; text-wrap: balance; }
+.pb-say span:not(:empty) { padding: 0.14em 0.42em 0.16em; background: linear-gradient(#c23a26, #a92c1a); box-decoration-break: clone; -webkit-box-decoration-break: clone; text-shadow: 0 1px 0 #6d160a, 0 -1px 0 #ffb9a6; } .pb-say .is-name:not(:empty) { background: linear-gradient(#2b2723, #171411); text-shadow: 0 1px 0 #000, 0 -1px 0 #8b8378; }
+.sp-1370[data-st='case'] .pb-say { left: 45%; top: auto; bottom: 9%; translate: 0 0; max-width: 50%; text-align: left; }
+.sp-1370.is-eye .pb-say { top: auto; bottom: 124px; }
+/* the voice next door */
+.pb-tag { position: absolute; left: 0; top: 0; z-index: 4; width: max-content; max-width: min(310px, 84vw); padding: 10px 16px 11px; background: #fffdf4; color: #2a3a30; border-radius: 16px; font: 500 20px/1.28 var(--pb); box-shadow: 0 6px 14px -6px rgb(23 58 37 / 0.6); cursor: pointer; }
+/* buttons over what is drawn */
+.pb-t, .pb-bot { position: absolute; left: 0; top: 0; background: none; border-radius: 12px; cursor: pointer; -webkit-tap-highlight-color: transparent; } .pb-bot { z-index: 2; cursor: grab; touch-action: none; } .pb-bot:active { cursor: grabbing; }
+.pb-bot span { display: none; } .pb-bot.is-down span { position: absolute; left: 50%; bottom: 100%; translate: -50% 0; display: block; padding: 9px 16px 10px; white-space: nowrap; background: #fffdf4; color: var(--pd); font: 700 18px/1.1 var(--pb); box-shadow: 0 5px 12px -5px rgb(23 58 37 / 0.7); }
+.pb-t::after { content: ''; position: absolute; left: 50%; bottom: -10px; width: 112%; height: 30px; translate: -50% 0; border: 3px solid var(--pr); border-radius: 50%; opacity: 0; transition: opacity 160ms; pointer-events: none; } .pb-t:hover::after { opacity: 0.4; } .pb[data-near='plant'] [data-t='plant']::after, .pb[data-near='rack'] [data-t='rack']::after, .pb[data-near='chair'] [data-t='chair']::after, .pb[data-near='vac'] [data-t='vac']::after { opacity: 1; }
+.pb[data-near='self'] .pb-bot { box-shadow: inset 0 -4px 0 var(--pr); }
+.pb-spk { position: absolute; left: 0; top: 0; z-index: 6; width: 66px; height: 60px; margin: -30px 0 0 -33px; background: none; cursor: grab; touch-action: none; filter: drop-shadow(0 5px 5px rgb(23 58 37 / 0.4)); -webkit-tap-highlight-color: transparent; } .pb-spk svg { width: 100%; height: 100%; pointer-events: none; } .pb-spk.is-held { cursor: grabbing; }
+.pb-spk.is-on::before, .pb-spk.is-on::after { content: ''; position: absolute; inset: -4px -6px; border: 3px solid #fffdf4; border-radius: 50%; animation: pb-air 1.5s ease-out infinite; pointer-events: none; } .pb-spk.is-on::after { animation-delay: 0.75s; } @keyframes pb-air { from { scale: 0.8; opacity: 0.9; } to { scale: 1.6; opacity: 0; } } .calm .pb-spk::before, .calm .pb-spk::after { animation: none; opacity: 0.6; } @media (prefers-reduced-motion: reduce) { .pb-spk::before, .pb-spk::after { animation: none; opacity: 0.6; } }
+.pb-world > g { transition: opacity 500ms; } .sp-1370:is([data-st='case'], [data-st='name'], [data-st='end']) .pb-world > :is([data-a='rack'], [data-a='chair'], [data-a='plant'], [data-a='vac'], [data-a='cam']) { opacity: 0; }
+.pb-note { position: absolute; left: calc(50% + 52px); bottom: 30px; max-width: 250px; padding: 9px 14px 10px; background: #fbf7ea; font-size: 17px; line-height: 1.3; rotate: 0.8deg; box-shadow: 0 5px 10px -5px rgb(23 58 37 / 0.6); transition: opacity 300ms, scale 300ms; } .sp-1370:not([data-st='walk']) .pb-note, .pb-note.is-read { opacity: 0; pointer-events: none; } .pb-note.is-loud { scale: 1.12; }
+.pb-door, .pb-put { position: absolute; left: 0; top: 0; z-index: 3; min-height: 52px; padding: 0 22px; background: var(--pr); color: #fff; font: 700 19px/1 var(--pb); white-space: nowrap; box-shadow: 0 6px 12px -5px rgb(23 58 37 / 0.7); } .pb-door:hover, .pb-put:hover { background: #8d2213; } .pb-put { translate: -50% -50%; min-height: 44px; background: #fffdf4; color: var(--pd); font-size: 17px; padding: 0 16px; } .pb-put:hover { color: #fff; } .pb-door.is-loud { animation: pb-loud 1.4s ease-in-out 4; } @keyframes pb-loud { 50% { scale: 1.08; } }
+.pb[data-near='case'] .pb-put, .pb[data-near='case'] .pb-door { background: var(--pr); color: #fff; }
+/* what people call him */
+.pb-nick { position: absolute; left: clamp(14px, 4vw, 48px); bottom: 24px; z-index: 3; display: flex; align-items: flex-end; gap: 8px; } .pb-nick span { display: block; margin-bottom: 5px; font-weight: 600; font-size: 17px; } .pb-nick input { width: 100%; min-width: 236px; height: 48px; padding: 0 14px; border: 2px solid var(--pd); background: #fffdf4; color: var(--pd); font: 600 18px/1 var(--pb); user-select: text; -webkit-user-select: text; } .pb-nick input::placeholder { color: #5f7466; font-weight: 400; } .pb-nick button { height: 48px; padding: 0 18px; background: var(--pd); color: #fff; font: 700 18px/1 var(--pb); } .pb-nick button:hover { background: var(--pr); }
+/* the whole name, in letters on the wall */
+.pb-namebox { position: absolute; left: 43%; top: 92px; width: 53%; height: calc(76% - 92px); pointer-events: none; } .pb-name { max-height: none;  font-weight: 900; line-height: 1; letter-spacing: -0.03em; pointer-events: auto; outline: none; text-wrap: pretty; } /* calm mode gives every element a 1 ms transition, and these letters are measured at once */ .pb-name, .pb-name * { transition-property: none; } .pb-name i { font-style: normal; opacity: 0; } .pb-name i.is-on { opacity: 1; } .pb-name .is-t { color: var(--pr); } .pb-name .is-s { font-weight: 600; font-size: max(16px, 0.62em); letter-spacing: -0.01em; } .pb-name .is-t:nth-child(even) { color: #1f5a38; }
+.sp-1370 .sp-file h2, .sp-1370 .sp-next h2 { font-weight: 900; letter-spacing: -0.03em; }
+@media (max-width: 759px), (max-aspect-ratio: 9 / 10) {
+  .pb-wall { left: 18px; top: 76px; width: calc(100% - 36px); } .pb-wall h1 { font-size: clamp(56px, 17.4vw, 130px); } .pb-wall small { margin-bottom: 0.4em; } .pb-card { position: absolute; left: 0; top: calc(100dvh - 76px - 104px); max-width: 100%; margin: 0; padding: 10px 14px; font-size: 16px; } .pb-known { -webkit-line-clamp: 2; } .pb-card:has(.pb-known:not(:empty)) p:first-child { display: none; } .pb-known:not(:empty) { margin: 0; padding: 0; border: 0; }
+  .pb-slip { margin-top: 12px; padding: 10px 14px; font-size: 16px; }
+  .pb-say { top: 80px; max-width: calc(100% - 24px); font-size: 19px; } .sp-1370[data-st='case'] .pb-say { left: 18px; bottom: auto; top: calc(76px + 26px + min(17.4vw, 130px)); max-width: calc(100% - 36px); } .sp-1370:has(.pb-slip) .pb-say { display: none; }
+  .pb-tag { font-size: 18px; max-width: 270px; }
+  .pb-note { left: calc(50% + 40px); bottom: 74px; max-width: 142px; padding: 7px 10px; font-size: 15px; } .pb-nick { left: 12px; right: 12px; bottom: 12px; } .pb-nick label { flex: 1; } .pb-nick span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } .pb-nick input { width: 100%; }
+  .pb-namebox { left: 18px; top: 76px; width: calc(100% - 36px); height: 44%; }
+}
+/* ordinary phones: the offer of sound stands clear of the controls */
+@media (min-width: 380px) and (max-width: 479px) { body:has(> #app > .sp-1370) > .gate-offer { inset: auto auto 6px 14px; } body:has(> #app > .sp-1370) > .gate-offer button { min-width: 44px; min-height: 44px; padding: 0 10px; gap: 8px; font-size: 15px; } }
+/* what a thing says does not lie on top of the words you are typing */
+@media (min-width: 380px) and (max-width: 479px) { .pb-nick { z-index: 5; } }

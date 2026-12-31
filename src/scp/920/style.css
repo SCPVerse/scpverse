@@ -1,0 +1,66 @@
+/* root: .sp-920 */
+/* SCP-920: a walk through poster-flat places. Plum ink, rust, daylight; the only green on the page is his hood. */
+.sp-920 { --pg: #f7ecd2; --pi: #2a2036; --pi2: #5d5168; --pa: #9c3412; --pl: rgb(42 32 54 / 0.24); --ph: 'Archivo', system-ui, sans-serif; --pb: 'Archivo', system-ui, sans-serif; }
+.sp-back { padding: 0 14px 0 10px; border-radius: 4px; background: rgb(255 253 247 / 0.9); }
+.sp-ctl > button, .sp-ctl .sound-b, .sp-ctl .mn-b { background-color: rgb(255 253 247 / 0.9); }
+.ml { position: relative; height: 100svh; min-height: 540px; max-height: 1120px; overflow: hidden; background: #f7ecd2; color: #2a2036; }
+.ml [hidden] { display: none; }
+.ml-road { position: absolute; inset: 0; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+.ml-road.is-held { cursor: grabbing; }
+.ml-road:focus-visible { outline: 4px solid #9c3412; outline-offset: -6px; }
+.ml-cv { display: block; width: 100%; height: 100%; pointer-events: none; }
+.ml-head { position: absolute; left: clamp(16px, 4vw, 48px); top: 78px; z-index: 1; max-width: min(430px, calc(100% - 32px)); pointer-events: none; transition: opacity 500ms ease; }
+.ml-head p:first-child { font-size: 17px; font-weight: 700; line-height: 1.2; }
+.ml-head h1 { font-weight: 900; font-size: clamp(36px, 5.4vw, 84px); line-height: 0.96; letter-spacing: -0.035em; }
+.ml-order { width: fit-content; max-width: 22em; margin-top: 12px; padding: 9px 14px 11px; background: #fffdf7; font-size: clamp(16px, 1.3vw, 19px); font-weight: 500; line-height: 1.34; transform: rotate(-0.8deg); box-shadow: 0 2px 0 rgb(42 32 54 / 0.16); }
+.ml-head.is-off { opacity: 0; }
+
+/* what is said, over the head of whoever says it */
+.ml-say { box-sizing: border-box; position: absolute; left: 0; top: 0; z-index: 3; width: max-content; max-width: min(400px, calc(100% - 28px)); padding: 11px 17px 13px; border-radius: 20px; background: #fffdf7; font-size: clamp(18px, 1.45vw, 22px); font-weight: 600; line-height: 1.28; text-wrap: balance; pointer-events: none; opacity: 0; transition: opacity 180ms ease; }
+.ml-say.is-on { opacity: 1; }
+.ml-say::after { content: ''; position: absolute; left: var(--t, 50%); top: calc(100% - 1px); width: 20px; height: 13px; translate: -50% 0; background: inherit; clip-path: polygon(0 0, 100% 0, 62% 100%); }
+.ml-say b { display: block; font-size: 15px; font-weight: 700; color: #f6c9a4; }
+.ml-say.is-wire { border-radius: 5px; background: #2a2036; color: #fffdf7; font-weight: 500; }
+
+/* painted on the floor, by their feet */
+.ml-hint { position: absolute; z-index: 1; left: 50%; display: flex; align-items: center; gap: 12px; translate: -50% 0; font-size: 19px; font-weight: 800; white-space: nowrap; pointer-events: none; transition: opacity 400ms ease; }
+.ml-hint svg { width: 54px; height: 30px; flex: none; }
+.ml-hint.is-off { opacity: 0; }
+.ml-hint path { animation: ml-pull 2.4s cubic-bezier(0.5, 0, 0.3, 1) infinite; }
+@keyframes ml-pull { 0%, 15% { transform: translateX(16px); } 70%, 100% { transform: translateX(-14px); } }
+
+.ml-sit { position: absolute; left: 0; top: 0; z-index: 2; min-width: 170px; min-height: 48px; padding: 0 20px; border: 0; border-radius: 6px; background: #2a2036; color: #fffdf7; font: 800 18px/1.1 'Archivo', sans-serif; white-space: nowrap; cursor: pointer; }
+.ml-sit:hover { background: #9c3412; }
+.ml button:focus-visible { outline: 3px solid #9c3412; outline-offset: 3px; box-shadow: 0 0 0 3px #fffdf7; }
+.ml-veil { position: absolute; inset: 0; z-index: 4; background: #fffdf7; opacity: 0; pointer-events: none; transition: opacity 700ms ease; }
+.ml-veil.is-on { opacity: 1; }
+
+/* the photo from above, clipped to the slip it closes */
+.ml-end { position: absolute; inset: 0; z-index: 5; display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); background: #fffdf7; }
+.ml-photo { position: relative; min-height: 0; }
+.ml-photo canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ml-slip { align-self: center; padding: 84px clamp(20px, 3.4vw, 56px) 40px; }
+.ml-slip h2 { font-size: clamp(28px, 3vw, 46px); font-weight: 900; line-height: 1; letter-spacing: -0.03em; } .ml-slip h2:focus { outline: none; }
+.ml-slip dl { margin: 20px 0 0; }
+.ml-slip dl div { display: grid; grid-template-columns: 6.6em 1fr; gap: 10px; padding: 9px 0; border-bottom: 2px solid rgb(42 32 54 / 0.16); font-size: 18px; line-height: 1.3; }
+.ml-slip dt { font-weight: 500; color: #5d5168; } .ml-slip dd { margin: 0; font-weight: 700; }
+.ml-slip div:last-child dd { color: #2f6b1c; }
+.ml-slip > p { margin-top: 18px; max-width: 30em; font-size: 18px; line-height: 1.42; }
+.ml-slip button { margin-top: 22px; min-height: 50px; padding: 0 22px; border: 0; border-radius: 6px; background: #2a2036; color: #fffdf7; font: 800 18px/1.1 'Archivo', sans-serif; cursor: pointer; } .ml-slip button:hover { background: #9c3412; }
+
+@media (max-width: 760px) {
+  .ml-head { top: 72px; }
+  .ml-head h1 { font-size: 38px; }
+  .ml-order { margin-top: 7px; padding: 7px 11px 8px; line-height: 1.26; }
+  .ml-end { grid-template-columns: none; grid-template-rows: minmax(0, 1fr) auto; }
+  .ml-slip { padding: 14px 18px 78px; }
+  .ml-slip h2 { font-size: 26px; }
+  .ml-slip dl { margin-top: 6px; }
+  .ml-slip dl div { padding: 5px 0; font-size: 16px; }
+  .ml-slip > p { margin-top: 9px; font-size: 16px; line-height: 1.34; }
+  .ml-slip button { margin-top: 12px; }
+}
+/* the button back has a background here, so it lines up with the title */
+@media (max-width: 720px) { .sp-back { padding: 0; } .sp-l { margin-left: 0; } }
+@media (prefers-reduced-motion: reduce) { .ml-hint path { animation: none; } }
+.is-still .ml-hint path { animation: none; }

@@ -91,7 +91,7 @@ export function putMine(m: Mine): void {
 }
 export function clearMine(): void {
   mine = empty()
-  // which content notices were answered (ui/care-ask.ts) goes with the folder
-  try { localStorage.removeItem('scpverse.care') } catch { /* blocked */ }
+  // which content notices were answered (ui/care-ask.ts, ui/care-less.ts) goes with the folder
+  try { localStorage.removeItem('scpverse.care'); localStorage.removeItem('scpverse.less') } catch { /* blocked */ }
   save()
 }

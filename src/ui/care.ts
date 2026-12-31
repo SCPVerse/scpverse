@@ -2,11 +2,12 @@
 // It stands at the address itself (/scp/002, its game /play/002 and its tape /tape/002), so a link, a reload and the browser's
 // Back all meet it. A yes is kept for that SCP (care-ask.ts).
 import './care.css'
-import { CARES, THEME, type Theme } from '../data/care'
+import { CARES, MEANS, THEME, type Theme } from '../data/care'
 import { scps } from '../data/scps'
 import type { View } from '../router'
 import { getMine } from '../store'
 import { askChoice, onAsk, WHEN, yes } from './care-ask'
+import { setLess } from './care-less'
 import { icons } from './icons'
 import { logoSvg } from './insignia'
 import { room, tr as x } from './room'
@@ -34,13 +35,15 @@ export function careView(id: string, then: () => void): View {
     main.innerHTML = `<section class="cw-s" aria-labelledby="cw-h">
       <header class="cw-t">${logoSvg()}<p><b>${T.org[L]}</b><span>${T.sub[L]}</span></p></header>
       <h1 id="cw-h">SCP-${id}</h1>
-      ${c.hush ? `<p class="cw-p">${T.hush[L]}</p>` : `<p class="cw-p">${T.has[L]}</p><ul class="cw-l">${list.map((t) => `<li${c.stop?.includes(t) ? '' : ' class="is-s"'}>${THEME[t][L]}</li>`).join('')}</ul>`}
+      ${c.hush ? `<p class="cw-p">${T.hush[L]}</p>` : `<p class="cw-p">${T.has[L]}</p><ul class="cw-l">${list.map((t) => `<li${c.stop?.includes(t) ? '' : ' class="is-s"'}>${THEME[t][L]}</li>`).join('')}${list.map((t) => MEANS[t] ? `<li class="cw-x">${MEANS[t][L]}</li>` : '').join('')}</ul>`}
       <p class="cw-f">${T.fic[L]}</p>${HARD.some((t) => list.includes(t)) ? `<p class="cw-f">${T.help[L]}</p>` : ''}
-      <div class="cw-a"><button type="button" class="cw-go">${T.go[L]}${icons.arrow}</button><a href="${lighter()}">${T.light[L]}</a></div>
+      <div class="cw-a"><button type="button" class="cw-go">${T.go[L]}${icons.arrow}</button>${c.less ? `<button type="button" class="cw-less">${c.less[L]}</button>` : ''}<a href="${lighter()}">${T.light[L]}</a></div>
       <details class="cw-w"><summary>${WHEN[L]}</summary>${askChoice(L)}</details>
     </section>`
     const click = (e: Event) => {
-      if (!(e.target as Element).closest('.cw-go')) return onAsk(e)
+      const go = (e.target as Element).closest('.cw-go, .cw-less')
+      if (!go) return onAsk(e)
+      if (c.less) setLess(id, go.matches('.cw-less'))
       yes(id)
       then()
     }

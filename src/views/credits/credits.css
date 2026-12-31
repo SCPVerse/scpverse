@@ -1,0 +1,47 @@
+/* root: .cred-page */
+/* Credits: an index panel on the console wall, in the monitor's own world. */
+.cred-page { min-height: 100dvh; background: var(--bg); }
+.cred { padding: clamp(28px, 6vh, 64px) clamp(14px, 4vw, 48px) clamp(64px, 10vh, 120px); }
+.cred:focus { outline: none; }
+.cred-panel { max-width: 1040px; margin: 0 auto; padding: clamp(24px, 4vw, 48px); color: var(--text); }
+.cred-h h1 { font: 800 clamp(2.4rem, 5vw, 4rem)/0.92 var(--f-cond); letter-spacing: 0.01em; text-transform: uppercase; color: var(--amber); text-wrap: balance; }
+.cred-intro { margin-top: 14px; max-width: 60ch; font: 400 17px/1.5 var(--f-ui); color: var(--text-2); }
+.cred section { margin-top: 44px; }
+.cred h2 { padding-bottom: 10px; border-bottom: 1px solid var(--line-2); font: 700 18px/1 var(--f-cond); letter-spacing: 0.08em; text-transform: uppercase; color: var(--amber); }
+.tbl { margin-top: 4px; }
+/* Same column grid in every table. */
+.cred thead th:nth-child(1) { width: 27%; }
+.cred thead th:nth-child(2) { width: 31%; }
+.cred thead th:nth-child(3) { width: 26%; }
+.cred thead th:nth-child(4) { width: 16%; }
+.cred td:nth-child(3), .cred tbody th { overflow-wrap: anywhere; }
+.cred table { width: 100%; table-layout: fixed; border-collapse: collapse; font: 400 15px/1.45 var(--f-ui); }
+.cred th, .cred td { text-align: left; vertical-align: top; padding: 11px 16px 11px 0; border-bottom: 1px solid var(--line); }
+.cred thead th { padding-top: 12px; font: 400 14px/1.2 var(--f-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-2); }
+.cred tbody th { font: 500 14px/1.45 var(--f-mono); color: var(--text); font-variant-numeric: tabular-nums; }
+.cred td:nth-child(3) { font: 400 14px/1.5 var(--f-mono); color: var(--text-2); }
+.cred a { color: var(--amber); display: inline-flex; align-items: center; gap: 5px; text-decoration-color: var(--line-2); } .cred td a { overflow-wrap: anywhere; min-width: 0; }
+.cred a .icon { width: 14px; height: 14px; }
+.cred a:hover { color: var(--text); text-decoration-color: currentColor; }
+.cred-p { margin-top: 14px; max-width: 62ch; font: 400 15px/1.55 var(--f-ui); color: var(--text-2); }
+.not { margin-top: 14px; display: grid; gap: 10px; }
+.not li { position: relative; padding-left: 24px; max-width: 72ch; font: 400 15px/1.55 var(--f-ui); color: var(--text-2); }
+.not li::before { content: ''; position: absolute; left: 0; top: 0.62em; width: 12px; height: 1px; background: var(--amber); }
+.cred-f { margin-top: 48px; }
+
+@media (max-width: 720px) {
+  .cred thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .cred table, .cred tbody { display: block; }
+  .cred tr { display: grid; gap: 3px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .cred th, .cred td { padding: 0; border: 0; }
+  .cred td[data-label]::before { content: attr(data-label) ': '; font: 400 14px/1.6 var(--f-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-2); }
+}
+
+/* I1: art from the SCP Wiki */
+.art-n { display: flex; align-items: center; gap: 12px; }
+.art-ic { width: 40px; height: 40px; flex: none; padding: 4px; background: #ece4d0; }
+.art-ic img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.cred small { display: block; margin-top: 3px; font: 400 14px/1.4 var(--f-ui); color: var(--text-2); }
+/* L3: the same page with the light on */
+html[data-light='light'] .cred-page { --bg: #f3e6cd; --bg-2: #fffaf0; --bg-3: #f6e2c0; --line: rgb(60 36 14 / 0.2); --line-2: rgb(60 36 14 / 0.42); --amber: #8a3a08; --amber-2: #7a4a1c; --text: #26190e; --text-2: #5a4632; --red: #b3261a; --red-ink: #a3271a; color: #26190e; }
+html[data-light='light'] .cred-page .cred-panel { background: #fffaf0; }

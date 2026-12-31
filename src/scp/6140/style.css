@@ -1,0 +1,77 @@
+/* root: .rd-6140 */
+/* SCP-6140 to read: one landscape, first at midnight and then in the morning. The night is deep blue with copper low on the horizon; the day is
+   mountain blue and orchard green. Every shape has its colour by day in --c and --o says how much of it the light lets through.
+   The Foundation speaks in Sofia Sans Extra Condensed, Dr. Jad-Leshal in EB Garamond. */
+.rd-6140 {
+  --pg: #121c39; --pi: #f6efe1; --pi2: #cfd3df; --pa: #f0b183; --pl: #4c5a80; --ph: 'Sofia Sans Extra Condensed', sans-serif; --pb: 'Sofia Sans', sans-serif;
+  --n-top: #121c39; --n-mid: #25376a; --n-low: #7a4836; --n-line: #b06a42; --nite: #080e20; --nite-f1: #1b2950; --nite-f2: #121c3a;
+  --d-top: #8fc3e6; --d-mid: #c3e0f0; --d-low: #f4e8cd; --d-line: #fbdca6; --blush: #f0b39a; --day-ink: #12273a; --sun-c: #fff6d8; --sun-y: 60; --dim: 0%; --shade: #1b2f52;
+  --foot: #e9f0dc; --foot-i: #17301f;
+  background: var(--pg); color: var(--pi); font: 400 20px/1.45 'Sofia Sans', sans-serif;
+}
+/* lights off: an early morning with the sun still behind the land. The sky turns blue and clearly lighter than the night, so it cannot be
+   taken for dusk, and stays deep enough for the pale words; the shapes keep almost all their colour. */
+html[data-light='dark'] .rd-6140 { --n-top: #0b1228; --n-mid: #1a2850; --n-low: #5f3a2f; --n-line: #925637; --nite: #050916; --nite-f1: #131d3c; --nite-f2: #0c1430; --d-top: #275584; --d-mid: #376a9a; --d-low: #5683a6; --d-line: #b4c6c6; --blush: #66709c; --day-ink: #fdf6e6; --sun-c: #ffd9a0; --sun-y: 0; --dim: 10%; --foot: #16291f; --foot-i: #e8efe0; }
+.rd-6140 :is(h1, h2, p) { margin: 0; } .rd-6140 .e-nb { white-space: nowrap; }
+
+.rd-6140 .e-world { --cam: 0; --low: 0; --mid: 0; --top: 0; --o: 0; --sun: 0; --step: 104vw; position: relative; display: grid; }
+.rd-6140 :is(.e-sky, .e-land, .e-flow) { grid-area: 1 / 1; min-width: 0; }
+.rd-6140 :is(.e-sky, .e-land) { position: sticky; top: 0; align-self: start; width: 100%; height: 100vh; height: 100svh; overflow: hidden; pointer-events: none; }
+.rd-6140 .e-sky { background: linear-gradient(
+  color-mix(in oklab, var(--d-top) calc(var(--top) * 100%), var(--n-top)),
+  color-mix(in oklab, color-mix(in oklab, var(--blush) calc(var(--mid) * (1 - var(--mid)) * 260%), var(--d-mid)) calc(var(--mid) * 100%), var(--n-mid)) 44%,
+  color-mix(in oklab, var(--d-low) calc(var(--low) * 100%), var(--n-low)) 74%,
+  color-mix(in oklab, var(--d-line) calc(var(--low) * 100%), var(--n-line)) 84%); }
+.rd-6140 .e-stars { position: absolute; inset: 0 0 60%; opacity: calc(0.7 * (1 - var(--mid))); background: radial-gradient(circle at 12% 30%, #dfe6fa 1.2px, transparent 1.8px), radial-gradient(circle at 34% 12%, #dfe6fa 1px, transparent 1.6px), radial-gradient(circle at 61% 44%, #dfe6fa 1px, transparent 1.6px), radial-gradient(circle at 78% 18%, #dfe6fa 1.4px, transparent 2px), radial-gradient(circle at 93% 52%, #dfe6fa 1px, transparent 1.6px); }
+.rd-6140 .e-sun { position: absolute; left: 76%; top: calc(92svh - var(--sun) * var(--sun-y) * 1svh - var(--low) * 14svh); width: clamp(84px, 11vw, 170px); aspect-ratio: 1; border-radius: 50%; background: var(--sun-c); box-shadow: 0 0 90px 50px color-mix(in srgb, var(--sun-c) 45%, transparent); opacity: calc(var(--low) * 1); }
+html[data-light='dark'] .rd-6140 .e-sun { top: 88svh; }
+
+/* the land, in front of the words. The words are gone before they get there: --fy is the height of the drawing, set block by block
+   on every scroll (read.ts), and the last stretch above it is the fade */
+.rd-6140 .e-b { mask-image: linear-gradient(#000 calc(var(--fy, 99999px) - 5svh), transparent var(--fy, 99999px)); }
+.rd-6140 .e-land { z-index: 2; }
+.rd-6140 .q { fill: color-mix(in oklab, color-mix(in oklab, var(--c), var(--shade) var(--dim)) calc(var(--o) * 100%), var(--nite)); }
+.rd-6140 .is-f1 .q { --nite: var(--nite-f1); } .rd-6140 .is-f2 .q { --nite: var(--nite-f2); }
+.rd-6140 .e-far { position: absolute; left: 0; bottom: 13svh; width: 240vw; height: 21svh; transform: translateX(calc(var(--cam) * -35vw)); }
+.rd-6140 .e-strip { position: absolute; inset: 0; transform: translateX(calc(var(--cam) * -1 * var(--step))); }
+.rd-6140 .e-at { position: absolute; inset: 0 auto 0 calc(var(--s) * var(--step)); width: 100vw; }
+.rd-6140 .e-ground { position: absolute; left: -10vw; bottom: 0; width: calc(var(--step) * 4 + 120vw); height: 20svh; } .rd-6140 .e-soil { display: block; width: 100%; height: 100%; }
+.rd-6140 .e-fig { position: absolute; left: 74%; bottom: 17svh; height: min(68svh, 43vw); aspect-ratio: 1; transform: translateX(-50%); overflow: visible; }
+.rd-6140 .is-sign { height: 46svh; } .rd-6140 .is-sign text { font: 700 98px 'Sofia Sans', sans-serif; }
+.rd-6140 :is(.is-heroes, .is-orchard) { height: min(66svh, 42vw); }
+.rd-6140 .e-street { position: absolute; left: 50%; bottom: 5svh; height: max(34svh, 24vw); transform: translateX(-50%); overflow: visible; }
+.rd-6140 .is-still .e-at { left: 0; }
+
+/* the words, in the sky */
+.rd-6140 .e-flow { z-index: 1; padding: 0 0 60vh; }
+.rd-6140 .e-b { box-sizing: content-box; width: min(600px, 42vw); margin-left: clamp(24px, 6vw, 110px); padding-bottom: 50vh; }
+.rd-6140 .is-n { color: var(--pi); font: 500 clamp(27px, 2.5vw, 38px)/1.2 'Sofia Sans Extra Condensed', sans-serif; letter-spacing: 0.004em; }
+.rd-6140 .is-first { width: min(700px, 46vw); padding-top: max(92px, 13vh); }
+.rd-6140 .e-name { color: var(--pa); font: 600 clamp(22px, 1.8vw, 28px)/1.2 'Sofia Sans Extra Condensed', sans-serif; }
+.rd-6140 h1 { margin: 12px 0 22px; font: 800 clamp(42px, 5.1vw, 82px)/0.95 'Sofia Sans Extra Condensed', sans-serif; letter-spacing: -0.005em; text-wrap: balance; }
+.rd-6140 .e-risk { margin-top: 24px; } .rd-6140 .e-risk b { display: block; margin-top: 2px; color: var(--pa); font: 800 clamp(64px, 8vw, 128px)/0.86 'Sofia Sans Extra Condensed', sans-serif; } .rd-6140 .e-risk:has(+ .e-risk) b, .rd-6140 .e-risk + .e-risk b { font-size: clamp(48px, 5.4vw, 92px); } .rd-6140 .e-risk + .e-risk b { color: #fff; }
+.rd-6140 .e-sign { margin-top: 18px; color: var(--pa); }
+.rd-6140 .is-alert { width: auto; padding-bottom: 44vh; } .rd-6140 .is-alert p { font: 800 clamp(58px, 8.4vw, 140px)/0.92 'Sofia Sans Extra Condensed', sans-serif; }
+.rd-6140 .is-d { color: var(--day-ink); font: 400 clamp(23px, 2.05vw, 32px)/1.32 'EB Garamond', serif; } .rd-6140 .is-d p + p { margin-top: 0.7em; }
+.rd-6140 .is-dawn { width: auto; } .rd-6140 .is-dawn h2 { font: 400 clamp(52px, 7vw, 116px)/1 'EB Garamond', serif; letter-spacing: -0.02em; }
+.rd-6140 .is-plea { padding-bottom: 0; font-size: clamp(36px, 4.6vw, 76px); line-height: 1.04; letter-spacing: -0.015em; }
+
+.rd-6140 .e-foot { position: relative; z-index: 3; padding: 74px clamp(24px, 6vw, 110px) 100px; background: var(--foot); color: var(--foot-i); font-size: 18px; }
+.rd-6140 .e-cols { display: grid; grid-template-columns: 1.1fr 1fr; gap: 44px 80px; max-width: 1240px; } .rd-6140 .e-file { margin-bottom: 30px; font: 400 clamp(24px, 2vw, 30px)/1.3 'EB Garamond', serif; }
+.rd-6140 .e-small { max-width: 78ch; margin-top: 54px; font-size: 16px; } .rd-6140 .e-small p + p { margin-top: 10px; } .rd-6140 .e-links { display: flex; flex-wrap: wrap; gap: 0 24px; }
+.rd-6140 .rp-next { display: block; margin-bottom: 28px; font-size: 22px; line-height: 1.3; text-underline-offset: 4px; } .rd-6140 .rp-next b { display: block; font: 800 44px/1 'Sofia Sans Extra Condensed', sans-serif; } .rd-6140 .rp-nw { display: block; font-size: 18px; } .rd-6140 .e-then { display: block; margin-bottom: 4px; font-size: 16px; font-weight: 600; } .rd-6140 .rp-kin span { display: block; }
+
+.rd-6140 .is-sign { max-height: 34vw; }
+@media (max-width: 900px) {
+  /* the street is wider than the screen here, so the places stand further apart */
+  .rd-6140 .e-world { --step: 260vw; } .rd-6140 .e-flow { padding-bottom: 70vh; }
+  .rd-6140 .e-b { width: auto; margin: 0 26px; padding-bottom: 46vh; } .rd-6140 .is-first { padding-top: 88px; }
+  /* lower and a little smaller than the screen would take, so that there is sky to read in above them; the ground goes down with them,
+     or it would cover the foot of the monument */
+  .rd-6140 .e-fig.e-fig { left: 50%; height: min(34svh, 96vw); bottom: 12svh; } .rd-6140 .e-fig.is-sign { height: min(35svh, 80vw); max-height: none; }
+  .rd-6140 .e-far { height: 14svh; bottom: 14svh; } .rd-6140 .e-ground { height: 17svh; } .rd-6140 .e-street { bottom: 10svh; height: 39svh; }
+  .rd-6140 .is-n { font-size: 25px; } .rd-6140 h1 { font-size: 43px; } .rd-6140 .is-d { font-size: 22px; } .rd-6140 .is-alert { width: auto; padding-bottom: 42vh; } .rd-6140 .is-plea { padding-bottom: 0; font-size: 40px; }
+  .rd-6140 .e-risk { margin-top: 14px; }
+  .rd-6140 .e-cols { grid-template-columns: 1fr; }
+}
+@media (max-width: 370px) { .rd-6140 .is-d:not(.is-plea) { font-size: 20px; } }

@@ -1,0 +1,4 @@
+/* root: everywhere */
+.sfr.fr-1281.is-full .fr-pic img { object-position: 50% 0; }
+.sfr.fr-1281.is-full .fr-t { align-self: end; width: auto; justify-self: stretch; margin: 0; padding: 0 clamp(18px, 5vw, 84px) 56px; background: none; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) auto; align-items: center; column-gap: clamp(24px, 4vw, 70px); } .sfr.fr-1281.is-full .fr-l { grid-column: 2; }
+@media (max-width: 860px) { .sfr.fr-1281.is-full .fr-h { grid-template-rows: 270px auto; } .sfr.fr-1281.is-full .fr-pic { background: #050c17; } .sfr.fr-1281.is-full .fr-pic img { top: 46px; } .sfr.fr-1281.is-full .fr-t { grid-template-columns: minmax(0, 1fr); padding: 18px 18px 30px; } .sfr.fr-1281.is-full .fr-l { grid-column: 1; } }

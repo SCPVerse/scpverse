@@ -1,3 +1,4 @@
+/* root: .bn */
 /* S3: the examination bench. A black work surface, one lamp, paper for the report. */
 .bn { --bn: #17191b; min-height: 100dvh; background: var(--bn); color: #eceff0; }
 .bn .topbar { background: #101213; }

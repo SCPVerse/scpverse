@@ -1,12 +1,13 @@
 // U16 + A17, at build time only: one real page per room and per SCP, with its own title and picture (whoever makes a link
 // preview does not run the site), and the service worker with this build's file list.
 import { createHash } from 'node:crypto'
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname } from 'node:path'
 import type { Plugin } from 'vite'
-import { placeName, rooms, slug } from '../src/data/rooms'
+import { inside, placeName, rooms, slug } from '../src/data/rooms'
 import { paperHtml, privacy, terms } from '../src/data/legal'
 import { DOORS } from '../src/i18n/doors'
+import { folders } from './folders'
 import { blockOf, shorts } from './short'
 
 /** Set SITE_URL when publishing (https://example.com/): pictures in previews need a full address. */
@@ -56,7 +57,7 @@ export function pages(): Plugin {
       const entry = Object.values(bundle).find((f) => f.type === 'chunk' && f.isEntry)
       // the home page is a file of its own: kept from the first visit, so the site opens without internet
       const at = (f: string) => { const c = bundle[f]; return c?.type === 'chunk' ? c : undefined }
-      const home = Object.values(bundle).find((f) => f.type === 'chunk' && f.moduleIds.some((m) => m.replace(/\\/g, '/').endsWith('src/views/monitor.ts')))
+      const home = Object.values(bundle).find((f) => f.type === 'chunk' && f.moduleIds.some((m) => m.replace(/\\/g, '/').endsWith('src/views/monitor/index.ts')))
       const seen = new Set<string>()
       // a piece made only of styles is dropped at the end of the build: naming it here would stop the whole install
       const onlyCss = (f: string) => !!at(f)?.moduleIds.length && at(f)!.moduleIds.every((m) => /\.css(\?|$)/.test(m))
@@ -84,21 +85,30 @@ export function pages(): Plugin {
         writeFileSync(`${dir}/${path}.html`, bare.replace('</head>', () => `  <title>${esc(title)}</title>\n    <meta name="description" content="${esc(line)}" />\n    ${tags(title, line, p, own)}\n  </head>`).replace('<div id="app"></div>', () => `<div id="app">${inside}</div>`))
       }
       const said = (r: (typeof rooms)[number], L: Lang): [string, string] => [`${r.name[L]} · SCPVerse`, `${r.line[L]}.`]
-      for (const r of rooms) if (r.href !== '/') write(r.href.slice(1), said(r, 'en'), said(r, 'pt-BR'), pic(slug(r.href)))
+      for (const r of [...rooms, ...inside]) if (r.href !== '/') write(r.href.slice(1), said(r, 'en'), said(r, 'pt-BR'), pic(slug(r.href)))
       // the game behind a cover: whoever copies its address sends the picture and the name of that SCP. For a search it is the page itself
       for (const r of rooms) {
         const n = /^\/scp\/(\d+)$/.exec(r.href)?.[1]
         if (n && !['2521', '055'].includes(n)) write(`play/${n}`, said(r, 'en'), said(r, 'pt-BR'), pic(slug(r.href)), '', `scp/${n}`)
       }
       // pages to read: the name and the line come from the file itself, which only the browser can run
-      for (const f of readdirSync('src/views/read')) {
-        const n = /^r(\d+)\.ts$/.exec(f)?.[1]
-        if (!n || existsSync(`${dir}/scp/${n}.html`)) continue
-        const s = readFileSync(`src/views/read/${f}`, 'utf8')
+      const reads = folders().filter((n) => existsSync(`src/scp/${n}/read.ts`))
+      for (const n of reads) {
+        if (existsSync(`${dir}/scp/${n}.html`)) continue
+        const s = readFileSync(`src/scp/${n}/read.ts`, 'utf8')
         const say = (k: string) => new RegExp(`^ {2,4}${k}: x\\('((?:[^'\\\\]|\\\\.)*)',\\s*'((?:[^'\\\\]|\\\\.)*)'`, 'm').exec(s)?.slice(1).map((t) => t.replace(/\\(.)/g, '$1'))
         const [name, hook] = [say('name'), say('hook')]
-        if (!name || !hook) throw new Error(`pages: src/views/read/${f} has no name or hook that can be read here`)
+        if (!name || !hook) throw new Error(`pages: src/scp/${n}/read.ts has no name or hook that can be read here`)
         write(`scp/${n}`, [`SCP-${n}, ${name[0]} · SCPVerse`, hook[0]], [`SCP-${n}, ${name[1]} · SCPVerse`, hook[1]], pic(`scp-${n}`))
+      }
+      // the stories of the wiki that can be read here whole: the original comes first for a search, so each one points to its page there,
+      // and none is on the map of the site
+      const parts = JSON.parse(readFileSync('src/tales/antimemetics/index.json', 'utf8')) as Record<string, { title: string }>
+      for (const [s, { title }] of Object.entries(parts)) {
+        const at = `tale/antimemetics/${s}`
+        write(at, [`${title}, by qntm · SCPVerse`, 'One part of “There Is No Antimemetics Division”, by qntm, whole and in English, under CC BY-SA 3.0.'], [`${title}, de qntm · SCPVerse`, 'Uma parte de “There Is No Antimemetics Division”, de qntm, inteira e em inglês, sob CC BY-SA 3.0.'], pic('tale-antimemetics'))
+        const f = `${dir}/${at}.html`
+        writeFileSync(f, readFileSync(f, 'utf8').replace(/<link rel="(?:canonical|alternate)"[^>]*>\s*/g, '').replace('</head>', () => `<link rel="canonical" href="https://scp-wiki.wikidot.com/${s}" />\n  </head>`))
       }
       const doors: [string, string, string][] = [
         ['first', 'Never heard of it? Four short sentences say what the SCP Foundation is, and three doors show where to start.', 'Nunca ouviu falar? Quatro frases curtas dizem o que é a Fundação SCP, e três portas mostram por onde começar.'],
@@ -130,14 +140,15 @@ export function pages(): Plugin {
       mkdirSync(`${dir}/data/cards`, { recursive: true })
       for (const b in blocks) writeFileSync(`${dir}/data/cards/${b}.json`, JSON.stringify(blocks[b]))
       const all = [...readFileSync('src/main.ts', 'utf8').matchAll(/^ {4}'(\/[\w/-]*)(\*?)':/gm)]
-      const exact = all.filter((m) => !m[2]).map((m) => m[1]), under = all.filter((m) => m[2]).map((m) => m[1])
+      // a part of a story that does not exist is nobody's address: the sixteen that do are pages made above
+      const exact = all.filter((m) => !m[2]).map((m) => m[1]), under = all.filter((m) => m[2] && m[1] !== '/tale/antimemetics/').map((m) => m[1])
       if (exact.length < 30 || !under.includes('/scp/')) throw new Error('pages: the list of routes in src/main.ts has another shape now')
       const html = bare.replace('</head>', () => `  <title>%TITLE%</title>\n    <meta name="description" content="%LINE%" />\n    ${tags('%TITLE%', '%LINE%', '%PIC%', '%PATH%', '%AT%', ['%HERE%', '%THERE%'])}\n  </head>`)
       writeFileSync(`${dir}/data/cards/shell.json`, JSON.stringify({ exact, under, html, home: HOME, pic: { en: pic('home'), 'pt-BR': picPt('home') } }))
       writeFileSync(`${dir}/data/cards/pt.json`, JSON.stringify(made))
       // only the pages made here: what a search engine is asked to come and read
       if (SITE.length > 1) {
-        const list = ['', ...rooms.filter((r) => r.href !== '/').map((r) => r.href.slice(1)), ...readdirSync('src/views/read').flatMap((f) => { const n = /^r(\d+)\.ts$/.exec(f)?.[1]; return n ? [`scp/${n}`] : [] }), ...doors.map(([p]) => p), 'privacy', 'terms', 'privacidade', 'termos']
+        const list = ['', ...[...rooms, ...inside].filter((r) => r.href !== '/').map((r) => r.href.slice(1)), ...reads.map((n) => `scp/${n}`), ...doors.map(([p]) => p), 'privacy', 'terms', 'privacidade', 'termos']
         // the two papers written in Portuguese are pages of their own: they have no other address
         const lone = new Set(['privacidade', 'termos'])
         const both = (p: string) => ([['en', ''], ['pt', PT], ['x-default', '']] as const).map(([l, d]) => `<xhtml:link rel="alternate" hreflang="${l}" href="${SITE}${d}${p}"/>`).join('')

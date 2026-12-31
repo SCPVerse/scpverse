@@ -5,11 +5,18 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "lists": "node tools/folders.ts && node tools/map.ts",
+    "map": "node tools/map.ts",
+    "new": "node tools/new.cjs",
+    "where": "node tools/where.cjs",
+    "outline": "node tools/outline.cjs",
+    "paths": "node tools/check/paths.cjs",
+    "check": "node tools/check/scp.cjs",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "predev": "node scripts/copy-mediapipe.mjs",
-    "prebuild": "node scripts/copy-mediapipe.mjs"
+    "predev": "node tools/folders.ts && node tools/map.ts && node scripts/copy-mediapipe.mjs",
+    "prebuild": "node tools/folders.ts && node tools/map.ts && node scripts/copy-mediapipe.mjs"
   },
   "dependencies": {
     "@mediapipe/tasks-vision": "1.4.0",

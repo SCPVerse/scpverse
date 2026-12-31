@@ -40,11 +40,11 @@ const visit = (page: string) => {
   if (pageAt() !== page || page.startsWith('/scp/')) return
   // the trial of /prova/visitas, while developing: only the one chosen there comes
   const who = import.meta.env.DEV ? tab.get('visitas') : null
-  if (who) return void (isCalm() || page.startsWith('/prova/') || Promise.all([import('./visitor'), import('../views/visitors')]).then(([v, w]) => v.arrive(w.WHO[who]())))
+  if (who) return void (isCalm() || page.startsWith('/prova/') || Promise.all([import('./visitor'), import('../views/walk/visitors')]).then(([v, w]) => v.arrive(w.WHO[who]())))
   // SCP-1370 stands on every page that has an empty corner, until somebody takes him back
-  if (loose()) return void import('../views/pages/scp1370-room').then((m) => m.standOff())
+  if (loose()) return void import('../scp/1370/room').then((m) => m.standOff())
   const k = caller(page)
-  if (k) void Promise.all([import('./visitor'), import('../views/visitors')]).then(([v, w]) => { if (pageAt() === page) void v.arrive(w.WHO[k](), { met: () => came(k), sent: notToday }) })
+  if (k) void Promise.all([import('./visitor'), import('../views/walk/visitors')]).then(([v, w]) => { if (pageAt() === page) void v.arrive(w.WHO[k](), { met: () => came(k), sent: notToday }) })
 }
 export function bindTrace(): void {
   draw()

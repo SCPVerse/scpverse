@@ -1,4 +1,0 @@
-.sfr.fr-914.is-left .fr-pic { margin: 84px 0 40px clamp(0px, 2vw, 32px); } .sfr.fr-914.is-left .fr-pic img { object-fit: contain; }
-@keyframes fr-914 { to { transform: rotate(1turn); } }
-@media (max-width: 860px) { .sfr.fr-914.is-left .fr-pic { margin: 70px 14px 6px; } }
-.sfr.fr-914 { background: var(--pg); }

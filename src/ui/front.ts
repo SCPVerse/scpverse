@@ -2,7 +2,7 @@
 // (play-things.ts), and then the page made for that SCP (`page`) with both again at the end. Without `page`, the file in short.
 // The game itself has the address /play/NNN (src/address.ts) and is not touched: this page only borrows its colours, its
 // letters and its file, so it looks like the front of that game and of no other.
-//   src/views/front/fNNN.ts   what is written here, the layout, and the page's own dressing (fNNN.css)
+//   src/scp/NNN/front.ts   what is written here, the layout, and the page's own dressing (front.css beside it)
 //   public/capa/NNN.webp      the picture, taken from the game by tools/check/capa.cjs (NNN-en.webp when it has words in it)
 import './front-more.css'
 import { tapeArt } from '../views/tapes/cassette'

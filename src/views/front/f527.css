@@ -1,5 +1,0 @@
-/* The words are a page of the newspaper he is reading: a masthead between rules, and a big first letter. */
-.sfr.fr-527.is-left .fr-h { --pg: #f4eedf; --pi: #231f1c; --pi2: #57493f; color: var(--pi); }
-.sfr.fr-527.is-left .fr-t { align-self: stretch; align-content: center; background: #f4eedf; }
-.sfr.fr-527.is-left .fr-t h1 { padding: 0.16em 0 0.2em; border-block: 7px double #231f1c; }
-.sfr.fr-527.is-left .fr-w::first-letter { float: left; margin: 0.06em 0.1em 0 0; font: 800 3.1em/0.78 var(--ph); }

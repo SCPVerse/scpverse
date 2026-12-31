@@ -1,0 +1,101 @@
+/* root: .sp-035 */
+/* SCP-035: a pale lead cell under cold light, and, for as long as somebody looks at the mask, a small warm theatre box the
+   colour of wine with nothing in it but a white face. */
+.sp-035 { --pg: #d3dad6; --pi: #1b292b; --pi2: #43524f; --pa: #7d1f3b; --pl: rgb(27 41 43 / 0.4); --ph: 'Didot', 'Bodoni 72', 'Bodoni MT', 'Noto Serif Display', 'Noto Serif', Georgia, serif; --pb: 'Sofia Sans', system-ui, sans-serif; background: #d3dad6; }
+.sp-035 .sp-top { transition: color 700ms; }
+.sp-035:is([data-ph='near'], [data-ph='eyes'], [data-ph='dark']) .sp-top { --pi: #f8ebe0; --pi2: #e5cfc6; --pg: #2c0d18; --pa: #ffc9b0; --pl: rgb(248 235 224 / 0.5); color: #f8ebe0; }
+.pm { position: relative; height: 100svh; min-height: 560px; max-height: 1100px; overflow: hidden; background: #b9c3bf; color: #1b292b; font-family: var(--pb); user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.pm [hidden] { display: none !important; }
+.pm button { font: 700 18px/1.15 var(--pb); color: inherit; border: 0; background: none; border-radius: 0; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.pm :focus-visible { outline: 3px solid #7d1f3b; outline-offset: 3px; }
+.pm-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+
+/* the room keeps everything that is done in it */
+.pm-shade { transition: transform 420ms ease-out; } .pm-bar { transition: transform 220ms ease-out; }
+.is-held .pm-shade, .is-held .pm-bar, .is-doing .pm-shade, .is-doing .pm-bar { transition: none; }
+.pm-pool { transition: opacity 600ms; } .pm-pool.is-wall { opacity: 0; } .has-lamp .pm-pool { opacity: 0.12; } .has-lamp .pm-pool.is-wall { opacity: 1; }
+.pm-hand, .pm-fell, .pm-print { opacity: 0; } .has-glass .pm-hand, .has-ear .pm-fell { opacity: 1; } .pm-print { transition: opacity 500ms; } .pm-print.is-on { opacity: 0.85; }
+.pm-needle { transform-origin: -200px 563px; transform: rotate(-42deg); transition: transform 180ms; }
+.pm-rec.is-heard .pm-needle { animation: pm-needle 620ms ease-in-out infinite alternate; } @keyframes pm-needle { 0% { transform: rotate(-16deg); } 45% { transform: rotate(26deg); } 70% { transform: rotate(2deg); } 100% { transform: rotate(34deg); } }
+.pm-reel { animation: pm-reel 8s steps(16) infinite; } @keyframes pm-reel { to { transform: rotate(360deg); } }
+.sp-035:not([data-ph='line'], [data-ph='back']) .pm-reel { animation-play-state: paused; }
+
+/* what looking at it does to the rest */
+.pm-warm { position: absolute; inset: 0; pointer-events: none; opacity: var(--near, 0); transition: opacity 1400ms ease; background: radial-gradient(ellipse 36vw 100% at var(--cx, 50%) var(--cy, 34%), rgb(74 18 38 / 0) 0 46%, rgb(66 16 34 / 0.72) 78%, #35101d 100%); }
+.pm { --cx: 30%; --cy: 50%; }
+
+/* the thing it asks for */
+.pm-do { position: absolute; left: 0; top: 0; padding: 0 !important; touch-action: none !important; cursor: grab !important; }
+.pm-do::before { content: ''; position: absolute; inset: 4%; border-radius: 46%; border: 3px solid #ffe3b0; box-shadow: 0 0 22px 4px rgb(255 214 150 / 0.55), inset 0 0 18px rgb(255 214 150 / 0.4); animation: pm-lit 2.4s ease-in-out infinite alternate; }
+.pm-do[data-k='glass']::before { border-radius: 10px; inset: 0; }
+@keyframes pm-lit { from { opacity: 0.45; } to { opacity: 1; } }
+.pm-do span, .pm-ear span { position: absolute; left: 50%; top: calc(100% + 6px); translate: -50% 0; padding: 7px 13px 8px; background: #fff1da; color: #3b0f1e; font-size: 17px; white-space: nowrap; pointer-events: none; }
+.pm-do[data-k='glass'] span { top: auto; bottom: 12px; } .pm-do:is([data-k='l1'], [data-k='l2'], [data-k='l3']) span { top: auto; bottom: calc(100% + 4px); }
+.is-held .pm-do span, .is-doing .pm-do span, .is-doing .pm-do::before, .is-held .pm-ear span { visibility: hidden; } .is-held .pm-do, .is-held .pm-ear { cursor: grabbing !important; }
+.pm-ear { position: absolute; z-index: 2; left: 0; top: 0; width: 104px; padding: 0 !important; transition: transform 260ms ease-out; touch-action: none !important; cursor: default !important; }
+.pm-ear:not(.is-lit) { pointer-events: none; } .is-held .pm-ear, .is-doing .pm-ear { transition: none; }
+.pm-ear svg { display: block; width: 100%; transform: scaleX(-1); } .pm-ear.is-lit { cursor: grab !important; } .pm-ear.is-lit svg { filter: drop-shadow(0 0 3px #ffe3b0) drop-shadow(0 0 10px rgb(255 214 150 / 0.8)); }
+.pm-ear span { left: 12px; translate: 0 0; top: auto; bottom: calc(100% + 6px); } .pm-ear:not(.is-lit) span { display: none; }
+.pm-fix { position: absolute; left: 0; top: 0; z-index: 2; padding: 0 !important; }
+.pm-fix b { position: absolute; left: 50%; top: 50%; translate: -50% -50%; padding: 8px 13px 9px; background: #1b292b; color: #f3f6f2; font-size: 17px; font-weight: 700; white-space: nowrap; } .pm-fix:hover b { background: #7d1f3b; }
+
+/* the words: beside it, or under it on a phone */
+.pm-panel { position: absolute; z-index: 3; right: clamp(24px, 4.4vw, 84px); top: 52%; translate: 0 -50%; width: min(35vw, 540px); display: flex; flex-direction: column; gap: 20px; }
+/* from the line it is a plate on the wall; up close there is no wall */
+.sp-035:is([data-ph='line'], [data-ph='back']) .pm-panel { padding: 30px 34px 32px; background: #e8eeea; box-shadow: inset 0 0 0 3px #fff, 0 0 0 3px #7d8a88, 0 10px 0 -2px rgb(60 74 72 / 0.35); }
+.pm-title p { font-size: 20px; font-weight: 700; } .pm-title h1 { margin-top: 8px; font: 400 clamp(40px, 4.1vw, 64px)/1.02 var(--ph); letter-spacing: -0.02em; }
+.sp-035:not([data-ph='line']) .pm-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.pm-say { font: 400 clamp(28px, 2.55vw, 40px)/1.24 var(--ph); text-wrap: pretty; min-height: 0; } .pm-say:empty, .pm-ir:empty { display: none; }
+.sp-035[data-ph='near'] .pm-say { color: #fff3e8; min-height: 5em; } .sp-035[data-ph='eyes'] .pm-say { color: #fff3e8; }
+.pm-say i { font-style: normal; animation: pm-word 420ms ease both; animation-delay: calc(var(--i) * 62ms); } @keyframes pm-word { from { opacity: 0; } }
+.sp-035[data-ph='back'] .pm-say { font-size: clamp(22px, 1.9vw, 29px); font-style: italic; }
+.pm-ir { font-size: 20px; line-height: 1.35; font-weight: 500; } .pm-ir b { display: block; font-size: 16px; font-weight: 700; color: #1f625e; }
+.sp-035:is([data-ph='near'], [data-ph='dark']) .pm-ir { color: #dff3ee; } .sp-035:is([data-ph='near'], [data-ph='dark']) .pm-ir b { color: #9ed6cd; }
+.pm-acts { display: flex; flex-wrap: wrap; gap: 12px; }
+.pm-b { min-height: 52px; padding: 12px 22px 13px !important; }
+.pm-b.is-main { background: #7d1f3b; color: #fff6ee; } .pm-b.is-main:hover { background: #5f142a; }
+.pm-b.pm-out { box-shadow: inset 0 0 0 2px #1b292b; } .pm-b.pm-out:hover { background: #1b292b; color: #f3f6f2; }
+/* one step back never fades, whatever the other answer does */
+.pm-b.pm-back { background: #e3ebe7; color: #1b292b; } .pm-b.pm-back:hover { background: #fff; }
+.pm-b.pm-no { color: #fff3e8 !important; box-shadow: inset 0 0 0 2px #fff3e8; } .pm-b.pm-no:hover { background: rgb(255 243 232 / 0.16); }
+.pm-b.pm-no[data-soft='3'] { box-shadow: inset 0 0 0 1px #fff3e8; font-weight: 500; } .pm-b.pm-no:is([data-soft='4'], [data-soft='5']) { box-shadow: none; font-weight: 400; text-decoration: underline; text-decoration-style: dotted; text-underline-offset: 6px; }
+.sp-035:is([data-ph='near'], [data-ph='eyes'], [data-ph='dark']) .pm :focus-visible { outline-color: #ffe3b0; }
+
+/* from inside, and the dark */
+.pm-eyes { position: absolute; inset: 0; z-index: 2; background: #33131d; opacity: 0; visibility: hidden; transition: opacity 1100ms ease, visibility 0s 1100ms; } .pm-eyes { overflow: hidden; } .pm-eyes svg { width: 100%; height: 84%; display: block; overflow: visible; }
+.sp-035[data-ph='eyes'] .pm-panel { right: 0; left: 0; top: auto; bottom: 7%; translate: none; width: auto; padding: 0 24px; text-align: center; }
+.sp-035[data-ph='eyes'] .pm-eyes { opacity: 1; visibility: visible; transition: opacity 1100ms ease; }
+.pm-night { position: absolute; inset: 0; z-index: 2; background: #0b1112; opacity: 0; visibility: hidden; transition: opacity 500ms ease; } .is-shut .pm-night, .sp-035[data-ph='dark'] .pm-night { opacity: 1; visibility: visible; }
+/* the light under the door */
+.pm-night i { position: absolute; left: 22%; top: 24%; width: min(17vw, 210px); height: 46%; border: solid #cfe2d9; border-width: 3px 3px 6px; box-shadow: 0 10px 60px 4px rgb(207 226 217 / 0.3); opacity: 0; transition: opacity 1200ms 600ms; } .sp-035[data-ph='dark'] .pm-night i { opacity: 0.9; }
+
+/* what the recorder heard */
+.pm-end { position: absolute; z-index: 5; inset: 0; margin: auto; width: min(1000px, calc(100% - 28px)); height: fit-content; max-height: calc(100% - 96px); top: 60px; overflow: auto; overscroll-behavior: contain; padding: 28px clamp(20px, 4vw, 44px) 26px; background: #fdfcf6; color: #1b292b; box-shadow: 0 24px 70px rgb(20 32 32 / 0.5); animation: pm-paper 620ms cubic-bezier(0.2, 0.8, 0.3, 1); }
+@keyframes pm-paper { from { opacity: 0; transform: translateY(50px); } }
+.pm-end h2 { font: 400 36px/1.08 var(--ph); } .pm-end h2:focus { outline: none; } .pm-sub { margin-top: 6px; font-size: 17px; color: #43524f; }
+.pm-tape { list-style: none; margin: 18px 0 0; padding: 14px 0; border-block: 1px solid #a9b5b0; font-size: 17px; line-height: 1.25; color: #4b5956; display: grid; gap: 6px; align-content: start; }
+.pm-end li { display: grid; grid-template-columns: 7.4em 1fr; align-items: baseline; gap: 12px; } .pm-end small { font-size: 16px; text-align: right; }
+.pm-end .is-me span { font: 400 23px/1.2 var(--ph); color: #1b292b; }
+.pm-note { margin-top: 16px; font-size: 19px; line-height: 1.38; font-weight: 500; color: #174c49; display: grid; gap: 9px; } .pm-by { font-size: 16px; font-weight: 700; }
+.pm-again { margin-top: 20px; }
+@media (min-width: 820px) and (min-aspect-ratio: 1 / 1) { .pm-two { display: grid; grid-template-columns: 1.1fr 1fr; gap: 0 48px; align-items: start; } .pm-tape { border-bottom: 0; } .pm-note { padding-top: 14px; border-top: 1px solid #a9b5b0; margin-top: 18px; } }
+.sp-035[data-ph='end'] :is(.pm-panel, .pm-ear) { visibility: hidden; }
+
+@media (max-width: 819px), (max-aspect-ratio: 1 / 1) {
+  .pm { --cx: 50%; --cy: 32%; }
+  .pm-warm { background: radial-gradient(ellipse 84% 50% at 50% 33%, rgb(74 18 38 / 0) 0 46%, rgb(66 16 34 / 0.78) 82%, #35101d 100%); }
+  .pm-panel { right: 0; left: 0; top: auto; bottom: 0; translate: none; width: auto; gap: 12px; padding: 16px 18px 16px; background: #dfe5e1; transition: background 700ms; }
+  .sp-035:is([data-ph='line'], [data-ph='back']) .pm-panel { padding: 16px 18px; box-shadow: 0 -3px 0 #7d8a88; }
+  .sp-035:is([data-ph='near'], [data-ph='eyes']) .pm-panel { background: #35101d; } .sp-035[data-ph='dark'] .pm-panel { background: none; }
+  .pm-title p { font-size: 17px; } .pm-title h1 { margin-top: 3px; font-size: 32px; }
+  .pm-say { font-size: 23px; line-height: 1.24; } .sp-035[data-ph='near'] .pm-say { min-height: 5em; } .sp-035[data-ph='back'] .pm-say { font-size: 20px; } .pm-ir { font-size: 17px; line-height: 1.3; }
+  .pm-acts { min-height: 104px; gap: 8px; display: grid; justify-items: end; align-content: end; }
+  .pm-b { min-height: 48px; padding: 8px 16px 9px !important; font-size: 17px !important; }
+  /* the offer of sound is born in the lower left corner: nothing to be pressed goes there */
+  .pm-b { justify-self: end; max-width: calc(100% - 200px); } .pm[data-l='en'] .pm-b { max-width: calc(100% - 217px); } .sp-035:not([data-ph='line']) .pm .pm-b:is(.pm-no, .pm-go, .pm-again) { max-width: 100%; }
+  .pm-ear { width: 70px; } .pm-end { padding: 20px 20px 18px; max-height: calc(100% - 82px); top: 62px; bottom: 10px; } .pm-end h2 { font-size: 30px; } .pm-end .is-me span { font-size: 21px; } .pm-end li { grid-template-columns: 6.4em 1fr; } .pm-note { font-size: 18px; }
+  .pm-night i { left: 36%; top: 16%; width: 28%; height: 40%; }
+}
+@media (max-width: 380px) { .pm-say { font-size: 21px; } .pm-title h1 { font-size: 29px; } }
+@media (min-width: 820px) and (max-height: 620px) and (min-aspect-ratio: 1 / 1) { .pm-title h1 { font-size: 40px; } .pm-say { font-size: 26px; } }
+.calm .pm-say i, .calm .pm-end { animation: none; } .calm .pm-do::before { animation: none; } .calm .pm-reel { animation: none; } .calm .pm-rec.is-heard .pm-needle { animation: none; transform: rotate(12deg); }

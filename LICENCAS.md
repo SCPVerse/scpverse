@@ -213,6 +213,8 @@ Artigos lidos em 2026-12-23. Resumos, frases e simulações são do SCPVerse, so
 | SCP-914 | Dr Gears | CC BY-SA 3.0 | página própria, câmera, alerta |
 | SCP-999 | ProfSnider | CC BY-SA 3.0 | página própria, câmera, alerta |
 | SCP-426 | Flah | CC BY-SA 3.0 | bancada |
+| SCP-4749 | Connor MacWarren | CC BY-SA 3.0 | balcão de entrada; frase própria |
+| SCP-3925 | ModernMajorGeneral | CC BY-SA 3.0 | balcão de entrada; formulário próprio |
 | SCP-005 | Unknown Author (autoria desconhecida na wiki) | CC BY-SA 3.0 | bancada |
 | SCP-500 | snorlison | CC BY-SA 3.0 | bancada |
 | Lista de fichas (`public/data/files.json`): títulos, classes, etiquetas, datas e ligações | SCP Wiki, via scp-data (repositório sem arquivo de licença; dados da wiki) e listas de séries da wiki; baixada em 2026-12-23 | CC BY-SA 3.0 | fichário, fichas, quadro, teste de gosto |
@@ -252,6 +254,7 @@ Artigos lidos em 2026-12-23. Resumos, frases e simulações são do SCPVerse, so
 | KTE-0154-Blackwood-Gorgon | SynthPanda_ | CC BY-SA 3.0 | resumo e desenho próprios em Documentos apreendidos |
 | SCP-173, 087, 999, 079 | autores já registrados acima | CC BY-SA 3.0 | fatos em resumo próprio, ao lado de relatos criados pelo SCPVerse |
 | Bees | Akumeoy | CC BY-SA 3.0 | página própria (`/tale/bees`) |
+| There Is No Antimemetics Division, os 16 contos: We Need To Talk About Fifty-Five; Introductory Antimemetics; Unforgettable, That's What You Are; CASE COLOURLESS GREEN; Your Last First Day; Where Have You Been All My Life; Fresh Hell; Ojai; Immemorial; CASE HATE RED; Ará Orún; Unthreaded; Wild Light; Blood/Brain; Tombstone; Champions Of Nothing | qntm | CC BY-SA 3.0 | texto original inteiro, em inglês, em `/tale/antimemetics/<slug>`. Vem só das páginas da wiki (`tools/build-tale.py`) e é conferido palavra por palavra por `tools/check/tale-text.cjs`. Nada do livro publicado depois entra aqui |
 | Log of Anomalous Items | carriontrooper, DrBerggren, LongWalkHome, deku_link, SnakeoilSage, The_Direful_Spring, Tagliafierro, Jack Ike, Taffeta, SansTSkele | CC BY-SA 3.0 | objetos de `/depot` |
 | Os demais artigos com página no site | o autor de cada um, em `src/data/scps.ts` (páginas com jogo) e no próprio `src/views/read/rNNN.ts` (páginas de ler) | CC BY-SA 3.0 | resumo e página próprios |
 

@@ -1,0 +1,7 @@
+/* root: everywhere */
+/* The sticker he wears on his chest: the number goes in the band, and the name is whatever they call him today. */
+.sfr.fr-507.is-side .fr-t h1 { justify-self: start; padding: 0 0 0.34em; border: 5px solid #2c5fbd; border-radius: 20px; background: #fffdf6; color: #23264a; font-size: clamp(2.2rem, 3.9vw, 4.1rem); line-height: 1; rotate: -2.2deg; overflow: hidden; text-indent: 0; padding-inline: 0; box-shadow: 0 16px 24px -14px rgb(8 8 30 / 0.8); }
+.sfr.fr-507.is-side .fr-t h1 small { margin: 0 0 0.7em; padding: 12px 24px 11px; background: #2c5fbd; color: #fff; font-size: clamp(18px, 1.6vw, 22px); }
+.sfr.fr-507.is-side .fr-t h1 { padding-inline: 24px; } .sfr.fr-507.is-side .fr-t h1 small { margin-inline: -24px; }
+@media (max-width: 860px) { .sfr.fr-507.is-side .fr-t h1 { justify-self: stretch; font-size: clamp(1.9rem, 8.4vw, 2.6rem); } }
+.sfr.fr-507 .sp-back { color: #fff; } @media (max-width: 860px) { .sfr.fr-507 .sp-back { background: #23264a; } }

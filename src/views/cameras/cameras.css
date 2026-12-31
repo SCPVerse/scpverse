@@ -1,3 +1,4 @@
+/* root: .cams-page */
 /* P26: the camera room at night. A painted brick wall, cream monitors, a green desk with one long tape on it. */
 .cams-page { --hand: 'Segoe Print', 'Patrick Hand', 'Bradley Hand', 'Chalkboard SE', 'Fredoka', cursive; --brick: #a8412d; --cream: #ece3cb; --shade: #b9ae90; --felt: #1f5a4c; --yel: #ffd34d; min-height: 100dvh; background: var(--felt); color: #fff; font-family: 'Sofia Sans', system-ui, sans-serif; font-size: 1.1rem; line-height: 1.4; }
 .cams-page .topbar { background: #571d13; }

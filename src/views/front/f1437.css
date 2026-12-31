@@ -1,6 +1,0 @@
-/* The words are one of the cardboard labels that get tied to whatever comes up. */
-.sfr.sfr.fr-1437 .fr-t { position: relative; justify-self: end; width: min(45%, 600px); padding: 34px 40px 36px 92px; background: #e6cb92; color: #2a1a0c; clip-path: polygon(52px 0, 100% 0, 100% 100%, 52px 100%, 0 calc(100% - 52px), 0 52px); }
-.sfr.sfr.fr-1437 .fr-t::before { content: ''; position: absolute; left: 28px; top: calc(50% - 17px); width: 34px; height: 34px; border-radius: 50%; background: #1d3f42; box-shadow: 0 0 0 7px #b3301a; }
-.sfr.sfr.fr-1437 .fr-t h1 small { color: #5b3d1c; } .sfr.sfr.fr-1437 .fr-l { color: #5b3d1c; }
-@media (max-width: 860px) { .sfr.sfr.fr-1437 .fr-t { position: relative; justify-self: stretch; width: auto; margin: -22px 12px 22px; padding: 22px 18px 22px 58px; clip-path: polygon(34px 0, 100% 0, 100% 100%, 34px 100%, 0 calc(100% - 34px), 0 34px); } .sfr.sfr.fr-1437 .fr-t::before { left: 18px; width: 24px; height: 24px; top: calc(50% - 12px); box-shadow: 0 0 0 5px #b3301a; } }
-@media (orientation: landscape) and (max-height: 480px) { .sfr.sfr.sfr.sfr.sfr.fr-1437 .fr-t { padding-left: 50px; } .sfr.sfr.sfr.sfr.sfr.fr-1437 .fr-t::before { left: 14px; } }

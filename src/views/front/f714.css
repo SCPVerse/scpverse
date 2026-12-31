@@ -1,4 +1,0 @@
-/* The room is seen through the ring. */
-.sfr.fr-714.is-card .fr-pic { justify-self: center; width: min(100% - 60px, 640px, 100svh - 190px); aspect-ratio: 1; margin: 92px 30px 44px; }
-.sfr.fr-714.is-card .fr-pic img { border-radius: 50%; box-shadow: 0 0 0 7px #0b4a35, 0 0 0 30px #2f8f66, 0 0 0 36px #0b4a35; }
-@media (max-width: 860px) { .sfr.fr-714.is-card .fr-h { grid-template-rows: auto auto; } .sfr.fr-714.is-card .fr-pic { width: min(100% - 80px, 40svh - 40px); aspect-ratio: 1; margin: 86px auto 26px; } .sfr.fr-714.is-card .fr-pic img { box-shadow: 0 0 0 4px #0b4a35, 0 0 0 18px #2f8f66, 0 0 0 22px #0b4a35; } }

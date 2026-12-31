@@ -3,7 +3,7 @@ import { pageAt } from '../address'
 import { getLang } from '../i18n'
 import { SLIPS, slipsFor } from '../data/slips'
 import { HUSH } from '../data/heavy'
-import { rooms } from '../data/rooms'
+import { inside, rooms } from '../data/rooms'
 import { online } from '../online'
 import { leaveSlip, slips } from '../online-more'
 
@@ -15,7 +15,7 @@ const T = {
 const NOT = new Set(['scp-2521', 'scp-055', 'scp-173', 'scp-426', 'scp-2317', 'scp-3001', 'scp-4666'])
 /** The rooms with a wall. A game, a form or a legal text has none. */
 const WALLS = new Set(['archive', 'bench', 'board', 'cameras', 'compare', 'dispatch', 'files', 'shift', 'tapes'])
-const known = new Set(rooms.filter((r) => r.href.startsWith('/scp/') || WALLS.has(r.href.slice(1))).map((r) => r.href.replace(/^\//, '').replace(/^scp\//, 'scp-').replace(/\//g, '-')))
+const known = new Set([...rooms, ...inside].filter((r) => r.href.startsWith('/scp/') || WALLS.has(r.href.slice(1))).map((r) => r.href.replace(/^\//, '').replace(/^scp\//, 'scp-').replace(/\//g, '-')))
 const slugNow = (): string | null => {
   const s = pageAt().replace(/^\//, '').replace(/^scp\//, 'scp-').replace(/\//g, '-')
   return s && known.has(s) && !NOT.has(s) && !HUSH.has(s.slice(4)) ? s : null

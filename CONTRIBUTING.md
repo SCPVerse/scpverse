@@ -13,7 +13,7 @@ Issues and pull requests are welcome in English or Portuguese. The site is at [s
 - Mouse, touch and keyboard all work. Calm mode has a complete path. It fits 360 px.
 - Never the original SCP-173 photograph.
 - New sound or art: free licence (CC0, public domain, CC BY, CC BY-SA) and a line in `LICENCAS.md`.
-- Heavy content is written down in `src/data/care.ts`, and the site warns people before they open the page.
+- Heavy content is written down in `care`, in the `data.ts` of its folder (`src/scp/NNN/`), and the site warns people before they open the page.
 - `npm run build` passes.
 
 By sending text or art you agree to release it under CC BY-SA 3.0; code goes under MIT.

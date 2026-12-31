@@ -1,7 +1,7 @@
 // P28: from what the visitor drew and answered to the sentences of a file. Every sentence has an id, so that the
 // visitor can rewrite it, cut it or black out words in it, and find it changed when they come back.
 import { getLang, type Lang } from '../i18n'
-import type { Op } from '../views/create-ink'
+import type { Op } from '../views/create/ink'
 import { DOES, RISKS, THINGS, WHENS, WHERES } from './create'
 import { CLASSES } from './files'
 import { ACTS, actOf, KINDS, testOf, type P } from './create-lab'

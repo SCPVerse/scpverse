@@ -1,4 +1,0 @@
-/* I am seen through a slice of my own toast. */
-.sfr.fr-426.is-card .fr-pic { --slice: polygon(12% 100%, 10.1% 99.5%, 8.5% 98.2%, 7.4% 96.3%, 7% 94%, 4.4% 37%, 2% 33.5%, 0.5% 29.4%, 0% 25%, 0.5% 20.6%, 2% 16.5%, 4.4% 13%, 7.5% 10.3%, 11.1% 8.6%, 15% 8%, 32% 7%, 50% 5%, 68% 7%, 85% 8%, 88.9% 8.6%, 92.5% 10.3%, 95.6% 13%, 98% 16.5%, 99.5% 20.6%, 100% 25%, 99.5% 29.4%, 98% 33.5%, 95.6% 37%, 93% 94%, 92.6% 96.3%, 91.5% 98.2%, 89.9% 99.5%, 88% 100%); aspect-ratio: 1.12; overflow: hidden; clip-path: var(--slice); background: #a4551a; }
-.sfr.fr-426.is-card .fr-pic img { inset: 3%; width: 94%; height: 94%; clip-path: var(--slice); box-shadow: none; }
-@media (max-width: 860px) { .sfr.fr-426.is-card .fr-pic { aspect-ratio: 1.12; width: min(74vw, 330px); height: auto; justify-self: center; margin-inline: auto; } .sfr.fr-426.is-card .fr-h { grid-template-rows: auto auto; } }

@@ -1,0 +1,55 @@
+/* root: .sp-015 */
+/* SCP-015: a pale warehouse in verdigris, and the dark red of a shut eyelid. */
+.sp-015 { --pg: #dfe8da; --pi: #1c2a27; --pi2: #46605a; --pa: #a5321e; --pl: rgb(28 42 39 / 0.28); --ph: 'Sofia Sans', system-ui, sans-serif; --pb: 'Sofia Sans', system-ui, sans-serif; }
+.sp-back { padding: 0 14px 0 10px; border-radius: 4px; background: rgb(236 243 232 / 0.94); }
+.sp-ctl .sound-b, .sp-ctl .mn-b { background-color: rgb(236 243 232 / 0.94); }
+.tpc span { white-space: nowrap; padding: 5px 9px; border-radius: 4px; background: rgb(236 243 232 / 0.94); }
+.pn { position: relative; height: calc(100svh - 40px); min-height: 540px; max-height: 1120px; overflow: hidden; background: #c9d8c6; color: #1c2a27; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+.pn [hidden] { display: none; }
+.pn-cv { position: absolute; inset: 0; width: 100%; height: 100%; }
+@media (hover: hover) { .sp-015:is([data-st='wall'], [data-st='glass'], [data-st='tool']) .pn-cv { cursor: none; } }
+.sp-015[data-st='end'] .pn { touch-action: pan-y; }
+
+.pn-b { position: absolute; left: 0; top: 0; padding: 0; border: 0; border-radius: 14px; background: none; color: inherit; touch-action: none; }
+.pn-hand { pointer-events: none; border-radius: 50%; }
+.pn-rope { cursor: grab; }
+.pn :focus-visible { outline: 4px solid #a5321e; outline-offset: 2px; box-shadow: 0 0 0 9px #fdf6e2; }
+
+.pn-say { position: absolute; z-index: 5; right: clamp(14px, 3vw, 48px); bottom: 22px; width: max-content; max-width: min(520px, 42%); padding: 11px 20px 13px; border: 3px solid #1c2a27; border-radius: 18px 18px 18px 4px; background: #fdf6e2; font-size: 20px; font-weight: 500; line-height: 1.3; text-wrap: pretty; pointer-events: none; animation: pn-in 260ms ease-out; }
+.pn-say b { display: block; font-size: 15px; font-weight: 700; color: #a5321e; }
+@keyframes pn-in { from { opacity: 0; transform: translateY(10px); } }
+/* what the palm tells you */
+.pn-feel { position: absolute; z-index: 4; left: 50%; bottom: clamp(26px, 9vh, 84px); translate: -50% 0; width: min(720px, calc(100% - 36px)); text-align: center; font-size: clamp(22px, 2.1vw, 30px); font-weight: 600; line-height: 1.22; color: #ffe9cf; text-wrap: balance; pointer-events: none; opacity: 0; transition: opacity 380ms; }
+.pn-feel.is-on { opacity: 1; } .pn-feel.is-up { top: 92px; bottom: auto; }
+.pn-feel.is-lit { color: #1c2a27; }
+.pn-feel.is-lit span { padding: 5px 14px 7px; border-radius: 8px; background: #fdf6e2; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+
+/* wired to the cap */
+.pn-tag { position: absolute; z-index: 3; left: var(--gx, 50%); top: var(--gy, 50%); translate: -50% 0; width: min(430px, calc(100% - 36px)); padding: 44px 22px 20px; border: 3px solid #1c2a27; border-radius: 26px 26px 6px 6px; background: #fdf6e2; transform-origin: calc(50% + var(--gr, 0px)) -46px; animation: pn-hang 900ms ease-out both; }
+.pn-tag::before { content: ''; position: absolute; left: calc(50% + var(--gr, 0px)); top: 13px; width: 20px; height: 20px; translate: -50% 0; border: 3px solid #1c2a27; border-radius: 50%; background: #c4c9b4; }
+.pn-tag::after { content: ''; position: absolute; left: calc(50% + var(--gr, 0px)); bottom: calc(100% - 24px); width: 3px; height: var(--gw, 60px); translate: -50% 0; background: #1c2a27; }
+.pn-tag h2 { font-size: 22px; font-weight: 800; line-height: 1.15; } .pn-tag h2:focus { outline: none; box-shadow: none; }
+.pn-tag p { margin-top: 8px; font-size: 18px; line-height: 1.38; }
+.pn-ink { min-height: 1.4em; font-size: 20px; font-style: italic; font-weight: 600; color: #a5321e; }
+.pn-again { width: 100%; min-height: 50px; margin-top: 14px; padding: 8px 18px; border: 0; border-radius: 6px; background: #a5321e; color: #fff8ec; font: 700 18px/1.2 var(--pb); cursor: pointer; } .pn-again:hover { background: #7f2413; }
+@keyframes pn-hang { 0% { opacity: 0; transform: rotate(5deg); } 40% { opacity: 1; transform: rotate(-3deg); } 72% { transform: rotate(1.2deg); } }
+.pn-tag.is-knock { animation: pn-knock 1500ms ease-out; }
+@keyframes pn-knock { 0%, 24%, 50%, 100% { transform: none; } 7% { transform: rotate(1.6deg); } 32% { transform: rotate(-1.6deg); } 60% { transform: rotate(1.4deg); } }
+.calm .pn-say, .calm .pn-tag, .calm .pn-tag.is-knock { animation: none; }
+
+@media (max-width: 720px) {
+  .sp-back { padding: 0; } .sp-l { margin-left: 0; }
+  .pn-say { inset: var(--say-top, 66px) 12px auto; width: auto; max-width: none; padding: 8px 15px 10px; font-size: 18px; line-height: 1.26; }
+  .pn-feel { bottom: 26px; } .pn-feel.is-up { top: 76px; }
+  .pn-tag { padding: 38px 17px 14px; } .pn-tag h2 { font-size: 20px; } .pn-tag p { font-size: 17px; line-height: 1.32; }
+  .pn-again { margin-top: 8px; }
+}
+/* the offer of sound waits under the warehouse, off the pipes and off what Nair says */
+@media (max-width: 479px) { body:has(> #app > .sp-015) > .gate-offer { inset: auto auto 0 16px; } body:has(> #app > .sp-015) > .gate-offer button { min-width: 44px; min-height: 44px; padding: 0 10px; gap: 8px; font-size: 15px; } }
+/* the offer of sound stays under the tool box */
+@media (max-width: 479px) { body:has(> #app > .sp-015) > .gate-offer { inset: auto auto 2px 4px; } body:has(> #app > .sp-015) > .gate-offer button { min-width: 44px; min-height: 40px; padding: 0 10px; gap: 8px; font-size: 15px; } }
+
+/* phone on its side (844x390) and the smallest phone (320 wide) */
+@media (orientation: landscape) and (max-height: 480px) {
+  .pn { min-height: 340px; } .pn-tag { top: auto; bottom: 8px; }
+}

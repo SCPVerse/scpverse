@@ -5,14 +5,8 @@
 import { gsap } from 'gsap'
 import { loop, sfx, type Layer } from '../audio/samples'
 import { getLang } from '../i18n'
-import { emblem } from './place-signs'
-import { internHead, standing } from './intern'
-
-/** The eye in the mountain, his shadow on the wall of the box, the intern and the barrier. */
-export const gateEye = '<g class="g-eye" data-g="hill" transform="translate(804 522)"><path d="M-60-44h120v90H-60z" fill="none" pointer-events="all"/><g class="g-lid"><path d="M-34 0q34-32 68 0-34 32-68 0z" fill="#fff3da"/><circle class="g-pup" r="12" fill="#26150f"/></g></g>'
-export const gateMan = `<g class="g-sh" fill="#c98f35"><ellipse cx="1062" cy="598" rx="66" ry="61"/><path d="M1016 640h96l20 80h-134z"/></g><g data-g="man">${standing(1030, 838, 300, {}, 'g-in')}</g>`
-export const gateBar = '<g data-g="bar"><path d="M400 620h350v124H400z" fill="none" pointer-events="all"/><g class="g-bar"><path d="M728 650h-320v18h320z" fill="#fff3da"/><path d="M448 650h50l-14 18h-50zM548 650h50l-14 18h-50zM648 650h50l-14 18h-50z" fill="#c22f1d"/></g></g>'
-export const gateMark = emblem(1034, 707, 62, '#24333c')
+import { DOOR, HINGE } from './gate-art'
+import { internHead } from './intern'
 
 /** One letter of the sign, for a moment. Both are real words. */
 const WRONG = { en: 'GATEMOUSE', 'pt-BR': 'PONTARIA' }
@@ -60,7 +54,7 @@ export function liveGate(el: HTMLElement, calm: boolean) {
   const bar = () => once('bar', 1300, () => {
     if (calm) return
     sfx('alavanca', { vol: 0.25 })
-    play(gsap.timeline().to($('.g-bar'), { rotation: 9, svgOrigin: '732 659', duration: 0.26, ease: 'power2.out' }).to($('.g-bar'), { rotation: 0, svgOrigin: '732 659', duration: 0.6, ease: 'bounce.out' }))
+    play(gsap.timeline().to($('.g-bar'), { rotation: 9, svgOrigin: HINGE, duration: 0.26, ease: 'power2.out' }).to($('.g-bar'), { rotation: 0, svgOrigin: HINGE, duration: 0.6, ease: 'bounce.out' }))
   })
   const click = (e: Event) => {
     const k = (e.target as Element).closest<SVGElement>('[data-g]')?.dataset.g
@@ -102,12 +96,12 @@ export function liveGate(el: HTMLElement, calm: boolean) {
       const cover = art.getAttribute('preserveAspectRatio')!.includes('slice')
       const s = Math[cover ? 'max' : 'min'](r.width / w0, r.height / h0)
       const v = { x: x0 - (r.left + (cover ? r.width - w0 * s : (r.width - w0 * s) / 2)) / s, y: y0 - (r.top + r.height - h0 * s) / s, w: innerWidth / s, h: innerHeight / s }
-      const door = { x: 1196, y: 596, w: 44, h: 60 }
+      const door = DOOR
       await new Promise<void>((ok) => {
         const late = window.setTimeout(ok, 2600)
         play(gsap.timeline({ onComplete: () => { window.clearTimeout(late); ok() } })
           .fromTo(stamp, { scale: 1.9, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.16, ease: 'power3.in' }, 0.06)
-          .to($('.g-bar'), { rotation: 78, svgOrigin: '732 659', duration: 0.62, ease: 'power2.inOut' }, 0.5)
+          .to($('.g-bar'), { rotation: 78, svgOrigin: HINGE, duration: 0.62, ease: 'power2.inOut' }, 0.5)
           .to(el.querySelectorAll('.gate-inner, .gate-top, .gate-foot'), { opacity: 0, duration: 0.35 }, 0.95)
           .to(v, { ...door, duration: 1.05, ease: 'power3.in', onStart: () => { el.classList.add('is-going'); art.setAttribute('preserveAspectRatio', 'xMidYMid slice'); art.setAttribute('viewBox', `${v.x} ${v.y} ${v.w} ${v.h}`) }, onUpdate: () => art.setAttribute('viewBox', `${v.x} ${v.y} ${v.w} ${v.h}`) }, 0.95))
       })

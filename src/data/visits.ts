@@ -1,5 +1,5 @@
 // Who turns up on another page, and when. Three a day at most, half an hour or more between them, a different one each time,
-// and none in calm mode. "Not now" means not today. The errands are in views/visitors.ts and the frame in ui/visitor.ts.
+// and none in calm mode. "Not now" means not today. The errands are in src/views/walk/visitors.ts and the frame in ui/visitor.ts.
 import { getNote, setNote } from '../store'
 import { isCalm } from '../ui/calm'
 import { dayKey } from './cases-day'

@@ -1,0 +1,101 @@
+/* root: .pv-arquivo */
+/* The archive at night. Inner names start with pva-; tools/scope.ts ties the sheet to .pv-arquivo. */
+.pv-arquivo { --pva-ink: #1b2a3c; --pva-paper: #fbf3dc; --pva-red: #b93a17; --pva-blue: #1f4c6e; background: #1a2836; color: var(--pva-paper); }
+.pv-arquivo .topbar { background: #1d3246; }
+.pv-arquivo .ft { background: #1a2836; color: #e9dfc6; }
+.pv-arquivo main:focus { outline: none; }
+.pva-stage { position: relative; overflow: hidden; background: #1b1012; touch-action: pan-y; user-select: none; -webkit-user-select: none; font: 400 18px/1.45 'Archivo', system-ui, sans-serif; }
+.pva-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.pva-stage[data-mode='hold'], .pva-stage[data-mode='sheet'] { touch-action: none; cursor: grab; }
+.pva-stage.is-drag { cursor: grabbing; }
+.pva-stage :focus-visible { outline: 3px solid #ffd76a; outline-offset: 2px; }
+.pva-stage [hidden] { display: none !important; }
+
+/* things to touch: invisible until the pointer or the focus is on them; the one the room waits for has a ring */
+.pva-spots { position: absolute; inset: 0; pointer-events: none; transition: opacity 180ms; }
+.pva-spots.is-moving { opacity: 0; }
+.pva-spots button { position: absolute; left: 0; top: 0; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; pointer-events: auto; border-radius: 8px; -webkit-tap-highlight-color: transparent; }
+.pva-spots button > i { position: absolute; left: 50%; top: 50%; width: 9px; height: 9px; margin: -4.5px; border-radius: 50%; background: #fff6df; box-shadow: 0 0 0 1.5px rgb(27 42 60 / 0.75); opacity: 0; transition: opacity 160ms; }
+.pva-spots button > span { position: absolute; z-index: 2; left: 50%; top: calc(100% + 2px); transform: translateX(calc(-50% + var(--dx, 0px))); padding: 5px 11px 6px; border-radius: 3px; background: var(--pva-paper); color: var(--pva-ink); font: 700 16px/1.2 'Archivo', system-ui, sans-serif; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 120ms; box-shadow: 0 3px 8px rgb(10 6 8 / 0.4); }
+.pva-spots button.is-up > span { top: auto; bottom: calc(100% + 2px); }
+.pva-spots button:hover, .pva-spots button:focus-visible { z-index: 5; }
+.pva-spots button:is(:hover, :focus-visible) > span { opacity: 1; }
+/* what the room waits for is never under something else */
+.pva-spots button.is-now { z-index: 4; }
+.pva-spots button.is-now > i { opacity: 1; width: 14px; height: 14px; margin: -7px; background: #ffcf57; }
+.pva-spots button.is-now > i::after { content: ''; position: absolute; inset: -9px; border: 2.5px solid #ffcf57; border-radius: 50%; animation: pva-call 2.2s ease-out infinite; }
+.pva-spots button.is-ready > span { opacity: 1; }
+@keyframes pva-call { 0% { transform: scale(0.5); opacity: 1; } 80%, 100% { transform: scale(1.35); opacity: 0; } }
+.calm .pva-spots button.is-now > i::after { animation: none; }
+@media (prefers-reduced-motion: reduce) { .pva-spots button.is-now > i::after { animation: none; } }
+@media (hover: none) { .pva-spots button > i { opacity: 0.55; } .pva-spots button.is-now > i { opacity: 1; } }
+
+.pva-back { position: absolute; z-index: 6; left: clamp(12px, 3vw, 36px); top: 16px; display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 16px 0 12px; border: 0; border-radius: 4px; background: var(--pva-paper); color: var(--pva-ink); font: 700 16px/1 'Archivo', system-ui, sans-serif; cursor: pointer; }
+.pva-back:hover { background: #fff; }
+
+/* her words are on a sheet of her pad; what you notice is only light on the dark */
+.pva-low { position: absolute; z-index: 7; left: 50%; bottom: clamp(14px, 3.4vh, 34px); transform: translateX(-50%); display: grid; justify-items: center; gap: 12px; width: min(760px, 100% - 24px); pointer-events: none; }
+.pva-say { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 12px; max-width: 100%; padding: 13px 16px 14px 20px; border-radius: 4px; background: rgb(18 24 36 / 0.88); color: #fdf5e0; pointer-events: auto; }
+.pva-say p { margin: 0; grid-column: 1; text-wrap: pretty; }
+.pva-line { font-size: clamp(17px, 0.55vw + 13px, 20px); line-height: 1.42; }
+.pva-say.is-voice { background: var(--pva-paper); color: var(--pva-ink); box-shadow: 0 10px 26px rgb(8 4 6 / 0.45); }
+.pva-say.is-voice::before { content: ''; position: absolute; left: 0; right: 0; top: -5px; height: 6px; background: radial-gradient(circle at 6px 6px, transparent 3.2px, var(--pva-paper) 3.600px) 0 0 / 12px 6px; }
+.pva-who { font-weight: 800; font-size: 15px; line-height: 1.3; color: var(--pva-red); }
+.pva-next { grid-column: 2; grid-row: 1 / span 2; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--pva-blue); color: #fff; cursor: pointer; }
+.pva-say:not(.is-voice) .pva-next { background: rgb(253 245 224 / 0.18); }
+.pva-ans { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; pointer-events: auto; }
+.pva-ans button { min-height: 48px; padding: 10px 20px; border: 2px solid #fdf5e0; border-radius: 4px; background: var(--pva-blue); color: #fff; font: 700 17px/1.25 'Archivo', system-ui, sans-serif; cursor: pointer; }
+.pva-ans button:hover { background: #2b6590; }
+
+/* folders, the form, the morning */
+.pva-over { position: absolute; z-index: 9; inset: 0; display: grid; place-items: center; padding: 14px; overflow: auto; background: rgb(14 8 12 / 0.5); user-select: text; -webkit-user-select: text; }
+.pva-card { position: relative; width: min(520px, 100%); padding: 0 0 18px; border-radius: 6px; background: var(--c, #fbf6e6); color: #2a1d12; box-shadow: 0 24px 60px rgb(6 2 4 / 0.55); animation: pva-in 420ms cubic-bezier(0.16, 1, 0.3, 1); }
+.pva-card:focus { outline: none; }
+@keyframes pva-in { from { transform: translateY(26px) rotate(-1.2deg); opacity: 0; } }
+.calm .pva-card { animation: none; }
+@media (prefers-reduced-motion: reduce) { .pva-card { animation: none; } }
+.pva-card header { display: flex; align-items: center; gap: 16px; padding: 14px 24px; border-radius: 6px 6px 0 0; background: var(--t, #1d1a16); color: #fffaf0; }
+.pva-card header b { font: 900 40px/1 'Archivo', system-ui, sans-serif; letter-spacing: -0.02em; }
+.pva-card h2 { margin: 0; font: 700 20px/1.2 'Archivo', system-ui, sans-serif; }
+.pva-card > p, .pva-card > form, .pva-card > .pva-bs, .pva-card > small { margin: 16px 24px 0; }
+.pva-card > small { display: block; font-size: 14px; line-height: 1.4; }
+.pva-lead { font-size: 21px; line-height: 1.35; font-weight: 600; text-wrap: balance; }
+.pva-pencil { color: #4a443e; font: 600 18px/1.45 'Segoe Print', 'Patrick Hand', 'Bradley Hand', 'Chalkboard SE', 'Fredoka', cursive; }
+.pva-pencil.is-blue { color: #1d3f94; font-size: 16px; }
+.pva-st { font-weight: 700; }
+.pva-bs { display: flex; flex-wrap: wrap; gap: 10px; }
+.pva-bs :is(a, button), .pva-ink button { display: inline-flex; align-items: center; min-height: 48px; padding: 8px 20px; border: 2px solid #2a1d12; border-radius: 4px; background: #2a1d12; color: #fff8e8; font: 700 17px/1.2 'Archivo', system-ui, sans-serif; text-align: left; text-decoration: none; cursor: pointer; }
+.pva-bs .is-plain { background: transparent; color: #2a1d12; }
+.pva-bs :is(a, button):hover, .pva-ink button:hover { background: #4b3220; color: #fff8e8; }
+.pva-bs p { margin: 0; width: 100%; }
+.f-3008 { --c: #ecbd8b; --t: #b93a17; } .f-096 { --c: #ebe3cf; --t: #55656c; } .f-093 { --c: #e4b9b0; --t: #9c1c2d; } .f-5000 { --c: #c8d6b4; --t: #236249; } .f-049 { --c: #dccde4; --t: #5b3c80; }
+.f-1193 { --c: #f1e7cc; --t: #27455f; } .f-701 { --c: #dfe3c0; --t: #2f6b52; }
+.is-form form label { display: block; font-size: 20px; line-height: 1.3; font-weight: 700; }
+.pva-ink { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.pva-ink input { flex: 1 1 190px; min-width: 0; min-height: 52px; padding: 4px 6px; border: 0; border-bottom: 3px solid #2a1d12; border-radius: 0; background: transparent; color: #1d3f94; font: 700 28px/1.2 'Segoe Print', 'Patrick Hand', 'Bradley Hand', 'Chalkboard SE', 'Fredoka', cursive; }
+.pva-ink input::placeholder { color: #6e655a; font: 500 18px/1.2 'Archivo', system-ui, sans-serif; }
+.pva-ink input.is-gone { color: transparent; transition: color 600ms; }
+.is-form .pva-st { min-height: 24px; margin: 8px 0 0; font-size: 16px; }
+.is-form .pva-st button { min-height: 44px; padding: 0 4px; border: 0; background: none; color: #1d3f94; font: 700 16px/1.3 'Archivo', system-ui, sans-serif; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.pva-big { font: 800 25px/1.25 'Archivo', system-ui, sans-serif; text-wrap: balance; }
+.pva-big.is-ink { color: #1d3f94; font: 700 24px/1.5 'Segoe Print', 'Patrick Hand', 'Bradley Hand', 'Chalkboard SE', 'Fredoka', cursive; }
+.pva-card.is-dawn { padding-top: 10px; }
+
+.pva-ours { max-width: 78ch; margin: 0 auto; padding: 26px clamp(16px, 4vw, 48px) 34px; color: #e9dfc6; font: 400 16px/1.55 'Archivo', system-ui, sans-serif; }
+.pva-ours button { min-height: 44px; margin-top: 8px; padding: 0 16px; border: 2px solid #e9dfc6; border-radius: 4px; background: none; color: inherit; font: 700 16px/1 'Archivo', system-ui, sans-serif; cursor: pointer; }
+@media (max-width: 720px) {
+  .pva-stage { font-size: 17px; }
+  .pva-say { padding: 11px 12px 12px 16px; }
+  .pva-ans { width: 100%; }
+  .pva-ans button { flex: 1 1 auto; }
+  .pva-card header b { font-size: 34px; }
+  .pva-bs :is(a, button) { flex: 1 1 auto; justify-content: center; text-align: center; }
+}
+/* no 3D: the room becomes a list of things, in the same light */
+.pva-stage.is-flat { background: linear-gradient(#e6d3a6 0 46%, #23475f 46% 47%, #4d7fa6 47% 76%, #86392b 76%); }
+.is-flat canvas { display: none; }
+.is-flat .pva-spots { display: flex; flex-wrap: wrap; align-content: start; gap: 10px; padding: 18px 16px 150px; overflow: auto; pointer-events: auto; }
+.is-flat .pva-spots button { position: relative; min-height: 48px; padding: 8px 16px; background: var(--pva-paper); color: var(--pva-ink); }
+.is-flat .pva-spots button > i { display: none; }
+.is-flat .pva-spots button > span { position: static; transform: none; opacity: 1; padding: 0; background: none; box-shadow: none; }
+.is-flat .pva-spots button.is-now { background: #ffcf57; }

@@ -1,0 +1,90 @@
+/* root: .pv-1440 */
+/* SCP-1440: a bus station at night. Indigo rain, a green counter, a red lamp, cream cards. */
+.pv-1440 { --pg: #232a5e; --pi: #fff3d6; --pi2: #d9d3e8; --pa: #ffc65c; --pl: rgb(255 243 214 / 0.28); --ink: #33172b; --cream: #fff3d6; }
+.pv-1440 .sp-top { height: 58px; padding-block: 0; background: #1b1c48; box-shadow: 0 2px 0 rgb(120 130 210 / 0.35); }
+.bt { position: relative; height: 100dvh; min-height: 420px; overflow: hidden; background: #232a5e; color: var(--cream); -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+.bt canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* rain on the big window: one picture, moved by the browser, never drawn again */
+.bt-rain { position: absolute; inset: 0 0 auto; overflow: hidden; pointer-events: none; transition: opacity 3s; }
+.bt-rain i { position: absolute; inset: -240px 0 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='240'%3E%3Cg stroke='%23cfe0ff' stroke-linecap='round' fill='none'%3E%3Cpath stroke-width='1.6' stroke-opacity='.5' d='M22 6l-5 38M96 40l-6 46M170 14l-4 32M236 60l-6 44M54 120l-5 40M130 132l-6 48M206 150l-5 38M12 190l-4 32M88 204l-3 26M246 196l-4 34'/%3E%3Cpath stroke-width='1' stroke-opacity='.32' d='M60 20l-3 24M142 70l-4 30M196 100l-3 26M30 84l-3 24M112 104l-3 22M174 206l-3 24M70 176l-3 22M224 12l-3 24'/%3E%3C/g%3E%3C/svg%3E"); animation: bt-rain 0.62s linear infinite; will-change: transform; }
+.bt-rain i + i { background-size: 170px 157px; opacity: 0.55; animation-duration: 0.86s; }
+@keyframes bt-rain { to { transform: translate3d(0, 240px, 0); } }
+.bt.is-dry .bt-rain { opacity: 0; }
+.bt.is-still .bt-rain i { animation-play-state: paused; }
+
+/* what he says */
+/* with cards in the hand, a finger that misses one must not send the page away; the hall above still scrolls */
+.bt-felt { position: absolute; inset: 0; touch-action: none; }
+.bt:not(.is-hand) .bt-felt { display: none; }
+.bt-say { position: absolute; display: flex; flex-direction: column; justify-content: flex-end; cursor: pointer; opacity: 0; transition: opacity 0.3s; }
+.bt-say.is-on { opacity: 1; }
+.bt-say:not(.is-on) { pointer-events: none; }
+.bt-say p { max-width: 21em; font-size: var(--fs); font-weight: 650; line-height: 1.2; letter-spacing: -0.008em; text-wrap: pretty; text-shadow: 0 0 14px #191a45, 0 2px 0 #191a45, 0 0 4px #191a45; }
+.bt-say i { font-style: normal; opacity: 0; transition: opacity 0.14s; }
+.bt-say i.is-on { opacity: 1; }
+.bt-say.is-strip { justify-content: center; align-items: center; }
+.bt-say.is-strip p { max-width: min(27em, 100%); padding: 8px 15px 10px; background: rgb(35 18 46 / 0.93); text-align: left; line-height: 1.24; text-shadow: none; clip-path: polygon(0 5%, 1.5% 0, 99% 2%, 100% 96%, 98.6% 100%, 1% 98%); }
+
+/* real buttons lying over the things */
+.bt-b { position: absolute; display: block; cursor: grab; touch-action: none; -webkit-touch-callout: none; border-radius: 12px; }
+.bt-b.is-held { cursor: grabbing; }
+.bt-b:focus-visible { outline: 3px solid #ffd45e; outline-offset: 1px; box-shadow: 0 0 0 6px rgb(35 18 46 / 0.7); }
+.bt-tag { position: absolute; left: 50%; width: max-content; max-width: min(330px, 86vw); padding: 7px 14px 8px; translate: calc(-50% + var(--dx, 0px)) 0; background: #fff3d6; color: var(--ink); font-size: 17px; font-weight: 700; line-height: 1.2; box-shadow: 0 4px 0 #33172b; border-radius: 4px; pointer-events: none; opacity: 0; transition: opacity 0.22s; }
+.bt-b.has-tag .bt-tag { opacity: 1; }
+.bt-b.is-held .bt-tag { opacity: 0; }
+.bt-b.is-top .bt-tag { bottom: calc(100% + 6px); } .bt-b.is-bottom .bt-tag { top: calc(100% + 6px); } .bt-b.is-low .bt-tag { top: calc(100% + 2px); } .bt-b[data-a^='bet'] .bt-tag { padding: 5px 8px 6px; font-size: clamp(14px, 3.8vw, 17px); }
+/* on a phone one long line would lie over his cards: this label keeps to the width of the deck's own corner */
+@media (max-width: 700px) { .bt-b[data-a='deck'] .bt-tag { max-width: 136px; padding: 6px 8px 7px; font-size: 15px; text-align: center; } }
+
+/* walking in */
+.bt-title { position: absolute; left: 4.5%; top: 50%; z-index: 2; width: min(560px, 43vw); translate: 0 -52%; }
+.bt-title h1 { font-family: 'Archivo', sans-serif; font-size: clamp(4rem, 8.6vw, 8.4rem); font-weight: 800; line-height: 0.86; letter-spacing: -0.055em; text-shadow: 0 4px 0 #33172b; }
+.bt-title h1 small { display: block; margin-bottom: 14px; font-size: clamp(1.2rem, 1.7vw, 1.5rem); font-weight: 700; letter-spacing: 0; line-height: 1; text-shadow: none; color: #ffc65c; }
+.bt-title p { margin-top: 24px; font-size: clamp(1.12rem, 1.5vw, 1.36rem); font-weight: 600; line-height: 1.34; }
+.bt-title .bt-long { margin-top: 14px; font-size: 16px; font-weight: 500; }
+.bt-start { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.bt-go { min-height: 54px; padding: 12px 24px; background: #ffc65c; color: var(--ink); font-size: 18px; font-weight: 750; line-height: 1.15; text-align: left; border-radius: 4px; box-shadow: 0 4px 0 #33172b; transition: background-color 0.16s, translate 0.1s, box-shadow 0.1s; }
+.bt-go:hover { background: #ffd98a; }
+.bt-go:active { translate: 0 3px; box-shadow: 0 1px 0 #33172b; }
+.bt-go.is-2 { background: #2b2f6b; color: var(--cream); }
+.bt-go.is-2:hover { background: #3a4088; }
+.bt-go:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.bt.is-title .bt-say, .bt.is-title .bt-hots { visibility: hidden; }
+
+/* paper */
+.bt-desk { position: absolute; inset: 58px 0 0; z-index: 3; display: grid; place-items: center; padding: 16px; overflow: auto; pointer-events: none; }
+.bt-desk > * { pointer-events: auto; }
+.bt-form { width: min(440px, 100%); padding: 24px 28px 26px; background: #fdf6e3; color: var(--ink); font-family: 'Courier Prime', 'Courier New', monospace; box-shadow: 0 20px 50px rgb(14 8 34 / 0.7); -webkit-user-select: text; user-select: text; animation: bt-in 0.42s cubic-bezier(0.2, 0.8, 0.3, 1); }
+.bt-form:focus { outline: none; }
+.bt-form header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; padding-bottom: 9px; border-bottom: 2px solid var(--ink); font-size: 16px; }
+.bt-form p { margin-top: 12px; font-size: 18px; line-height: 1.38; }
+.bt-form .bt-go { margin-top: 18px; font-family: 'Sofia Sans', system-ui, sans-serif; }
+.bt-form.is-off { translate: 0 60px; opacity: 0; transition: translate 0.35s ease-in, opacity 0.28s 0.06s; }
+.bt-form .bt-go:focus-visible { outline-color: #a4470f; }
+@keyframes bt-in { from { translate: 0 60px; opacity: 0; } }
+.bt-form.is-last { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 0 26px; width: min(860px, 100%); padding: 22px 26px 24px; }
+.is-last header, .is-last .bt-again { grid-column: 1 / -1; }
+.is-last figure { margin-top: 16px; padding: 9px 9px 26px; background: #fffdf7; box-shadow: 0 3px 12px rgb(51 23 43 / 0.45); rotate: -1.2deg; align-self: start; }
+.is-last figure svg { display: block; width: 100%; height: auto; }
+.is-last p { font-size: 17px; line-height: 1.36; }
+.bt-again { display: flex; flex-wrap: wrap; gap: 14px 10px; margin-top: 18px; padding-bottom: 6px; }
+.bt-form .bt-again .bt-go { margin-top: 0; min-height: 48px; padding: 10px 17px; font-size: 16px; }
+
+@media (max-width: 860px), (orientation: portrait) {
+  .bt-title { left: 0; right: 0; top: auto; bottom: 0; width: auto; padding: 110px 20px max(22px, env(safe-area-inset-bottom)); translate: none; background: linear-gradient(rgb(27 20 62 / 0), rgb(27 20 62 / 0.95) 34%); }
+  .bt-title h1 { font-size: clamp(3.8rem, 19vw, 8rem); }
+  .bt-title p { margin-top: 14px; } .bt-title .bt-long { margin-top: 10px; } .bt-start { margin-top: 16px; }
+  .bt-form { padding: 18px 20px 20px; } .bt-form p { font-size: 17px; line-height: 1.34; }
+  .bt-form.is-last { grid-template-columns: 1fr; padding: 16px 18px 18px; } .is-last figure { width: min(100%, 300px, 36vh); margin-inline: auto; padding: 7px 7px 16px; } .is-last p { margin-top: 10px; font-size: 16px; line-height: 1.32; }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  .bt { min-height: 330px; }
+  .bt-title { left: 48%; right: 20px; top: 58px; bottom: 10px; width: auto; translate: none; display: grid; align-content: center; padding: 0; background: none; }
+  .bt-title h1 { font-size: 3.5rem; } .bt-title h1 small { margin-bottom: 4px; font-size: 1.05rem; } .bt-title p { margin-top: 10px; font-size: 1rem; text-shadow: 0 0 10px #191a45, 0 0 3px #191a45; } .bt-title .bt-long { display: none; } .bt-start { margin-top: 12px; }
+  .bt-desk { padding: 8px 12px; } .bt-form { width: min(620px, 100%); padding: 12px 18px 14px; } .bt-form p { margin-top: 7px; font-size: 16px; line-height: 1.28; } .bt-form .bt-go { margin-top: 10px; min-height: 46px; }
+  .bt-form.is-last { grid-template-columns: minmax(0, 0.7fr) minmax(0, 1fr); width: min(760px, 100%); } .is-last figure { width: min(100%, 268px); margin-top: 10px; }
+}
+.calm .bt *, .calm .bt *::before { animation: none !important; transition: none !important; }
+@media (prefers-reduced-motion: reduce) { .bt *, .bt *::before { animation: none !important; transition: none !important; } }
+/* the offer of sound stays off the words */
+@media (max-width: 479px) { body:has(> #app > .pv-1440) > .gate-offer { inset: 66px 10px auto auto; } body:has(> #app > .pv-1440) > .gate-offer button { min-width: 44px; min-height: 44px; padding: 0 10px; gap: 8px; font-size: 15px; } }

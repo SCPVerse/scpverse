@@ -1,0 +1,3 @@
+/* root: everywhere */
+.sfr.fr-073.is-full .fr-t { align-self: stretch; align-content: center; width: min(45vw, 640px); margin: 0; padding: 92px clamp(18px, 3vw, 48px) 40px clamp(18px, 4vw, 64px); }
+@media (max-width: 860px) { .sfr.fr-073.is-full .fr-t { width: auto; padding: 20px 18px 30px; } }

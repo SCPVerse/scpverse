@@ -5,7 +5,7 @@ import { createRequire } from 'node:module'
 import { fileURLToPath } from 'node:url'
 import { OUT } from './galpao.mjs'
 const { chromium } = createRequire(import.meta.url)(process.env.APPDATA + '/npm/node_modules/@playwright/cli/node_modules/playwright')
-const here = path.dirname(fileURLToPath(import.meta.url)), TO = path.resolve(here, '../../src/views/pages/scp002-fotos'), only = process.argv[2]
+const here = path.dirname(fileURLToPath(import.meta.url)), TO = path.resolve(here, '../../src/scp/002/photos'), only = process.argv[2]
 const ROOM = ['vazia', 'antes', 'um', 'f-radio', 'f-books', 'hoje', 'perto-lamp', 'perto-rug', 'campo-com', 'campo-sem']
 fs.mkdirSync(TO, { recursive: true })
 const list = [...ROOM.map((n) => [n, n]), ...fs.readdirSync(OUT).filter((f) => /^g-(wide|tall)-.*\.png$/.test(f) && !/beltup/.test(f)).map((f) => [f.slice(0, -4), f.slice(2, -4)])].filter(([, n]) => !only || n.includes(only))

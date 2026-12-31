@@ -1,0 +1,46 @@
+/* root: .pv-fimescada */
+/* The end of SCP-087: the plan of the staircase, sheet taped under sheet, each with more graphite on it. */
+.pv-fimescada .pl { --ink: #1b1a15; max-width: 1300px; margin: 0 auto; padding: clamp(56px, 9vh, 104px) clamp(18px, 3vw, 40px) 0; font: 400 18px/1.46 'Sofia Sans', sans-serif; }
+.pv-fimescada .pl-w { display: grid; grid-template-columns: minmax(0, 1fr) 96px; } .pv-fimescada .pl-all { position: relative; } .pv-fimescada .pl ol { list-style: none; margin: 0; padding: 0; }
+.pv-fimescada .pl p { font-size: 18px; margin: 0; }
+
+.pv-fimescada .pl-s { position: relative; color: var(--ink); }
+/* the paper itself: never quite the same width, taped at the top to the one above */
+.pv-fimescada .pl-s::before { content: ''; position: absolute; z-index: -1; inset: 0 var(--jr, 0px) 0 var(--jl, 0px); background: var(--gr, none), var(--p); box-shadow: 0 3px 7px rgb(10 14 8 / 0.42); }
+.pv-fimescada .pl-w { isolation: isolate; }
+.pv-fimescada ol > .pl-s::after, .pv-fimescada .is-7::after { content: ''; position: absolute; z-index: 1; left: var(--tp, 8%); top: -15px; width: 92px; height: 30px; background: linear-gradient(90deg, rgb(255 255 255 / 0.22), transparent 20% 82%, rgb(255 255 255 / 0.18)), rgb(226 208 150 / 0.72); rotate: var(--tr, -3deg); }
+.pv-fimescada .is-0 { --p: #f3eedf; padding: clamp(26px, 4vw, 48px) clamp(18px, 4vw, 48px) 34px; } .pv-fimescada .is-1 { --p: #f3eedf; --jl: 5px; --jr: -3px; --tp: 70%; --tr: 2deg; }
+.pv-fimescada .is-2 { --p: #e2dac4; --jl: -4px; --jr: 6px; --tp: 12%; } .pv-fimescada .is-3 { --p: #c8c0a9; --jl: 3px; --jr: -5px; --tp: 78%; --tr: 4deg; } .pv-fimescada .is-4 { --p: #a59e8c; --jl: -6px; --jr: 2px; --tp: 20%; --tr: -5deg; }
+.pv-fimescada .is-5 { --p: #45423b; --ink: #f6f1e2; --jl: 2px; --jr: 5px; --tp: 66%; --tr: 3deg; } .pv-fimescada .is-6 { --p: #22201c; --ink: #f6f1e2; --jl: -3px; --jr: -4px; --tp: 9%; } .pv-fimescada .is-7 { --p: #100f0d; --ink: #f6f1e2; --jl: 4px; --jr: 1px; --tp: 74%; --tr: -2deg; }
+/* strokes of the pencil, closer and closer together */
+.pv-fimescada .is-2 { --gr: repeating-linear-gradient(112deg, rgb(40 36 26 / 0.05) 0 2px, transparent 2px 13px); } .pv-fimescada .is-3 { --gr: repeating-linear-gradient(112deg, rgb(40 36 26 / 0.07) 0 2px, transparent 2px 9px); } .pv-fimescada .is-4 { --gr: repeating-linear-gradient(112deg, rgb(40 36 26 / 0.09) 0 2px, transparent 2px 6px); }
+.pv-fimescada .is-5 { --gr: repeating-linear-gradient(112deg, rgb(0 0 0 / 0.2) 0 2px, transparent 2px 5px); } .pv-fimescada .is-6 { --gr: repeating-linear-gradient(112deg, rgb(0 0 0 / 0.26) 0 2px, transparent 2px 4px); }
+
+.pv-fimescada .pl h2 { max-width: 15ch; font: 800 clamp(44px, 6.4vw, 82px)/0.92 'Sofia Sans Extra Condensed', sans-serif; letter-spacing: -0.005em; text-wrap: balance; } .pv-fimescada .pl .pl-lead { margin-top: 18px; max-width: 62ch; font-size: 20px; line-height: 1.42; } .pv-fimescada .pl-by { margin-top: 10px !important; } .pv-fimescada .pl-bar { margin-top: 26px; }
+.pv-fimescada .pl h3 { margin: 2px 0 6px; font: 700 33px/1 'Sofia Sans Extra Condensed', sans-serif; text-wrap: balance; }
+.pv-fimescada .pl-lv { font-weight: 700; } .pv-fimescada .pl-lv::before { content: ''; display: inline-block; width: 13px; height: 10px; margin-right: 8px; background: currentColor; clip-path: polygon(0 0, 100% 0, 50% 100%); }
+
+.pv-fimescada .pl-st { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; z-index: 1; pointer-events: none; } .pv-fimescada .pl-st path { fill: none; stroke: var(--ink); stroke-linejoin: round; stroke-linecap: round; }
+.pv-fimescada .pl-st .s-top { stroke-width: 3; } .pv-fimescada .pl-st .s-low { stroke-width: 1.6; } .pv-fimescada .pl-st .s-cut { fill: var(--ink); opacity: 0.2; stroke: none; }
+.pv-fimescada .pl-tx { position: relative; z-index: 2; }
+
+/* the voice: it goes down with you */
+.pv-fimescada .pl-g { padding-top: var(--from, 0px); color: #1a1f19; } .pv-fimescada .pl-g > div { position: sticky; top: 42vh; height: 58vh; margin-left: 30px; } .pv-fimescada .pl-g b { position: absolute; left: -14px; top: -28px; font-size: 18px; } .pv-fimescada .pl-g i { position: absolute; left: 0; top: 0; bottom: 0; width: 22px; border-top: 3px solid; background: linear-gradient(currentColor, currentColor) 10px 0 / 2.5px 100% no-repeat; }
+.pv-fimescada .pl-g i::after { content: ''; position: absolute; left: 4px; bottom: 0; width: 14px; height: 18px; background: currentColor; clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.pv-fimescada .pl-g span { position: absolute; left: 28px; top: 14px; writing-mode: vertical-rl; font: 700 27px/1.1 'Sofia Sans Extra Condensed', sans-serif; white-space: nowrap; }
+
+/* the box in the corner of every technical drawing: whose it is */
+.pv-fimescada .is-7 { padding: 270px clamp(18px, 4vw, 48px) clamp(26px, 4vw, 48px); } .pv-fimescada .pl-box { max-width: 720px; margin-left: auto; border: 2px solid #f6f1e2; } .pv-fimescada .pl-box > * { padding: 14px 20px; } .pv-fimescada .pl-box > * + * { border-top: 1.5px solid #f6f1e2; }
+.pv-fimescada .pl .pl-box p { max-width: none; font-size: 16px; line-height: 1.45; color: #f6f1e2; } .pv-fimescada .pl .pl-box .pl-no { font: 700 24px/1.1 'Sofia Sans Extra Condensed', sans-serif; } .pv-fimescada .pl-ln { display: flex; flex-wrap: wrap; gap: 0 28px; } .pv-fimescada .pl-ln .spf-a { color: #f6f1e2; font-size: 17px; } .pv-fimescada .pl-ln .spf-a:hover { color: #ffd27a; } .pv-fimescada .pl-ln :focus-visible { outline: 3px solid #ffd27a; outline-offset: 2px; }
+
+@media (min-width: 1180px) {
+  .pv-fimescada ol > .pl-s { min-height: 252px; display: flex; align-items: flex-end; padding: 34px 0 0; } .pv-fimescada .pl-tx { width: 356px; padding: 0 0 20px; margin-left: 40px; } .pv-fimescada .is-r .pl-tx { margin: 0 22px 0 auto; }
+  .pv-fimescada .pl-tx p:last-child { font-size: 17.500px; }
+  .pv-fimescada .is-1 { border-bottom: 3px solid var(--ink); } .pv-fimescada .pl-door { width: 132px; margin-left: 40px; } .pv-fimescada .is-1 { gap: 34px; } .pv-fimescada .is-1 .pl-tx { margin-left: 0; width: 640px; }
+}
+.pv-fimescada .pl-door { display: block; order: 0; } .pv-fimescada .pl-door path { fill: none; stroke: var(--ink); stroke-width: 2.6; stroke-linejoin: round; } .pv-fimescada .pl-door .d-foam path { stroke-width: 2; }
+@media (max-width: 1179px) {
+  .pv-fimescada .pl { padding-inline: clamp(8px, 2.2vw, 40px); } .pv-fimescada .pl-w { grid-template-columns: minmax(0, 1fr); }
+  .pv-fimescada .pl-tx { padding: 0 26px 34px; } .pv-fimescada .is-l:not(.is-1) .pl-tx { padding-left: 38px; } .pv-fimescada .is-r .pl-tx { padding-right: 34px; } .pv-fimescada ol > .pl-s:not(.is-1) { padding-top: 156px; } .pv-fimescada .pl-tx { max-width: 60ch; } .pv-fimescada .is-1 { padding-top: 26px; } .pv-fimescada .pl-door { width: 92px; margin: 0 0 14px 26px; }
+  .pv-fimescada .is-7 { padding-top: 200px; padding-bottom: 66px; } .pv-fimescada .pl-w { position: relative; } .pv-fimescada .pl-g { position: absolute; inset: var(--from, 0px) 0 0; z-index: 3; padding: 0; display: flex; flex-direction: column; justify-content: flex-end; pointer-events: none; } .pv-fimescada .pl-g > div { position: sticky; top: auto; bottom: 0; height: auto; margin: 0; display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 40px; background: #1a1f19; color: #f2f3ea; } .pv-fimescada .pl-g b { display: none; } .pv-fimescada .pl-g i { position: relative; width: 14px; height: 24px; border-top: 2.5px solid; background-position: 6px 0; } .pv-fimescada .pl-g i::after { left: 1px; width: 12px; height: 13px; } .pv-fimescada .pl-g span { position: static; writing-mode: horizontal-tb; font-size: 21px; }
+}

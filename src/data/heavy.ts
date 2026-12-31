@@ -1,6 +1,6 @@
 import type { Lang } from '../i18n'
 
-// heavy themes of the files that have a short summary (short.ts to short-37.ts), most important first, three at most.
+// heavy themes of the files that have a short summary (src/data/short/), most important first, three at most.
 // Only what someone might want to know before opening: ordinary death, which is in nearly every file, stays out.
 // 'dying' is another thing, and the owner asked for it: the file is about being afraid to die, or about what dying is like.
 // Lots 6 to 37 come from reading the files. short.ts and lots 1 to 5 come from the wiki's own warnings and tags, the
@@ -333,6 +333,7 @@ export const HEAVY: Record<string, Heavy[]> = {
   '1502': ['gore'],
   '6820': ['torture', 'gore'],
   '8000': ['child'],
+  '6140': ['child', 'genocide'],
   '1504': ['suicide', 'assault'],
   '1509': ['gore'],
   '1514': ['child'],
@@ -537,7 +538,7 @@ export const HEAVY: Record<string, Heavy[]> = {
   '3000': ['suicide'],
   '3001': ['suicide', 'gore'],
   '3002': ['suicide', 'selfharm', 'torture'],
-  '3003': ['gore', 'genocide'],
+  '3003': ['genocide', 'gore', 'child'],
   '3004': ['child', 'gore', 'selfharm'],
   '3005': ['gore'],
   '3007': ['gore'],
@@ -752,7 +753,7 @@ export const HEAVY: Record<string, Heavy[]> = {
   '4975': ['gore'],
   '4979': ['torture'],
   '4989': ['suicide'],
-  '4991': ['gore'],
+  '4991': ['gore', 'sexual'],
   '4996': ['gore'],
   '5000': ['genocide', 'suicide', 'gore'],
   '5002': ['torture', 'assault', 'child'],

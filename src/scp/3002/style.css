@@ -1,0 +1,55 @@
+/* root: .rd-3002 */
+/* SCP-3002: a park bench, one board for each thing said. The boards keep their green from top to bottom; what goes pale is the wood behind. */
+.rd-3002 { --pg: #a9b98a; --pi: #17281d; --pi2: #26392b; --pa: #17281d; --pl: rgb(23 40 29 / .35); --ph: 'EB Garamond', Georgia, serif; --pb: 'Sofia Sans', sans-serif; --mid: #fff3c4; --side: 43%; --gap: 13px; color-scheme: light; background: linear-gradient(#a9b98a 0 40%, #f6f0dc 60%); font: 400 22px/1.4 var(--pb); }
+.rd-3002 .b-ch { --sky: #a9b98a; --t1: #5b7048; --t2: #7e9267; --l0: #4f6f3c; --l1: #67874c; --l2: #819d5e; --fl: #8da06a; position: relative; background: var(--sky); padding-bottom: var(--gap); }
+.rd-3002 .b-ch.is-2 { --sky: #b6c294; --t1: #6b7e55; --t2: #90a175; --l0: #66824f; --l1: #7b965d; --l2: #93aa6f; --fl: #9dad79; }
+.rd-3002 .b-ch.is-3 { --sky: #c2caa1; --t1: #7d8c65; --t2: #a0ae85; --l0: #7b9160; --l1: #8ea26f; --l2: #a2b380; --fl: #adb98a; }
+.rd-3002 .b-ch.is-4 { --sky: #ccd1ad; --t1: #919c78; --t2: #b0b995; --l0: #8f9f74; --l1: #9fad81; --l2: #b0bb90; --fl: #bbc39b; }
+.rd-3002 .b-ch.is-5 { --sky: #d7d9b9; --t1: #a5ad8c; --t2: #c0c6a6; --l0: #a4af89; --l1: #b1ba94; --l2: #bfc6a2; --fl: #c9cdab; }
+.rd-3002 .b-ch.is-6 { --sky: #e1e0c5; --t1: #bbbf9f; --t2: #cfd2b5; --l0: #babf9f; --l1: #c5c9a9; --l2: #cfd1b3; --fl: #d6d7b9; }
+.rd-3002 .b-ch.is-7 { --sky: #ebe7d0; --t1: #d0d1b4; --t2: #dddcc4; --l0: #d0d1b5; --l1: #d8d8be; --l2: #dfdec7; --fl: #e2dfc7; }
+.rd-3002 .b-ch.is-8 { --sky: #f6f0dc; --t1: #e8e3cb; --t2: #eee9d3; --l0: #e6e1c9; --l1: #ebe6cf; --l2: #f0ebd6; --fl: #f0ead5; }
+.rd-3002 .b-wood { display: block; width: 100%; height: 320px; } .rd-3002 .b-ch.is-0 .b-wood { height: 210px; }
+.rd-3002 .w-far { fill: var(--t2); } .rd-3002 .w-near { fill: var(--t1); } .rd-3002 .w-floor { fill: var(--fl); } .rd-3002 .w-path { fill: var(--sky); } .rd-3002 .w-0 { fill: var(--l0); } .rd-3002 .w-1 { fill: var(--l1); } .rd-3002 .w-2 { fill: var(--l2); }
+.rd-3002 .w-g { fill: #6f8d4b; } .rd-3002 .w-y { fill: #c3ab54; } .rd-3002 .w-v { fill: none; stroke: rgb(20 34 20 / .45); stroke-width: 1.4; stroke-linecap: round; }
+
+/* a board: painted wood, worn along the edges, with a bolt over each iron leg. Everybody has the same place on every one of them */
+.rd-3002 .b-b { position: relative; display: flex; align-items: center; min-height: 84px; margin-top: var(--gap); padding: 15px 5vw 17px; border-radius: 5px; color: #d5e0c4; box-shadow: 0 5px 0 #15261b, 0 11px 12px rgb(23 40 29 / .28);
+  background: radial-gradient(circle at 2.200vw 50%, #a5ab96 0 5px, #14231a 5.500px 7px, transparent 7.500px), radial-gradient(circle at calc(100% - 2.200vw) 50%, #a5ab96 0 5px, #14231a 5.500px 7px, transparent 7.500px), repeating-linear-gradient(178.800deg, rgb(255 255 255 / .035) 0 2px, transparent 2px 9px, rgb(0 0 0 / .06) 9px 11px, transparent 11px 21px), linear-gradient(#36563e, #2b4733 12%, #28422f 88%, #223a29); }
+.rd-3002 .b-t { width: var(--side); } .rd-3002 .b-t p { text-wrap: balance; } .rd-3002 .b-w { white-space: nowrap; } .rd-3002 .b-t p + p { margin-top: 8px; }
+.rd-3002 .b-b.is-r { justify-content: flex-end; } .rd-3002 .is-r .b-t { text-align: right; } .rd-3002 .b-b.is-m { justify-content: center; }
+.rd-3002 .b-n { display: inline-block; min-width: 74px; min-height: 26px; margin-bottom: 6px; padding: 2px 13px 1px; border-radius: 3px; background: #b9a766; color: #1c2a1f; font: 700 16px/23px var(--pb); text-align: center; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .28), 0 1px 0 #14231a; vertical-align: top; }
+.rd-3002 .is-m .b-t { width: auto; max-width: 24em; text-align: center; color: var(--mid); font: 400 32px/1.25 'Fondamento', 'EB Garamond', serif; }
+.rd-3002 .is-m .b-n { display: block; width: 86px; margin: 0 auto 8px; }
+/* the two ends are pushed out as the middle asks for more room */
+.rd-3002 .is-4 { --side: 41%; } .rd-3002 :is(.is-5, .is-6) { --side: 38%; } .rd-3002 .is-7 { --side: 43%; } .rd-3002 .is-8 { --side: 27%; }
+.rd-3002 .is-4 .is-m .b-t { font-size: 38px; } .rd-3002 :is(.is-5, .is-6) .is-m .b-t { font-size: 44px; } .rd-3002 .is-8 .is-m .b-t { font-size: 64px; }
+.rd-3002 .b-fall { position: absolute; width: 110px; top: 50%; translate: 0 -50%; opacity: .9; } .rd-3002 .is-s .b-fall { right: 21vw; } .rd-3002 .is-r .b-fall { left: 24vw; }
+
+.rd-3002 .b-b.is-top { display: block; margin-top: -26px; padding-block: 20px 22px; text-align: center; } .rd-3002 .is-top h1 { font: 700 38px/1.1 var(--ph); color: #f0f0dc; } .rd-3002 .is-top p { max-width: 44em; margin: 8px auto 0; font-size: 20px; text-wrap: balance; }
+.rd-3002 header.b-ch { padding-bottom: 0; }
+
+/* the vote: thirteen seats worn into the board, and a leaf for whoever is still there */
+.rd-3002 .b-b:has(.b-seats) { flex-wrap: wrap; padding-top: 14px; } .rd-3002 .b-seats { display: block; width: 100%; max-width: 1180px; margin: 0 auto 12px; }
+.rd-3002 .w-seat { fill: #1f3526; stroke: #4e6d52; stroke-width: 1.5; } .rd-3002 .w-seat.is-out { fill: #26402d; stroke: #385640; } .rd-3002 .w-yes { fill: #93c163; } .rd-3002 .w-no { fill: #b98a50; }
+.rd-3002 .b-key { padding: 16px 5vw 4px; font-size: 18px; text-align: center; color: #26392b; }
+
+.rd-3002 .b-b.is-b { justify-content: space-between; } .rd-3002 .is-b .is-2 { text-align: right; } .rd-3002 .b-b.is-empty { min-height: 132px; }
+
+.rd-3002 .b-foot { display: grid; gap: 44px; max-width: 1160px; margin: 0 auto; padding: 120px 28px 90px; font-size: 17px; line-height: 1.5; color: #26392b; }
+.rd-3002 .b-low { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; } .rd-3002 .b-cr p + p { margin-top: 12px; } .rd-3002 .b-li .rp-a { margin-right: 22px; }
+.rd-3002 .rp-next { justify-self: start; padding: 12px 0; font-size: 21px; } .rd-3002 .rp-nw { display: block; font-size: 17px; }
+
+/* a phone: the same three places, by where the words are set, with the text almost as wide as the board */
+@media (max-width: 760px) {
+  .rd-3002 { --gap: 9px; font-size: 18.500px; line-height: 1.36; } .rd-3002 .b-ch, .rd-3002 :is(.is-4, .is-5, .is-6, .is-7) { --side: 88%; } .rd-3002 .b-ch.is-8 { --side: 74%; }
+  .rd-3002 .b-b { min-height: 70px; padding: 12px 24px 14px; background: radial-gradient(circle at 11px 50%, #a5ab96 0 3.500px, #14231a 4px 5px, transparent 5.500px), radial-gradient(circle at calc(100% - 11px) 50%, #a5ab96 0 3.500px, #14231a 4px 5px, transparent 5.500px), linear-gradient(#36563e, #2b4733 12%, #28422f 88%, #223a29); }
+  .rd-3002 .b-wood { height: 190px; } .rd-3002 .b-ch.is-0 .b-wood { height: 118px; } .rd-3002 .b-fall { display: none; }
+  .rd-3002 .b-n { min-width: 60px; margin-bottom: 4px; }
+  .rd-3002 .is-top h1 { font-size: 25px; } .rd-3002 .is-top p { font-size: 16.500px; line-height: 1.32; }
+  .rd-3002 .is-m .b-t { font-size: 25px; } .rd-3002 .is-4 .is-m .b-t { font-size: 27px; } .rd-3002 :is(.is-5, .is-6) .is-m .b-t { font-size: 30px; } .rd-3002 .is-8 .is-m .b-t { font-size: 42px; }
+  .rd-3002 .is-b:not(.is-empty) .b-t { width: 47%; } .rd-3002 .b-seats { margin-bottom: 8px; }
+  .rd-3002 .b-low { grid-template-columns: minmax(0, 1fr); gap: 28px; } .rd-3002 .b-foot { padding: 80px 20px 70px; } .rd-3002 .b-foot > * { min-width: 0; }
+}
+/* the way back and the notice are read over the trunks: a plain strip under them */
+.rd-3002:not([data-bar='on']) > .sp-top { background: linear-gradient(#a9b98a 72%, #a9b98a00); }

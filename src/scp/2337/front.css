@@ -1,0 +1,6 @@
+/* root: everywhere */
+/* A bird the size of a hand, and a name at ninety decibels. */
+.sfr.fr-2337.fr-2337 .fr-t { grid-template-columns: auto minmax(0, 1fr); }
+.sfr.fr-2337.fr-2337 .fr-t h1 { font-size: 10.6vw; line-height: 0.84; letter-spacing: -0.055em; white-space: nowrap; }
+.sfr.fr-2337.fr-2337 .fr-t h1 small { margin-bottom: 14px; }
+@media (max-width: 860px) { .sfr.fr-2337.fr-2337 .fr-t { grid-template-columns: minmax(0, 1fr); } .sfr.fr-2337.fr-2337 .fr-t h1 { font-size: 18.4vw; } }

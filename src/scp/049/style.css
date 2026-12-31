@@ -1,0 +1,97 @@
+/* root: .pv-049 */
+/* SCP-049, the visit: a hand-coloured engraving seen from the chair. Candle gold, sepia ink, madder, verdigris, lavender */
+.pv-049 { --pg: #efcf8c; --pi: #241729; --pi2: #523a45; --pa: #8f2a1b; --pl: rgb(36 23 41 / 0.42); --ph: Georgia, 'Times New Roman', serif; --pb: Georgia, 'Times New Roman', serif; --hand: 'Segoe Print', 'Patrick Hand', 'Bradley Hand', Noteworthy, cursive; font-size: 18px; }
+.pv-049 .sp-top { z-index: 8; }
+.pv-049 .sp-top :is(.sp-back, .sp-ctl > .sound-b, .mn-b) { padding-inline: 12px; background: #f8e7bb; color: #241729; border: 2px solid #241729; min-height: 44px; }
+.pv-049 .sp-top :is(.sp-back, .sp-ctl > .sound-b, .mn-b):hover { background: #7c2418; color: #fdf0cd; }
+.pv-049 .sp-file h2, .pv-049 .sp-next h2, .pv-049 .nf-id { font-weight: 400; }
+.v { position: relative; height: 100dvh; min-height: 600px; overflow: hidden; background: #dba256; color: #241729; touch-action: manipulation; }
+.v > canvas, .v-flat, .v-tail { position: absolute; inset: 0; width: 100%; height: 100%; }
+.v > canvas { opacity: 0; transition: opacity 0.8s; } .v.is-in > canvas { opacity: 1; }
+.v-flat { display: none; } .v.is-flat .v-flat { display: block; } .v.is-flat > canvas { display: none; }
+.v [hidden] { display: none; }
+/* a place that takes the focus so that the next Tab starts there: no ring of its own */
+.v :is(.v-r, .v-o, .v-bk):focus { outline: none; }
+.v :focus-visible { outline: 3px solid #8f2a1b; outline-offset: 3px; }
+.v h1 { position: absolute; left: clamp(16px, 4vw, 48px); top: 84px; z-index: 2; margin: 0; font-size: clamp(2rem, 3.2vw, 3rem); font-weight: 400; line-height: 1; letter-spacing: -0.02em; color: #fbedc6; text-shadow: 0 0 6px #241729, 0 0 2px #241729, 0 2px 0 #241729; }
+/* one scroll for whoever speaks. His comes out of the beak; the intercom is a strip of paper at the top */
+.v-tail { z-index: 2; pointer-events: none; } .v-tail path { fill: #fbf0d2; stroke: #241729; stroke-width: 2.5; stroke-linejoin: round; }
+.v-said { position: absolute; z-index: 3; right: calc(50% + 150px); top: 23%; width: min(400px, 30vw); padding: 18px 46px 17px 22px; background: #fbf0d2; border: 2.5px solid #241729; box-shadow: inset 0 -9px 0 -5px rgb(36 23 41 / 0.12); animation: v-say 0.3s ease-out; } @keyframes v-say { from { opacity: 0; scale: 0.96; } }
+.v-line { margin: 0; font-size: clamp(1.15rem, 1.5vw, 1.4rem); line-height: 1.38; } .v-line b { font-weight: 400; opacity: 0; transition: opacity 0.3s; } .v-line b.is-in { opacity: 1; }
+.v-who { margin: 0 0 4px; font-weight: 700; } .v-who:empty { display: none; } .v-who::before, .is-ham b::before { content: ''; display: inline-block; width: 11px; height: 11px; margin-right: 9px; border-radius: 50%; background: #c43a22; box-shadow: 0 0 0 2px #241729; }
+.v-next { position: absolute; right: 0; bottom: 0; width: 44px; height: 44px; display: grid; place-items: center; background: none; border: 0; color: #7c2418; } .v-next svg { width: 18px; } .v-next:hover { color: #241729; }
+.v-said.is-wire { right: auto; left: 50%; translate: -50% 0; top: 92px; width: min(620px, 60vw); background: #eceae2; color: #1f1b22; font: 500 18px/1.42 'Archivo', system-ui, sans-serif; } .is-wire .v-line { font-size: 18px; line-height: 1.42; }
+/* when it is up to you, only his last sentence stays, folded; touch it to open it again */
+.v-said.is-folded { padding: 9px 16px 10px; width: auto; max-width: min(320px, 26vw); cursor: pointer; animation: none; } .is-folded .v-line { font-size: 1.05rem; } .is-folded .v-line span:not(.is-last), .v[data-phase='turn'] .v-next { display: none; }
+/* your side: what is seen or whispered, what you can do, what you can say. All in one place */
+.v-r { position: absolute; z-index: 4; left: 50%; translate: -50% 0; bottom: 20px; width: min(980px, 94vw); display: flex; flex-direction: column; align-items: center; gap: 10px; pointer-events: none; animation: v-up 0.45s cubic-bezier(0.16, 1, 0.3, 1); }
+.v-tip { margin: 0; max-width: 800px; padding: 8px 18px 9px; background: #fbf0d2; border: 2px solid #241729; color: #7c2418; font-size: 1rem; font-style: italic; line-height: 1.38; } .v-tip:empty { display: none; }
+.v-tip.is-ham { background: #eceae2; color: #1f1b22; font: 500 17px/1.4 'Archivo', system-ui, sans-serif; } .is-ham b { font-weight: 700; margin-right: 6px; }
+.v-c { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 10px; }
+.v-c button { pointer-events: auto; position: relative; isolation: isolate; min-height: 50px; padding: 8px 28px; background: none; border: 0; color: #fbedc6; font: 700 1.05rem/1.2 var(--pb); text-align: center; }
+.v-c button::before { content: ''; position: absolute; inset: 0; z-index: -1; background: #241729; clip-path: polygon(0 0, 100% 0, calc(100% - 13px) 50%, 100% 100%, 0 100%, 13px 50%); transition: background 0.15s; }
+.v-c .is-do { display: flex; align-items: center; gap: 8px; padding: 6px 18px 6px 12px; color: #241729; } .v-c .is-do::before { background: #f8e2ac; clip-path: none; border: 2px solid #241729; border-radius: 9px 22px 9px 22px; } .is-do svg { width: 32px; height: 32px; flex: none; } .v-c .is-do.is-now { color: #8f2a1b; } .v-c .is-do.is-now::before { border-color: #8f2a1b; border-width: 3px; }
+.v-c button:hover { color: #fbedc6; } .v-c button:hover::before { background: #7c2418; }
+/* what lies on the table for you is touched where it is; the rest of the table answers too, without a word */
+.v-o { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.v-o button { position: absolute; left: 0; top: 0; min-width: 112px; min-height: 84px; padding: 0 4px; display: grid; align-items: end; justify-items: center; background: none; border: 0; pointer-events: auto; font: 700 18px/1.12 var(--pb); color: #241729; }
+.v-o span { padding: 0 2px; max-width: 150px; text-align: center; color: #8f2a1b; paint-order: stroke; -webkit-text-stroke: 5px #f6dda0; --lay: 14px; translate: 0 calc(var(--lay) + var(--up, 0px)); } .v-o button:hover span, .v-o button:focus-visible span { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.v-o .is-quiet span { opacity: 0; } .v-o .is-quiet:hover span, .v-o .is-quiet:focus-visible span { opacity: 1; }
+.v-o [data-id='seat'] { min-width: 300px; min-height: 300px; } .v-o [data-id='seat'] span { font-size: 26px; max-width: none; }
+.v-o [data-id='door'] { min-width: 150px; min-height: 230px; }
+.v-o [data-id='bag'] { min-width: 240px; min-height: 190px; } .v-o [data-id='book'] { min-width: 250px; min-height: 130px; } .v-o :is([data-id='bag'], [data-id='book'], [data-id='closer']) span { font-size: 21px; max-width: none; }
+.v-o :is([data-id='cheese'], [data-id='pork'], [data-id='cracker'], [data-id='none']) { min-width: 96px; min-height: 70px; }
+.v-o :is([data-id='cheese'], [data-id='pork']) { align-items: start; } .v-o :is([data-id='cheese'], [data-id='pork']) span { --lay: -12px; }
+/* the notebook, turned towards you */
+.v-bk { position: absolute; z-index: 5; left: 50%; translate: -50% 0; bottom: 18px; display: flex; align-items: end; animation: v-up 0.6s cubic-bezier(0.16, 1, 0.3, 1); } @keyframes v-up { from { transform: translateY(60px); opacity: 0; } }
+.bk-p { position: relative; width: min(500px, 40vw); padding: 12px 14px 12px 20px; background: linear-gradient(90deg, rgb(36 23 41 / 0.28), transparent 26px), #fbf0d2; border: 2.5px solid #241729; box-shadow: 0 0 0 7px #6b3320, 0 0 0 9.5px #241729, 9px 12px 0 7px rgb(36 23 41 / 0.4); }
+.bk-v { flex-basis: 100%; margin: 0 0 4px 6px; min-height: 1.3em; color: #1d2f63; font: 700 15px/1.3 var(--hand); }
+.bk-r { display: flex; flex-wrap: wrap; align-items: center; gap: 0 2px; min-height: 74px; border-bottom: 1.5px dashed rgb(36 23 41 / 0.35); } .bk-r:last-child { border: 0; }
+.bk-r.is-read { background: linear-gradient(rgb(231 171 47 / 0.35), rgb(231 171 47 / 0.35)); }
+.bk-r button { background: none; border: 0; padding: 4px; min-width: 44px; min-height: 58px; display: grid; place-items: center; }
+.bk-d { flex: none; width: 82px; margin-right: 8px; } .bk-d i { font-size: 15px; line-height: 1; color: #7c2418; text-decoration: underline; text-underline-offset: 3px; } .bk-d .pc { width: 54px; height: 46px; }
+.bk-s { flex: 1 1 0; max-width: 78px; } .bk-s .sg { width: 46px; height: 47px; opacity: 0.55; transition: opacity 0.3s; } .is-heard .bk-s .sg { opacity: 1; }
+.bk-s.is-got { background: radial-gradient(ellipse closest-side, transparent 82%, #8f2a1b 84% 94%, transparent 96%) !important; }
+.bk-r button:hover { background: rgb(36 23 41 / 0.12); }
+.is-mean .bk-n ul { display: none; }
+.bk-n { width: min(310px, 25vw); min-height: 344px; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; margin: 18px 0 18px 26px; padding: 18px 18px 14px; rotate: 1.2deg; color: #1d2f63; font: 700 17px/1.42 var(--hand); background: linear-gradient(rgb(70 110 160 / 0.2) 1px, transparent 1px) 0 6px / 100% 16px, linear-gradient(90deg, rgb(70 110 160 / 0.2) 1px, transparent 1px) 6px 0 / 16px 100%, #fdfbf0; box-shadow: 0 0 0 2px #241729, 5px 6px 0 rgb(36 23 41 / 0.4); }
+.bk-n p { margin: 0; } .bk-q { font-size: 18px; line-height: 1.34; } .bk-n .bk-t { min-height: 4.2em; margin-top: 8px; color: #7c2418; font-size: 16px; line-height: 1.38; }
+.bk-n ul { margin: 6px 0 10px; padding: 0; list-style: none; } .bk-n li { display: flex; align-items: center; gap: 10px; min-height: 38px; opacity: 0.75; } .bk-n li.is-got { opacity: 1; }
+.bk-o { width: 38px; height: 34px; border-bottom: 2px solid #1d2f63; } .bk-o .sg { width: 34px; height: 34px; stroke: #1d2f63; }
+.bk-m { display: flex; flex-wrap: wrap; gap: 6px; } .bk-m button { min-height: 46px; padding: 4px 12px; background: #1d2f63; color: #fdfbf0; border: 0; font: 700 16px/1.2 var(--hand); } .bk-m button:hover { background: #7c2418; }
+.bk-x { min-height: 44px; padding: 4px 0; background: none; border: 0; color: #1d2f63; font: 700 16px/1.2 var(--pb); text-decoration: underline; text-underline-offset: 4px; }
+/* the way it ended, on paper */
+.v-end { position: absolute; inset: 0; z-index: 7; padding: 84px clamp(16px, 4vw, 48px) 24px; overflow: auto; }
+.en { width: min(620px, 44vw); padding: 26px 30px 24px; background: #fbf0d2; border: 2.5px solid #241729; box-shadow: 8px 10px 0 rgb(36 23 41 / 0.4); animation: v-up 0.7s cubic-bezier(0.16, 1, 0.3, 1); } .en:focus { outline: none; }
+.en h2 { margin: 0 0 10px; font-size: clamp(1.6rem, 2.3vw, 2.2rem); font-weight: 400; line-height: 1.1; } .en p { margin: 0 0 10px; line-height: 1.42; }
+.pg { margin: 4px 0 14px; padding: 12px 14px 12px 18px; background: #f3dfae; border: 2px solid #241729; } .pg.is-torn { border-left: 0; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 7px 90%, 2px 78%, 9px 64%, 3px 50%, 8px 36%, 1px 22%, 7px 10%); }
+.st { display: flex; align-items: flex-start; gap: 8px; } .st .pc { width: 62px; height: 54px; flex: none; } .st-s { display: grid; justify-items: center; min-width: 48px; } .st .sg { width: 46px; height: 47px; } .st b { color: #1d2f63; font: 700 15px/1.2 var(--hand); } .st-o { width: 52px; height: 46px; border-bottom: 2px dashed #523a45; }
+.pg-g { padding-left: 0; font: 500 17px/1.45 'Archivo', system-ui, sans-serif; }
+.en-n { margin: 12px 0; padding: 14px 18px; color: #1d2f63; font: 700 17px/1.45 var(--hand); background: linear-gradient(rgb(70 110 160 / 0.2) 1px, transparent 1px) 0 6px / 100% 16px, linear-gradient(90deg, rgb(70 110 160 / 0.2) 1px, transparent 1px) 6px 0 / 16px 100%, #fdfbf0; box-shadow: 0 0 0 2px #241729; rotate: -0.5deg; }
+.en-n p { margin: 0 0 5px; } .en-n ul { margin: 0 0 6px; padding-left: 1.1em; } .en-n .en-m { color: #7c2418; } .en-to { text-decoration: underline; text-underline-offset: 5px; }
+.en-f { font: 500 16px/1.42 'Archivo', system-ui, sans-serif; }
+.en-b { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; } .en-b button { min-height: 48px; padding: 8px 18px; background: #241729; color: #fbedc6; border: 2px solid #241729; font: 700 1.02rem/1.15 var(--pb); } .en-b .is-plain { background: none; color: #241729; } .en-b button:hover { background: #7c2418; border-color: #7c2418; color: #fbedc6; }
+.en ol { margin: 6px 0 0; padding: 0; list-style: none; } .en ol button { display: flex; align-items: center; gap: 14px; width: 100%; padding: 6px 8px; background: none; border: 0; border-top: 1.5px dashed rgb(36 23 41 / 0.4); text-align: left; font: 400 1rem/1.3 var(--pb); color: #241729; } .en ol button:hover { background: #f0d28c; }
+.gv { width: 46px; height: 62px; flex: none; } .en ol b { display: block; } .en ol i { color: #7c2418; } .en ol .is-last { background: #f0d28c; } .en ol .is-last b { font-size: 1.15rem; }
+.is-over :is(.v-r, .v-o) { display: none; }
+
+@media (max-width: 899px) {
+  .v h1 { left: 14px; top: 68px; font-size: 1.5rem; }
+  .v-said { right: 10px; left: 10px; top: 47%; width: auto; padding: 12px 42px 12px 15px; } .v-line { font-size: 1.06rem; line-height: 1.34; }
+  .v-said.is-wire { left: 10px; right: 10px; translate: none; width: auto; top: 66px; font-size: 16px; } .is-wire .v-line { font-size: 16px; line-height: 1.36; }
+  .v-said.is-folded { left: 50%; right: auto; translate: -50% 0; top: 30%; max-width: 300px; width: max-content; padding: 6px 12px 7px; text-align: center; } .is-folded .v-line { font-size: 0.95rem; line-height: 1.28; }
+  .v-r { left: 8px; right: 8px; translate: none; width: auto; bottom: 10px; gap: 7px; } .v-tip { padding: 7px 12px; font-size: 0.89rem; line-height: 1.32; } .v-tip.is-ham { font-size: 15px; line-height: 1.32; }
+  .v-c { gap: 6px; } .v-c button { min-height: 46px; padding: 6px 22px; font-size: 1rem; } .v-c .is-do { padding: 4px 12px 4px 8px; font-size: 0.92rem; gap: 6px; } .is-do svg { width: 26px; height: 26px; }
+  /* what you can do stays in one row (or two by two), so that the table is still seen above it */
+  .v-c .is-do { flex: 1 1 28%; min-width: 0; padding: 4px 6px; gap: 4px; font-size: 15px; line-height: 1.12; text-align: left; } .v-c[data-acts='4'] .is-do { flex-basis: 40%; } .v-c .is-say { flex: 0 0 auto; }
+  .v-o button { min-width: 70px; min-height: 62px; font-size: 15px; } .v-o span { max-width: 86px; --lay: 10px; -webkit-text-stroke-width: 4px; }
+  .v-o [data-id='door'] { min-width: 84px; min-height: 130px; } .v-o [data-id='bag'] { min-width: 150px; min-height: 130px; } .v-o [data-id='book'] { min-width: 170px; min-height: 90px; } .v-o :is([data-id='bag'], [data-id='book'], [data-id='closer']) span { font-size: 18px; }
+  .v-bk { left: 0; right: 0; bottom: 0; translate: none; flex-direction: column; align-items: stretch; } .bk-p { width: auto; margin: 0 10px; padding: 4px 6px 4px 12px; box-shadow: 0 0 0 5px #6b3320, 0 0 0 7px #241729; }
+  .bk-r { min-height: 56px; } .bk-r button { min-height: 52px; padding: 2px; } .bk-d { width: 62px; margin-right: 2px; } .bk-d .pc { width: 44px; height: 36px; } .bk-d i { font-size: 14px; } .bk-s .sg { width: 40px; height: 41px; }
+  .bk-n { width: auto; min-height: 176px; margin: 14px 10px 8px; padding: 9px 12px 4px; align-self: stretch; rotate: none; font-size: 15px; } .bk-q { font-size: 16px; line-height: 1.25; } .bk-n .bk-t { min-height: 2.7em; margin-top: 2px; font-size: 15px; line-height: 1.32; } .bk-n ul { display: flex; gap: 4px 12px; margin: 2px 0; } .bk-n li { min-height: 34px; gap: 5px; font-size: 14px; line-height: 1.1; } .bk-o { width: 28px; height: 28px; flex: none; } .bk-o .sg { width: 26px; height: 27px; } .bk-m button { min-height: 44px; }
+  .bk-v { font-size: 14px; line-height: 1.2; min-height: 0; margin-bottom: 3px; } .bk-v:empty { display: none; }
+  .v-end { padding: 66px 10px 12px; } .en { width: auto; padding: 14px 14px 12px; font-size: 16px; } .en p { margin-bottom: 7px; line-height: 1.36; } .en h2 { margin-bottom: 7px; font-size: 1.45rem; } .en-n { margin: 8px 0; padding: 8px 12px; font-size: 15px; line-height: 1.36; } .en-n p { margin: 0 0 3px; } .en-f { font-size: 15px; } .en-b { gap: 7px; margin-top: 8px; } .pg { padding: 6px 8px 6px 14px; margin-bottom: 8px; } .st { gap: 2px; } .st .pc { width: 48px; height: 42px; } .st-s { min-width: 44px; } .st .sg { width: 38px; height: 39px; } .st b { font-size: 14px; } .gv { width: 36px; height: 49px; }
+}
+@media (prefers-reduced-motion: reduce) { .v-line b, .v > canvas { transition: none; } .en, .v-bk, .v-said, .v-r { animation: none; } }
+
+@media (max-width: 899px) and (max-height: 720px) { .v h1 { display: none; } .v-said.is-folded { top: 27%; } .v-tip.is-ham { font-size: 14px; } .bk-r { min-height: 48px; } }

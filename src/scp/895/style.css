@@ -1,0 +1,66 @@
+/* root: .sp-895 */
+/* SCP-895: old rose and honey oak behind the glass; phosphor grey on the camera. Nothing between the two */
+.sp-895 { --pg: #7d2139; --pi: #fff1e2; --pi2: #f3c9bf; --pa: #ffc56b; --pl: rgb(255 228 214 / 0.32); --ph: 'Sofia Sans Extra Condensed', 'Sofia Sans', sans-serif; --pb: 'Sofia Sans', system-ui, sans-serif; --hand: 'Segoe Print', 'Patrick Hand', 'Bradley Hand', Noteworthy, cursive; --ph1: #cfe0d6; }
+.sp-895 .sp-top :is(.sp-back, .sp-ctl > .sound-b, .mn-b) { padding-inline: 12px; min-height: 44px; background: #5a1226; color: #fff1e2; } .sp-895 .sp-top .tpc { padding-inline: 8px 12px; min-height: 44px; background: #5a1226; color: #fff1e2; }
+.sp-895 .sp-file h2, .sp-895 .sp-next h2 { font-size: clamp(34px, 4.4vw, 56px); }
+.v-all { position: relative; display: grid; grid-template-rows: minmax(0, 1fr) auto; height: 100dvh; min-height: 560px; }
+.v { --cut: 70%; position: relative; min-height: 0; overflow: hidden; background: #a8445b; box-shadow: inset 0 -10px 0 #4a0f20; }
+.v canvas, .v-flat { position: absolute; inset: 0; width: 100%; height: 100%; }
+.v canvas { opacity: 0; transition: opacity 0.8s; } .v.is-in canvas { opacity: 1; } .v-flat { display: none; } .v.is-flat .v-flat { display: block; } .v.is-flat canvas { display: none; }
+.v h1 { position: absolute; z-index: 6; left: clamp(16px, 4vw, 48px); top: 78px; font-size: clamp(3rem, 7vw, 6.2rem); font-weight: 850; line-height: 0.82; letter-spacing: -0.01em; color: #fff1e2; text-shadow: 0 2px 0 #5a1226, 0 0 26px rgb(74 15 32 / 0.8); pointer-events: none; }
+/* two streaks on the glass, never on the picture */
+.v::after { content: ''; position: absolute; inset: 0; z-index: 1; clip-path: inset(0 calc(100% - var(--cut)) 0 0); pointer-events: none; background: linear-gradient(112deg, transparent 30%, rgb(255 240 226 / 0.1) 30.2% 36%, transparent 36.2% 39%, rgb(255 240 226 / 0.07) 39.2% 41%, transparent 41.2%); }
+.v-cam { position: absolute; z-index: 2; inset: 0 0 0 var(--cut); overflow: hidden; color: var(--ph1); }
+.v.is-end .v-cam, .v.is-end .v-g { display: none; }
+.v-osd { position: absolute; right: 18px; bottom: 26px; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 3px 6px; font: 600 clamp(15px, 1.3vw, 19px)/1.35 'Martian Mono', monospace; color: #e7f5ec; white-space: nowrap; } .v-osd span { padding: 1px 7px; background: rgb(8 18 13 / 0.72); } .v-osd b { font-weight: inherit; }
+.v-txt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+/* calm: the camera is written down */
+.is-words .v-cam { background: #1a201e linear-gradient(rgb(207 224 214 / 0.045) 50%, transparent 0) 0 0 / 100% 4px; box-shadow: inset 0 0 60px #070a09; }
+.is-words .v-txt { width: auto; height: auto; inset: 90px clamp(22px, 5vw, 80px) 80px clamp(40px, 5vw, 80px); clip-path: none; display: grid; align-content: center; justify-content: center; font-size: clamp(1.2rem, 2.7vw, 2.3rem); font-weight: 600; line-height: 1.3; text-wrap: balance; } .is-words.is-cut .v-txt { visibility: hidden; }
+.v-card { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.5s; pointer-events: none; } .is-cut .v-card { opacity: 1; } .is-cut .v-osd { display: none; }
+/* the frame between the two */
+.v-g { position: absolute; z-index: 5; top: 0; bottom: 0; left: var(--cut); width: 56px; margin-left: -28px; cursor: ew-resize; touch-action: none; }
+.v-g::before { content: ''; position: absolute; inset: 0 22px; background: linear-gradient(90deg, #4a0f20 0 2px, #f6d9c4 2px 6px, #c98f86 6px 10px, #4a0f20 10px); box-shadow: 0 0 16px rgb(40 6 16 / 0.6); }
+.v-g i { position: absolute; left: 50%; top: 54%; width: 68px; height: 68px; translate: -50% -50%; display: grid; place-items: center; border-radius: 50%; background: #ffc56b; color: #4a0f20; box-shadow: 0 0 0 4px #4a0f20, 0 8px 18px rgb(40 6 16 / 0.55); transition: scale 0.2s; }
+.v-g:hover i, .is-drag .v-g i { scale: 1.08; } .v-g:focus-visible { outline: none; } .v-g:focus-visible i { box-shadow: 0 0 0 4px #4a0f20, 0 0 0 8px #fff1e2; }
+.v:not(.is-met) .v-g i svg { animation: v-lr 2.4s ease-in-out infinite; } @keyframes v-lr { 0%, 60%, 100% { translate: 0; } 72% { translate: -7px; } 86% { translate: 7px; } }
+.v.is-hint .v-g i { animation: v-tug 1.1s ease-in-out 2; } @keyframes v-tug { 30% { translate: calc(-50% - 16px) -50%; } 70% { translate: calc(-50% + 12px) -50%; } }
+:root.calm .v .v-g i, :root.calm .v .v-g i svg { animation: none; }
+/* under the window: his intercom, the two ways of looking, the rail */
+.v-desk { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 14px clamp(20px, 3vw, 44px); min-height: 116px; padding: 16px clamp(16px, 4vw, 48px); background: #5a1226; }
+.v-desk .v-who { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 16px; align-items: center; }
+.v-desk .v-who i { width: 52px; height: 52px; border-radius: 50%; background: radial-gradient(circle, #4a0f20 2px, transparent 2.6px) 50% 50% / 9px 9px, #e0b04c; box-shadow: inset 0 0 0 4px #b98526, 0 2px 0 #2c0712; }
+.v-desk .v-who b { display: block; font-size: 15px; font-weight: 600; color: #f3c9bf; } .v-say { min-height: 2.6em; font-size: clamp(1.15rem, 1.5vw, 1.4rem); font-weight: 650; line-height: 1.3; text-wrap: balance; }
+.v-two { display: flex; } .v-two button { min-height: 54px; padding: 0 20px; background: none; box-shadow: inset 0 0 0 2px #f3c9bf; font-size: 17px; font-weight: 700; } .v-two button + button { margin-left: -2px; }
+.v-two button[aria-pressed='true'] { background: #fff1e2; color: #4a0f20; } .v-two button:not([aria-pressed='true']):hover, .v-rail button:hover span { background: #7d2139; }
+.v-rail { position: relative; display: grid; grid-template-columns: repeat(3, 76px); visibility: hidden; opacity: 0; transition: opacity 0.8s; } .v-rail.is-on { visibility: visible; opacity: 1; }
+.v-rail::before { content: ''; position: absolute; left: 38px; right: 38px; top: 14px; height: 6px; border-block: 2px solid #f3c9bf; } .v-rail::after { content: ''; position: absolute; left: calc(66.6% - 3px); top: 2px; width: 6px; height: 30px; background: #ff4a4f; box-shadow: 0 0 0 2px #5a1226; }
+.v-rail button { position: relative; z-index: 1; min-height: 58px; display: grid; justify-items: center; align-content: end; padding: 0; font-size: 17px; font-weight: 700; } .v-rail button span { padding: 2px 9px; }
+.v-rail button::before { content: ''; position: absolute; top: 9px; width: 16px; height: 16px; border-radius: 50%; background: #5a1226; border: 3px solid #f3c9bf; box-sizing: border-box; } .v-rail button[aria-pressed='true']::before { top: 4px; width: 26px; height: 26px; background: #ffc56b; border-color: #fff1e2; } .v-rail button[aria-pressed='true'] span { color: #ffc56b; }
+/* the paper that lets a camera past the line */
+.v-slip { position: absolute; z-index: 7; left: 50%; bottom: 34px; width: min(440px, calc(100% - 24px)); translate: -50% 0; padding: 22px 24px 20px; background: #fdf6e9; color: #2c1016; box-shadow: 0 0 0 1px #c9a79a, 0 18px 40px rgb(30 4 12 / 0.6); border-top: 10px solid #d3121c; }
+.v-slip[hidden], .v-log[hidden] { display: none; } .v-slip h2 { font-size: 30px; font-weight: 800; line-height: 1; }
+.v-sig { display: block; width: 100%; margin-top: 12px; text-align: left; color: inherit; } .v-ink { display: block; height: 46px; border-bottom: 2px solid #2c1016; color: #5d5866; } .v-ink svg { height: 48px; width: auto; } .v-sig small { display: block; margin-top: 4px; font-size: 15px; font-weight: 550; line-height: 1.3; }
+button.v-sig .v-ink { color: #1f3a8a; } button.v-sig:not(.is-signed) .v-ink { background: #ffe3a8; } button.v-sig:not(.is-signed):hover .v-ink { background: #ffd27a; } button.v-sig small { font-weight: 700; } .is-signed path { stroke-dasharray: 520; animation: v-pen 1s ease-out; } @keyframes v-pen { from { stroke-dashoffset: 520; } }
+.v-slb { display: grid; grid-template-columns: 1.2fr 1fr; gap: 8px; margin-top: 16px; } .v-slb button { min-height: 48px; padding: 6px 12px; background: #7d2139; color: #fff1e2; font-size: 17px; font-weight: 700; line-height: 1.15; } .v-slb button + button { background: none; color: #2c1016; box-shadow: inset 0 0 0 2px #2c1016; } .v-slb button:disabled { background: #d9c9bd; color: #5c4249; } .v-slb button:not(:disabled):hover { background: #4a0f20; color: #fff1e2; }
+.v-slip :focus-visible, .v-log :focus-visible { outline-color: #1f3a8a; }
+/* the end: his logbook, and the quiet room beside it */
+.v-log { position: absolute; z-index: 6; right: clamp(16px, 4vw, 48px); top: calc((100dvh - 116px) / 2); width: min(450px, 40vw); translate: 0 -46%; padding: 26px 26px 22px 46px; background: linear-gradient(90deg, transparent 32px, #e58a8a 32px 33.5px, transparent 33.5px), repeating-linear-gradient(#fdf6e9 0 31px, #cfdbe4 31px 32px); color: #20244a; box-shadow: 0 0 0 1px #c9a79a, -7px 7px 0 #2f0a16, 0 24px 50px rgb(30 4 12 / 0.5); animation: v-in 0.8s cubic-bezier(0.16, 1, 0.3, 1); } @keyframes v-in { from { transform: translateX(40px); opacity: 0; } }
+.v-log:focus { outline: none; } .v-log h2 { font-size: 30px; font-weight: 800; line-height: 32px; color: #2c1016; } .v-log table { width: 100%; border-collapse: collapse; } .v-log th { padding: 0 8px 0 0; font-size: 15px; line-height: 32px; text-align: left; color: #6a2234; } .v-log td { padding: 0 10px 0 0; vertical-align: top; font: 600 15.5px/32px var(--hand); } .v-log td + td { white-space: nowrap; }
+.v-log p { font: 700 16px/32px var(--hand); }
+.v-re { display: none; min-height: 54px; padding: 0 26px; background: #ffc56b; color: #4a0f20; font-size: 18px; font-weight: 750; } .v-re:hover { background: #fff1e2; } .has-log .v-re { display: block; grid-column: 2 / -1; grid-row: 1; justify-self: end; }
+.has-log :is(.v-two, .v-rail) { display: none; }
+@media (max-width: 1080px) { .v-desk { grid-template-columns: 1fr auto; } .v-desk .v-who { grid-column: 1 / -1; } .v-rail { justify-self: end; } .v-two { justify-self: start; } }
+@media (max-width: 720px) {
+  .v-all { min-height: 520px; } .v h1 { top: 66px; font-size: 2.9rem; }
+  .v-desk { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 10px 14px 12px; min-height: 0; } .v-desk .v-who { grid-template-columns: 38px minmax(0, 1fr); gap: 12px; } .v-desk .v-who i { width: 38px; height: 38px; } .v-desk .v-who b { display: none; } .v-say { font-size: 1.06rem; line-height: 1.25; min-height: 2.5em; }
+  .v-two { justify-self: stretch; } .v-two button { flex: 1; min-height: 46px; padding: 0 6px; font-size: 16px; } .v-rail { justify-self: center; grid-template-columns: repeat(3, minmax(76px, 100px)); } .v-rail button { min-height: 52px; } .v-rail::before { left: 17%; right: 17%; }
+  .v-osd { right: 10px; bottom: 18px; font-size: 14px; } .v-osd b { display: none; } .v-g i { width: 60px; height: 60px; }
+  .v-slip { bottom: 18px; padding: 14px 16px 14px; } .v-slip h2 { font-size: 25px; } .v-sig { margin-top: 8px; } .v-ink { height: 38px; } .v-ink svg { height: 40px; } .v-slb { margin-top: 10px; }
+  .is-words .v-txt { inset: 110px 18px 60px 40px; }
+  /* the logbook takes the place of the controls, so the room stays in sight */
+  .has-log .v-all { height: auto; grid-template-rows: auto; } .has-log .v { height: 36dvh; min-height: 230px; overflow: visible; } .has-log .v-desk { padding-top: 14px; } .has-log .v-re { grid-column: 1; grid-row: auto; justify-self: stretch; min-height: 48px; }
+  .v-log { position: relative; top: 0; right: 0; width: auto; margin: 4px 8px 16px 14px; translate: none; padding: 14px 14px 14px 42px; } .has-log .v-all { background: #5a1226; } .v-log { background: linear-gradient(90deg, transparent 32px, #e58a8a 32px 33.5px, transparent 33.5px), repeating-linear-gradient(#fdf6e9 0 24px, #cfdbe4 24px 25px); } .v-log td { font-size: 14px; line-height: 25px; } .v-log th { line-height: 25px; } .v-log p { font-size: 15px; line-height: 25px; } .v-log h2 { font-size: 25px; line-height: 25px; }
+}
+@media (prefers-reduced-motion: reduce) { .v .v-g i, .v .v-g i svg, .v-log, .is-signed path { animation: none !important; } }
+@media (max-width: 720px) { .sp-895 .sp-top .tpc { padding-inline: 0; background: none; } }
